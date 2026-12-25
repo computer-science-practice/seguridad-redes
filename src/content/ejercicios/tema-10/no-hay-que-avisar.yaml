@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- avisar-de-una-brecha
+enunciado:
+  es: ¿En cuál de estos casos es más razonable **no** avisar a la autoridad de protección de datos?
+  en: In which of these cases is it most reasonable **not** to notify the data protection authority?
+opciones:
+- texto:
+    es: Se pierde un portátil con el disco bien cifrado y hay copia
+    en: A laptop with its disk properly encrypted is lost and there is a backup
+  correcta: true
+  porque:
+    es: 'Nadie puede leerlo: el riesgo es improbable.'
+    en: 'Nobody can read it: a risk is unlikely.'
+- texto:
+    es: Un ransomware cifra las historias y no hay copia
+    en: Ransomware encrypts the records and there is no backup
+  porque:
+    es: Perder el acceso también es una brecha.
+    en: Losing access is a breach too.
+- texto:
+    es: Alguien publica los correos de los pacientes
+    en: Someone publishes the patients' email addresses
+  porque:
+    es: Son datos personales a la vista.
+    en: That is personal data in the open.
+- texto:
+    es: Se envía un listado de pacientes al correo de otra empresa
+    en: A list of patients is sent to another company's email
+  porque:
+    es: Otros han visto datos de salud.
+    en: Others have seen health data.
+pistas:
+- es: ¿En cuál no hay casi riesgo para las personas?
+  en: In which is there hardly any risk to people?
+explicacion:
+  es: La excepción es que el [[avisar-de-una-brecha|riesgo sea improbable]]. Aun así, se anota dentro,
+    con el motivo.
+  en: The exception is that a [[avisar-de-una-brecha|risk is unlikely]]. Even so, it is recorded internally,
+    with the reason.

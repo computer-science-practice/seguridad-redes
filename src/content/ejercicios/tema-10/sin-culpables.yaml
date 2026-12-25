@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- lecciones-aprendidas
+enunciado:
+  es: En la reunión de lecciones aprendidas, alguien propone sancionar a Marcos por abrir el adjunto.
+    ¿Qué pasará la próxima vez?
+  en: At the lessons learned meeting, someone suggests disciplining Marcos for opening the attachment.
+    What will happen next time?
+opciones:
+- texto:
+    es: Que nadie volverá a abrir un adjunto
+    en: Nobody will ever open an attachment again
+  porque:
+    es: Los correos buenos engañan a cualquiera.
+    en: Good emails fool anyone.
+- texto:
+    es: Que se detectará antes el ataque
+    en: The attack will be detected sooner
+  porque:
+    es: Al contrario.
+    en: On the contrary.
+- texto:
+    es: Que quien lo abra tardará en decirlo
+    en: Whoever opens it will take longer to say so
+  correcta: true
+  porque:
+    es: Y cada hora cuenta.
+    en: And every hour counts.
+- texto:
+    es: Que el antivirus los parará todos
+    en: The antivirus will stop them all
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+pistas:
+- es: ¿Quién fue el primer sensor del incidente?
+  en: Who was the incident's first sensor?
+explicacion:
+  es: 'Las [[lecciones-aprendidas|lecciones]] cambian el sistema: por qué llegó el correo, por qué bastó
+    un clic.'
+  en: 'The [[lecciones-aprendidas|lessons]] change the system: why the email arrived, why one click was
+    enough.'

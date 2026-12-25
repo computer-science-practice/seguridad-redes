@@ -26,3 +26,4 @@ un caso, unas reglas de cortafuegos, un registro o un intercambio de mensajes.
 
 8. [Detección de intrusos](tema-8/) · [examen](tema-8/examen/)
 9. [Reglas de Suricata](tema-9/) · [examen](tema-9/examen/)
+10. [Registros, SIEM y respuesta a incidentes](tema-10/) · [examen](tema-10/examen/)

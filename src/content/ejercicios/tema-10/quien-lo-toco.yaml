@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cadena-de-custodia
+enunciado:
+  es: Un mes después, en el juicio, preguntan si el disco del servidor pudo cambiarse. ¿Qué lo demuestra
+    mejor?
+  en: A month later, at the trial, they ask whether the server's disk could have been changed. What shows
+    it best?
+opciones:
+- texto:
+    es: El resumen calculado al recogerlo y la lista de quién lo ha tenido
+    en: The hash calculated on collecting it and the list of who has had it
+  correcta: true
+  porque:
+    es: Si coincide, es el mismo.
+    en: If it matches, it is the same.
+- texto:
+    es: La palabra de quien lo recogió
+    en: The word of whoever collected it
+  porque:
+    es: Ayuda, pero no prueba que no cambiara.
+    en: It helps, but does not prove it did not change.
+- texto:
+    es: Que tenga guardada la fecha del día en que se recogió
+    en: That it holds the date of the day it was collected
+  porque:
+    es: Las fechas se pueden cambiar.
+    en: Dates can be changed.
+- texto:
+    es: Que el disco siga funcionando al enchufarlo
+    en: That the disk still works when plugged in
+  porque:
+    es: Funcionaría igual si lo hubieran tocado.
+    en: It would work just the same if it had been touched.
+pistas:
+- es: ¿Qué cambia si se modifica un solo byte?
+  en: What changes if a single byte is modified?
+explicacion:
+  es: Es la [[cadena-de-custodia|cadena de custodia]]. Y se investiga sobre una copia, no sobre el original.
+  en: That is the [[cadena-de-custodia|chain of custody]]. And you investigate on a copy, not on the original.

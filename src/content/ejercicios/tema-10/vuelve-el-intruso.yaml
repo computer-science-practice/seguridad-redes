@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- erradicar-y-recuperar
+- fases-de-la-respuesta
+enunciado:
+  es: Se restaura la web de una copia limpia. A los dos días, el intruso está dentro otra vez. ¿Qué fase
+    se saltó?
+  en: The website is restored from a clean backup. Two days later, the intruder is in again. Which phase
+    was skipped?
+opciones:
+- texto:
+    es: 'Las lecciones: no hubo reunión'
+    en: 'The lessons: there was no meeting'
+  porque:
+    es: Va después de recuperar.
+    en: That comes after recovering.
+- texto:
+    es: 'La contención: no se aisló el servidor'
+    en: 'Containment: the server was not isolated'
+  porque:
+    es: Frena el daño, pero no arregla el fallo.
+    en: It stops the damage, but does not fix the flaw.
+- texto:
+    es: 'La erradicación: no se cerró el agujero'
+    en: 'Eradication: the hole was not closed'
+  correcta: true
+  porque:
+    es: La copia limpia tiene el mismo fallo.
+    en: The clean backup has the same flaw.
+- texto:
+    es: 'La recuperación: no se volvió al servicio'
+    en: 'Recovery: it did not go back into service'
+  porque:
+    es: Volvió, y demasiado pronto.
+    en: It did, and too soon.
+pistas:
+- es: La copia es de antes del ataque. ¿Tenía ya el fallo?
+  en: The backup is from before the attack. Did it already have the flaw?
+explicacion:
+  es: Limpio no quiere decir seguro. Hay que saber por dónde entraron y [[erradicar-y-recuperar|cerrarlo]].
+  en: Clean does not mean safe. You have to know how they got in and [[erradicar-y-recuperar|close it]].

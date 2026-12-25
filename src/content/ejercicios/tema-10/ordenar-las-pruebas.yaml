@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-de-volatilidad
+enunciado:
+  es: ¿Qué prueba se recoge primero?
+  en: Which evidence is collected first?
+opciones:
+- texto:
+    es: Los registros del equipo central
+    en: The logs on the central computer
+  porque:
+    es: Ya están a salvo.
+    en: They are already safe.
+- texto:
+    es: La memoria del equipo
+    en: The computer's memory
+  correcta: true
+  porque:
+    es: Cambia a cada segundo y desaparece al apagar.
+    en: It changes every second and disappears on switching off.
+- texto:
+    es: La copia de seguridad de la semana pasada
+    en: Last week's backup
+  porque:
+    es: No se va a mover.
+    en: It is not going anywhere.
+- texto:
+    es: El disco
+    en: The disk
+  porque:
+    es: Aguanta más.
+    en: It lasts longer.
+pistas:
+- es: ¿Cuál desaparece antes?
+  en: Which one disappears soonest?
+explicacion:
+  es: Es el [[orden-de-volatilidad|orden de volatilidad]].
+  en: That is the [[orden-de-volatilidad|order of volatility]].

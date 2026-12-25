@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- avisos-de-nis2
+- avisar-de-una-brecha
+enunciado:
+  es: Una clínica obligada por NIS2 sufre un incidente grave con datos de pacientes. ¿Qué vence primero?
+  en: A clinic bound by NIS2 suffers a serious incident with patient data. What is due first?
+opciones:
+- texto:
+    es: El informe final
+    en: The final report
+  porque:
+    es: Un mes después de la notificación.
+    en: One month after the notification.
+- texto:
+    es: El aviso a la autoridad de protección de datos
+    en: The notification to the data protection authority
+  porque:
+    es: 72 horas.
+    en: 72 hours.
+- texto:
+    es: El primer aviso de NIS2, a las 24 horas
+    en: NIS2's early warning, at 24 hours
+  correcta: true
+  porque:
+    es: Las otras dos cosas son a las 72.
+    en: The other two are at 72.
+- texto:
+    es: La notificación completa de NIS2
+    en: NIS2's full notification
+  porque:
+    es: 72 horas.
+    en: 72 hours.
+pistas:
+- es: 'Ordena los plazos: 24 horas, 72 horas, un mes.'
+  en: 'Put the deadlines in order: 24 hours, 72 hours, one month.'
+explicacion:
+  es: 'Son obligaciones distintas, y se cumplen las dos: [[avisos-de-nis2|NIS2]] mira el servicio y el
+    [[avisar-de-una-brecha|RGPD]], a las personas.'
+  en: 'They are different obligations, and both are met: [[avisos-de-nis2|NIS2]] looks at the service
+    and the [[avisar-de-una-brecha|GDPR]], at the people.'

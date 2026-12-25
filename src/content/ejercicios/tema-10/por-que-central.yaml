@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registro-central
+enunciado:
+  es: ¿Por qué se mandan los registros a otro equipo en el momento?
+  en: Why are logs sent to another computer at once?
+opciones:
+- texto:
+    es: Para que los lean los pacientes
+    en: So that patients can read them
+  porque:
+    es: Tienen datos personales.
+    en: They hold personal data.
+- texto:
+    es: Para que un intruso no pueda borrarlos
+    en: So that an intruder cannot delete them
+  correcta: true
+  porque:
+    es: La copia ya no está a su alcance.
+    en: The copy is no longer within their reach.
+- texto:
+    es: Para que el equipo vaya más rápido
+    en: So that the computer runs faster
+  porque:
+    es: Es un trabajo más.
+    en: It is one more job.
+- texto:
+    es: Para que ocupen menos
+    en: So that they take up less space
+  porque:
+    es: Ocupan lo mismo o más.
+    en: They take up the same or more.
+pistas:
+- es: ¿Qué hace un intruso con sus huellas?
+  en: What does an intruder do with their tracks?
+explicacion:
+  es: El [[registro-central|registro central]] solo deja añadir.
+  en: The [[registro-central|central log]] only allows additions.

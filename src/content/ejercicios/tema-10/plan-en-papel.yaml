@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- plan-de-respuesta
+enunciado:
+  es: ¿Por qué se tiene el plan de respuesta también en papel?
+  en: Why is the response plan kept on paper as well?
+opciones:
+- texto:
+    es: Porque así no hace falta ensayarlo
+    en: Because that way it need not be rehearsed
+  porque:
+    es: Ensayar es lo que lo hace útil.
+    en: Rehearsing is what makes it useful.
+- texto:
+    es: Porque el papel no caduca y no hay que cambiarlo
+    en: Because paper does not expire and need not be changed
+  porque:
+    es: El plan se revisa igual.
+    en: The plan is reviewed all the same.
+- texto:
+    es: Porque la ley prohíbe tenerlo en un fichero
+    en: Because the law forbids keeping it in a file
+  porque:
+    es: No lo prohíbe.
+    en: It does not.
+- texto:
+    es: Porque en un incidente quizá no se pueda abrir el fichero
+    en: Because in an incident the file may not open
+  correcta: true
+  porque:
+    es: Puede estar cifrado o la red, caída.
+    en: It may be encrypted or the network down.
+pistas:
+- es: Piensa en un ransomware.
+  en: Think of ransomware.
+explicacion:
+  es: Un [[plan-de-respuesta|plan]] que no se puede leer cuando hace falta no sirve.
+  en: A [[plan-de-respuesta|plan]] that cannot be read when it is needed is no use.

@@ -1,0 +1,58 @@
+tipo: test
+dificultad: alta
+conceptos:
+- correlacion
+- fases-de-un-ataque
+enunciado:
+  es: Un SIEM junta estas líneas. ¿Qué cuentan?
+  en: A SIEM joins these lines. What do they tell?
+figura:
+  codigo:
+    es: '09:12 correo   Marcos recibe factura.docm de un remitente nuevo
+
+      09:15 equipo   en 10.0.10.40, Word abre un intérprete de órdenes
+
+      09:15 DNS      10.0.10.40 pregunta por ordenes.example
+
+      09:40 ficheros 10.0.10.40 prueba 300 carpetas en un minuto'
+    en: '09:12 mail     Marcos receives factura.docm from a new sender
+
+      09:15 computer on 10.0.10.40, Word opens a command interpreter
+
+      09:15 DNS      10.0.10.40 asks for ordenes.example
+
+      09:40 files    10.0.10.40 tries 300 folders in a minute'
+opciones:
+- texto:
+    es: Un trabajador que ordena sus carpetas
+    en: A worker tidying up their folders
+  porque:
+    es: Nadie abre 300 en un minuto, y falta explicar lo demás.
+    en: Nobody opens 300 in a minute, and the rest is unexplained.
+- texto:
+    es: Un ataque a la web por el puerto 443
+    en: An attack on the website through port 443
+  porque:
+    es: La web no aparece.
+    en: The website does not appear.
+- texto:
+    es: Un adjunto con malware, su mando y control y una exploración
+    en: An attachment with malware, its command and control and an exploration
+  correcta: true
+  porque:
+    es: Cada línea es una fase.
+    en: Each line is a phase.
+- texto:
+    es: Una denegación de servicio contra el servidor de ficheros
+    en: A denial of service against the file server
+  porque:
+    es: 300 carpetas no lo tiran.
+    en: 300 folders do not bring it down.
+pistas:
+- es: 'Léelas como una historia: entra, llama a casa, busca.'
+  en: 'Read them as a story: it gets in, calls home, searches.'
+explicacion:
+  es: Ninguna línea sola lo prueba; la [[correlacion|correlación]] sí. Se está a tiempo de aislar 10.0.10.40
+    antes del [[ransomware|cifrado]].
+  en: No single line proves it; the [[correlacion|correlation]] does. There is still time to isolate 10.0.10.40
+    before the [[ransomware|encryption]].

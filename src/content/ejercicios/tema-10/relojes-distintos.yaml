@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- hora-sincronizada
+enunciado:
+  es: La web apunta en hora de España en invierno, UTC+1, y el cortafuegos en UTC. La web dice que alguien
+    entró a las 02:15. ¿A qué hora hay que buscar en el cortafuegos?
+  en: The website logs in Spanish winter time, UTC+1, and the firewall in UTC. The website says someone
+    got in at 02:15. What time do you have to look for on the firewall?
+opciones:
+- texto:
+    es: 00:15
+    en: 00:15
+  porque:
+    es: Serían dos horas, como en verano.
+    en: That would be two hours, as in summer.
+- texto:
+    es: 02:15
+    en: 02:15
+  porque:
+    es: Es el mismo instante, pero escrito de otra manera.
+    en: It is the same instant, but written in another way.
+- texto:
+    es: 03:15
+    en: 03:15
+  porque:
+    es: Has sumado en vez de restar.
+    en: You have added instead of subtracting.
+- texto:
+    es: 01:15
+    en: 01:15
+  correcta: true
+  porque:
+    es: En UTC es una hora menos.
+    en: In UTC it is one hour less.
+pistas:
+- es: UTC+1 va una hora por delante de UTC.
+  en: UTC+1 is one hour ahead of UTC.
+explicacion:
+  es: Por eso es mejor que [[hora-sincronizada|todos apunten en UTC]].
+  en: That is why it is better for [[hora-sincronizada|everyone to log in UTC]].

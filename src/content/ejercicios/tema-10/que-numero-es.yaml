@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- rpo-y-rto
+enunciado:
+  es: 'La dirección de la clínica dice: "como mucho, podemos perder las citas de una hora". ¿Qué está
+    fijando?'
+  en: 'The clinic''s management says: "at most, we can lose one hour''s appointments". What is it setting?'
+opciones:
+- texto:
+    es: El RTO
+    en: The RTO
+  porque:
+    es: Eso es cuánto se puede tardar en volver.
+    en: That is how long it can take to be back.
+- texto:
+    es: El MTTR
+    en: The MTTR
+  porque:
+    es: Es el tiempo hasta responder.
+    en: That is the time to respond.
+- texto:
+    es: El RPO
+    en: The RPO
+  correcta: true
+  porque:
+    es: Cuántos datos se pueden perder.
+    en: How much data can be lost.
+- texto:
+    es: El MTTD
+    en: The MTTD
+  porque:
+    es: Es el tiempo hasta detectar.
+    en: That is the time to detect.
+pistas:
+- es: ¿Habla de datos perdidos o de tiempo parado?
+  en: Is it about lost data or about downtime?
+explicacion:
+  es: Con un [[rpo-y-rto|RPO]] de una hora, una copia cada noche no basta.
+  en: With an [[rpo-y-rto|RPO]] of one hour, a nightly backup is not enough.

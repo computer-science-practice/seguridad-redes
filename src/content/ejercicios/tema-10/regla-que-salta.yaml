@@ -1,0 +1,84 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-de-correlacion
+- correlacion
+enunciado:
+  es: La regla dice "tres fallos o más y después un acierto, desde el mismo origen, en cinco minutos".
+    ¿Para qué origen salta?
+  en: The rule says "three failures or more and then a success, from the same source, in five minutes".
+    For which source does it go off?
+figura:
+  codigo:
+    es: '10:00:05 fallo   10.0.10.21   marta
+
+      10:00:20 acierto 10.0.10.21   marta
+
+      10:01:00 fallo   192.0.2.9    root
+
+      10:01:10 fallo   192.0.2.9    admin
+
+      10:01:20 fallo   192.0.2.9    pilar
+
+      10:01:30 acierto 192.0.2.9    pilar
+
+      10:03:00 fallo   203.0.113.80 root
+
+      10:04:00 fallo   203.0.113.80 root
+
+      10:05:00 fallo   203.0.113.80 root
+
+      10:12:00 acierto 203.0.113.80 sonia'
+    en: '10:00:05 failure 10.0.10.21   marta
+
+      10:00:20 success 10.0.10.21   marta
+
+      10:01:00 failure 192.0.2.9    root
+
+      10:01:10 failure 192.0.2.9    admin
+
+      10:01:20 failure 192.0.2.9    pilar
+
+      10:01:30 success 192.0.2.9    pilar
+
+      10:03:00 failure 203.0.113.80 root
+
+      10:04:00 failure 203.0.113.80 root
+
+      10:05:00 failure 203.0.113.80 root
+
+      10:12:00 success 203.0.113.80 sonia'
+opciones:
+- texto:
+    es: 192.0.2.9
+    en: 192.0.2.9
+  correcta: true
+  porque:
+    es: Tres fallos y un acierto en medio minuto.
+    en: Three failures and a success in half a minute.
+- texto:
+    es: 192.0.2.9 y 203.0.113.80
+    en: 192.0.2.9 and 203.0.113.80
+  porque:
+    es: La segunda no cumple el plazo.
+    en: The second does not meet the time limit.
+- texto:
+    es: 203.0.113.80
+    en: 203.0.113.80
+  porque:
+    es: El acierto llega siete minutos después del último fallo.
+    en: The success comes seven minutes after the last failure.
+- texto:
+    es: 10.0.10.21
+    en: 10.0.10.21
+  porque:
+    es: Solo hay un fallo antes.
+    en: There is only one failure before.
+pistas:
+- es: 'Comprueba las tres cosas: cuántos, mismo origen y en cuánto tiempo.'
+  en: 'Check the three things: how many, same source and in how much time.'
+explicacion:
+  es: 'El caso de 203.0.113.80 también es sospechoso, y la [[regla-de-correlacion|regla]] no lo ve: un
+    atacante paciente la esquiva. Un plazo más largo lo pillaría, con más falsas alarmas.'
+  en: 'The case of 203.0.113.80 is suspicious too, and the [[regla-de-correlacion|rule]] does not see
+    it: a patient attacker dodges it. A longer limit would catch it, with more false alarms.'

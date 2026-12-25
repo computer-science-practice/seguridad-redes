@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- erradicar-y-recuperar
+enunciado:
+  es: Un equipo de administración ha estado tomado un mes. ¿Qué contraseñas se cambian?
+  en: An administration computer has been taken for a month. Which passwords are changed?
+opciones:
+- texto:
+    es: La de la persona que lo usa, para entrar en él
+    en: The one its user logs in to it with
+  porque:
+    es: También tecleó la del banco, la del correo…
+    en: They also typed the bank's, the email's…
+- texto:
+    es: Ninguna, si se reinstala el equipo
+    en: None, if the computer is reinstalled
+  porque:
+    es: El intruso ya las tiene.
+    en: The intruder already has them.
+- texto:
+    es: Todas las que se han usado en él ese mes
+    en: All those used on it that month
+  correcta: true
+  porque:
+    es: El intruso pudo verlas teclear.
+    en: The intruder could see them being typed.
+- texto:
+    es: Las de todos los pacientes de la web
+    en: Those of all the website's patients
+  porque:
+    es: No pasaron por ese equipo.
+    en: They did not go through that computer.
+pistas:
+- es: ¿Qué ha podido ver el intruso?
+  en: What may the intruder have seen?
+explicacion:
+  es: Y se cambian desde **otro** equipo, y después de cerrar la entrada. Forma parte de [[erradicar-y-recuperar|erradicar]].
+  en: And they are changed from **another** computer, and after closing the way in. It is part of [[erradicar-y-recuperar|eradicating]].

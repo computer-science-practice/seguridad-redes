@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- siem
+enunciado:
+  es: ¿Qué hace un SIEM que no hace un registro central?
+  en: What does a SIEM do that a central log does not?
+opciones:
+- texto:
+    es: Buscar versiones con fallos en los servidores
+    en: Look for versions with flaws on the servers
+  porque:
+    es: Eso es un escáner.
+    en: That is a scanner.
+- texto:
+    es: Guardar las líneas de todos los equipos
+    en: Keep the lines from all the computers
+  porque:
+    es: Eso lo hacen los dos.
+    en: Both do that.
+- texto:
+    es: Cortar las conexiones que no cumplen las reglas
+    en: Cut off the connections that do not meet the rules
+  porque:
+    es: Eso es un cortafuegos o un IPS.
+    en: That is a firewall or an IPS.
+- texto:
+    es: Relacionar los sucesos de varios equipos y avisar
+    en: Relate the events from several computers and raise alerts
+  correcta: true
+  porque:
+    es: Además de guardarlos.
+    en: Besides keeping them.
+pistas:
+- es: Guarda, une y…
+  en: It keeps, joins and…
+explicacion:
+  es: Un [[siem|SIEM]] junta las piezas.
+  en: A [[siem|SIEM]] puts the pieces together.

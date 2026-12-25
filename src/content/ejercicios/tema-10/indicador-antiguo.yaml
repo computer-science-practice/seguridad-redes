@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- indicador-de-compromiso
+- cuanto-guardar
+enunciado:
+  es: Hoy se publica el dominio que un grupo usó hace cinco meses. La clínica guarda registros de DNS
+    de un mes. ¿Qué puede saber?
+  en: Today the domain a group used five months ago is published. The clinic keeps one month of DNS logs.
+    What can it know?
+opciones:
+- texto:
+    es: Nada, porque el DNS no se apunta
+    en: Nothing, because DNS is not logged
+  porque:
+    es: Sí se apunta, durante un mes.
+    en: It is logged, for a month.
+- texto:
+    es: Todo, porque los dominios no cambian
+    en: Everything, because domains do not change
+  porque:
+    es: El problema es el registro, no el dominio.
+    en: The problem is the log, not the domain.
+- texto:
+    es: Que no la atacaron, si no aparece en los registros
+    en: That it was not attacked, if it does not appear in the logs
+  porque:
+    es: No aparece porque no se guardó.
+    en: It does not appear because it was not kept.
+- texto:
+    es: Si alguien preguntó por él este mes, y nada de antes
+    en: Whether someone asked for it this month, and nothing earlier
+  correcta: true
+  porque:
+    es: Lo de hace cinco meses ya no está.
+    en: What is from five months ago is gone.
+pistas:
+- es: ¿Qué días cubren los registros?
+  en: Which days do the logs cover?
+explicacion:
+  es: '[[cuanto-guardar|Cuánto guardar]] decide hasta dónde se puede mirar atrás. Un [[indicador-de-compromiso|indicador]]
+    suele llegar meses tarde.'
+  en: '[[cuanto-guardar|How long to keep them]] decides how far back you can look. An [[indicador-de-compromiso|indicator]]
+    usually arrives months late.'

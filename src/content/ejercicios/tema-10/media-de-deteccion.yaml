@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- tiempo-de-deteccion-y-respuesta
+enunciado:
+  es: El año pasado hubo tres incidentes. Se tardó en verlos 10, 2 y 48 horas, y en resolverlos, desde
+    que se vieron, 5, 1 y 12 horas. ¿Cuál es el tiempo medio hasta detectar?
+  en: Last year there were three incidents. They took 10, 2 and 48 hours to be seen, and, from then on,
+    5, 1 and 12 hours to be resolved. What is the mean time to detect?
+opciones:
+- texto:
+    es: 6 horas
+    en: 6 hours
+  porque:
+    es: Es el tiempo hasta responder.
+    en: That is the time to respond.
+- texto:
+    es: 26 horas
+    en: 26 hours
+  porque:
+    es: Has sumado también la respuesta.
+    en: You have added the response too.
+- texto:
+    es: 60 horas
+    en: 60 hours
+  porque:
+    es: Falta dividir entre los tres.
+    en: It still has to be divided by three.
+- texto:
+    es: 20 horas
+    en: 20 hours
+  correcta: true
+  porque:
+    es: 60 entre 3.
+    en: 60 divided by 3.
+pistas:
+- es: ¿Qué tres números van del ataque a verlo?
+  en: Which three numbers go from the attack to seeing it?
+explicacion:
+  es: (10 + 2 + 48) / 3 = 20 horas de [[tiempo-de-deteccion-y-respuesta|MTTD]].
+  en: (10 + 2 + 48) / 3 = 20 hours of [[tiempo-de-deteccion-y-respuesta|MTTD]].

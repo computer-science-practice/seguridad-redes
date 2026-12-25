@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- rpo-y-rto
+enunciado:
+  es: La copia se hace a las 03:00. Un ransomware cifra todo a las 11:30, y a las 17:30 la clínica vuelve
+    a funcionar con esa copia. El RPO era de 4 horas y el RTO, de 8. ¿Qué se ha cumplido?
+  en: The backup is made at 03:00. Ransomware encrypts everything at 11:30, and at 17:30 the clinic is
+    working again with that backup. The RPO was 4 hours and the RTO, 8. What has been met?
+opciones:
+- texto:
+    es: El RTO sí, el RPO no
+    en: The RTO yes, the RPO no
+  correcta: true
+  porque:
+    es: Tardó 6 horas, pero se perdieron 8 y media de datos.
+    en: It took 6 hours, but eight and a half hours of data were lost.
+- texto:
+    es: Los dos
+    en: Both
+  porque:
+    es: De las 03:00 a las 11:30 hay más de 4 horas.
+    en: From 03:00 to 11:30 is more than 4 hours.
+- texto:
+    es: El RPO sí, el RTO no
+    en: The RPO yes, the RTO no
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Ninguno
+    en: Neither
+  porque:
+    es: De las 11:30 a las 17:30 hay 6 horas, menos de 8.
+    en: From 11:30 to 17:30 is 6 hours, less than 8.
+pistas:
+- es: 'RPO: de la copia al desastre. RTO: del desastre a la vuelta.'
+  en: 'RPO: from the backup to the disaster. RTO: from the disaster to being back.'
+explicacion:
+  es: Para cumplir el [[rpo-y-rto|RPO]] hacen falta copias cada 4 horas o menos.
+  en: To meet the [[rpo-y-rto|RPO]], backups every 4 hours or less are needed.

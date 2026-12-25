@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- avisar-de-una-brecha
+enunciado:
+  es: La clínica descubre el viernes a las 18:00 que le han copiado datos de pacientes. ¿Hasta cuándo
+    puede avisar a la autoridad según el RGPD?
+  en: On Friday at 18:00 the clinic discovers that patient data has been copied. Until when can it notify
+    the authority under the GDPR?
+opciones:
+- texto:
+    es: Hasta el sábado a las 18:00
+    en: Until Saturday at 18:00
+  porque:
+    es: 24 horas es el primer aviso de NIS2.
+    en: 24 hours is NIS2's early warning.
+- texto:
+    es: Hasta el lunes a las 18:00
+    en: Until Monday at 18:00
+  correcta: true
+  porque:
+    es: Son 72 horas seguidas.
+    en: It is 72 hours in a row.
+- texto:
+    es: Hasta que se sepa todo lo que pasó
+    en: Until everything that happened is known
+  porque:
+    es: Se puede avisar con lo que haya y completarlo.
+    en: You can notify with what there is and complete it.
+- texto:
+    es: Hasta el miércoles a las 18:00
+    en: Until Wednesday at 18:00
+  porque:
+    es: No se saltan los días de fiesta.
+    en: Days off are not skipped.
+pistas:
+- es: Cuenta tres días, sin saltar ninguno.
+  en: Count three days, skipping none.
+explicacion:
+  es: Las [[avisar-de-una-brecha|72 horas]] corren también en fin de semana. Y con historias clínicas
+    habrá que decírselo a los pacientes.
+  en: The [[avisar-de-una-brecha|72 hours]] run at the weekend too. And with medical records the patients
+    will have to be told.

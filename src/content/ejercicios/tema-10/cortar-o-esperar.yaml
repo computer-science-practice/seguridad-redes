@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- contener
+enunciado:
+  es: El intruso está copiando historias de pacientes ahora mismo. Una persona del equipo propone dejarlo
+    un día más para descubrir todas sus puertas. ¿Qué es lo mejor?
+  en: The intruder is copying patients' records right now. Someone on the team suggests leaving them one
+    more day to discover all their doors. What is best?
+opciones:
+- texto:
+    es: Esperar, porque si se corta sabrá que lo han visto
+    en: Waiting, because if it is cut off they will know they have been seen
+  porque:
+    es: Es verdad, pero aquí el daño pesa más.
+    en: True, but here the damage weighs more.
+- texto:
+    es: Apagar toda la clínica una semana
+    en: Switching off the whole clinic for a week
+  porque:
+    es: Dejaría sin atención a los pacientes.
+    en: It would leave the patients without care.
+- texto:
+    es: Esperar, y avisar a los pacientes al día siguiente
+    en: Waiting, and telling the patients the next day
+  porque:
+    es: Se deja crecer el daño a sabiendas.
+    en: The damage is knowingly allowed to grow.
+- texto:
+    es: Cortar ya la salida, y seguir buscando después
+    en: Cutting off the way out now, and carrying on looking afterwards
+  correcta: true
+  porque:
+    es: Cada minuto son más pacientes afectados.
+    en: Every minute means more patients affected.
+pistas:
+- es: Compara lo que se pierde al esperar con lo que se aprende.
+  en: Compare what is lost by waiting with what is learned.
+explicacion:
+  es: Vigilar un tiempo tiene sentido cuando aún no hay daño. Con datos saliendo, se [[contener|contiene]].
+  en: Watching for a while makes sense when there is no damage yet. With data going out, it is [[contener|contained]].

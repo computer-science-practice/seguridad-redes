@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- indicador-de-compromiso
+- tacticas-y-tecnicas
+enunciado:
+  es: Bloqueas la dirección IP de un atacante. ¿Por qué sirve poco tiempo?
+  en: You block an attacker's IP address. Why is it only useful for a short time?
+opciones:
+- texto:
+    es: Porque cambiar de dirección le cuesta muy poco
+    en: Because changing address costs them very little
+  correcta: true
+  porque:
+    es: Su forma de trabajar, en cambio, le cuesta mucho.
+    en: Their way of working, on the other hand, is hard to change.
+- texto:
+    es: Porque las direcciones IP no se pueden bloquear
+    en: Because IP addresses cannot be blocked
+  porque:
+    es: Sí se puede.
+    en: They can.
+- texto:
+    es: Porque el cortafuegos olvida las reglas cada noche
+    en: Because the firewall forgets the rules every night
+  porque:
+    es: No las olvida.
+    en: It does not forget them.
+- texto:
+    es: Porque la dirección siempre es la de un paciente
+    en: Because the address is always a patient's
+  porque:
+    es: A veces es de un equipo tomado, pero no siempre.
+    en: Sometimes it belongs to a taken computer, but not always.
+pistas:
+- es: '¿Qué tarda en cambiar: una dirección o una costumbre?'
+  en: 'What takes longer to change: an address or a habit?'
+explicacion:
+  es: Un [[indicador-de-compromiso|indicador]] caduca; una [[tacticas-y-tecnicas|técnica]], mucho menos.
+  en: An [[indicador-de-compromiso|indicator]] expires; a [[tacticas-y-tecnicas|technique]], much less
+    so.

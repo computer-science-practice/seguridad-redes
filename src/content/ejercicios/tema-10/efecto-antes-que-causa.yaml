@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- hora-sincronizada
+- correlacion
+enunciado:
+  es: Según los registros, la base de datos mandó los ficheros a las 02:16 y el intruso entró en la web
+    a las 02:18. Solo pudo llegar a ella desde la web. ¿Qué es lo más probable?
+  en: According to the logs, the database sent the files at 02:16 and the intruder got into the website
+    at 02:18. They could only reach it from the website. What is most likely?
+opciones:
+- texto:
+    es: Que haya dos intrusos distintos
+    en: That there are two different intruders
+  porque:
+    es: Posible, pero primero se miran los relojes.
+    en: Possible, but the clocks are checked first.
+- texto:
+    es: Que el registro de la web esté cifrado
+    en: That the website's log is encrypted
+  porque:
+    es: Se ha podido leer.
+    en: It could be read.
+- texto:
+    es: Que los relojes no estén en hora
+    en: That the clocks are not synchronised
+  correcta: true
+  porque:
+    es: La causa no puede ir después.
+    en: The cause cannot come afterwards.
+- texto:
+    es: Que la base de datos se lo mandara sola
+    en: That the database sent it on its own
+  porque:
+    es: Alguien lo pidió.
+    en: Someone asked for it.
+pistas:
+- es: ¿Qué se comprueba antes de contar una historia rara?
+  en: What is checked before telling an odd story?
+explicacion:
+  es: Sin [[hora-sincronizada|hora común]] no se puede hacer una línea de tiempo.
+  en: Without [[hora-sincronizada|a common time]] no timeline can be made.

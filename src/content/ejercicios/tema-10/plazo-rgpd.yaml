@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- avisar-de-una-brecha
+enunciado:
+  es: ¿Cuántas horas como máximo da el RGPD para avisar a la autoridad de una brecha con datos personales?
+  en: How many hours at most does the GDPR give to notify the authority of a breach with personal data?
+respuestas:
+  es:
+  - '72'
+  en:
+  - '72'
+pistas:
+- es: Son tres días.
+  en: It is three days.
+explicacion:
+  es: '[[avisar-de-una-brecha|72 horas]] desde que se conoce, fines de semana incluidos.'
+  en: '[[avisar-de-una-brecha|72 hours]] from becoming aware, weekends included.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- erradicar-y-recuperar
+enunciado:
+  es: Hay copias del día 1, del 8 y del 15. El ransomware saltó el 16, y los registros dicen que el intruso
+    entró el 10. ¿Cuál se restaura en el servidor?
+  en: There are backups from the 1st, the 8th and the 15th. The ransomware went off on the 16th, and the
+    logs say the intruder got in on the 10th. Which one is restored on the server?
+opciones:
+- texto:
+    es: La del 15
+    en: The one from the 15th
+  porque:
+    es: El intruso ya estaba dentro.
+    en: The intruder was already inside.
+- texto:
+    es: La del 8
+    en: The one from the 8th
+  correcta: true
+  porque:
+    es: Es la última anterior a la entrada.
+    en: It is the last one before the entry.
+- texto:
+    es: La del 1
+    en: The one from the 1st
+  porque:
+    es: Está limpia, pero se pierde una semana sin necesidad.
+    en: It is clean, but a week is lost needlessly.
+- texto:
+    es: 'Ninguna: hay que pagar'
+    en: 'None: you have to pay'
+  porque:
+    es: Hay copias buenas.
+    en: There are good backups.
+pistas:
+- es: ¿Desde qué día no te puedes fiar?
+  en: From which day can you not trust it?
+explicacion:
+  es: Se [[erradicar-y-recuperar|recupera]] con una copia anterior a la entrada, no al estallido. De la
+    del 15 quizá se puedan rescatar datos, revisándolos.
+  en: You [[erradicar-y-recuperar|recover]] with a backup older than the entry, not than the outbreak.
+    Data may perhaps be rescued from the 15th's, by checking it.

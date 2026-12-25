@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- no-apagar
+- contener
+enunciado:
+  es: Descubres que un servidor está en manos de un intruso. ¿Qué haces primero?
+  en: You discover that a server is in an intruder's hands. What do you do first?
+opciones:
+- texto:
+    es: Aislarlo de la red y dejarlo encendido
+    en: Isolate it from the network and leave it on
+  correcta: true
+  porque:
+    es: Se para el daño y se conserva la memoria.
+    en: The damage stops and the memory is kept.
+- texto:
+    es: Reinstalarlo cuanto antes
+    en: Reinstall it as soon as possible
+  porque:
+    es: Se pierden las pruebas y no se sabe por dónde entró.
+    en: The evidence is lost and how they got in is not known.
+- texto:
+    es: Entrar como administrador para mirar
+    en: Log in as administrator to have a look
+  porque:
+    es: Le regalas esa contraseña y pisas pruebas.
+    en: You hand them that password and trample on evidence.
+- texto:
+    es: Apagarlo tirando del cable
+    en: Switch it off by pulling the plug
+  porque:
+    es: Se pierde la memoria.
+    en: The memory is lost.
+pistas:
+- es: Cortar sin destruir.
+  en: Cut off without destroying.
+explicacion:
+  es: '[[contener|Contener]] es aislar. [[no-apagar|Apagar]] borra lo que más informa.'
+  en: '[[contener|Containing]] is isolating. [[no-apagar|Switching off]] deletes what informs most.'

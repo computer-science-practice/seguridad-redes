@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- soc
+enunciado:
+  es: ¿Qué es un SOC?
+  en: What is a SOC?
+opciones:
+- texto:
+    es: El programa que reúne los registros
+    en: The program that gathers the logs
+  porque:
+    es: Eso es el SIEM.
+    en: That is the SIEM.
+- texto:
+    es: El equipo de personas que atiende los avisos de seguridad
+    en: The team of people who attend to the security alerts
+  correcta: true
+  porque:
+    es: Miran, descartan e investigan.
+    en: They look, rule out and investigate.
+- texto:
+    es: La lista de ataques conocidos
+    en: The list of known attacks
+  porque:
+    es: Eso son firmas o indicadores.
+    en: Those are signatures or indicators.
+- texto:
+    es: La norma que obliga a avisar de una brecha
+    en: The rule that makes you notify a breach
+  porque:
+    es: Eso es el RGPD.
+    en: That is the GDPR.
+pistas:
+- es: La C es de *centro*.
+  en: The C stands for *centre*.
+explicacion:
+  es: El [[siem|SIEM]] avisa y el [[soc|SOC]] decide qué hacer.
+  en: The [[siem|SIEM]] raises the alert and the [[soc|SOC]] decides what to do.

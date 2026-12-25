@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-registrar
+enunciado:
+  es: Un programa apunta en el registro cada intento de entrada. ¿Qué **no** debe escribir?
+  en: A program logs each login attempt. What must it **not** write?
+opciones:
+- texto:
+    es: La dirección de origen
+    en: The source address
+  porque:
+    es: Dice desde dónde se intenta.
+    en: It says where the attempt comes from.
+- texto:
+    es: La hora
+    en: The time
+  porque:
+    es: Sin ella no se puede ordenar nada.
+    en: Without it nothing can be put in order.
+- texto:
+    es: Si se ha conseguido o no
+    en: Whether it succeeded or not
+  porque:
+    es: Es lo que más importa.
+    en: It is what matters most.
+- texto:
+    es: La contraseña que se ha tecleado
+    en: The password typed
+  correcta: true
+  porque:
+    es: Quien lea el registro la tendría.
+    en: Whoever reads the log would have it.
+pistas:
+- es: ¿Qué dato haría daño si alguien roba el registro?
+  en: Which piece of data would do harm if someone steals the log?
+explicacion:
+  es: 'Ni siquiera las equivocadas: suelen parecerse mucho a la buena. En el [[que-registrar|registro]],
+    lo justo.'
+  en: 'Not even the wrong ones: they are usually very similar to the right one. In the [[que-registrar|log]],
+    just what is needed.'

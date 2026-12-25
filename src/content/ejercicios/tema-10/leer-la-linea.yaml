@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-un-registro
+enunciado:
+  es: ¿Qué línea preocupa más?
+  en: Which line is the most worrying?
+opciones:
+- texto:
+    es: '`Failed password for root from 198.51.100.7`'
+    en: '`Failed password for root from 198.51.100.7`'
+  porque:
+    es: No ha entrado.
+    en: They did not get in.
+- texto:
+    es: '`Failed password for marta from 10.0.10.21`'
+    en: '`Failed password for marta from 10.0.10.21`'
+  porque:
+    es: Un despiste, seguramente.
+    en: A slip, most likely.
+- texto:
+    es: '`Accepted password for root from 198.51.100.7`'
+    en: '`Accepted password for root from 198.51.100.7`'
+  correcta: true
+  porque:
+    es: Alguien de fuera ha entrado como administrador.
+    en: Someone outside has got in as administrator.
+- texto:
+    es: '`Accepted password for marta from 10.0.10.21`'
+    en: '`Accepted password for marta from 10.0.10.21`'
+  porque:
+    es: Es de dentro y parece normal.
+    en: It is from inside and looks normal.
+pistas:
+- es: ¿Qué ha funcionado, y para quién?
+  en: What has worked, and for whom?
+explicacion:
+  es: Los fallos hacen ruido; los [[leer-un-registro|aciertos]] raros son los graves.
+  en: Failures make noise; odd [[leer-un-registro|successes]] are the serious ones.

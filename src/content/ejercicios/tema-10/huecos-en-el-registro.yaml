@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- registro-central
+- que-registrar
+enunciado:
+  es: En un servidor, el registro de accesos está vacío entre las 02:10 y las 02:40. En los demás hay
+    actividad normal. ¿Qué se piensa y dónde se mira?
+  en: On a server, the login log is empty between 02:10 and 02:40. On the others there is normal activity.
+    What is to be thought and where do you look?
+opciones:
+- texto:
+    es: Que alguien lo ha borrado; en el registro central
+    en: That someone has deleted it; in the central log
+  correcta: true
+  porque:
+    es: Allí las líneas llegaron antes de borrarse.
+    en: The lines got there before being deleted.
+- texto:
+    es: Que se llenó el disco; en la memoria
+    en: That the disk filled up; in the memory
+  porque:
+    es: Después de las 02:40 vuelve a escribir.
+    en: After 02:40 it writes again.
+- texto:
+    es: Que no pasó nada; no hace falta mirar
+    en: That nothing happened; there is no need to look
+  porque:
+    es: Un hueco también es una pista.
+    en: A gap is a clue too.
+- texto:
+    es: Que el reloj se paró; en el reloj de otro equipo
+    en: That the clock stopped; in another computer's clock
+  porque:
+    es: El hueco es de líneas, no de hora.
+    en: The gap is in lines, not in time.
+pistas:
+- es: ¿Qué hace un intruso al entrar?
+  en: What does an intruder do on getting in?
+explicacion:
+  es: Para eso está el [[registro-central|registro central]]. Y que un equipo deje de mandar líneas debería
+    avisar solo.
+  en: That is what the [[registro-central|central log]] is for. And a computer that stops sending lines
+    should raise an alert by itself.

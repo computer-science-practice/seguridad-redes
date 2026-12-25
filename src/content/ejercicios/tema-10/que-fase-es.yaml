@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fases-de-la-respuesta
+- erradicar-y-recuperar
+enunciado:
+  es: Ya se ha aislado el servidor. Ahora se quita la puerta trasera y se pone el parche del fallo por
+    el que entraron. ¿Qué fase es?
+  en: The server has already been isolated. Now the backdoor is removed and the patch for the flaw they
+    got in through is applied. Which phase is it?
+opciones:
+- texto:
+    es: Erradicación
+    en: Eradication
+  correcta: true
+  porque:
+    es: Se quita al intruso y el agujero.
+    en: The intruder and the hole are removed.
+- texto:
+    es: Contención
+    en: Containment
+  porque:
+    es: Era aislarlo, y ya está hecho.
+    en: That was isolating it, and it is already done.
+- texto:
+    es: Preparación
+    en: Preparation
+  porque:
+    es: Es lo de antes del incidente.
+    en: That is what comes before the incident.
+- texto:
+    es: Recuperación
+    en: Recovery
+  porque:
+    es: Es volver al servicio, después.
+    en: That is going back into service, later.
+pistas:
+- es: ¿Se está frenando, limpiando o volviendo?
+  en: Is it being stopped, cleaned or brought back?
+explicacion:
+  es: Contener, erradicar y recuperar van en ese [[fases-de-la-respuesta|orden]].
+  en: Contain, eradicate and recover go in that [[fases-de-la-respuesta|order]].

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- buscar-amenazas
+- tacticas-y-tecnicas
+enunciado:
+  es: ¿Cuál es un buen punto de partida para buscar amenazas?
+  en: Which is a good starting point for threat hunting?
+opciones:
+- texto:
+    es: '"Si hay un intruso, tarde o temprano se notará"'
+    en: '"If there is an intruder, sooner or later it will show"'
+  porque:
+    es: No dice qué mirar.
+    en: It does not say what to look at.
+- texto:
+    es: '"Si alguien usa una cuenta robada, entrará a horas raras: miremos las entradas de noche"'
+    en: '"If someone uses a stolen account, they will log in at odd hours: let us look at night logins"'
+  correcta: true
+  porque:
+    es: Es concreta y se puede comprobar.
+    en: It is specific and can be checked.
+- texto:
+    es: '"Esperemos a que el SIEM avise de algo grave"'
+    en: '"Let us wait for the SIEM to raise a serious alert"'
+  porque:
+    es: Eso es atender, no buscar.
+    en: That is attending, not hunting.
+- texto:
+    es: '"Leamos todos los registros del año, línea a línea"'
+    en: '"Let us read all the year''s logs, line by line"'
+  porque:
+    es: No se acabaría nunca.
+    en: It would never end.
+pistas:
+- es: Una sospecha y una manera de comprobarla.
+  en: A suspicion and a way of checking it.
+explicacion:
+  es: '[[buscar-amenazas|Buscar]] empieza por una hipótesis. El catálogo de [[tacticas-y-tecnicas|técnicas]]
+    da ideas.'
+  en: '[[buscar-amenazas|Hunting]] starts with a hypothesis. The catalogue of [[tacticas-y-tecnicas|techniques]]
+    gives ideas.'
