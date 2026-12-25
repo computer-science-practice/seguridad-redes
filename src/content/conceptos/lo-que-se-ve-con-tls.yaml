@@ -1,0 +1,7 @@
+nombre: { es: "Lo que se ve con TLS", en: "What can be seen with TLS" }
+tipo: regla
+definicion:
+  es: "Direcciones IP, tamaños, horas y el nombre de la web en el saludo (SNI)."
+  en: "IP addresses, sizes, times and the name of the website in the hello (SNI)."
+alias: { es: ["SNI"], en: ["SNI"] }
+relacionados: [ech, vigilar-lo-cifrado]

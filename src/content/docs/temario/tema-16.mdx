@@ -1,0 +1,193 @@
+---
+title: 'Tema 16. TLS'
+description: 'TLS por dentro y bien configurado: qué negocia, por qué se retiran versiones, degradación, HSTS, reanudación y 0-RTT, lo que sigue a la vista y dónde acaba el cifrado.'
+sidebar:
+  label: '16. TLS'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El candado del navegador es TLS. También protege el correo, las aplicaciones del móvil y muchas VPN. Que un servidor "tenga TLS" dice poco: importa qué versión, con qué opciones y hasta dónde llega.
+
+## Qué hace
+
+<Explica concepto="que-da-tls">
+
+**TLS** se pone entre la aplicación y el transporte y da tres cosas: **confidencialidad**, **integridad** y **autenticidad del servidor**, gracias a su [[certificado-digital|certificado]]. Del cliente no dice nada, salvo que también presente uno.
+
+</Explica>
+
+<Explica concepto="negociacion-de-tls">
+
+En **TLS 1.3**, la negociación es esta:
+
+<Diagrama nombre="tema-16/negociacion" />
+
+- Los dos **saludos** llevan un [[intercambio-de-claves|intercambio de Diffie-Hellman]]. Desde ahí, todo va cifrado.
+- El servidor manda su **certificado** y una **firma** hecha con su clave privada. Sin la firma, cualquiera podría copiar el certificado.
+- Los dos mensajes de **fin** llevan un código de todo lo hablado. Si alguien ha cambiado algo, no coincide.
+
+</Explica>
+
+<Explica concepto="nombre-de-un-cifrado">
+
+Los algoritmos se eligen por su nombre. En 1.3, `TLS_AES_128_GCM_SHA256` dice con qué se cifra y qué hash se usa. En 1.2 el nombre es más largo: en `ECDHE-RSA-AES128-GCM-SHA256`, `ECDHE` es el intercambio de claves y `RSA`, la firma del servidor.
+
+</Explica>
+
+<Explica concepto="tls-poscuantico">
+
+Los navegadores ya usan por defecto un [[intercambio-hibrido|intercambio híbrido]], `X25519MLKEM768`: curva elíptica y ML-KEM juntos. Protege lo que se graba hoy. El saludo crece en más de mil bytes, y algunos aparatos viejos de red se atragantan con él.
+
+</Explica>
+
+## Versiones
+
+<Explica concepto="versiones-de-tls">
+
+- **SSL 2 y 3**: rotas. Prohibidas.
+- **TLS 1.0 y 1.1**: retiradas en 2021.
+- **TLS 1.2**: válida si se configura bien. Ya no recibe novedades.
+- **TLS 1.3**, de 2018: la recomendada. Su texto se revisó en 2026.
+
+</Explica>
+
+<Explica concepto="que-quito-tls13">
+
+TLS 1.3 mejoró sobre todo **quitando**: RC4, CBC, MD5, SHA-1 en las firmas y el envío de la clave cifrada con RSA. Siempre hay [[redes-computadores/secreto-hacia-adelante|secreto hacia adelante]] y [[cifrado-autenticado|cifrado autenticado]], y el certificado va cifrado. Además, negocia en **una vuelta** en lugar de dos.
+
+</Explica>
+
+<Explica concepto="degradacion">
+
+En un **ataque de degradación**, alguien en medio altera el saludo para que los dos acaben usando una versión vieja y débil. TLS 1.3 lo evita: la firma y los códigos de fin cubren los saludos, y un servidor que sabe 1.3 deja una **marca** cuando le piden menos. La defensa más simple es **no aceptar** versiones viejas: no se puede caer a lo que no existe.
+
+</Explica>
+
+<Explica concepto="ataques-que-ensenan">
+
+Cada ataque famoso dejó una lección:
+
+- **POODLE** (2014): bastaba con que SSL 3 siguiera encendido para caer en él.
+- **FREAK y Logjam** (2015): se podían forzar claves flojas, hechas a propósito en los noventa.
+- **Heartbleed** (2014): el protocolo estaba bien, pero un programa, OpenSSL, dejaba leer su memoria, claves incluidas.
+
+</Explica>
+
+## Que nadie lo quite
+
+<Explica concepto="quitar-https">
+
+Marta escribe `clinicaolmeda.example` y el navegador podría empezar por HTTP. Alguien [[intermediario|en medio]] puede quedarse ahí y no dejarle pasar nunca a HTTPS:
+
+<Diagrama nombre="tema-16/quitar-https" />
+
+No rompe TLS: lo **evita**. Solo falta el candado, y casi nadie lo nota.
+
+</Explica>
+
+<Explica concepto="hsts">
+
+Con **HSTS**, la web dice en una cabecera "durante un año, conmigo solo HTTPS":
+
+```http
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+```
+
+El navegador lo recuerda y ya no usa HTTP con ella, ni deja **saltarse un aviso** de certificado. Queda la **primera visita**: para eso hay una lista de webs que viene dentro del navegador, la **precarga**.
+
+</Explica>
+
+<Explica concepto="cuidado-con-hsts">
+
+HSTS no se deshace al momento: quien lo recibió lo recuerda el tiempo que dijiste. Con `includeSubDomains`, si una web interna no tiene HTTPS, deja de funcionar. Se empieza con **pocos minutos** y se va subiendo.
+
+</Explica>
+
+<Explica concepto="contenido-mixto">
+
+Si una página HTTPS carga un programa por HTTP, quien esté en medio puede cambiarlo y con él, toda la página. Es el **contenido mixto**. Los navegadores bloquean lo peligroso; la solución es servirlo todo por HTTPS.
+
+</Explica>
+
+## Ir más rápido
+
+<Explica concepto="reanudar-una-sesion">
+
+Quien vuelve a una web no repite todo. El servidor le dio un **tique** al final de la visita anterior, y con él **reanuda**: no hace falta certificado ni firma. Bien hecho, se añade un Diffie-Hellman nuevo para no perder el secreto hacia adelante.
+
+</Explica>
+
+<Explica concepto="cero-rtt">
+
+Al reanudar, TLS 1.3 permite mandar datos ya en el primer mensaje: **0-RTT**. Pero esos datos se pueden **repetir**: quien los grabe puede volver a mandarlos. Vale para pedir una página; nunca para "paga 100 euros". Muchas webs lo dejan apagado.
+
+</Explica>
+
+## Lo que TLS no tapa
+
+<Explica concepto="lo-que-se-ve-con-tls">
+
+Quien mira la red ve las **direcciones IP**, los **tamaños**, las **horas** y, en el primer saludo, el **nombre de la web** (SNI). El nombre hace falta para que un servidor con muchas webs sepa qué certificado enseñar.
+
+</Explica>
+
+<Explica concepto="ech">
+
+**ECH** cifra ese nombre con una clave pública que la web publica en el DNS. Es una norma de 2026. Solo ayuda de verdad si el [[dns-cifrado|DNS también va cifrado]] y si muchas webs comparten la misma dirección.
+
+</Explica>
+
+<Explica concepto="donde-acaba-tls">
+
+TLS protege **hasta donde acaba la conexión**. Si acaba en un proxy inverso o en una red de distribución de contenidos, ese equipo ve todo, y el tramo hasta el servidor de verdad necesita su **propio TLS**.
+
+</Explica>
+
+<Explica concepto="el-candado-no-es-honradez">
+
+Y lo de siempre: TLS dice que hablas con **ese nombre**, no que sea de fiar. Las páginas de phishing también tienen candado.
+
+</Explica>
+
+## Usarlo bien
+
+<Explica concepto="no-apagar-la-comprobacion">
+
+El fallo más común en los programas propios es **apagar la comprobación** del certificado "porque daba error". Funciona, y va cifrado, pero con cualquiera que se ponga en medio. Si el certificado es de una [[autoridad-privada|autoridad privada]], se añade esa autoridad; no se apaga nada.
+
+</Explica>
+
+<Explica concepto="tls-desde-el-principio-o-despues">
+
+Hay dos formas de empezar. En el **TLS directo**, se cifra desde el primer byte, como en el puerto 443. Con **STARTTLS**, se empieza sin cifrar y se pide pasar a TLS: quien esté en medio puede **borrar esa petición**. Si se puede elegir, directo.
+
+</Explica>
+
+<Explica concepto="tls-sobre-udp">
+
+**QUIC**, lo que usa HTTP/3, lleva TLS 1.3 dentro y va sobre UDP: junta las dos negociaciones en una sola vuelta. Para otros programas sobre UDP existe **DTLS**.
+
+</Explica>
+
+<Explica concepto="configurar-un-servidor-tls">
+
+Una buena configuración cabe en una lista:
+
+- Solo TLS 1.3 y 1.2. En 1.2, solo `ECDHE` con cifrado autenticado.
+- Cadena completa y renovación automática del certificado.
+- HTTP solo redirige a HTTPS, y HSTS.
+- Clave privada legible solo por el servidor web.
+- Programas al día, y una **prueba** periódica con una herramienta que revise versiones y cifrados.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Por qué no basta con que el servidor enseñe su certificado?
+2. ¿Qué protege `ECDHE` que no protegía el envío de la clave con RSA?
+3. ¿Qué falla si activas HSTS con `includeSubDomains` y la intranet solo tiene HTTP?
+4. ¿Mandarías por 0-RTT la reserva de una cita? ¿Y la consulta del horario?
+5. Haz la lista de lo que ve la red de un hotel cuando entras por HTTPS en la web de la clínica.

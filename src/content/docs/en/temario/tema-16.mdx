@@ -1,0 +1,193 @@
+---
+title: 'Topic 16. TLS'
+description: 'TLS inside and well configured: what it negotiates, why versions are withdrawn, downgrading, HSTS, resumption and 0-RTT, what stays in view and where encryption ends.'
+sidebar:
+  label: '16. TLS'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The browser's padlock is TLS. It also protects email, mobile apps and many VPNs. That a server "has TLS" says little: what matters is which version, with which options and how far it reaches.
+
+## What it does
+
+<Explica concepto="que-da-tls">
+
+**TLS** goes between the application and the transport and gives three things: **confidentiality**, **integrity** and **authenticity of the server**, thanks to its [[certificado-digital|certificate]]. It says nothing about the client, unless that presents one too.
+
+</Explica>
+
+<Explica concepto="negociacion-de-tls">
+
+In **TLS 1.3**, the negotiation is this:
+
+<Diagrama nombre="tema-16/negociacion" />
+
+- The two **hellos** carry a [[intercambio-de-claves|Diffie-Hellman exchange]]. From there on, everything is encrypted.
+- The server sends its **certificate** and a **signature** made with its private key. Without the signature, anyone could copy the certificate.
+- The two **finished** messages carry a code of everything said. If someone has changed anything, it does not match.
+
+</Explica>
+
+<Explica concepto="nombre-de-un-cifrado">
+
+Algorithms are chosen by name. In 1.3, `TLS_AES_128_GCM_SHA256` says what is used to encrypt and which hash is used. In 1.2 the name is longer: in `ECDHE-RSA-AES128-GCM-SHA256`, `ECDHE` is the key exchange and `RSA`, the server's signature.
+
+</Explica>
+
+<Explica concepto="tls-poscuantico">
+
+Browsers already use a [[intercambio-hibrido|hybrid exchange]] by default, `X25519MLKEM768`: elliptic curve and ML-KEM together. It protects what is recorded today. The hello grows by more than a thousand bytes, and some old network devices choke on it.
+
+</Explica>
+
+## Versions
+
+<Explica concepto="versiones-de-tls">
+
+- **SSL 2 and 3**: broken. Forbidden.
+- **TLS 1.0 and 1.1**: withdrawn in 2021.
+- **TLS 1.2**: valid if well configured. It no longer receives new features.
+- **TLS 1.3**, from 2018: the recommended one. Its text was revised in 2026.
+
+</Explica>
+
+<Explica concepto="que-quito-tls13">
+
+TLS 1.3 improved above all by **removing**: RC4, CBC, MD5, SHA-1 in signatures and sending the key encrypted with RSA. There is always [[redes-computadores/secreto-hacia-adelante|forward secrecy]] and [[cifrado-autenticado|authenticated encryption]], and the certificate goes encrypted. It also negotiates in **one round trip** instead of two.
+
+</Explica>
+
+<Explica concepto="degradacion">
+
+In a **downgrade attack**, someone in the middle alters the hello so that both end up using an old, weak version. TLS 1.3 prevents it: the signature and the finishing codes cover the hellos, and a server that knows 1.3 leaves a **mark** when asked for less. The simplest defence is **not accepting** old versions: you cannot fall back to what does not exist.
+
+</Explica>
+
+<Explica concepto="ataques-que-ensenan">
+
+Each famous attack left a lesson:
+
+- **POODLE** (2014): it was enough for SSL 3 to be still switched on to fall for it.
+- **FREAK and Logjam** (2015): weak keys, made so on purpose in the nineties, could be forced.
+- **Heartbleed** (2014): the protocol was fine, but a program, OpenSSL, let its memory be read, keys included.
+
+</Explica>
+
+## So that nobody removes it
+
+<Explica concepto="quitar-https">
+
+Marta types `clinicaolmeda.example` and the browser might start with HTTP. Someone [[intermediario|in the middle]] can stay there and never let her move on to HTTPS:
+
+<Diagrama nombre="tema-16/quitar-https" />
+
+It does not break TLS: it **avoids** it. Only the padlock is missing, and hardly anyone notices.
+
+</Explica>
+
+<Explica concepto="hsts">
+
+With **HSTS**, the website says in a header "for a year, with me only HTTPS":
+
+```http
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+```
+
+The browser remembers it and no longer uses HTTP with it, nor allows a certificate **warning to be skipped**. That leaves the **first visit**: for that there is a list of websites that comes inside the browser, the **preload** list.
+
+</Explica>
+
+<Explica concepto="cuidado-con-hsts">
+
+HSTS cannot be undone at once: whoever received it remembers it for as long as you said. With `includeSubDomains`, if an internal website does not have HTTPS, it stops working. You start with **a few minutes** and go up.
+
+</Explica>
+
+<Explica concepto="contenido-mixto">
+
+If an HTTPS page loads a program over HTTP, whoever is in the middle can change it and, with it, the whole page. That is **mixed content**. Browsers block the dangerous part; the solution is to serve everything over HTTPS.
+
+</Explica>
+
+## Going faster
+
+<Explica concepto="reanudar-una-sesion">
+
+Someone returning to a website does not repeat everything. The server gave them a **ticket** at the end of the previous visit, and with it they **resume**: no certificate or signature is needed. Done well, a new Diffie-Hellman is added so as not to lose forward secrecy.
+
+</Explica>
+
+<Explica concepto="cero-rtt">
+
+On resuming, TLS 1.3 allows data to be sent already in the first message: **0-RTT**. But that data can be **replayed**: whoever records it can send it again. It is fine for asking for a page; never for "pay 100 euros". Many websites leave it switched off.
+
+</Explica>
+
+## What TLS does not cover
+
+<Explica concepto="lo-que-se-ve-con-tls">
+
+Whoever watches the network sees the **IP addresses**, the **sizes**, the **times** and, in the first hello, the **name of the website** (SNI). The name is needed so that a server with many websites knows which certificate to show.
+
+</Explica>
+
+<Explica concepto="ech">
+
+**ECH** encrypts that name with a public key that the website publishes in the DNS. It is a standard from 2026. It only really helps if the [[dns-cifrado|DNS is encrypted too]] and if many websites share the same address.
+
+</Explica>
+
+<Explica concepto="donde-acaba-tls">
+
+TLS protects **as far as the connection ends**. If it ends at a reverse proxy or at a content distribution network, that machine sees everything, and the stretch to the real server needs **TLS of its own**.
+
+</Explica>
+
+<Explica concepto="el-candado-no-es-honradez">
+
+And the usual: TLS says you are talking to **that name**, not that it can be trusted. Phishing pages have a padlock too.
+
+</Explica>
+
+## Using it well
+
+<Explica concepto="no-apagar-la-comprobacion">
+
+The most common mistake in home-made programs is **switching off the check** of the certificate "because it gave an error". It works, and it is encrypted, but with anyone who gets in the middle. If the certificate is from a [[autoridad-privada|private authority]], that authority is added; nothing is switched off.
+
+</Explica>
+
+<Explica concepto="tls-desde-el-principio-o-despues">
+
+There are two ways of starting. With **direct TLS**, encryption starts at the first byte, as on port 443. With **STARTTLS**, it starts unencrypted and a request is made to switch to TLS: whoever is in the middle can **delete that request**. If you can choose, direct.
+
+</Explica>
+
+<Explica concepto="tls-sobre-udp">
+
+**QUIC**, which HTTP/3 uses, carries TLS 1.3 inside and goes over UDP: it joins the two negotiations into a single round trip. For other programs over UDP there is **DTLS**.
+
+</Explica>
+
+<Explica concepto="configurar-un-servidor-tls">
+
+A good configuration fits in a list:
+
+- Only TLS 1.3 and 1.2. In 1.2, only `ECDHE` with authenticated encryption.
+- Full chain and automatic renewal of the certificate.
+- HTTP only redirects to HTTPS, plus HSTS.
+- Private key readable only by the web server.
+- Up-to-date programs, and a periodic **test** with a tool that goes over versions and ciphers.
+
+</Explica>
+
+## To practise
+
+1. Why is it not enough for the server to show its certificate?
+2. What does `ECDHE` protect that sending the key with RSA did not?
+3. What fails if you turn on HSTS with `includeSubDomains` and the intranet only has HTTP?
+4. Would you send an appointment booking by 0-RTT? And a query about opening hours?
+5. List what a hotel's network sees when you access the clinic's website over HTTPS.

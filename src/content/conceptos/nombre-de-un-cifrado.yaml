@@ -1,0 +1,9 @@
+nombre: { es: "Leer el nombre de un cifrado", en: "Reading the name of a cipher" }
+tipo: metodo
+definicion:
+  es: "TLS 1.2: intercambio, firma, cifrado y hash. TLS 1.3: solo cifrado y hash."
+  en: "TLS 1.2: exchange, signature, cipher and hash. TLS 1.3: only cipher and hash."
+ejemplo:
+  es: "ECDHE-RSA-AES128-GCM-SHA256: Diffie-Hellman con curva, firma RSA, AES-GCM y SHA-256."
+  en: "ECDHE-RSA-AES128-GCM-SHA256: curve Diffie-Hellman, RSA signature, AES-GCM and SHA-256."
+relacionados: [negociacion-de-tls, que-quito-tls13]

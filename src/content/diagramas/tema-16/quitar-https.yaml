@@ -1,0 +1,10 @@
+tipo: mensajes
+descripcion: "Un atacante en medio quita el HTTPS. El portátil pide la web por HTTP. El atacante la pide por HTTPS al servidor, recibe la página y se la pasa al portátil por HTTP, sin cifrar.|An attacker in the middle removes HTTPS. The laptop asks for the website over HTTP. The attacker asks the server for it over HTTPS, receives the page and passes it to the laptop over HTTP, unencrypted."
+escala: 34
+equipos: { portatil: "Portátil|Laptop", medio: "Atacante|Attacker", web: "Web|Website" }
+separacion: 230
+mensajes:
+  - { de: portatil, a: medio, sale: 0, llega: 1, texto: "Petición HTTP|HTTP request" }
+  - { de: medio, a: web, sale: 1.3, llega: 2.3, texto: "Petición HTTPS|HTTPS request" }
+  - { de: web, a: medio, sale: 2.7, llega: 3.7, texto: "Página por HTTPS|Page over HTTPS" }
+  - { de: medio, a: portatil, sale: 4, llega: 5, texto: "Página por HTTP|Page over HTTP" }

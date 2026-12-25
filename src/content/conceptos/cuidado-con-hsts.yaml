@@ -1,0 +1,6 @@
+nombre: { es: "Poner HSTS con cuidado", en: "Setting HSTS carefully" }
+tipo: regla
+definicion:
+  es: "No se deshace al momento. Se empieza con pocos minutos y se comprueban antes los subdominios."
+  en: "It cannot be undone at once. You start with a few minutes and check the subdomains first."
+relacionados: [hsts]

@@ -1,0 +1,6 @@
+nombre: { es: "Datos 0-RTT", en: "0-RTT data" }
+tipo: regla
+definicion:
+  es: "Se mandan en el primer mensaje al reanudar, pero se pueden repetir. Solo para lo que no cambia nada."
+  en: "They are sent in the first message on resuming, but can be replayed. Only for what changes nothing."
+relacionados: [reanudar-una-sesion, { id: redes-computadores/ataque-de-repeticion, nombre: { es: "Ataque de repetición", en: "Replay attack" } }]

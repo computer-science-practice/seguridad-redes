@@ -1,0 +1,7 @@
+nombre: { es: "ECH", en: "ECH" }
+tipo: definicion
+definicion:
+  es: "Cifra el nombre de la web en el saludo con una clave publicada en el DNS."
+  en: "It encrypts the website's name in the hello with a key published in the DNS."
+alias: { es: ["Encrypted Client Hello"], en: ["Encrypted Client Hello"] }
+relacionados: [lo-que-se-ve-con-tls, dns-cifrado]

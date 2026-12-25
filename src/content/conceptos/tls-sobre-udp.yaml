@@ -1,0 +1,7 @@
+nombre: { es: "QUIC y DTLS", en: "QUIC and DTLS" }
+tipo: definicion
+definicion:
+  es: "QUIC lleva TLS 1.3 dentro y es la base de HTTP/3. DTLS es TLS para otros programas sobre UDP."
+  en: "QUIC carries TLS 1.3 inside and is the basis of HTTP/3. DTLS is TLS for other programs over UDP."
+alias: { es: ["QUIC", "DTLS"], en: ["QUIC", "DTLS"] }
+relacionados: [negociacion-de-tls]

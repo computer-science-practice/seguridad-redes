@@ -1,0 +1,6 @@
+nombre: { es: "No apagar la comprobación", en: "Not switching off the check" }
+tipo: regla
+definicion:
+  es: "Un programa que acepta cualquier certificado cifra con cualquiera que se ponga en medio."
+  en: "A program that accepts any certificate encrypts with anyone who gets in the middle."
+relacionados: [validar-un-certificado, intermediario]

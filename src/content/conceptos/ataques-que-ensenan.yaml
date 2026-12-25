@@ -1,0 +1,7 @@
+nombre: { es: "Lecciones de los ataques a TLS", en: "Lessons from attacks on TLS" }
+tipo: regla
+definicion:
+  es: "POODLE: apagar lo viejo. FREAK y Logjam: no debilitar a propósito. Heartbleed: actualizar los programas."
+  en: "POODLE: switch off the old. FREAK and Logjam: do not weaken on purpose. Heartbleed: update programs."
+alias: { es: ["POODLE", "Heartbleed", "Logjam"], en: ["POODLE", "Heartbleed", "Logjam"] }
+relacionados: [degradacion, parche]

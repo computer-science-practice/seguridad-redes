@@ -1,0 +1,6 @@
+nombre: { es: "Qué quitó TLS 1.3", en: "What TLS 1.3 removed" }
+tipo: regla
+definicion:
+  es: "Cifrados débiles, CBC y el envío de la clave con RSA. Siempre hay secreto hacia adelante, y negocia en una vuelta."
+  en: "Weak ciphers, CBC and sending the key with RSA. There is always forward secrecy, and it negotiates in one round trip."
+relacionados: [versiones-de-tls, nombre-de-un-cifrado]

@@ -1,0 +1,10 @@
+tipo: mensajes
+descripcion: "La negociación de TLS 1.3. El navegador saluda con versiones, algoritmos y su parte del intercambio de claves. El servidor contesta con su parte y, ya cifrado, su certificado, una firma y un código de cierre. El navegador manda su código de cierre y la primera petición.|The TLS 1.3 negotiation. The browser greets with versions, algorithms and its share of the key exchange. The server answers with its share and, already encrypted, its certificate, a signature and a finishing code. The browser sends its finishing code and the first request."
+escala: 36
+equipos: { navegador: "Navegador|Browser", servidor: "Servidor|Server" }
+separacion: 380
+mensajes:
+  - { de: navegador, a: servidor, sale: 0, llega: 1, texto: "Saludo: versiones, algoritmos, mi parte|Hello: versions, algorithms, my share" }
+  - { de: servidor, a: navegador, sale: 1.5, llega: 2.5, texto: "Saludo: elegidos, mi parte|Hello: chosen, my share" }
+  - { de: servidor, a: navegador, sale: 2.3, llega: 3.3, texto: "Cifrado: certificado, firma, fin|Encrypted: certificate, signature, finished" }
+  - { de: navegador, a: servidor, sale: 4, llega: 5, texto: "Cifrado: fin, primera petición|Encrypted: finished, first request" }

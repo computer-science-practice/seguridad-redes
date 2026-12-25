@@ -1,0 +1,7 @@
+nombre: { es: "Quitar HTTPS", en: "HTTPS stripping" }
+tipo: definicion
+definicion:
+  es: "Un intermediario mantiene a la víctima en HTTP mientras él habla HTTPS con la web."
+  en: "A middleman keeps the victim on HTTP while they speak HTTPS to the website."
+alias: { es: ["SSL stripping"], en: ["SSL stripping"] }
+relacionados: [intermediario, hsts]

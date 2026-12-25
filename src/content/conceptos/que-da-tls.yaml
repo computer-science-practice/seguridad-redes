@@ -1,0 +1,6 @@
+nombre: { es: "Lo que da TLS", en: "What TLS gives" }
+tipo: definicion
+definicion:
+  es: "Confidencialidad, integridad y autenticidad del servidor, entre la aplicación y el transporte."
+  en: "Confidentiality, integrity and authenticity of the server, between the application and the transport."
+relacionados: [negociacion-de-tls, certificado-digital, { id: redes-computadores/tls, nombre: { es: "TLS", en: "TLS" } }]

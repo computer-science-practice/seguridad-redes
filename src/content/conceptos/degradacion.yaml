@@ -1,0 +1,7 @@
+nombre: { es: "Ataque de degradación", en: "Downgrade attack" }
+tipo: definicion
+definicion:
+  es: "Alterar el saludo para que se use una versión o un cifrado débil. Se evita firmando lo hablado y no aceptando lo viejo."
+  en: "Altering the hello so that a weak version or cipher is used. Prevented by signing what was said and not accepting the old."
+alias: { es: ["downgrade"], en: ["downgrade"] }
+relacionados: [versiones-de-tls, modo-de-transicion]

@@ -1,0 +1,6 @@
+nombre: { es: "Configurar bien un servidor", en: "Configuring a server well" }
+tipo: metodo
+definicion:
+  es: "Solo 1.3 y 1.2, ECDHE con cifrado autenticado, cadena completa, renovación automática, HSTS, clave protegida y pruebas periódicas."
+  en: "Only 1.3 and 1.2, ECDHE with authenticated encryption, full chain, automatic renewal, HSTS, protected key and periodic tests."
+relacionados: [versiones-de-tls, hsts, acme]

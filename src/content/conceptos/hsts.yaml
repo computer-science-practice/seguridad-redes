@@ -1,0 +1,7 @@
+nombre: { es: "HSTS", en: "HSTS" }
+tipo: definicion
+definicion:
+  es: "Cabecera con la que una web pide al navegador que use solo HTTPS con ella durante un tiempo."
+  en: "Header with which a website asks the browser to use only HTTPS with it for a time."
+alias: { es: ["Strict-Transport-Security"], en: ["Strict-Transport-Security"] }
+relacionados: [quitar-https, cuidado-con-hsts]

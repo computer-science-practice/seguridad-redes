@@ -1,0 +1,6 @@
+nombre: { es: "Contenido mixto", en: "Mixed content" }
+tipo: definicion
+definicion:
+  es: "Página HTTPS que carga algo por HTTP, y que un intermediario puede cambiar."
+  en: "HTTPS page that loads something over HTTP, which a middleman can change."
+relacionados: [quitar-https, integridad]

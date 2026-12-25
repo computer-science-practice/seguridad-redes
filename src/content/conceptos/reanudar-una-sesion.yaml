@@ -1,0 +1,6 @@
+nombre: { es: "Reanudar una sesión TLS", en: "Resuming a TLS session" }
+tipo: definicion
+definicion:
+  es: "Volver con un tique de la visita anterior, sin repetir certificado ni firma."
+  en: "Returning with a ticket from the previous visit, without repeating certificate or signature."
+relacionados: [cero-rtt, negociacion-de-tls]

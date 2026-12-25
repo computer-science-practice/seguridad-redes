@@ -1,0 +1,6 @@
+nombre: { es: "TLS con intercambio híbrido", en: "TLS with hybrid exchange" }
+tipo: regla
+definicion:
+  es: "X25519MLKEM768 junta curva elíptica y ML-KEM. Los navegadores ya lo usan por defecto."
+  en: "X25519MLKEM768 joins elliptic curve and ML-KEM. Browsers already use it by default."
+relacionados: [intercambio-hibrido, grabar-ahora-descifrar-despues]

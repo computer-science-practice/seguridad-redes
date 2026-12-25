@@ -1,0 +1,6 @@
+nombre: { es: "El candado no es honradez", en: "The padlock is not honesty" }
+tipo: regla
+definicion:
+  es: "TLS dice con qué nombre hablas, no si es de fiar."
+  en: "TLS says which name you are talking to, not whether it can be trusted."
+relacionados: [lo-que-no-dice-un-certificado, phishing]

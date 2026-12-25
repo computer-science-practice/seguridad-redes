@@ -1,0 +1,6 @@
+nombre: { es: "Dónde acaba TLS", en: "Where TLS ends" }
+tipo: regla
+definicion:
+  es: "En el equipo que cierra la conexión, que ve todo. Desde ahí hace falta otro TLS."
+  en: "At the machine that ends the connection, which sees everything. From there another TLS is needed."
+relacionados: [proxy-inverso, cifrar-de-extremo-a-extremo]

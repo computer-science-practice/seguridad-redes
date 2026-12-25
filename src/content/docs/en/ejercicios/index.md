@@ -38,3 +38,4 @@ case, some firewall rules, a log or an exchange of messages.
 
 14. [Wi-Fi: from WEP to WPA3](tema-14/) · [exam](tema-14/examen/)
 15. [IPsec and VPNs](tema-15/) · [exam](tema-15/examen/)
+16. [TLS](tema-16/) · [exam](tema-16/examen/)

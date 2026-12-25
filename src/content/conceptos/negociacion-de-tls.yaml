@@ -1,0 +1,9 @@
+nombre: { es: "Negociación de TLS 1.3", en: "TLS 1.3 negotiation" }
+tipo: definicion
+definicion:
+  es: "Saludos con Diffie-Hellman; después, cifrados, el certificado, una firma y los códigos de fin, que cubren todo lo hablado."
+  en: "Hellos with Diffie-Hellman; then, encrypted, the certificate, a signature and the finishing codes, which cover everything said."
+relacionados: [intercambio-de-claves, degradacion, { id: redes-computadores/handshake-tls, nombre: { es: "Negociación de TLS", en: "TLS handshake" } }]
+errores:
+  - es: "Creer que el certificado basta: sin la firma, cualquiera lo podría copiar."
+    en: "Believing the certificate is enough: without the signature, anyone could copy it."

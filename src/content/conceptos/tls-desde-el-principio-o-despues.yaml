@@ -1,0 +1,7 @@
+nombre: { es: "TLS directo y STARTTLS", en: "Direct TLS and STARTTLS" }
+tipo: definicion
+definicion:
+  es: "Directo: cifrado desde el primer byte. STARTTLS: se pide después, y un intermediario puede borrar la petición."
+  en: "Direct: encrypted from the first byte. STARTTLS: requested later, and a middleman can delete the request."
+alias: { es: ["STARTTLS"], en: ["STARTTLS"] }
+relacionados: [degradacion]
