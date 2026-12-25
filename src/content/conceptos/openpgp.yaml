@@ -1,0 +1,7 @@
+nombre: { es: "OpenPGP", en: "OpenPGP" }
+tipo: definicion
+definicion:
+  es: "Correo firmado y cifrado con claves propias, que cada uno comprueba. No se entiende con S/MIME."
+  en: "Signed and encrypted email with your own keys, which each person checks. It does not understand S/MIME."
+alias: { es: ["PGP", "GnuPG"], en: ["PGP", "GnuPG"] }
+relacionados: [s-mime, { id: redes-computadores/pgp, nombre: { es: "PGP", en: "PGP" } }]

@@ -1,0 +1,6 @@
+nombre: { es: "TLS entre servidores de correo", en: "TLS between mail servers" }
+tipo: regla
+definicion:
+  es: "Se usa si el otro lo ofrece y casi nunca se comprueba el certificado. Un intermediario puede evitarlo."
+  en: "It is used if the other offers it and the certificate is hardly ever checked. A middleman can avoid it."
+relacionados: [mta-sts, dane, tls-desde-el-principio-o-despues]

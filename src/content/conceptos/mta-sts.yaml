@@ -1,0 +1,6 @@
+nombre: { es: "MTA-STS", en: "MTA-STS" }
+tipo: definicion
+definicion:
+  es: "Un dominio publica por HTTPS que a sus servidores solo se les entrega con TLS y certificado válido."
+  en: "A domain publishes over HTTPS that its servers are only to be delivered to with TLS and a valid certificate."
+relacionados: [tls-entre-servidores, hsts, dane]

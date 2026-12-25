@@ -1,0 +1,6 @@
+nombre: { es: "Por qué casi nadie cifra el correo", en: "Why hardly anyone encrypts email" }
+tipo: regla
+definicion:
+  es: "Hay que conseguir claves, no se puede buscar ni filtrar, y perder la clave es perder los mensajes."
+  en: "Keys have to be obtained, there is no searching or filtering, and losing the key means losing the messages."
+relacionados: [correo-de-extremo-a-extremo]

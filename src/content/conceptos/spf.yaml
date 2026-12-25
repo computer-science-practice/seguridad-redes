@@ -1,0 +1,6 @@
+nombre: { es: "SPF", en: "SPF" }
+tipo: definicion
+definicion:
+  es: "Registro del DNS que dice qué direcciones IP pueden enviar correo de un dominio. Mira el remitente del sobre."
+  en: "DNS record that says which IP addresses may send a domain's email. It looks at the envelope sender."
+relacionados: [leer-un-registro-spf, limites-de-spf, dmarc]

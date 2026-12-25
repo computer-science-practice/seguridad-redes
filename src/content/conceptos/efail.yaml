@@ -1,0 +1,6 @@
+nombre: { es: "EFAIL", en: "EFAIL" }
+tipo: regla
+definicion:
+  es: "Ataque de 2018: un correo cifrado alterado hacía que el programa mandara fuera el texto descifrado."
+  en: "Attack from 2018: an altered encrypted email made the program send out the decrypted text."
+relacionados: [cifrado-autenticado, cifrar-no-protege-de-cambios]

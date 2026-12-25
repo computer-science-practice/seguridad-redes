@@ -1,0 +1,238 @@
+---
+title: 'Tema 18. Correo seguro'
+description: 'Por qué se puede falsificar un correo y cómo se evita: SPF, DKIM y DMARC; TLS entre servidores; y cifrar y firmar de extremo a extremo con S/MIME y OpenPGP.'
+sidebar:
+  label: '18. Correo seguro'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+A Marcos le llega un correo de la directora: "paga esta factura hoy". El remitente es su dirección exacta, y ella no lo ha escrito. El correo es de cuando nadie pensaba en mentir. En este último tema se le ponen los cerrojos, con casi todo lo aprendido antes.
+
+## Por qué se puede falsificar
+
+<Explica concepto="correo-sin-autenticar">
+
+El protocolo del correo, [[redes-computadores/smtp|SMTP]], **no comprueba el remitente**. Es como una carta: cualquiera escribe el nombre que quiera en el remite.
+
+</Explica>
+
+<Explica concepto="dos-remitentes">
+
+Un correo lleva **dos remitentes**:
+
+- El del **sobre**, que se dicen los servidores y al que vuelven los errores.
+- El del campo **De**, dentro del mensaje: es el **único que ve la persona**.
+
+Pueden ser distintos, y a menudo lo son sin mala idea.
+
+</Explica>
+
+## Las tres comprobaciones
+
+Las tres se publican en el **DNS** del dominio, y las mira quien **recibe**.
+
+<Diagrama nombre="tema-18/comprobaciones" />
+
+<Explica concepto="spf">
+
+**SPF** publica **qué direcciones IP pueden enviar** en nombre del dominio. El que recibe mira el dominio del **sobre**, consulta su registro y compara con la IP que le está entregando.
+
+</Explica>
+
+<Explica concepto="leer-un-registro-spf">
+
+```text
+v=spf1 ip4:203.0.113.10 include:_spf.envios.example -all
+```
+
+Se lee de izquierda a derecha, y vale lo primero que coincide. `ip4` autoriza direcciones, `include` autoriza a las de otro dominio (aquí, la empresa que manda los recordatorios) y `-all` rechaza el resto. Con `~all`, el resto es solo **sospechoso**. Nunca `+all`: autoriza a todo el mundo.
+
+</Explica>
+
+<Explica concepto="limites-de-spf">
+
+SPF se queda corto en tres cosas:
+
+- No mira el campo **De**, que es lo que lee la persona.
+- Falla cuando alguien **reenvía** el correo: la IP ya es otra.
+- Admite **10 consultas** de DNS como mucho. Con muchos `include` se pasa, y deja de valer.
+
+</Explica>
+
+<Explica concepto="dkim">
+
+**DKIM** añade una **firma digital**. El servidor que envía firma el cuerpo y algunos campos, como De y Asunto, con su clave privada. La pública está en el DNS. Si alguien cambia algo por el camino, la firma falla. Y **aguanta el reenvío**, porque no depende de la IP.
+
+</Explica>
+
+<Explica concepto="leer-una-firma-dkim">
+
+```text
+DKIM-Signature: v=1; a=rsa-sha256; d=clinicaolmeda.example;
+  s=2026b; h=from:subject:date; bh=...; b=...
+```
+
+`d` es el dominio que firma y `s`, el **selector**: la clave está en `2026b._domainkey.clinicaolmeda.example`. Con varios selectores se puede cambiar de clave sin cortar el servicio. `h` dice qué campos van firmados. La clave RSA, de 2048 bits.
+
+</Explica>
+
+<Explica concepto="limites-de-dkim">
+
+DKIM dice "este dominio firmó esto", y **cualquier dominio** puede firmar. Un estafador firma con el suyo, y la firma es correcta. Además, las **listas de correo** que añaden un pie rompen la firma.
+
+</Explica>
+
+<Explica concepto="dmarc">
+
+**DMARC** une las piezas. Exige que SPF o DKIM pasen **y** que el dominio que ha pasado **coincida con el del campo De**. Y publica qué hacer si no:
+
+```text
+_dmarc.clinicaolmeda.example  TXT
+"v=DMARC1; p=quarantine; rua=mailto:dmarc@clinicaolmeda.example"
+```
+
+</Explica>
+
+<Explica concepto="alineacion">
+
+Esa coincidencia se llama **alineación**. En el modo normal, basta con que sean de la misma organización: `correo.clinicaolmeda.example` vale para `clinicaolmeda.example`. En el estricto, tienen que ser iguales. Basta con que **una** de las dos, SPF o DKIM, pase y esté alineada.
+
+</Explica>
+
+<Explica concepto="politica-dmarc">
+
+La política `p` es una petición a quien recibe:
+
+- `none`: no hagas nada, solo infórmame.
+- `quarantine`: trátalo como sospechoso.
+- `reject`: recházalo.
+
+Quien recibe tiene la última palabra. La norma de 2026 le pide no rechazar **solo** por eso, porque hay reenvíos legítimos.
+
+</Explica>
+
+<Explica concepto="desplegar-dmarc">
+
+Se pone **por pasos**. Primero `p=none`, y se leen los **informes** que mandan los receptores a la dirección `rua`. Ahí aparecen los envíos olvidados: la empresa de recordatorios, la de facturas. Se arreglan, y se sube a `quarantine` y luego a `reject`. La norma recomienda al menos un mes en cada paso.
+
+</Explica>
+
+<Explica concepto="lo-que-no-para-dmarc">
+
+DMARC protege **tu dominio exacto**. No para:
+
+- Un dominio **parecido**: `clinica-olmeda.example` pasa su propio DMARC.
+- El **nombre** que se enseña: "Directora" con una dirección cualquiera.
+- Una **cuenta robada** de verdad.
+
+</Explica>
+
+<Explica concepto="leer-los-resultados">
+
+El servidor que recibe apunta lo que ha visto en una cabecera:
+
+```text
+Authentication-Results: mx.clinicaolmeda.example;
+  spf=pass smtp.mailfrom=ofertas.example;
+  dkim=pass header.d=ofertas.example;
+  dmarc=fail header.from=clinicaolmeda.example
+```
+
+SPF y DKIM pasan, pero para **otro dominio**. DMARC falla: el correo es falso. Solo vale la cabecera que pone **tu** servidor.
+
+</Explica>
+
+## El camino entre servidores
+
+<Explica concepto="tls-entre-servidores">
+
+Entre servidores, el cifrado es **de buena voluntad**. Se conectan por el puerto 25, uno ofrece [[tls-desde-el-principio-o-despues|STARTTLS]] y el otro lo acepta. Si no se ofrece, **se envía sin cifrar**, y el certificado no se suele comprobar. Protege de quien solo escucha, no de quien se pone en medio.
+
+</Explica>
+
+<Explica concepto="mta-sts">
+
+Con **MTA-STS**, un dominio publica en una página HTTPS: "a mis servidores, solo con TLS y con un certificado válido". Es como [[hsts|HSTS]] para el correo: se recuerda, y la primera vez queda abierta.
+
+</Explica>
+
+<Explica concepto="dane">
+
+**DANE** hace lo mismo desde el DNS: publica qué certificado tiene que presentar el servidor. No depende de las autoridades, pero necesita [[dnssec|DNSSEC]].
+
+</Explica>
+
+<Explica concepto="correo-en-cada-tramo">
+
+Aun con todo esto, el TLS va **tramo a tramo**. En cada servidor el mensaje está sin cifrar: el proveedor puede leerlo, y quien entre en él, también.
+
+</Explica>
+
+## De extremo a extremo
+
+<Explica concepto="correo-de-extremo-a-extremo">
+
+Para que solo lo lea el destinatario, se cifra **en el ordenador de quien escribe**. Es un [[cifrado-hibrido|cifrado híbrido]]: el mensaje, con una clave nueva; esa clave, con la **pública del destinatario**. Y se firma con la **privada de quien envía**.
+
+</Explica>
+
+<Explica concepto="s-mime">
+
+**S/MIME** usa [[certificado-digital|certificados]] de una autoridad, con la dirección de correo dentro. Viene incluido en muchos programas de correo, y encaja en empresas, que reparten los certificados.
+
+</Explica>
+
+<Explica concepto="openpgp">
+
+**OpenPGP** no usa autoridades. Cada persona crea su clave, y hay que comprobar la de los demás: por la huella, o por una [[redes-computadores/red-de-confianza|red de confianza]]. No hay que pagar ni pedir permiso; a cambio, el trabajo es tuyo. S/MIME y OpenPGP **no se entienden** entre sí.
+
+</Explica>
+
+<Explica concepto="lo-que-no-tapa-el-cifrado-de-correo">
+
+Siguen a la vista **quién escribe a quién, cuándo y cuánto**, y muchas veces también el **asunto**. Así que en el asunto no se escribe nada delicado. Hay una norma de 2025 para protegerlo, todavía poco extendida.
+
+</Explica>
+
+<Explica concepto="por-que-casi-nadie-cifra">
+
+Casi nadie lo usa en su día a día. Hay que conseguir la clave del otro, el buscador del correo deja de encontrar mensajes, el filtro no puede mirar los adjuntos, y **perder la clave es perder el correo**. Para mandar una vez un documento delicado suele ser más práctico un **portal** en el que la persona entra con su cuenta.
+
+</Explica>
+
+<Explica concepto="efail">
+
+En 2018, **EFAIL** mostró que un correo cifrado podía escaparse: se alteraba y, al abrirlo, el programa mandaba el texto ya descifrado a una web. Dos lecciones: hace falta [[cifrado-autenticado|cifrado autenticado]], y el correo **no debe cargar cosas de fuera** solo.
+
+</Explica>
+
+## Lo que entra en la clínica
+
+<Explica concepto="filtro-de-correo">
+
+El **filtro de entrada** suma señales: SPF, DKIM y DMARC, la fama de quien envía, los enlaces y los adjuntos. Los sospechosos se abren antes en un equipo aislado. Los que contienen **programas o macros** se bloquean. Y se marca lo que viene **de fuera**, para que "la directora" externa llame la atención.
+
+</Explica>
+
+<Explica concepto="no-ser-un-repetidor">
+
+Un servidor de correo mal puesto reenvía lo de cualquiera: es un **repetidor abierto**, y en horas está en todas las listas negras. Solo debe aceptar correo **para** su dominio o **de** personas que hayan entrado con su cuenta.
+
+</Explica>
+
+<Explica concepto="buzones-protegidos">
+
+Y el buzón es la llave de todo, porque con él se [[recuperar-una-cuenta|recuperan las demás cuentas]]. Lleva segundo factor, y se vigilan las **reglas de reenvío** nuevas: son lo primero que pone quien roba una cuenta.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Qué remitente mira SPF y cuál ve la persona?
+2. Escribe el SPF de un dominio que solo envía desde 192.0.2.25.
+3. Un dominio no envía correo nunca. ¿Qué SPF y qué DMARC le pondrías?
+4. ¿Por qué un correo de phishing puede pasar SPF, DKIM y DMARC?
+5. Compara TLS entre servidores con S/MIME: ¿quién puede leer el mensaje en cada caso?

@@ -1,0 +1,9 @@
+nombre: { es: "Leer un registro SPF", en: "Reading an SPF record" }
+tipo: metodo
+definicion:
+  es: "De izquierda a derecha, vale lo primero que coincide: ip4, mx, include y, al final, -all o ~all."
+  en: "From left to right, the first match counts: ip4, mx, include and, at the end, -all or ~all."
+ejemplo:
+  es: "v=spf1 -all: este dominio no envía correo."
+  en: "v=spf1 -all: this domain does not send email."
+relacionados: [spf, limites-de-spf]

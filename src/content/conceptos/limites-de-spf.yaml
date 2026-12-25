@@ -1,0 +1,6 @@
+nombre: { es: "Límites de SPF", en: "Limits of SPF" }
+tipo: regla
+definicion:
+  es: "No mira el campo De, falla con los reenvíos y admite 10 consultas de DNS."
+  en: "It does not look at the From field, fails with forwarding and allows 10 DNS lookups."
+relacionados: [spf, dkim]

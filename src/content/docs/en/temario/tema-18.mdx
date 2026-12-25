@@ -1,0 +1,238 @@
+---
+title: 'Topic 18. Secure email'
+description: 'Why an email can be forged and how that is prevented: SPF, DKIM and DMARC; TLS between servers; and encrypting and signing end to end with S/MIME and OpenPGP.'
+sidebar:
+  label: '18. Secure email'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Marcos receives an email from the director: "pay this invoice today". The sender is her exact address, and she has not written it. Email dates from when nobody thought about lying. In this last topic the bolts are put on it, using almost everything learnt before.
+
+## Why it can be forged
+
+<Explica concepto="correo-sin-autenticar">
+
+The email protocol, [[redes-computadores/smtp|SMTP]], **does not check the sender**. It is like a letter: anyone writes whatever name they like on the back.
+
+</Explica>
+
+<Explica concepto="dos-remitentes">
+
+An email carries **two senders**:
+
+- The **envelope** one, which servers tell each other and to which errors return.
+- The one in the **From** field, inside the message: it is the **only one the person sees**.
+
+They can be different, and often are with no ill intent.
+
+</Explica>
+
+## The three checks
+
+All three are published in the domain's **DNS**, and the **receiver** looks at them.
+
+<Diagrama nombre="tema-18/comprobaciones" />
+
+<Explica concepto="spf">
+
+**SPF** publishes **which IP addresses may send** on behalf of the domain. The receiver looks at the **envelope's** domain, looks up its record and compares it with the IP that is delivering.
+
+</Explica>
+
+<Explica concepto="leer-un-registro-spf">
+
+```text
+v=spf1 ip4:203.0.113.10 include:_spf.envios.example -all
+```
+
+It is read from left to right, and the first match counts. `ip4` authorises addresses, `include` authorises those of another domain (here, the company that sends the reminders) and `-all` rejects the rest. With `~all`, the rest is only **suspicious**. Never `+all`: it authorises everyone.
+
+</Explica>
+
+<Explica concepto="limites-de-spf">
+
+SPF falls short in three things:
+
+- It does not look at the **From** field, which is what the person reads.
+- It fails when someone **forwards** the email: the IP is now another one.
+- It allows **10 DNS lookups** at most. With many `include`s it goes over, and stops being valid.
+
+</Explica>
+
+<Explica concepto="dkim">
+
+**DKIM** adds a **digital signature**. The sending server signs the body and some fields, such as From and Subject, with its private key. The public one is in the DNS. If someone changes anything on the way, the signature fails. And it **survives forwarding**, because it does not depend on the IP.
+
+</Explica>
+
+<Explica concepto="leer-una-firma-dkim">
+
+```text
+DKIM-Signature: v=1; a=rsa-sha256; d=clinicaolmeda.example;
+  s=2026b; h=from:subject:date; bh=...; b=...
+```
+
+`d` is the domain that signs and `s`, the **selector**: the key is at `2026b._domainkey.clinicaolmeda.example`. With several selectors the key can be changed without interrupting the service. `h` says which fields are signed. The RSA key, 2048 bits.
+
+</Explica>
+
+<Explica concepto="limites-de-dkim">
+
+DKIM says "this domain signed this", and **any domain** can sign. A fraudster signs with their own, and the signature is correct. Moreover, **mailing lists** that add a footer break the signature.
+
+</Explica>
+
+<Explica concepto="dmarc">
+
+**DMARC** joins the pieces. It demands that SPF or DKIM pass **and** that the domain that passed **match the one in the From field**. And it publishes what to do if not:
+
+```text
+_dmarc.clinicaolmeda.example  TXT
+"v=DMARC1; p=quarantine; rua=mailto:dmarc@clinicaolmeda.example"
+```
+
+</Explica>
+
+<Explica concepto="alineacion">
+
+That match is called **alignment**. In the normal mode, it is enough for them to be from the same organisation: `correo.clinicaolmeda.example` is good for `clinicaolmeda.example`. In the strict one, they have to be equal. It is enough for **one** of the two, SPF or DKIM, to pass and be aligned.
+
+</Explica>
+
+<Explica concepto="politica-dmarc">
+
+The policy `p` is a request to the receiver:
+
+- `none`: do nothing, just inform me.
+- `quarantine`: treat it as suspicious.
+- `reject`: reject it.
+
+The receiver has the last word. The 2026 standard asks them not to reject **only** because of that, since there is legitimate forwarding.
+
+</Explica>
+
+<Explica concepto="desplegar-dmarc">
+
+It is set up **in steps**. First `p=none`, and the **reports** that receivers send to the `rua` address are read. Forgotten sending turns up there: the reminders company, the invoicing one. It is fixed, and you go up to `quarantine` and then to `reject`. The standard recommends at least a month at each step.
+
+</Explica>
+
+<Explica concepto="lo-que-no-para-dmarc">
+
+DMARC protects **your exact domain**. It does not stop:
+
+- A **similar** domain: `clinica-olmeda.example` passes its own DMARC.
+- The **name** displayed: "Director" with any address.
+- A genuinely **stolen account**.
+
+</Explica>
+
+<Explica concepto="leer-los-resultados">
+
+The receiving server notes what it has seen in a header:
+
+```text
+Authentication-Results: mx.clinicaolmeda.example;
+  spf=pass smtp.mailfrom=ofertas.example;
+  dkim=pass header.d=ofertas.example;
+  dmarc=fail header.from=clinicaolmeda.example
+```
+
+SPF and DKIM pass, but for **another domain**. DMARC fails: the email is fake. Only the header put there by **your** server counts.
+
+</Explica>
+
+## The way between servers
+
+<Explica concepto="tls-entre-servidores">
+
+Between servers, encryption is **by goodwill**. They connect over port 25, one offers [[tls-desde-el-principio-o-despues|STARTTLS]] and the other accepts it. If it is not offered, **it is sent unencrypted**, and the certificate is not usually checked. It protects from someone who only listens, not from someone who gets in the middle.
+
+</Explica>
+
+<Explica concepto="mta-sts">
+
+With **MTA-STS**, a domain publishes on an HTTPS page: "to my servers, only with TLS and with a valid certificate". It is like [[hsts|HSTS]] for email: it is remembered, and the first time is left open.
+
+</Explica>
+
+<Explica concepto="dane">
+
+**DANE** does the same from the DNS: it publishes which certificate the server has to present. It does not depend on the authorities, but needs [[dnssec|DNSSEC]].
+
+</Explica>
+
+<Explica concepto="correo-en-cada-tramo">
+
+Even with all this, TLS goes **stretch by stretch**. On each server the message is unencrypted: the provider can read it, and so can anyone who breaks into it.
+
+</Explica>
+
+## End to end
+
+<Explica concepto="correo-de-extremo-a-extremo">
+
+So that only the recipient reads it, it is encrypted **on the writer's computer**. It is [[cifrado-hibrido|hybrid encryption]]: the message, with a new key; that key, with the **recipient's public one**. And it is signed with the **sender's private one**.
+
+</Explica>
+
+<Explica concepto="s-mime">
+
+**S/MIME** uses [[certificado-digital|certificates]] from an authority, with the email address inside. It comes included in many email programs, and fits companies, which hand out the certificates.
+
+</Explica>
+
+<Explica concepto="openpgp">
+
+**OpenPGP** does not use authorities. Each person creates their key, and the others' has to be checked: by the fingerprint, or through a [[redes-computadores/red-de-confianza|web of trust]]. There is nothing to pay and no permission to ask; in exchange, the work is yours. S/MIME and OpenPGP **do not understand** each other.
+
+</Explica>
+
+<Explica concepto="lo-que-no-tapa-el-cifrado-de-correo">
+
+**Who writes to whom, when and how much** stay in view, and often the **subject** too. So nothing sensitive is written in the subject. There is a standard from 2025 to protect it, still not very widespread.
+
+</Explica>
+
+<Explica concepto="por-que-casi-nadie-cifra">
+
+Hardly anyone uses it day to day. You have to get the other person's key, email search stops finding messages, the filter cannot look at attachments, and **losing the key means losing the email**. To send a sensitive document once, a **portal** the person logs in to with their account is usually more practical.
+
+</Explica>
+
+<Explica concepto="efail">
+
+In 2018, **EFAIL** showed that an encrypted email could leak: it was altered and, on being opened, the program sent the already decrypted text to a website. Two lessons: [[cifrado-autenticado|authenticated encryption]] is needed, and email **must not load things from outside** by itself.
+
+</Explica>
+
+## What comes into the clinic
+
+<Explica concepto="filtro-de-correo">
+
+The **incoming filter** adds up signals: SPF, DKIM and DMARC, the sender's reputation, the links and the attachments. Suspicious ones are first opened on an isolated computer. Those containing **programs or macros** are blocked. And what comes **from outside** is marked, so that an external "director" stands out.
+
+</Explica>
+
+<Explica concepto="no-ser-un-repetidor">
+
+A badly set up mail server forwards anyone's mail: it is an **open relay**, and within hours it is on every blacklist. It must only accept mail **for** its domain or **from** people who have logged in with their account.
+
+</Explica>
+
+<Explica concepto="buzones-protegidos">
+
+And the mailbox is the key to everything, because with it [[recuperar-una-cuenta|the other accounts are recovered]]. It has a second factor, and new **forwarding rules** are watched: they are the first thing set by whoever steals an account.
+
+</Explica>
+
+## To practise
+
+1. Which sender does SPF look at and which does the person see?
+2. Write the SPF of a domain that only sends from 192.0.2.25.
+3. A domain never sends email. Which SPF and which DMARC would you give it?
+4. Why can a phishing email pass SPF, DKIM and DMARC?
+5. Compare TLS between servers with S/MIME: who can read the message in each case?

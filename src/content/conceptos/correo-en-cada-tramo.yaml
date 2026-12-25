@@ -1,0 +1,6 @@
+nombre: { es: "Cada servidor ve el correo", en: "Each server sees the email" }
+tipo: regla
+definicion:
+  es: "TLS protege tramos. En los servidores el mensaje está sin cifrar."
+  en: "TLS protects stretches. On the servers the message is unencrypted."
+relacionados: [donde-acaba-tls, correo-de-extremo-a-extremo]

@@ -1,0 +1,6 @@
+nombre: { es: "No ser un repetidor abierto", en: "Not being an open relay" }
+tipo: regla
+definicion:
+  es: "Solo se acepta correo para el dominio propio o de personas autenticadas."
+  en: "Mail is only accepted for your own domain or from authenticated people."
+relacionados: [no-ser-parte-del-ataque]

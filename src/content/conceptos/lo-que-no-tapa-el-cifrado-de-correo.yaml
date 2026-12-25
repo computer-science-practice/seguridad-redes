@@ -1,0 +1,6 @@
+nombre: { es: "Lo que no tapa el cifrado del correo", en: "What email encryption does not cover" }
+tipo: regla
+definicion:
+  es: "Quién, a quién, cuándo, cuánto y, a menudo, el asunto."
+  en: "Who, to whom, when, how much and, often, the subject."
+relacionados: [correo-de-extremo-a-extremo, lo-que-se-ve-con-tls]

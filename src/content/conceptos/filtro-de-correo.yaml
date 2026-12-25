@@ -1,0 +1,6 @@
+nombre: { es: "Filtro de correo de entrada", en: "Incoming email filter" }
+tipo: definicion
+definicion:
+  es: "Junta señales del remitente, los enlaces y los adjuntos para apartar lo peligroso."
+  en: "It gathers signals from the sender, the links and the attachments to set aside what is dangerous."
+relacionados: [defenderse-del-phishing, como-encuentra-malware-un-antivirus]

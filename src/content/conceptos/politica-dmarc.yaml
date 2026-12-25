@@ -1,0 +1,6 @@
+nombre: { es: "Política de DMARC", en: "DMARC policy" }
+tipo: definicion
+definicion:
+  es: "none, quarantine o reject. Es una petición: quien recibe decide."
+  en: "none, quarantine or reject. It is a request: the receiver decides."
+relacionados: [dmarc, desplegar-dmarc]

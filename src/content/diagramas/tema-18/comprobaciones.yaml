@@ -1,0 +1,16 @@
+tipo: campos
+descripcion: "Qué mira cada comprobación. SPF mira el dominio del sobre y la dirección IP que entrega. DKIM mira el dominio de la firma y el contenido firmado. DMARC mira el dominio del campo De, y exige que coincida con el de SPF o el de DKIM.|What each check looks at. SPF looks at the envelope's domain and the IP address that delivers. DKIM looks at the signature's domain and the signed content. DMARC looks at the domain in the From field, and demands that it match SPF's or DKIM's."
+escala: 10
+filas:
+  - titulo: SPF
+    campos:
+      - { texto: "Dominio del sobre|Envelope domain", ancho: 26, tono: 1 }
+      - { texto: "IP que entrega|IP that delivers", ancho: 26 }
+  - titulo: DKIM
+    campos:
+      - { texto: "Dominio de la firma|Signature domain", ancho: 26, tono: 1 }
+      - { texto: "Contenido firmado|Signed content", ancho: 26 }
+  - titulo: DMARC
+    campos:
+      - { texto: "Dominio del campo De|From field domain", ancho: 26, tono: 2 }
+      - { texto: "¿Coincide con SPF o DKIM?|Does it match SPF or DKIM?", ancho: 26 }

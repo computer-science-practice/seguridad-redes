@@ -1,0 +1,6 @@
+nombre: { es: "El correo no comprueba el remitente", en: "Email does not check the sender" }
+tipo: regla
+definicion:
+  es: "SMTP acepta cualquier remitente. Hacen falta SPF, DKIM y DMARC."
+  en: "SMTP accepts any sender. SPF, DKIM and DMARC are needed."
+relacionados: [dos-remitentes, spf, protocolos-sin-autenticacion]

@@ -1,0 +1,6 @@
+nombre: { es: "DANE", en: "DANE" }
+tipo: definicion
+definicion:
+  es: "Publica en un DNS firmado con DNSSEC qué certificado tiene que presentar el servidor."
+  en: "It publishes in a DNS signed with DNSSEC which certificate the server has to present."
+relacionados: [dnssec, mta-sts]

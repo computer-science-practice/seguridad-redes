@@ -1,0 +1,6 @@
+nombre: { es: "Remitente del sobre y campo De", en: "Envelope sender and From field" }
+tipo: definicion
+definicion:
+  es: "El del sobre lo usan los servidores; el del campo De es el que ve la persona. Pueden ser distintos."
+  en: "The envelope one is used by servers; the From field one is what the person sees. They can be different."
+relacionados: [spf, dmarc, { id: redes-computadores/sobre-y-cabeceras, nombre: { es: "Sobre y cabeceras", en: "Envelope and headers" } }]

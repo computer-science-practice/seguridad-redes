@@ -1,0 +1,6 @@
+nombre: { es: "S/MIME", en: "S/MIME" }
+tipo: definicion
+definicion:
+  es: "Correo firmado y cifrado con certificados de una autoridad."
+  en: "Signed and encrypted email with certificates from an authority."
+relacionados: [openpgp, certificado-digital]

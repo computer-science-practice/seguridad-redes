@@ -1,0 +1,6 @@
+nombre: { es: "DKIM", en: "DKIM" }
+tipo: definicion
+definicion:
+  es: "Firma digital del servidor que envía, con la clave pública en el DNS. Aguanta los reenvíos."
+  en: "Digital signature by the sending server, with the public key in the DNS. It survives forwarding."
+relacionados: [leer-una-firma-dkim, limites-de-dkim, dmarc]

@@ -1,0 +1,6 @@
+nombre: { es: "Leer Authentication-Results", en: "Reading Authentication-Results" }
+tipo: metodo
+definicion:
+  es: "Cabecera en la que tu servidor apunta el resultado de SPF, DKIM y DMARC, y para qué dominio."
+  en: "Header in which your server notes the result of SPF, DKIM and DMARC, and for which domain."
+relacionados: [dmarc, alineacion]

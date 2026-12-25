@@ -1,0 +1,6 @@
+nombre: { es: "Proteger los buzones", en: "Protecting mailboxes" }
+tipo: regla
+definicion:
+  es: "Segundo factor y vigilar las reglas de reenvío nuevas."
+  en: "Second factor and watching for new forwarding rules."
+relacionados: [recuperar-una-cuenta, fraude-del-directivo]

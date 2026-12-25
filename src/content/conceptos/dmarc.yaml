@@ -1,0 +1,6 @@
+nombre: { es: "DMARC", en: "DMARC" }
+tipo: definicion
+definicion:
+  es: "Exige que SPF o DKIM pase con un dominio que coincida con el del campo De, y pide qué hacer si no."
+  en: "It demands that SPF or DKIM pass with a domain matching the From field's, and asks what to do if not."
+relacionados: [alineacion, politica-dmarc, desplegar-dmarc]

@@ -1,0 +1,6 @@
+nombre: { es: "Límites de DKIM", en: "Limits of DKIM" }
+tipo: regla
+definicion:
+  es: "Cualquier dominio puede firmar, y las listas que cambian el mensaje rompen la firma."
+  en: "Any domain can sign, and lists that change the message break the signature."
+relacionados: [dkim, alineacion]

@@ -1,0 +1,6 @@
+nombre: { es: "Correo de extremo a extremo", en: "End-to-end email" }
+tipo: definicion
+definicion:
+  es: "Se cifra con la clave pública del destinatario y se firma con la privada de quien envía, en sus propios ordenadores."
+  en: "It is encrypted with the recipient's public key and signed with the sender's private one, on their own computers."
+relacionados: [s-mime, openpgp, cifrado-hibrido, cifrar-de-extremo-a-extremo]

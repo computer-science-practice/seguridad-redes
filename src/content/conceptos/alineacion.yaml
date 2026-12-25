@@ -1,0 +1,6 @@
+nombre: { es: "Alineación", en: "Alignment" }
+tipo: definicion
+definicion:
+  es: "Que el dominio aprobado por SPF o DKIM sea de la misma organización que el del campo De."
+  en: "That the domain approved by SPF or DKIM be from the same organisation as the From field's."
+relacionados: [dmarc, limites-de-dkim]

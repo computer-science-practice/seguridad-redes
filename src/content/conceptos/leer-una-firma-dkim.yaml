@@ -1,0 +1,6 @@
+nombre: { es: "Leer una firma DKIM", en: "Reading a DKIM signature" }
+tipo: metodo
+definicion:
+  es: "d es el dominio que firma; s, el selector; h, los campos firmados. La clave está en s._domainkey.d."
+  en: "d is the signing domain; s, the selector; h, the signed fields. The key is at s._domainkey.d."
+relacionados: [dkim, ciclo-de-vida-de-una-clave]

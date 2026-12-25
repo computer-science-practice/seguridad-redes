@@ -1,0 +1,6 @@
+nombre: { es: "Lo que DMARC no para", en: "What DMARC does not stop" }
+tipo: regla
+definicion:
+  es: "Dominios parecidos, nombres engañosos y cuentas robadas."
+  en: "Similar domains, misleading names and stolen accounts."
+relacionados: [dmarc, phishing, leer-un-enlace]

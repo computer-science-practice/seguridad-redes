@@ -1,0 +1,6 @@
+nombre: { es: "Poner DMARC por pasos", en: "Setting up DMARC in steps" }
+tipo: metodo
+definicion:
+  es: "Empezar con none, leer los informes, arreglar los envíos olvidados y subir a quarantine y a reject, un mes al menos en cada paso."
+  en: "Start with none, read the reports, fix the forgotten sending and go up to quarantine and reject, at least a month at each step."
+relacionados: [politica-dmarc]
