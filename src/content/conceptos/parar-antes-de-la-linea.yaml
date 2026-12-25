@@ -1,0 +1,7 @@
+nombre: { es: "Parar antes de la línea", en: "Stopping it before the line" }
+tipo: metodo
+definicion:
+  es: "Si se llena la línea, el tráfico se tira antes de que llegue: en un centro de limpieza o repartido en una red de distribución."
+  en: "If the line fills up, the traffic is dropped before it arrives: in a scrubbing centre or shared out in a distribution network."
+alias: { es: ["centro de limpieza"], en: ["scrubbing centre"] }
+relacionados: [agujero-negro, { id: redes-computadores/cdn, nombre: { es: "CDN", en: "CDN" } }]

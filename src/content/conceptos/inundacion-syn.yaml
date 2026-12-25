@@ -1,0 +1,7 @@
+nombre: { es: "Inundación SYN", en: "SYN flood" }
+tipo: definicion
+definicion:
+  es: "Mandar muchos SYN sin terminar nunca la conexión, para llenar la lista de conexiones a medias del servidor."
+  en: "Sending many SYNs without ever finishing the connection, to fill the server's list of half-open connections."
+alias: { es: ["SYN flood"], en: ["half-open connections"] }
+relacionados: [cuantos-syn-bastan, cookies-syn, { id: redes-computadores/establecimiento-en-tres-pasos, nombre: { es: "Tres pasos de TCP", en: "TCP three-way handshake" } }]

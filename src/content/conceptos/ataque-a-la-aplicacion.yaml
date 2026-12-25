@@ -1,0 +1,6 @@
+nombre: { es: "Ataque a la aplicación", en: "Attack on the application" }
+tipo: definicion
+definicion:
+  es: "Muchas peticiones válidas, pero caras de responder. Con poco tráfico agotan el procesador o la base de datos."
+  en: "Many valid requests that are expensive to answer. With little traffic they exhaust the processor or the database."
+relacionados: [conexiones-lentas, agotar-un-recurso]

@@ -1,0 +1,6 @@
+nombre: { es: "Botnet", en: "Botnet" }
+tipo: definicion
+definicion:
+  es: "Conjunto de equipos infectados que obedecen a un atacante sin que lo sepan sus dueños."
+  en: "Set of infected computers that obey an attacker without their owners knowing."
+relacionados: [mando-y-control, denegacion-distribuida]

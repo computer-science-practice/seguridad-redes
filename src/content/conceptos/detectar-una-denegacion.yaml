@@ -1,0 +1,6 @@
+nombre: { es: "Detectar una denegación", en: "Detecting a denial of service" }
+tipo: metodo
+definicion:
+  es: "Conocer lo normal y ver qué recurso se agota: la línea, las conexiones a medias, el procesador."
+  en: "Knowing what is normal and seeing which resource is being exhausted: the line, the half-open connections, the processor."
+relacionados: [avalancha-legitima, agotar-un-recurso]

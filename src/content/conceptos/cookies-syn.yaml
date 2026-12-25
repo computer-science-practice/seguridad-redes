@@ -1,0 +1,10 @@
+nombre: { es: "Cookies SYN", en: "SYN cookies" }
+tipo: metodo
+definicion:
+  es: "El servidor no apunta la conexión: manda como número de secuencia un valor calculado con un secreto y lo comprueba en el tercer paso."
+  en: "The server does not note down the connection: it sends a value worked out with a secret as the sequence number and checks it in the third step."
+alias: { es: ["SYN cookies"], en: ["SYN cookie"] }
+relacionados: [inundacion-syn]
+errores:
+  - es: "Confundirlas con las cookies del navegador: no tienen nada que ver."
+    en: "Confusing them with browser cookies: they have nothing to do with each other."

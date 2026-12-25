@@ -13,3 +13,4 @@ case, some firewall rules, a log or an exchange of messages.
 
 1. [Security and risk](tema-1/) · [exam](tema-1/examen/)
 2. [Attacks on TCP/IP networks](tema-2/) · [exam](tema-2/examen/)
+3. [Denial of service](tema-3/) · [exam](tema-3/examen/)

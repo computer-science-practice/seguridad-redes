@@ -1,0 +1,7 @@
+nombre: { es: "Denegación de servicio", en: "Denial of service" }
+tipo: definicion
+definicion:
+  es: "Ataque que busca que un servicio deje de funcionar para sus usuarios. Va contra la disponibilidad."
+  en: "Attack that aims to make a service stop working for its users. It goes against availability."
+alias: { es: ["DoS"], en: ["DoS"] }
+relacionados: [agotar-un-recurso, denegacion-distribuida, disponibilidad]

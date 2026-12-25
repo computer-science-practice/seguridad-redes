@@ -1,0 +1,186 @@
+---
+title: 'Tema 3. Denegación de servicio'
+description: 'Cómo se deja sin servicio a un servidor, botnets, inundación SYN, reflexión y amplificación, ataques a la aplicación y cómo se resisten.'
+sidebar:
+  label: '3. Denegación de servicio'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Un martes a las nueve, la web de citas de la Clínica Olmeda no carga. El servidor está encendido, nadie ha entrado en él y no falta ningún dato. Simplemente, está tan ocupado contestando a desconocidos que no le queda tiempo para los pacientes.
+
+## Qué es
+
+<Explica concepto="denegacion-de-servicio">
+
+Un ataque de **denegación de servicio** (en inglés, *denial of service* o **DoS**) busca que un servicio deje de funcionar para sus usuarios. No roba ni cambia nada: ataca la disponibilidad.
+
+</Explica>
+
+<Explica concepto="agotar-un-recurso">
+
+Casi siempre consiste en **agotar un recurso** que tiene un límite:
+
+- La **conexión**: más datos de los que caben por la línea.
+- La **memoria** o las listas del sistema: más conexiones a medias de las que se pueden apuntar.
+- El **procesador** o la base de datos: peticiones que cuesta mucho responder.
+
+Basta con agotar uno. Si la línea está llena, da igual lo potente que sea el servidor.
+
+</Explica>
+
+<Explica concepto="paquetes-malformados">
+
+Hay otra manera, más antigua: mandar un **paquete mal construido** que el programa no sabe tratar y lo bloquea. En los años noventa bastaba un `ping` de tamaño imposible para colgar muchos ordenadores (el "ping de la muerte"). Es un fallo de programación, y se arregla con un parche. Contra agotar un recurso no hay parche.
+
+</Explica>
+
+## Muchos contra uno
+
+<Explica concepto="denegacion-distribuida">
+
+Si el ataque sale de un equipo, se bloquea su dirección y se acabó. Por eso casi todos son **distribuidos** (en inglés, *distributed denial of service* o **DDoS**): miles de equipos a la vez, repartidos por el mundo.
+
+</Explica>
+
+<Explica concepto="botnet">
+
+Esos equipos suelen formar una **botnet**: ordenadores, cámaras y routers de gente que no sabe nada, infectados con un programa que obedece al atacante. Muchos son aparatos baratos que siguen con la contraseña de fábrica y nadie actualiza.
+
+</Explica>
+
+<Explica concepto="mando-y-control">
+
+Las órdenes llegan a través de un sistema de **mando y control** (en inglés, *command and control* o C2). Los equipos infectados preguntan cada cierto tiempo si hay algo que hacer. Es también su punto débil: si se cierra, la botnet se queda sin órdenes. Por eso cambian a menudo de dirección o se pasan las órdenes entre ellos.
+
+</Explica>
+
+La cuenta es fácil. Si 20 000 cámaras mandan 5 Mbit/s cada una, llegan 100 000 Mbit/s, es decir, 100 Gbit/s. La línea de la clínica es de 1 Gbit/s.
+
+## Inundación SYN
+
+<Explica concepto="inundacion-syn">
+
+Al recibir un SYN, el servidor contesta con un SYN-ACK y **apunta la conexión a medias** en una lista mientras espera el tercer paso. En una **inundación SYN**, el atacante manda muchos SYN y nunca termina, casi siempre con direcciones de origen falsas. La lista se llena de conexiones que nadie va a completar, y los clientes de verdad se quedan fuera.
+
+</Explica>
+
+<Diagrama nombre="tema-3/inundacion-syn" />
+
+<Explica concepto="cuantos-syn-bastan">
+
+Hacen falta muy pocos paquetes. Si en la lista caben 1200 conexiones y cada una se guarda 60 segundos, se liberan 1200 / 60 = 20 huecos por segundo. Con 20 SYN por segundo, la lista está siempre llena.
+
+</Explica>
+
+<Explica concepto="cookies-syn">
+
+La defensa se llama **cookies SYN**: el servidor no apunta nada. Calcula un número a partir de las direcciones, los puertos y un secreto suyo, y lo manda como número de secuencia del SYN-ACK. Un cliente de verdad lo devuelve, más uno, en el tercer paso. El servidor lo vuelve a calcular y, si cuadra, crea entonces la conexión. Los que mienten sobre su dirección no han gastado memoria.
+
+</Explica>
+
+## Usar a otros como altavoz
+
+<Explica concepto="reflexion">
+
+En la **reflexión**, el atacante no manda nada a la víctima. Pregunta a miles de servidores inocentes, poniendo como origen **la dirección de la víctima**. Los servidores contestan a quien creen que ha preguntado. La víctima ve el tráfico venir de ellos, no del atacante.
+
+</Explica>
+
+<Explica concepto="amplificacion">
+
+Si además la respuesta es más larga que la pregunta, hay **amplificación**. Se mide con un factor:
+
+> factor = tamaño de la respuesta / tamaño de la pregunta
+
+Una pregunta de 60 bytes que provoca una respuesta de 3000 tiene un factor de 50. Con 20 Mbit/s de preguntas, a la víctima le llegan 1000 Mbit/s: 1 Gbit/s, justo lo que llena la línea de la clínica.
+
+</Explica>
+
+<Diagrama nombre="tema-3/reflexion" />
+
+<Explica concepto="que-sirve-de-amplificador">
+
+Hacen falta tres cosas: que el protocolo use **UDP**, para que nadie compruebe el origen; que la respuesta sea **más larga** que la pregunta; y que el servidor conteste **a cualquiera**. Los servidores DNS abiertos a todo Internet y algunos antiguos de hora (NTP) las cumplen.
+
+</Explica>
+
+## Atacar a la aplicación
+
+<Explica concepto="ataque-a-la-aplicacion">
+
+Otros ataques no necesitan mucho tráfico. Hacen **peticiones normales** en apariencia, pero caras: buscar citas sin ningún filtro, cientos de veces por segundo, obliga a la base de datos a recorrer todas las citas cada vez. Son difíciles de distinguir de los usuarios, porque la conexión está bien hecha y la petición es válida.
+
+</Explica>
+
+<Explica concepto="conexiones-lentas">
+
+En el ataque de **conexiones lentas**, cada cliente abre una conexión y manda la petición con cuentagotas: unos bytes cada pocos segundos, sin terminar nunca. Un servidor que dedica un proceso a cada conexión, con un máximo de 200, se queda sin sitio con 200 clientes lentos. La línea está casi vacía. Se evita con un **tiempo máximo** para recibir la petición y un límite de conexiones por dirección.
+
+</Explica>
+
+## Darse cuenta
+
+<Explica concepto="detectar-una-denegacion">
+
+Para ver que algo es raro hay que saber qué es lo normal: cuántas peticiones llegan a cada hora, de dónde y a qué páginas. Después se compara:
+
+| Se ve | Puede ser |
+|---|---|
+| La línea llena, muchas respuestas DNS que nadie pidió | Reflexión |
+| Miles de conexiones a medias | Inundación SYN |
+| Línea tranquila, procesador al máximo | Ataque a la aplicación |
+| Muchas conexiones abiertas que no avanzan | Conexiones lentas |
+
+</Explica>
+
+<Explica concepto="avalancha-legitima">
+
+No todo pico es un ataque. Si la clínica anuncia vacunas gratis, llegarán miles de pacientes a la vez: es una **avalancha legítima**. Se distingue por el motivo, que se conoce, y porque los visitantes se comportan como personas: van a varias páginas y llegan poco a poco. El servicio se cae igual, y algunas defensas son las mismas.
+
+</Explica>
+
+## Aguantar
+
+<Explica concepto="limitar-el-ritmo">
+
+**Limitar el ritmo** es fijar un máximo de peticiones por cliente. Una manera común es el **cubo de fichas**: cada cliente tiene un cubo donde caen fichas a ritmo fijo, hasta un tope. Cada petición gasta una; sin fichas, se rechaza. Permite un acelerón corto y corta el abuso seguido.
+
+Con un tope de 10 fichas y 2 por segundo, un cliente con el cubo lleno puede hacer 10 peticiones de golpe y, después, 2 por segundo.
+
+Tiene un límite: si el atacante usa miles de direcciones, ninguna pasa del suyo.
+
+</Explica>
+
+<Explica concepto="parar-antes-de-la-linea">
+
+Si lo que se llena es la línea, dentro de la clínica no se puede hacer nada: los paquetes ya han ocupado el cable cuando llegan. Hay que pararlos **antes**, en la red del proveedor o de un servicio especializado:
+
+- Un **centro de limpieza** (en inglés, *scrubbing center*) recibe todo el tráfico, tira el malo y reenvía el bueno.
+- Una **red de distribución** reparte la carga entre muchos centros por el mundo. Cada uno absorbe la parte que le toca.
+
+</Explica>
+
+<Explica concepto="agujero-negro">
+
+El último recurso es el **agujero negro**: pedir al proveedor que tire **todo** el tráfico hacia la dirección atacada. Salva al resto de la red, pero deja el servicio sin funcionar, que es lo que quería el atacante.
+
+</Explica>
+
+<Explica concepto="no-ser-parte-del-ataque">
+
+También hay que evitar **ser parte del ataque** contra otros: que el DNS de la clínica conteste solo a sus equipos, que no salgan paquetes con origen falso (el filtrado de origen del tema 2) y que las cámaras no lleven la contraseña de fábrica. Con estas medidas no te proteges tú: proteges a los demás.
+
+</Explica>
+
+Y lo más útil se hace antes de que pase: saber a quién llamar en el proveedor, tener pensado qué se apaga y qué no, y otra manera de dar citas, aunque sea el teléfono.
+
+## Para practicar
+
+1. Un servidor guarda 3000 conexiones a medias, 30 segundos cada una. ¿Cuántos SYN por segundo bastan para llenarlo?
+2. Una pregunta de 80 bytes provoca una respuesta de 2400. ¿Qué factor de amplificación tiene? ¿Cuánto tráfico hace falta para llenar una línea de 600 Mbit/s?
+3. ¿Por qué no sirve de nada un servidor más potente contra un ataque de reflexión que llena la línea?
+4. Con un cubo de 5 fichas que recibe 1 por segundo, un cliente manda 8 peticiones de golpe. ¿Cuántas se aceptan?
+5. La web de una tienda va lenta el primer día de rebajas. ¿Qué mirarías para saber si es un ataque?

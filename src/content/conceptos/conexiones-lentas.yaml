@@ -1,0 +1,6 @@
+nombre: { es: "Conexiones lentas", en: "Slow connections" }
+tipo: definicion
+definicion:
+  es: "Clientes que mandan la petición con cuentagotas y ocupan todas las conexiones del servidor."
+  en: "Clients that send the request drop by drop and take up all the server's connections."
+relacionados: [ataque-a-la-aplicacion, limitar-el-ritmo]

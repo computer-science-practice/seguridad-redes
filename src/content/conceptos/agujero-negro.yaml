@@ -1,0 +1,6 @@
+nombre: { es: "Agujero negro", en: "Black hole" }
+tipo: definicion
+definicion:
+  es: "Tirar en el proveedor todo el tráfico hacia la dirección atacada. Salva la red, pero no el servicio."
+  en: "Dropping, at the provider, all the traffic to the attacked address. It saves the network, but not the service."
+relacionados: [parar-antes-de-la-linea]

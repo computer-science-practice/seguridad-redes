@@ -1,0 +1,7 @@
+nombre: { es: "Paquetes malformados", en: "Malformed packets" }
+tipo: definicion
+definicion:
+  es: "Paquetes mal construidos que bloquean un programa que no sabe tratarlos. Se arregla con un parche."
+  en: "Badly built packets that block a program that does not know how to handle them. It is fixed with a patch."
+alias: { es: ["ping de la muerte"], en: ["ping of death"] }
+relacionados: [denegacion-de-servicio, parche]

@@ -7,7 +7,7 @@ equipos:
   router: { tipo: router, nombre: Router, en: [2.4, 0.7], nota: 10.0.10.1 }
   internet: { tipo: nube, nombre: Internet, en: [3.6, 0.7] }
 enlaces:
-  - { de: recepcion, a: switch, extremos: ['…:21', ''] }
-  - { de: intruso, a: switch, extremos: ['…:66', ''] }
-  - { de: switch, a: router, extremos: ['', '…:01'] }
+  - { de: recepcion, a: switch }
+  - { de: intruso, a: switch }
+  - { de: switch, a: router }
   - { de: router, a: internet }

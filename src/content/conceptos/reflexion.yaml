@@ -1,0 +1,6 @@
+nombre: { es: "Reflexión", en: "Reflection" }
+tipo: definicion
+definicion:
+  es: "Preguntar a servidores inocentes con la dirección de la víctima como origen, para que las respuestas le lleguen a ella."
+  en: "Asking innocent servers with the victim's address as the source, so that the answers reach the victim."
+relacionados: [amplificacion, suplantacion-ip, que-sirve-de-amplificador]

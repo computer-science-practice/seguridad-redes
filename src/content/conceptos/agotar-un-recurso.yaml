@@ -1,0 +1,6 @@
+nombre: { es: "Agotar un recurso", en: "Exhausting a resource" }
+tipo: definicion
+definicion:
+  es: "Llenar algo que tiene un límite: la línea, las listas del sistema o el procesador. Con uno basta."
+  en: "Filling something that has a limit: the line, the system's lists or the processor. One is enough."
+relacionados: [inundacion-syn, ataque-a-la-aplicacion, amplificacion]

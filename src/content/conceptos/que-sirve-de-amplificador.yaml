@@ -1,0 +1,6 @@
+nombre: { es: "Qué sirve de amplificador", en: "What can be an amplifier" }
+tipo: regla
+definicion:
+  es: "Un servicio sobre UDP, con respuestas más largas que las preguntas y que contesta a cualquiera."
+  en: "A service over UDP, with answers longer than the questions and that answers anyone."
+relacionados: [amplificacion, no-ser-parte-del-ataque]

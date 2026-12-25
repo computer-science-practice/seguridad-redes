@@ -1,0 +1,186 @@
+---
+title: 'Topic 3. Denial of service'
+description: 'How a server is left unable to serve, botnets, SYN floods, reflection and amplification, attacks on the application and how to withstand them.'
+sidebar:
+  label: '3. Denial of service'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+One Tuesday at nine, the appointments website of Clínica Olmeda does not load. The server is on, nobody has got into it and no data is missing. It is simply so busy answering strangers that it has no time left for the patients.
+
+## What it is
+
+<Explica concepto="denegacion-de-servicio">
+
+A **denial of service** (**DoS**) attack aims to make a service stop working for its users. It does not steal or change anything: it attacks availability.
+
+</Explica>
+
+<Explica concepto="agotar-un-recurso">
+
+It almost always consists in **exhausting a resource** that has a limit:
+
+- The **connection**: more data than fits down the line.
+- The **memory** or the system's lists: more half-open connections than can be noted down.
+- The **processor** or the database: requests that cost a lot to answer.
+
+Exhausting one is enough. If the line is full, it does not matter how powerful the server is.
+
+</Explica>
+
+<Explica concepto="paquetes-malformados">
+
+There is another, older way: sending a **badly built packet** that the program does not know how to handle and that blocks it. In the nineties, a `ping` of an impossible size was enough to hang many computers (the "ping of death"). It is a programming bug, and it is fixed with a patch. There is no patch against exhausting a resource.
+
+</Explica>
+
+## Many against one
+
+<Explica concepto="denegacion-distribuida">
+
+If the attack comes from one computer, its address is blocked and that is that. That is why almost all of them are **distributed** (*distributed denial of service* or **DDoS**): thousands of computers at once, spread around the world.
+
+</Explica>
+
+<Explica concepto="botnet">
+
+Those computers usually form a **botnet**: computers, cameras and routers belonging to people who know nothing about it, infected with a program that obeys the attacker. Many are cheap devices that still have the factory password and that nobody updates.
+
+</Explica>
+
+<Explica concepto="mando-y-control">
+
+The orders arrive through a **command and control** system (C2). The infected computers ask every so often whether there is anything to do. It is also their weak point: if it is shut down, the botnet is left without orders. That is why they often change address or pass the orders on to one another.
+
+</Explica>
+
+The sum is easy. If 20 000 cameras send 5 Mbit/s each, 100 000 Mbit/s arrive, that is, 100 Gbit/s. The clinic's line is 1 Gbit/s.
+
+## SYN flood
+
+<Explica concepto="inundacion-syn">
+
+On receiving a SYN, the server replies with a SYN-ACK and **notes down the half-open connection** in a list while it waits for the third step. In a **SYN flood**, the attacker sends many SYNs and never finishes, almost always with false source addresses. The list fills up with connections nobody is going to complete, and the real clients are left out.
+
+</Explica>
+
+<Diagrama nombre="tema-3/inundacion-syn" />
+
+<Explica concepto="cuantos-syn-bastan">
+
+Very few packets are needed. If the list holds 1200 connections and each is kept for 60 seconds, 1200 / 60 = 20 slots are freed per second. With 20 SYNs per second, the list is always full.
+
+</Explica>
+
+<Explica concepto="cookies-syn">
+
+The defence is called **SYN cookies**: the server notes nothing down. It works out a number from the addresses, the ports and a secret of its own, and sends it as the sequence number of the SYN-ACK. A real client returns it, plus one, in the third step. The server works it out again and, if it matches, creates the connection then. Those who lie about their address have not used up any memory.
+
+</Explica>
+
+## Using others as a loudspeaker
+
+<Explica concepto="reflexion">
+
+In **reflection**, the attacker sends nothing to the victim. They ask thousands of innocent servers, putting **the victim's address** as the source. The servers answer whoever they think has asked. The victim sees the traffic coming from them, not from the attacker.
+
+</Explica>
+
+<Explica concepto="amplificacion">
+
+If, besides, the answer is longer than the question, there is **amplification**. It is measured with a factor:
+
+> factor = size of the answer / size of the question
+
+A 60-byte question that causes a 3000-byte answer has a factor of 50. With 20 Mbit/s of questions, 1000 Mbit/s reach the victim: 1 Gbit/s, just what fills the clinic's line.
+
+</Explica>
+
+<Diagrama nombre="tema-3/reflexion" />
+
+<Explica concepto="que-sirve-de-amplificador">
+
+Three things are needed: the protocol has to use **UDP**, so that nobody checks the source; the answer has to be **longer** than the question; and the server has to answer **anyone**. DNS servers open to the whole Internet and some old time servers (NTP) meet them.
+
+</Explica>
+
+## Attacking the application
+
+<Explica concepto="ataque-a-la-aplicacion">
+
+Other attacks do not need much traffic. They make **normal-looking requests**, but expensive ones: searching for appointments with no filter, hundreds of times per second, forces the database to go through all the appointments each time. They are hard to tell apart from users, because the connection is properly made and the request is valid.
+
+</Explica>
+
+<Explica concepto="conexiones-lentas">
+
+In the **slow connections** attack, each client opens a connection and sends the request drop by drop: a few bytes every few seconds, never finishing. A server that devotes one process to each connection, with a maximum of 200, runs out of room with 200 slow clients. The line is almost empty. It is prevented with a **maximum time** to receive the request and a limit on connections per address.
+
+</Explica>
+
+## Noticing
+
+<Explica concepto="detectar-una-denegacion">
+
+To see that something is odd you have to know what is normal: how many requests arrive at each hour, from where and for which pages. Then you compare:
+
+| What you see | It may be |
+|---|---|
+| The line full, many DNS answers nobody asked for | Reflection |
+| Thousands of half-open connections | SYN flood |
+| Quiet line, processor at its maximum | Attack on the application |
+| Many open connections that make no progress | Slow connections |
+
+</Explica>
+
+<Explica concepto="avalancha-legitima">
+
+Not every peak is an attack. If the clinic announces free vaccines, thousands of patients will arrive at once: it is a **legitimate rush**. It can be told apart by the reason, which is known, and because the visitors behave like people: they go to several pages and arrive gradually. The service goes down all the same, and some defences are the same.
+
+</Explica>
+
+## Withstanding it
+
+<Explica concepto="limitar-el-ritmo">
+
+**Rate limiting** means setting a maximum number of requests per client. A common way is the **token bucket**: each client has a bucket into which tokens fall at a fixed rate, up to a limit. Each request spends one; with no tokens, it is rejected. It allows a short burst and cuts off continued abuse.
+
+With a limit of 10 tokens and 2 per second, a client with a full bucket can make 10 requests at once and, after that, 2 per second.
+
+It has a limitation: if the attacker uses thousands of addresses, none of them goes over its own.
+
+</Explica>
+
+<Explica concepto="parar-antes-de-la-linea">
+
+If what fills up is the line, nothing can be done inside the clinic: the packets have already taken up the cable when they arrive. They have to be stopped **earlier**, in the provider's network or in a specialised service's:
+
+- A **scrubbing centre** receives all the traffic, drops the bad and forwards the good.
+- A **distribution network** shares the load among many centres around the world. Each one absorbs its part.
+
+</Explica>
+
+<Explica concepto="agujero-negro">
+
+The last resort is the **black hole**: asking the provider to drop **all** the traffic to the attacked address. It saves the rest of the network, but leaves the service not working, which is what the attacker wanted.
+
+</Explica>
+
+<Explica concepto="no-ser-parte-del-ataque">
+
+You also have to avoid **being part of the attack** on others: the clinic's DNS server should answer only its own computers, no packets with a false source should leave (the source filtering of topic 2) and the cameras should not have the factory password. With these measures you are not protecting yourself: you are protecting everyone else.
+
+</Explica>
+
+And the most useful things are done before it happens: knowing who to call at the provider, having thought about what gets switched off and what does not, and having another way of giving appointments, even if it is the telephone.
+
+## To practise
+
+1. A server keeps 3000 half-open connections, 30 seconds each. How many SYNs per second are enough to fill it?
+2. An 80-byte question causes a 2400-byte answer. What is its amplification factor? How much traffic is needed to fill a 600 Mbit/s line?
+3. Why is a more powerful server no use against a reflection attack that fills the line?
+4. With a bucket of 5 tokens that receives 1 per second, a client sends 8 requests at once. How many are accepted?
+5. A shop's website is slow on the first day of the sales. What would you look at to find out whether it is an attack?

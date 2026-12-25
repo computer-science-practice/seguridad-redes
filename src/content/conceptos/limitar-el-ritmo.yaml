@@ -1,0 +1,7 @@
+nombre: { es: "Limitar el ritmo", en: "Rate limiting" }
+tipo: metodo
+definicion:
+  es: "Máximo de peticiones por cliente. Con un cubo de fichas, se permite un acelerón corto y se corta el abuso seguido."
+  en: "Maximum number of requests per client. With a token bucket, a short burst is allowed and continued abuse is cut off."
+alias: { es: ["cubo de fichas"], en: ["token bucket"] }
+relacionados: [conexiones-lentas, denegacion-distribuida]

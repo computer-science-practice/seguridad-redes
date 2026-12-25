@@ -1,0 +1,7 @@
+nombre: { es: "Amplificación", en: "Amplification" }
+tipo: definicion
+definicion:
+  es: "La respuesta es más larga que la pregunta, y el ataque crece. Factor: tamaño de la respuesta entre tamaño de la pregunta."
+  en: "The answer is longer than the question, and the attack grows. Factor: size of the answer divided by size of the question."
+alias: { es: ["factor de amplificación"], en: ["amplification factor"] }
+relacionados: [reflexion]

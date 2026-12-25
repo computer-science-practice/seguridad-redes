@@ -1,0 +1,13 @@
+tipo: mensajes
+descripcion: El atacante manda muchos SYN con orígenes falsos al servidor. El servidor guarda un hueco por cada uno y responde SYN-ACK a direcciones que no contestan. Con la lista llena, el SYN de un paciente se pierde.|The attacker sends many SYNs with false sources to the server. The server keeps a slot for each one and answers SYN-ACK to addresses that do not reply. With the list full, a patient's SYN is lost.
+equipos: { atacante: Atacante|Attacker, servidor: Servidor|Server, paciente: Paciente|Patient }
+separacion: 250
+mensajes:
+  - { de: atacante, a: servidor, sale: 0, llega: 0.7, texto: "SYN, origen falso|SYN, false source" }
+  - { de: atacante, a: servidor, sale: 0.9, llega: 1.6, texto: "SYN, origen falso|SYN, false source" }
+  - { de: atacante, a: servidor, sale: 1.8, llega: 2.5, texto: "SYN, origen falso|SYN, false source" }
+  - { de: paciente, a: servidor, sale: 3, llega: 3.8, texto: SYN, perdido: true }
+marcas:
+  - { equipo: servidor, en: 0.7, texto: Guarda un hueco|Keeps a slot }
+  - { equipo: servidor, en: 1.6, texto: Guarda otro|Keeps another }
+  - { equipo: servidor, en: 2.5, texto: Lista llena|List full }

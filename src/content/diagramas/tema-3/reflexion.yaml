@@ -1,0 +1,15 @@
+tipo: red
+descripcion: El atacante manda preguntas cortas, con la dirección de la clínica como origen, a tres servidores DNS abiertos. Los tres mandan sus respuestas, mucho más largas, a la clínica.|The attacker sends short questions, with the clinic's address as the source, to three open DNS servers. All three send their answers, much longer, to the clinic.
+equipos:
+  atacante: { tipo: portatil, nombre: Atacante|Attacker, en: [0, 1] }
+  a: { tipo: servidor, nombre: DNS abierto|Open DNS server, en: [1.7, 0] }
+  b: { tipo: servidor, nombre: DNS abierto|Open DNS server, en: [1.7, 1] }
+  c: { tipo: servidor, nombre: DNS abierto|Open DNS server, en: [1.7, 2] }
+  clinica: { tipo: servidor, nombre: Clínica|Clinic, en: [3.4, 1], nota: 203.0.113.10 }
+enlaces:
+  - { de: atacante, a: a }
+  - { de: atacante, a: b, texto: 60 bytes }
+  - { de: atacante, a: c }
+  - { de: a, a: clinica }
+  - { de: b, a: clinica, texto: 3000 bytes }
+  - { de: c, a: clinica }

@@ -1,0 +1,6 @@
+nombre: { es: "Avalancha legítima", en: "Legitimate rush" }
+tipo: definicion
+definicion:
+  es: "Muchos usuarios de verdad a la vez. Hay un motivo conocido y se comportan como personas."
+  en: "Many real users at once. There is a known reason and they behave like people."
+relacionados: [detectar-una-denegacion]

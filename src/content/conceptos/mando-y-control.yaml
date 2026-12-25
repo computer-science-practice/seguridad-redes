@@ -1,0 +1,7 @@
+nombre: { es: "Mando y control", en: "Command and control" }
+tipo: definicion
+definicion:
+  es: "Sistema por el que los equipos infectados reciben órdenes."
+  en: "System through which infected computers receive orders."
+alias: { es: ["C2"], en: ["C2"] }
+relacionados: [botnet]

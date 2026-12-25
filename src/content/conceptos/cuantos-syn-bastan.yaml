@@ -1,0 +1,9 @@
+nombre: { es: "Cuántos SYN bastan", en: "How many SYNs are enough" }
+tipo: metodo
+definicion:
+  es: "Los huecos de la lista entre los segundos que se guarda cada conexión a medias."
+  en: "The slots in the list divided by the seconds each half-open connection is kept."
+ejemplo:
+  es: "1200 huecos y 60 s: 20 SYN por segundo."
+  en: "1200 slots and 60 s: 20 SYNs per second."
+relacionados: [inundacion-syn]

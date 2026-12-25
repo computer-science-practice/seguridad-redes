@@ -12,7 +12,7 @@ Explicación completa de cada tema de la asignatura.
 
 1. [Seguridad y riesgo](tema-1/)
 2. [Ataques a las redes TCP/IP](tema-2/)
-3. Denegación de servicio
+3. [Denegación de servicio](tema-3/)
 4. Ataques a personas y programas
 
 ## Proteger la red

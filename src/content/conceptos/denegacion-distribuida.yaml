@@ -1,0 +1,7 @@
+nombre: { es: "Denegación distribuida", en: "Distributed denial of service" }
+tipo: definicion
+definicion:
+  es: "Denegación de servicio lanzada desde muchos equipos a la vez, para que no baste con bloquear uno."
+  en: "Denial of service launched from many computers at once, so that blocking one is not enough."
+alias: { es: ["DDoS"], en: ["DDoS"] }
+relacionados: [botnet, denegacion-de-servicio]

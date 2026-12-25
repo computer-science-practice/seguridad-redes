@@ -1,0 +1,6 @@
+nombre: { es: "No ser parte del ataque", en: "Not being part of the attack" }
+tipo: regla
+definicion:
+  es: "DNS cerrado a extraños, filtrado de origen y aparatos sin contraseña de fábrica."
+  en: "DNS server closed to strangers, source filtering and devices without the factory password."
+relacionados: [filtrado-de-origen, botnet, que-sirve-de-amplificador]
