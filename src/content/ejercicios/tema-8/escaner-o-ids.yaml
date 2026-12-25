@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escaner-de-vulnerabilidades
+- ids
+enunciado:
+  es: ¿Qué te dice qué servidores de la clínica tienen un programa sin parchear?
+  en: What tells you which of the clinic's servers have an unpatched program?
+opciones:
+- texto:
+    es: Un IDS de red
+    en: A network IDS
+  porque:
+    es: Busca ataques, no agujeros.
+    en: It looks for attacks, not holes.
+- texto:
+    es: Un IPS
+    en: An IPS
+  porque:
+    es: Corta ataques que pasan por él.
+    en: It cuts off attacks going through it.
+- texto:
+    es: Un escáner de vulnerabilidades
+    en: A vulnerability scanner
+  correcta: true
+  porque:
+    es: Compara versiones con la lista de CVE.
+    en: It compares versions with the list of CVEs.
+- texto:
+    es: Un señuelo
+    en: A honeypot
+  porque:
+    es: Atrae atacantes.
+    en: It attracts attackers.
+pistas:
+- es: No hay ningún ataque en marcha.
+  en: There is no attack under way.
+explicacion:
+  es: El [[escaner-de-vulnerabilidades|escáner]] busca las ventanas abiertas; el [[ids|IDS]], a quien
+    entra por ellas.
+  en: The [[escaner-de-vulnerabilidades|scanner]] looks for the open windows; the [[ids|IDS]], for whoever
+    comes in through them.

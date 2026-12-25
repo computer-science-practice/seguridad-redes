@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tasa-base
+- afinar-un-ids
+enunciado:
+  es: 'Un día hay 1 000 000 de conexiones y 100 ataques. El detector ve el 99 % y da un 1 % de falsas
+    alarmas: la precisión es de un 1 %. Se afina y las falsas alarmas bajan al 0,1 %, con la misma detección.
+    ¿Qué precisión tiene ahora, más o menos?'
+  en: 'One day there are 1 000 000 connections and 100 attacks. The detector sees 99 % and gives 1 % of
+    false alarms: the precision is about 1 %. It is tuned and the false alarms drop to 0,1 %, with the
+    same detection. What precision does it have now, roughly?'
+opciones:
+- texto:
+    es: 1 %
+    en: 1 %
+  porque:
+    es: 'Es la de antes: ahora hay diez veces menos falsas alarmas.'
+    en: 'That is the previous one: now there are ten times fewer false alarms.'
+- texto:
+    es: 9 %
+    en: 9 %
+  correcta: true
+  porque:
+    es: 99 buenos y unos 1000 falsos.
+    en: 99 good ones and about 1000 false ones.
+- texto:
+    es: 50 %
+    en: 50 %
+  porque:
+    es: Harían falta solo 100 falsas alarmas, un 0,01 %.
+    en: That would take only 100 false alarms, 0,01 %.
+- texto:
+    es: 99 %
+    en: 99 %
+  porque:
+    es: Es la tasa de detección.
+    en: That is the detection rate.
+pistas:
+- es: ¿Cuántas falsas alarmas son ahora?
+  en: How many false alarms are there now?
+explicacion:
+  es: 'Falsas: 0,1 % de 999 900 ≈ 1000. Precisión: 99 / 1099 ≈ 9 %. Con ataques tan raros, bajar las falsas
+    alarmas es lo que más [[afinar-un-ids|mejora]] la precisión.'
+  en: 'False ones: 0,1 % of 999 900 ≈ 1000. Precision: 99 / 1099 ≈ 9 %. With attacks this rare, lowering
+    the false alarms is what [[afinar-un-ids|improves]] precision most.'

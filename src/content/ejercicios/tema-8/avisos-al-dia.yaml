@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tasa-base
+- tasas-de-deteccion
+enunciado:
+  es: En la clínica hay 200 000 conexiones al día y unas 50 son ataques. El IDS tiene un 90 % de detección
+    y un 0,5 % de falsas alarmas. ¿Cuántos avisos da al día, más o menos?
+  en: The clinic has 200 000 connections a day and about 50 are attacks. The IDS has 90 % detection and
+    0,5 % false alarms. Roughly how many alerts does it give a day?
+opciones:
+- texto:
+    es: 10 045
+    en: 10 045
+  porque:
+    es: Has usado un 5 % de falsas alarmas.
+    en: You have used 5 % of false alarms.
+- texto:
+    es: '45'
+    en: '45'
+  porque:
+    es: Son solo los avisos buenos.
+    en: Those are only the good alerts.
+- texto:
+    es: '1045'
+    en: '1045'
+  correcta: true
+  porque:
+    es: Unos 45 buenos y unos 1000 falsos.
+    en: About 45 good ones and about 1000 false ones.
+- texto:
+    es: 180 000
+    en: 180 000
+  porque:
+    es: El 90 % se aplica a los ataques, no a todo.
+    en: The 90 % applies to the attacks, not to everything.
+pistas:
+- es: Calcula por separado los avisos buenos y los falsos.
+  en: Work out the good alerts and the false ones separately.
+- es: El 0,5 % se aplica a casi todas las conexiones.
+  en: The 0,5 % applies to almost all the connections.
+explicacion:
+  es: 'Buenos: 90 % de 50 = 45. Falsos: 0,5 % de 199 950 ≈ 1000. En total, unos 1045 [[tasa-base|avisos]]
+    al día.'
+  en: 'Good: 90 % of 50 = 45. False: 0,5 % of 199 950 ≈ 1000. In total, about 1045 [[tasa-base|alerts]]
+    a day.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copia-del-trafico
+enunciado:
+  es: Conectas un sensor a una boca cualquiera de un switch y casi no ve tráfico. ¿Por qué?
+  en: You connect a sensor to any port of a switch and it sees almost no traffic. Why?
+opciones:
+- texto:
+    es: El cortafuegos bloquea al sensor
+    en: The firewall blocks the sensor
+  porque:
+    es: No está en ese camino.
+    en: It is not on that path.
+- texto:
+    es: El tráfico va cifrado y no se puede ver
+    en: The traffic is encrypted and cannot be seen
+  porque:
+    es: Vería los paquetes, aunque no su contenido.
+    en: It would see the packets, even if not their content.
+- texto:
+    es: El switch manda cada trama solo a su destino
+    en: The switch sends each frame only to its destination
+  correcta: true
+  porque:
+    es: Hay que pedirle una copia.
+    en: It has to be asked for a copy.
+- texto:
+    es: El sensor necesita una dirección IP pública
+    en: The sensor needs a public IP address
+  porque:
+    es: Ni siquiera necesita una IP para escuchar.
+    en: It does not even need an IP to listen.
+pistas:
+- es: Recuerda cómo reparte un switch.
+  en: Remember how a switch hands things out.
+explicacion:
+  es: Se configura una [[copia-del-trafico|boca de copia]] o se pone un *tap*.
+  en: A [[copia-del-trafico|mirror port]] is configured or a *tap* is installed.

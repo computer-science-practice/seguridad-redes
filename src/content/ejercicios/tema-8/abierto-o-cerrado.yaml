@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- si-el-ips-se-cae
+enunciado:
+  es: En una clínica, el IPS está delante de los aparatos que vigilan a los pacientes ingresados. Si se
+    avería, ¿qué conviene?
+  en: In a clinic, the IPS is in front of the devices that monitor inpatients. If it breaks down, what
+    is best?
+opciones:
+- texto:
+    es: Que siga avisando
+    en: It carrying on raising alerts
+  porque:
+    es: Está averiado.
+    en: It has broken down.
+- texto:
+    es: Que falle cerrado
+    en: It failing closed
+  porque:
+    es: Los médicos dejarían de ver a los pacientes.
+    en: The doctors would stop seeing the patients.
+- texto:
+    es: Que borre las firmas
+    en: It deleting the signatures
+  porque:
+    es: No arregla nada.
+    en: It fixes nothing.
+- texto:
+    es: Que falle abierto
+    en: It failing open
+  correcta: true
+  porque:
+    es: Cortar esos datos es más peligroso que no vigilarlos un rato.
+    en: Cutting off that data is more dangerous than leaving it unwatched for a while.
+pistas:
+- es: '¿Qué es peor aquí: quedarse sin vigilancia o sin datos?'
+  en: 'What is worse here: being left without surveillance or without data?'
+explicacion:
+  es: '[[si-el-ips-se-cae|Abierto o cerrado]] depende de lo que cueste más. Aquí manda la [[disponibilidad|disponibilidad]].'
+  en: '[[si-el-ips-se-cae|Open or closed]] depends on what costs more. Here [[disponibilidad|availability]]
+    comes first.'

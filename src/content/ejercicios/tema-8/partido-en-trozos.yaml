@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- evadir-un-ids
+enunciado:
+  es: Un atacante parte el texto `/etc/passwd` entre tres paquetes para que ninguna firma lo encuentre.
+    ¿Qué hace un buen sensor?
+  en: An attacker splits the text `/etc/passwd` between three packets so that no signature finds it. What
+    does a good sensor do?
+opciones:
+- texto:
+    es: Compara cada paquete con más firmas
+    en: It compares each packet with more signatures
+  porque:
+    es: Ningún trozo lleva el texto entero.
+    en: No piece carries the whole text.
+- texto:
+    es: Junta los paquetes de la conexión antes de comparar
+    en: It puts the connection's packets together before comparing
+  correcta: true
+  porque:
+    es: Ve lo mismo que verá el servidor.
+    en: It sees the same as the server will.
+- texto:
+    es: Tira todos los paquetes pequeños
+    en: It throws away all small packets
+  porque:
+    es: Hay muchos paquetes pequeños legítimos.
+    en: There are many legitimate small packets.
+- texto:
+    es: Pide al atacante que lo mande entero
+    en: It asks the attacker to send it whole
+  porque:
+    es: Ni siquiera sabe que está.
+    en: They do not even know it is there.
+pistas:
+- es: El servidor recibe el texto completo. ¿Cómo lo consigue?
+  en: The server receives the complete text. How does it manage that?
+explicacion:
+  es: Contra este tipo de [[evadir-un-ids|evasión]], el sensor reconstruye la conversación.
+  en: Against this type of [[evadir-un-ids|evasion]], the sensor rebuilds the conversation.

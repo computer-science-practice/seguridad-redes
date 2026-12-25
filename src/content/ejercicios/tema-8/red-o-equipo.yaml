@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ids-de-equipo
+- ids-de-red
+enunciado:
+  es: ¿Qué puede ver un IDS de equipo y no uno de red?
+  en: What can a host IDS see that a network one cannot?
+opciones:
+- texto:
+    es: Desde qué dirección llega una conexión
+    en: Which address a connection comes from
+  porque:
+    es: 'Va en las cabeceras: lo ven los dos.'
+    en: 'It is in the headers: both see it.'
+- texto:
+    es: Un escaneo a todos los equipos de la red
+    en: A scan of all the computers on the network
+  porque:
+    es: Lo ve mejor el de red.
+    en: The network one sees it better.
+- texto:
+    es: Qué programa ha abierto un fichero
+    en: Which program has opened a file
+  correcta: true
+  porque:
+    es: Eso pasa dentro del ordenador.
+    en: That happens inside the computer.
+- texto:
+    es: Cuántos datos salen por la línea de Internet
+    en: How much data goes out through the Internet line
+  porque:
+    es: Lo ve mejor el de red.
+    en: The network one sees it better.
+pistas:
+- es: ¿Cuál de las cuatro cosas no viaja por el cable?
+  en: Which of the four does not travel along the cable?
+explicacion:
+  es: El [[ids-de-equipo|de equipo]] ve programas, cuentas y ficheros; el [[ids-de-red|de red]], paquetes.
+  en: The [[ids-de-equipo|host one]] sees programs, accounts and files; the [[ids-de-red|network one]],
+    packets.

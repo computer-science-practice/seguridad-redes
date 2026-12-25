@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- deteccion-por-especificacion
+enunciado:
+  es: 'El sensor de las cámaras tiene escrito: "solo hablan con el grabador". Avisa en cuanto una intenta
+    otra cosa. ¿Qué tipo de detección es?'
+  en: 'The cameras'' sensor has written down: "they only talk to the recorder". It raises an alert as
+    soon as one tries something else. What type of detection is it?'
+opciones:
+- texto:
+    es: Por anomalías
+    en: Anomaly-based
+  porque:
+    es: 'No lo ha aprendido mirando: se lo han dicho.'
+    en: 'It did not learn it by watching: it was told.'
+- texto:
+    es: Por firmas
+    en: Signature-based
+  porque:
+    es: No hay una lista de ataques.
+    en: There is no list of attacks.
+- texto:
+    es: Por integridad de ficheros
+    en: File integrity-based
+  porque:
+    es: No mira ficheros.
+    en: It does not look at files.
+- texto:
+    es: Por especificación
+    en: Specification-based
+  correcta: true
+  porque:
+    es: Alguien ha escrito lo permitido.
+    en: Someone has written down what is allowed.
+pistas:
+- es: '¿De dónde sale la norma: de una lista de ataques, de la costumbre o de una persona?'
+  en: 'Where does the rule come from: a list of attacks, habit or a person?'
+explicacion:
+  es: 'Es la [[deteccion-por-especificacion|detección por especificación]]: denegar por defecto, pero
+    avisando.'
+  en: 'It is [[deteccion-por-especificacion|specification-based detection]]: denying by default, but by
+    raising an alert.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- deteccion-por-anomalias
+enunciado:
+  es: Un detector de anomalías aprende durante un mes. En ese mes ya había un equipo infectado que enviaba
+    datos cada noche. ¿Qué pasa después?
+  en: An anomaly detector learns for a month. During that month there was already an infected computer
+    sending data every night. What happens afterwards?
+opciones:
+- texto:
+    es: Ese envío le parece normal y no avisa
+    en: That sending looks normal to it and it raises no alert
+  correcta: true
+  porque:
+    es: Lo aprendió como costumbre.
+    en: It learned it as a habit.
+- texto:
+    es: Avisa cuando el envío se repite muchas noches
+    en: It raises an alert when the sending is repeated many nights
+  porque:
+    es: Cuanto más se repite, más normal.
+    en: The more it is repeated, the more normal.
+- texto:
+    es: Avisa la primera noche, porque son datos que salen
+    en: It raises an alert the first night, because data is going out
+  porque:
+    es: Ya lo ha visto treinta veces.
+    en: It has already seen it thirty times.
+- texto:
+    es: Borra solo el malware que lo hace
+    en: It deletes the malware doing it on its own
+  porque:
+    es: No borra nada.
+    en: It deletes nothing.
+pistas:
+- es: ¿De dónde ha sacado lo que es normal?
+  en: Where did it get what is normal from?
+explicacion:
+  es: Es un riesgo de la [[deteccion-por-anomalias|detección por anomalías]]. Conviene revisar con otros
+    medios antes de aprender.
+  en: It is a risk of [[deteccion-por-anomalias|anomaly-based detection]]. It is best to check by other
+    means before learning.

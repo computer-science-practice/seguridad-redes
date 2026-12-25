@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- escaner-de-vulnerabilidades
+enunciado:
+  es: Un escáner sin cuenta dice que el servidor web tiene una versión con un fallo grave. El fabricante
+    del sistema arregla los fallos sin cambiar el número de versión. ¿Qué haces?
+  en: A scanner without an account says the web server has a version with a serious flaw. The system's
+    maker fixes flaws without changing the version number. What do you do?
+opciones:
+- texto:
+    es: Escanearlo con una cuenta, que mira los parches instalados
+    en: Scan it with an account, which looks at the installed patches
+  correcta: true
+  porque:
+    es: Desde fuera solo se ve el número.
+    en: From outside only the number is seen.
+- texto:
+    es: Apagar la web hasta que cambie el número
+    en: Switch off the website until the number changes
+  porque:
+    es: El número no va a cambiar.
+    en: The number is not going to change.
+- texto:
+    es: Darlo por falso y no volver a mirarlo
+    en: Take it as false and not look again
+  porque:
+    es: Puede ser cierto.
+    en: It may be true.
+- texto:
+    es: Ocultar el número de versión y cerrar el aviso
+    en: Hide the version number and close the warning
+  porque:
+    es: El fallo, si está, sigue.
+    en: The flaw, if it is there, remains.
+pistas:
+- es: ¿Qué no puede ver el escáner desde fuera?
+  en: What can the scanner not see from outside?
+explicacion:
+  es: 'Es un falso positivo típico del [[escaner-de-vulnerabilidades|escáner]]: hay que comprobarlo, no
+    suponerlo.'
+  en: 'It is a typical false positive of the [[escaner-de-vulnerabilidades|scanner]]: it has to be checked,
+    not assumed.'

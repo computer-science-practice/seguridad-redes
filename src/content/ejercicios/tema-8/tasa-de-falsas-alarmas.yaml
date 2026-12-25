@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- tasas-de-deteccion
+enunciado:
+  es: '¿Cuál es la tasa de falsas alarmas?
+
+
+    | | Era un ataque | No lo era |
+
+    |---|---|---|
+
+    | Avisa | 18 | 40 |
+
+    | No avisa | 2 | 1960 |'
+  en: 'What is the false alarm rate?
+
+
+    | | It was an attack | It was not |
+
+    |---|---|---|
+
+    | Raises an alert | 18 | 40 |
+
+    | Raises none | 2 | 1960 |'
+opciones:
+- texto:
+    es: 2 %
+    en: 2 %
+  correcta: true
+  porque:
+    es: 40 de los 2000 sucesos inocentes.
+    en: 40 out of the 2000 innocent events.
+- texto:
+    es: 90 %
+    en: 90 %
+  porque:
+    es: Es la tasa de detección.
+    en: That is the detection rate.
+- texto:
+    es: 69 %
+    en: 69 %
+  porque:
+    es: Has dividido entre los avisos; hay que dividir entre lo inocente.
+    en: You have divided by the alerts; you have to divide by what is innocent.
+- texto:
+    es: 10 %
+    en: 10 %
+  porque:
+    es: Es la parte de ataques que se escapan.
+    en: That is the share of attacks that get away.
+pistas:
+- es: Mira la columna de lo que no era un ataque.
+  en: Look at the column of what was not an attack.
+explicacion:
+  es: 40 / (40 + 1960) = 40 / 2000 = 2 %. Es la [[tasas-de-deteccion|tasa de falsas alarmas]].
+  en: 40 / (40 + 1960) = 40 / 2000 = 2 %. That is the [[tasas-de-deteccion|false alarm rate]].

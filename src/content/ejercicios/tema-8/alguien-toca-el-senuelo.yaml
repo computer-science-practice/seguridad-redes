@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- honeypot
+enunciado:
+  es: En la red interna hay un servidor falso que nadie usa. Una noche recibe una conexión desde el ordenador
+    de recepción. ¿Qué se piensa?
+  en: On the internal network there is a fake server that nobody uses. One night it gets a connection
+    from reception's computer. What is to be thought?
+opciones:
+- texto:
+    es: Que un paciente se ha equivocado de página
+    en: That a patient has gone to the wrong page
+  porque:
+    es: Los pacientes no llegan a la red interna.
+    en: Patients do not reach the internal network.
+- texto:
+    es: Que el servidor falso está mal configurado
+    en: That the fake server is badly configured
+  porque:
+    es: Ha recibido la conexión, no la ha hecho.
+    en: It received the connection, it did not make it.
+- texto:
+    es: Que recepción puede estar en manos de alguien
+    en: That reception may be in someone's hands
+  correcta: true
+  porque:
+    es: Nadie tenía motivo para conectarse.
+    en: Nobody had any reason to connect.
+- texto:
+    es: Que es una falsa alarma más del montón
+    en: That it is just one more false alarm
+  porque:
+    es: En un señuelo casi no las hay.
+    en: On a honeypot there are hardly any.
+pistas:
+- es: ¿Quién usa ese servidor normalmente?
+  en: Who normally uses that server?
+explicacion:
+  es: 'Es la gracia de un [[honeypot|señuelo]]: todo lo que le llega es sospechoso.'
+  en: 'That is the point of a [[honeypot|honeypot]]: everything that reaches it is suspicious.'

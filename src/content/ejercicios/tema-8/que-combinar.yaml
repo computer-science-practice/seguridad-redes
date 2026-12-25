@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ids-de-equipo
+- vigilar-lo-cifrado
+- deteccion-por-firmas
+enunciado:
+  es: Un atacante usa un programa de administración que ya estaba instalado, y se comunica cifrado. ¿Dónde
+    hay más posibilidades de verlo?
+  en: An attacker uses an administration program that was already installed, and communicates encrypted.
+    Where is there more chance of seeing it?
+opciones:
+- texto:
+    es: En la red, con firmas del contenido
+    en: On the network, with content signatures
+  porque:
+    es: Va cifrado.
+    en: It is encrypted.
+- texto:
+    es: En el cortafuegos, con la regla del puerto
+    en: On the firewall, with the port rule
+  porque:
+    es: Usa un puerto permitido.
+    en: It uses an allowed port.
+- texto:
+    es: En el equipo, que ve quién lo abre y para qué
+    en: On the computer, which sees who opens it and what for
+  correcta: true
+  porque:
+    es: No hay malware ni contenido que comparar.
+    en: There is no malware and no content to compare.
+- texto:
+    es: En el antivirus, con la lista de malware
+    en: In the antivirus, with the malware list
+  porque:
+    es: El programa es legítimo.
+    en: The program is legitimate.
+pistas:
+- es: '¿Qué es lo raro: el programa, el tráfico o el uso?'
+  en: 'What is odd: the program, the traffic or the use?'
+explicacion:
+  es: Cada sensor tiene su punto ciego. El [[ids-de-equipo|de equipo]] ve el comportamiento.
+  en: Each sensor has its blind spot. The [[ids-de-equipo|host one]] sees the behaviour.

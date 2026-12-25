@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ids
+- ips
+enunciado:
+  es: Un IDS conectado a una copia del tráfico ve un ataque. ¿Qué hace?
+  en: An IDS connected to a copy of the traffic sees an attack. What does it do?
+opciones:
+- texto:
+    es: Avisa
+    en: It raises an alert
+  correcta: true
+  porque:
+    es: Detecta; no corta.
+    en: It detects; it does not cut off.
+- texto:
+    es: Cierra el puerto en el servidor
+    en: It closes the port on the server
+  porque:
+    es: No toca los servidores.
+    en: It does not touch the servers.
+- texto:
+    es: Contraataca al origen
+    en: It strikes back at the source
+  porque:
+    es: Sería ilegal, y el origen puede ser falso.
+    en: It would be illegal, and the source may be false.
+- texto:
+    es: Tira los paquetes antes de que lleguen
+    en: It throws the packets away before they arrive
+  porque:
+    es: Eso lo hace un IPS, que está en medio.
+    en: An IPS does that, which is in the middle.
+pistas:
+- es: La D es de *detección*.
+  en: The D stands for *detection*.
+explicacion:
+  es: 'Un [[ids|IDS]] es una alarma: alguien tiene que atenderla.'
+  en: 'An [[ids|IDS]] is an alarm: someone has to attend to it.'

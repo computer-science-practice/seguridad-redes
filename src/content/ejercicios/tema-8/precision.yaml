@@ -1,0 +1,58 @@
+tipo: test
+dificultad: media
+conceptos:
+- precision-de-las-alertas
+enunciado:
+  es: 'Con este IDS, si salta un aviso, ¿qué probabilidad hay de que sea un ataque?
+
+
+    | | Era un ataque | No lo era |
+
+    |---|---|---|
+
+    | Avisa | 45 | 15 |
+
+    | No avisa | 5 | 985 |'
+  en: 'With this IDS, if an alert goes off, how likely is it to be an attack?
+
+
+    | | It was an attack | It was not |
+
+    |---|---|---|
+
+    | Raises an alert | 45 | 15 |
+
+    | Raises none | 5 | 985 |'
+opciones:
+- texto:
+    es: 99 %
+    en: 99 %
+  porque:
+    es: Es la parte de lo inocente que no molesta.
+    en: That is the share of what is innocent that causes no bother.
+- texto:
+    es: 25 %
+    en: 25 %
+  porque:
+    es: Es la parte de avisos falsos.
+    en: That is the share of false alerts.
+- texto:
+    es: 75 %
+    en: 75 %
+  correcta: true
+  porque:
+    es: 45 de los 60 avisos.
+    en: 45 out of the 60 alerts.
+- texto:
+    es: 90 %
+    en: 90 %
+  porque:
+    es: 'Es la tasa de detección: de los ataques, cuántos se avisan.'
+    en: 'That is the detection rate: out of the attacks, how many raise an alert.'
+pistas:
+- es: Fíjate solo en la fila de los avisos.
+  en: Look only at the row of alerts.
+explicacion:
+  es: 'Hubo 45 + 15 = 60 avisos, y 45 eran ataques: la [[precision-de-las-alertas|precisión]] es 75 %.'
+  en: 'There were 45 + 15 = 60 alerts, and 45 were attacks: the [[precision-de-las-alertas|precision]]
+    is 75 %.'

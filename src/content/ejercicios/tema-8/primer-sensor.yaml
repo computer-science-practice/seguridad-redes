@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- donde-poner-el-sensor
+enunciado:
+  es: La clínica solo puede poner un sensor y quiere saber qué ataques **han pasado** el cortafuegos camino
+    de la web. ¿Dónde lo pone?
+  en: The clinic can only place one sensor and wants to know which attacks **have got past** the firewall
+    on their way to the website. Where does it place it?
+opciones:
+- texto:
+    es: En la red de la oficina
+    en: On the office network
+  porque:
+    es: El tráfico de la web no pasa por ahí.
+    en: The website's traffic does not go that way.
+- texto:
+    es: En la red de invitados
+    en: On the guest network
+  porque:
+    es: Tampoco pasa por ahí.
+    en: It does not go that way either.
+- texto:
+    es: Fuera, delante del cortafuegos
+    en: Outside, in front of the firewall
+  porque:
+    es: Vería también lo que se queda en la puerta.
+    en: It would also see what is stopped at the door.
+- texto:
+    es: En la DMZ, detrás del cortafuegos
+    en: In the DMZ, behind the firewall
+  correcta: true
+  porque:
+    es: Solo ve lo que ha pasado.
+    en: It only sees what has got through.
+pistas:
+- es: ¿Dónde está la web, y qué hay antes?
+  en: Where is the website, and what comes before it?
+explicacion:
+  es: Cada [[donde-poner-el-sensor|sitio]] ve una cosa; la [[dmz|DMZ]] suele ser el primero.
+  en: Each [[donde-poner-el-sensor|place]] sees one thing; the [[dmz|DMZ]] is usually the first.

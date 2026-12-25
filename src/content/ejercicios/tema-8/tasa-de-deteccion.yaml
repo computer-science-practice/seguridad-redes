@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- tasas-de-deteccion
+enunciado:
+  es: '¿Cuál es la tasa de detección de este IDS?
+
+
+    | | Era un ataque | No lo era |
+
+    |---|---|---|
+
+    | Avisa | 45 | 15 |
+
+    | No avisa | 5 | 985 |'
+  en: 'What is this IDS''s detection rate?
+
+
+    | | It was an attack | It was not |
+
+    |---|---|---|
+
+    | Raises an alert | 45 | 15 |
+
+    | Raises none | 5 | 985 |'
+opciones:
+- texto:
+    es: 4 %
+    en: 4 %
+  porque:
+    es: Has dividido entre todos los sucesos.
+    en: You have divided by all the events.
+- texto:
+    es: 90 %
+    en: 90 %
+  correcta: true
+  porque:
+    es: 45 de los 50 ataques.
+    en: 45 out of the 50 attacks.
+- texto:
+    es: 75 %
+    en: 75 %
+  porque:
+    es: 'Es la precisión: de los avisos, cuántos son ataques.'
+    en: 'That is the precision: out of the alerts, how many are attacks.'
+- texto:
+    es: 2 %
+    en: 2 %
+  porque:
+    es: Es la tasa de falsas alarmas.
+    en: That is the false alarm rate.
+pistas:
+- es: ¿Cuántos ataques hubo en total?
+  en: How many attacks were there in total?
+explicacion:
+  es: 'Hubo 45 + 5 = 50 ataques y se avisó de 45: [[tasas-de-deteccion|45 / 50]] = 90 %.'
+  en: 'There were 45 + 5 = 50 attacks and 45 raised an alert: [[tasas-de-deteccion|45 / 50]] = 90 %.'

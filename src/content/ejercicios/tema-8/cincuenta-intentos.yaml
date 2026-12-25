@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- deteccion-distribuida
+enunciado:
+  es: Cincuenta ordenadores apuntan cada uno **un** intento fallido de entrada, todos desde el mismo equipo
+    y en el mismo minuto. ¿Quién puede darse cuenta?
+  en: Fifty computers each note down **one** failed login attempt, all from the same computer and in the
+    same minute. Who can notice it?
+opciones:
+- texto:
+    es: El cortafuegos de Internet
+    en: The Internet firewall
+  porque:
+    es: El ataque va por dentro.
+    en: The attack is going on inside.
+- texto:
+    es: Nadie, porque un fallo no es un ataque
+    en: Nobody, because one failure is not an attack
+  porque:
+    es: Cincuenta a la vez, sí.
+    en: Fifty at once is.
+- texto:
+    es: Un sitio central que reúna los avisos
+    en: A central place that brings the alerts together
+  correcta: true
+  porque:
+    es: Suma lo que cada uno ve suelto.
+    en: It adds up what each one sees on its own.
+- texto:
+    es: El sensor de cada ordenador, por separado
+    en: Each computer's sensor, separately
+  porque:
+    es: Un fallo suelto es normal.
+    en: A single failure is normal.
+pistas:
+- es: Cada uno tiene una pieza.
+  en: Each one has one piece.
+explicacion:
+  es: Para eso está la [[deteccion-distribuida|detección distribuida]].
+  en: That is what [[deteccion-distribuida|distributed detection]] is for.

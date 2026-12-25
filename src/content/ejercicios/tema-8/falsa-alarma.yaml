@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- aciertos-y-errores-de-un-ids
+enunciado:
+  es: El IDS avisa de un ataque, pero era el programa de copias de seguridad. ¿Qué ha sido?
+  en: The IDS raises an alert about an attack, but it was the backup program. What was it?
+opciones:
+- texto:
+    es: Un verdadero positivo
+    en: A true positive
+  porque:
+    es: No había ataque.
+    en: There was no attack.
+- texto:
+    es: Un falso negativo
+    en: A false negative
+  porque:
+    es: Sería callar ante un ataque.
+    en: That would be keeping quiet about an attack.
+- texto:
+    es: Un falso positivo
+    en: A false positive
+  correcta: true
+  porque:
+    es: Avisa y no era un ataque.
+    en: It raises an alert and it was not an attack.
+- texto:
+    es: Un verdadero negativo
+    en: A true negative
+  porque:
+    es: Sería callar, y hacer bien.
+    en: That would be keeping quiet, and rightly.
+pistas:
+- es: '*Positivo* es que avisa. *Falso*, que se equivoca.'
+  en: '*Positive* means it raises an alert. *False*, that it is wrong.'
+explicacion:
+  es: Los [[aciertos-y-errores-de-un-ids|falsos positivos]] hacen perder tiempo, y cansan.
+  en: '[[aciertos-y-errores-de-un-ids|False positives]] waste time, and are tiring.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interaccion-de-un-honeypot
+enunciado:
+  es: ¿Qué precaución necesita sobre todo un señuelo de interacción **alta**?
+  en: Which precaution does a **high** interaction honeypot need above all?
+opciones:
+- texto:
+    es: Darle los datos reales de los pacientes, para que sea creíble
+    en: Giving it the patients' real data, to make it believable
+  porque:
+    es: Se los regalas.
+    en: You would be giving it away.
+- texto:
+    es: No dejarle empezar conexiones hacia otros equipos
+    en: Not letting it start connections to other computers
+  correcta: true
+  porque:
+    es: El atacante tiene un sistema de verdad para saltar desde él.
+    en: The attacker has a real system to jump from.
+- texto:
+    es: Cambiarle el nombre por "señuelo", para no confundirse
+    en: Changing its name to "honeypot", to avoid confusion
+  porque:
+    es: Se descubriría solo.
+    en: It would give itself away.
+- texto:
+    es: Quitarle los registros, para que el atacante no los vea
+    en: Removing its logs, so that the attacker does not see them
+  porque:
+    es: Los registros son su utilidad; van a otro equipo.
+    en: The logs are its use; they go to another computer.
+pistas:
+- es: Es un equipo tomado que hemos puesto nosotros.
+  en: It is a taken computer that we put there ourselves.
+explicacion:
+  es: Con [[interaccion-de-un-honeypot|interacción alta]] se aprende más, y se arriesga más.
+  en: With [[interaccion-de-un-honeypot|high interaction]] you learn more, and risk more.

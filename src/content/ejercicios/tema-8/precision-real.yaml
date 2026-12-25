@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tasa-base
+- precision-de-las-alertas
+enunciado:
+  es: Con esos datos (200 000 conexiones, 50 ataques, 90 % de detección y 0,5 % de falsas alarmas), si
+    salta un aviso, ¿qué probabilidad hay de que sea un ataque?
+  en: With that data (200 000 connections, 50 attacks, 90 % detection and 0,5 % false alarms), if an alert
+    goes off, how likely is it to be an attack?
+opciones:
+- texto:
+    es: 4 %
+    en: 4 %
+  correcta: true
+  porque:
+    es: 45 de unos 1045.
+    en: 45 out of about 1045.
+- texto:
+    es: 5 %
+    en: 5 %
+  porque:
+    es: Has contado los 50 ataques, pero solo se avisan 45.
+    en: You have counted the 50 attacks, but only 45 raise an alert.
+- texto:
+    es: 100 %
+    en: 100 %
+  porque:
+    es: Es la parte de lo inocente que no hace saltar nada.
+    en: That is the share of what is innocent that sets nothing off.
+- texto:
+    es: 90 %
+    en: 90 %
+  porque:
+    es: 'Es la tasa de detección: de los ataques, cuántos se avisan.'
+    en: 'That is the detection rate: out of the attacks, how many raise an alert.'
+pistas:
+- es: Avisos buenos entre todos los avisos.
+  en: Good alerts out of all the alerts.
+explicacion:
+  es: 'Unos 45 buenos entre 1045: el 4,3 %. Los ataques son tan raros que las falsas alarmas los tapan:
+    es la [[tasa-base|falacia de la tasa base]].'
+  en: 'About 45 good ones out of 1045: 4,3 %. Attacks are so rare that the false alarms bury them: it
+    is the [[tasa-base|base rate fallacy]].'

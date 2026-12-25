@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- honeytoken
+enunciado:
+  es: La clínica mete en su base de datos un paciente inventado, con un correo que no usa nadie. Un día
+    llega publicidad a ese correo. ¿Qué indica?
+  en: The clinic puts an invented patient in its database, with an email address nobody uses. One day
+    advertising arrives at that address. What does it indicate?
+opciones:
+- texto:
+    es: Que el correo de la clínica está caído
+    en: That the clinic's mail is down
+  porque:
+    es: Justo ha recibido un mensaje.
+    en: It has just received a message.
+- texto:
+    es: Que hay un paciente con el mismo nombre
+    en: That there is a patient with the same name
+  porque:
+    es: Lo que cuenta es la dirección.
+    en: What counts is the address.
+- texto:
+    es: Que hay que borrar al paciente inventado
+    en: That the invented patient must be deleted
+  porque:
+    es: Ha hecho su trabajo.
+    en: It has done its job.
+- texto:
+    es: Que alguien ha sacado datos de la base
+    en: That someone has taken data out of the database
+  correcta: true
+  porque:
+    es: Ese correo solo estaba ahí.
+    en: That address was only there.
+pistas:
+- es: ¿Dónde estaba escrita esa dirección?
+  en: Where was that address written?
+explicacion:
+  es: 'Es un [[honeytoken|dato trampa]]: nadie lo usa, así que si aparece fuera, ha habido una fuga.'
+  en: 'It is a [[honeytoken|honeytoken]]: nobody uses it, so if it turns up outside, there has been a
+    leak.'

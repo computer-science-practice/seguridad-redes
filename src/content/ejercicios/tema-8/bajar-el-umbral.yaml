@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tasas-de-deteccion
+- aciertos-y-errores-de-un-ids
+enunciado:
+  es: Un detector avisa con 10 intentos fallidos de contraseña en un minuto. Se baja a 3. ¿Qué pasa con
+    sus errores?
+  en: A detector raises an alert with 10 failed password attempts in a minute. It is lowered to 3. What
+    happens to its mistakes?
+opciones:
+- texto:
+    es: Más falsos negativos y menos falsos positivos
+    en: More false negatives and fewer false positives
+  porque:
+    es: Pasaría al subirlo.
+    en: That would happen on raising it.
+- texto:
+    es: Menos falsos negativos y más falsos positivos
+    en: Fewer false negatives and more false positives
+  correcta: true
+  porque:
+    es: Pilla más ataques, y también a quien teclea mal.
+    en: It catches more attacks, and also those who mistype.
+- texto:
+    es: Menos de los dos, porque es más estricto
+    en: Fewer of both, because it is stricter
+  porque:
+    es: Lo que se gana en uno se pierde en el otro.
+    en: What is gained in one is lost in the other.
+- texto:
+    es: Los mismos, porque los ataques no cambian
+    en: The same, because the attacks do not change
+  porque:
+    es: Cambia dónde se pone la raya.
+    en: Where the line is drawn changes.
+pistas:
+- es: ¿A quién más le salen tres fallos seguidos?
+  en: Who else gets three failures in a row?
+explicacion:
+  es: Las dos [[tasas-de-deteccion|tasas]] suben y bajan juntas.
+  en: The two [[tasas-de-deteccion|rates]] go up and down together.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ips
+- ids
+- copia-del-trafico
+enunciado:
+  es: Un ataque de un solo paquete tira el servidor web. Un sensor con copia del tráfico lo reconoce al
+    instante. ¿Por qué se ha caído igualmente?
+  en: A single-packet attack brings down the web server. A sensor with a copy of the traffic recognises
+    it instantly. Why has it gone down all the same?
+opciones:
+- texto:
+    es: Porque un IDS solo mira los paquetes que salen
+    en: Because an IDS only looks at outgoing packets
+  porque:
+    es: Mira los dos sentidos.
+    en: It looks at both directions.
+- texto:
+    es: Porque las copias llegan siempre con errores
+    en: Because copies always arrive with errors
+  porque:
+    es: La copia es igual.
+    en: The copy is identical.
+- texto:
+    es: Porque el original ya había llegado al servidor
+    en: Because the original had already reached the server
+  correcta: true
+  porque:
+    es: El sensor ve una copia.
+    en: The sensor sees a copy.
+- texto:
+    es: Porque el sensor no tenía la firma de ese ataque
+    en: Because the sensor did not have the signature for that attack
+  porque:
+    es: Lo ha reconocido.
+    en: It recognised it.
+pistas:
+- es: ¿Estaba el sensor en el camino?
+  en: Was the sensor on the path?
+explicacion:
+  es: Para llegar a tiempo hay que estar [[ips|en medio]].
+  en: To be in time you have to be [[ips|in the middle]].

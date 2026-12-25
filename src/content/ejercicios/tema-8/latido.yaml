@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- vigilar-lo-cifrado
+- deteccion-por-anomalias
+enunciado:
+  es: Un ordenador de la oficina manda 312 bytes por HTTPS a la misma dirección cada 60 segundos, también
+    de madrugada. No se ve el contenido. ¿Qué parece?
+  en: An office computer sends 312 bytes over HTTPS to the same address every 60 seconds, at night too.
+    The content cannot be seen. What does it look like?
+opciones:
+- texto:
+    es: 'Nada: va cifrado, así que es seguro'
+    en: 'Nothing: it is encrypted, so it is safe'
+  porque:
+    es: El malware también cifra.
+    en: Malware encrypts too.
+- texto:
+    es: Malware que pregunta a su mando y control
+    en: Malware asking its command and control
+  correcta: true
+  porque:
+    es: Es demasiado regular para una persona.
+    en: It is too regular for a person.
+- texto:
+    es: Alguien que lee las noticias
+    en: Someone reading the news
+  porque:
+    es: Nadie lo hace cada minuto exacto.
+    en: Nobody does that every exact minute.
+- texto:
+    es: Un ataque de fuerza bruta
+    en: A brute force attack
+  porque:
+    es: Uno por minuto es muy poco.
+    en: One a minute is very little.
+pistas:
+- es: ¿Quién es tan puntual a las cuatro de la mañana?
+  en: Who is that punctual at four in the morning?
+explicacion:
+  es: También puede ser un programa que busca actualizaciones, y por eso hay que mirarlo. Sin [[vigilar-lo-cifrado|ver
+    el contenido]], el ritmo ya dice mucho.
+  en: It may also be a program looking for updates, and that is why it has to be looked into. Without
+    [[vigilar-lo-cifrado|seeing the content]], the rhythm already says a lot.

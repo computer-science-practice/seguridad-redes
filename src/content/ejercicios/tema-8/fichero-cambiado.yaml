@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vigilar-los-ficheros
+enunciado:
+  es: El resumen de un programa del servidor web ya no coincide con el guardado, y nadie lo ha actualizado.
+    ¿Qué significa?
+  en: The hash of a program on the web server no longer matches the saved one, and nobody has updated
+    it. What does it mean?
+opciones:
+- texto:
+    es: El fichero está cifrado, y solo falta la clave
+    en: The file is encrypted, and only the key is missing
+  porque:
+    es: Un resumen distinto dice que ha cambiado, no cómo.
+    en: A different hash says it has changed, not how.
+- texto:
+    es: El resumen caduca, y hay que calcularlo otra vez
+    en: The hash expires, and has to be calculated again
+  porque:
+    es: No caduca.
+    en: It does not expire.
+- texto:
+    es: El fichero ha cambiado, y hay que averiguar por qué
+    en: The file has changed, and the reason has to be found out
+  correcta: true
+  porque:
+    es: Puede ser una puerta trasera.
+    en: It may be a backdoor.
+- texto:
+    es: El fichero es el mismo, pero lo ha leído alguien
+    en: The file is the same, but someone has read it
+  porque:
+    es: Leer no cambia el resumen.
+    en: Reading does not change the hash.
+pistas:
+- es: ¿Cuándo da un resumen distinto?
+  en: When does a hash come out different?
+explicacion:
+  es: Es la [[vigilar-los-ficheros|vigilancia de integridad]].
+  en: That is [[vigilar-los-ficheros|integrity monitoring]].

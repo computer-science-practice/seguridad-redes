@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- afinar-un-ids
+enunciado:
+  es: Cada lunes, el escáner propio, 10.0.99.7, hace saltar cientos de avisos de "escaneo de puertos".
+    ¿Qué se hace?
+  en: Every Monday, your own scanner, 10.0.99.7, sets off hundreds of "port scan" alerts. What is done?
+opciones:
+- texto:
+    es: No avisar de esa firma cuando el origen sea 10.0.99.7
+    en: Not raising that alert when the source is 10.0.99.7
+  correcta: true
+  porque:
+    es: La excepción más estrecha que quita el ruido.
+    en: The narrowest exception that removes the noise.
+- texto:
+    es: Apagar el IDS los lunes
+    en: Switching off the IDS on Mondays
+  porque:
+    es: Los atacantes también trabajan los lunes.
+    en: Attackers work on Mondays too.
+- texto:
+    es: Quitar la firma de escaneo de puertos
+    en: Removing the port scan signature
+  porque:
+    es: No se vería a un atacante escanear.
+    en: An attacker's scan would not be seen.
+- texto:
+    es: No vigilar nada que venga de 10.0.99.7
+    en: Not watching anything coming from 10.0.99.7
+  porque:
+    es: Si alguien toma ese equipo, sería invisible.
+    en: If someone takes that computer, they would be invisible.
+pistas:
+- es: Quita el ruido y nada más.
+  en: Remove the noise and nothing else.
+explicacion:
+  es: '[[afinar-un-ids|Afinar]] es quitar falsas alarmas sin quedarse ciego.'
+  en: '[[afinar-un-ids|Tuning]] is removing false alarms without going blind.'

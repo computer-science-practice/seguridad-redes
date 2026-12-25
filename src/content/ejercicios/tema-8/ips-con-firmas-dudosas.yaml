@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ips
+- aciertos-y-errores-de-un-ids
+enunciado:
+  es: Una firma acierta el 80 % de las veces que salta. ¿Qué es lo más sensato en un IPS delante de la
+    web de citas?
+  en: A signature is right 80 % of the times it goes off. What is the most sensible thing on an IPS in
+    front of the appointments website?
+opciones:
+- texto:
+    es: 'Que corte siempre: el 80 % es una buena nota'
+    en: 'That it always cuts off: 80 % is a good mark'
+  porque:
+    es: El otro 20 % son personas que se quedan sin cita.
+    en: The other 20 % are people left without an appointment.
+- texto:
+    es: 'Quitarla: una firma que falla no sirve'
+    en: 'Removing it: a signature that fails is no use'
+  porque:
+    es: Como aviso es muy buena.
+    en: As an alert it is very good.
+- texto:
+    es: Que corte solo de noche, cuando hay menos gente
+    en: That it cuts off only at night, when there are fewer people
+  porque:
+    es: De día seguiría habiendo ataques.
+    en: There would still be attacks by day.
+- texto:
+    es: Que solo avise, y cortar con las firmas muy seguras
+    en: That it only raises alerts, and to cut off with the very reliable signatures
+  correcta: true
+  porque:
+    es: Uno de cada cinco cortes sería a un paciente.
+    en: One in five cuts would be to a patient.
+pistas:
+- es: ¿Qué cuesta un error si avisa? ¿Y si corta?
+  en: What does a mistake cost if it raises an alert? And if it cuts off?
+explicacion:
+  es: En un [[ips|IPS]] se empieza avisando, y se corta solo con lo que casi nunca falla.
+  en: On an [[ips|IPS]] you start by raising alerts, and only cut off with what almost never fails.

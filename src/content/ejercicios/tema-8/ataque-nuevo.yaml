@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- deteccion-por-firmas
+- deteccion-por-anomalias
+enunciado:
+  es: ¿Qué detector puede ver un ataque que nadie conocía?
+  en: Which detector can see an attack nobody knew about?
+opciones:
+- texto:
+    es: El de firmas
+    en: The signature-based one
+  porque:
+    es: Solo ve lo que está en su lista.
+    en: It only sees what is on its list.
+- texto:
+    es: Ninguno puede
+    en: Neither can
+  porque:
+    es: Lo raro se nota.
+    en: What is odd shows.
+- texto:
+    es: Los dos por igual
+    en: Both alike
+  porque:
+    es: El de firmas no tiene con qué compararlo.
+    en: The signature one has nothing to compare it with.
+- texto:
+    es: El de anomalías
+    en: The anomaly-based one
+  correcta: true
+  porque:
+    es: Avisa de lo raro, aunque no sepa qué es.
+    en: It raises an alert about what is odd, even without knowing what it is.
+pistas:
+- es: ¿Quién necesita haberlo visto antes?
+  en: Which one needs to have seen it before?
+explicacion:
+  es: Las [[deteccion-por-firmas|firmas]] no sirven contra un [[dia-cero|día cero]]; las [[deteccion-por-anomalias|anomalías]]
+    quizá, con más falsas alarmas.
+  en: '[[deteccion-por-firmas|Signatures]] are no use against a [[dia-cero|zero day]]; [[deteccion-por-anomalias|anomalies]]
+    perhaps, with more false alarms.'

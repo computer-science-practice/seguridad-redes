@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- aciertos-y-errores-de-un-ids
+enunciado:
+  es: ¿Cuál de los errores de un IDS deja a un intruso dentro sin que nadie lo sepa?
+  en: Which of an IDS's mistakes leaves an intruder inside without anyone knowing?
+opciones:
+- texto:
+    es: El verdadero positivo
+    en: The true positive
+  porque:
+    es: 'Tampoco: es el acierto que se busca.'
+    en: 'Nor is this: it is the hit being sought.'
+- texto:
+    es: El falso positivo
+    en: The false positive
+  porque:
+    es: Molesta, pero no hay intruso.
+    en: It is a nuisance, but there is no intruder.
+- texto:
+    es: El falso negativo
+    en: The false negative
+  correcta: true
+  porque:
+    es: Hay ataque y no hay aviso.
+    en: There is an attack and there is no alert.
+- texto:
+    es: El verdadero negativo
+    en: The true negative
+  porque:
+    es: No es un error.
+    en: It is not a mistake.
+pistas:
+- es: Tiene que haber intruso y no haber alarma.
+  en: There has to be an intruder and no alarm.
+explicacion:
+  es: 'Un [[aciertos-y-errores-de-un-ids|falso negativo]] no se nota: por eso conviene tener más de un
+    tipo de sensor.'
+  en: 'A [[aciertos-y-errores-de-un-ids|false negative]] goes unnoticed: that is why it is best to have
+    more than one type of sensor.'
