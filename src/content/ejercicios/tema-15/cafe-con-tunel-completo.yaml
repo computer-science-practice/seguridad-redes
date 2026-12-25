@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tunel-dividido
+- que-da-una-vpn
+enunciado:
+  es: Sonia trabaja en una cafetería con la VPN de la clínica y túnel completo. Abre una web cualquiera.
+    ¿Qué ve la red de la cafetería?
+  en: Sonia works in a café with the clinic's VPN and a full tunnel. She opens some website. What does
+    the café's network see?
+opciones:
+- texto:
+    es: Paquetes cifrados hacia la clínica, sin saber qué web es
+    en: Encrypted packets to the clinic, without knowing which website it is
+  correcta: true
+  porque:
+    es: Todo va por el túnel.
+    en: Everything goes through the tunnel.
+- texto:
+    es: 'Nada: el portátil no emite'
+    en: 'Nothing: the laptop does not transmit'
+  porque:
+    es: Emite, y se ve cuánto.
+    en: It does, and how much can be seen.
+- texto:
+    es: El nombre de la web, pero no su contenido
+    en: The website's name, but not its content
+  porque:
+    es: Eso pasaría con túnel dividido.
+    en: That would happen with a split tunnel.
+- texto:
+    es: La web y su contenido
+    en: The website and its content
+  porque:
+    es: Va cifrado, y dentro HTTPS.
+    en: It is encrypted, with HTTPS inside.
+pistas:
+- es: ¿A qué dirección van los paquetes?
+  en: Which address do the packets go to?
+explicacion:
+  es: La web, en cambio, cree que Sonia está en la clínica. Es la diferencia entre [[tunel-dividido|túnel
+    completo y dividido]].
+  en: The website, on the other hand, believes Sonia is at the clinic. That is the difference between
+    a [[tunel-dividido|full and a split tunnel]].

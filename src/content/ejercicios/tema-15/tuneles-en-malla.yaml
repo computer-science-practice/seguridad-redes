@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- malla-o-estrella
+enunciado:
+  es: Seis sedes se unen todas con todas. ¿Cuántos túneles hacen falta?
+  en: Six sites are joined all to all. How many tunnels are needed?
+opciones:
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: Es una estrella.
+    en: That is a star.
+- texto:
+    es: '36'
+    en: '36'
+  porque:
+    es: Has contado cada sede consigo misma.
+    en: You have counted each site with itself.
+- texto:
+    es: '15'
+    en: '15'
+  correcta: true
+  porque:
+    es: 6 × 5 / 2.
+    en: 6 × 5 / 2.
+- texto:
+    es: '30'
+    en: '30'
+  porque:
+    es: Has contado cada túnel dos veces.
+    en: You have counted each tunnel twice.
+pistas:
+- es: Cada pareja de sedes, un túnel.
+  en: Each pair of sites, one tunnel.
+explicacion:
+  es: 6 × 5 / 2 = 15. Con una [[malla-o-estrella|estrella]] serían 5, pero todo pasaría por la central.
+  en: 6 × 5 / 2 = 15. With a [[malla-o-estrella|star]] there would be 5, but everything would go through
+    the central one.

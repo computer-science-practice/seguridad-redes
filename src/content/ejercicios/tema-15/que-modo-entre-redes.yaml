@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modo-tunel
+enunciado:
+  es: Entre las pasarelas de dos sedes se usa ESP en modo túnel. ¿Qué direcciones ve un router de Internet?
+  en: ESP in tunnel mode is used between the gateways of two sites. Which addresses does an Internet router
+    see?
+opciones:
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Sin direcciones no podría encaminar.
+    en: Without addresses it could not route.
+- texto:
+    es: Las de los dos ordenadores que hablan
+    en: Those of the two computers talking
+  porque:
+    es: Van cifradas dentro.
+    en: They go encrypted inside.
+- texto:
+    es: La de una pasarela y la de un ordenador
+    en: That of a gateway and that of a computer
+  porque:
+    es: En modo túnel, las dos son de pasarelas.
+    en: In tunnel mode, both are gateways'.
+- texto:
+    es: Las de las dos pasarelas
+    en: Those of the two gateways
+  correcta: true
+  porque:
+    es: Están en la cabecera nueva.
+    en: They are in the new header.
+pistas:
+- es: ¿Qué cabecera va delante?
+  en: Which header goes in front?
+explicacion:
+  es: El [[modo-tunel|modo túnel]] esconde quién habla con quién dentro de las sedes.
+  en: '[[modo-tunel|Tunnel mode]] hides who talks to whom inside the sites.'

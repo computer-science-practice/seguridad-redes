@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- acceso-sin-vpn
+enunciado:
+  es: La empresa que mantiene el programa de citas necesita entrar en él una vez al mes. ¿Qué opción da
+    menos?
+  en: The company that maintains the appointments program needs to get into it once a month. Which option
+    gives least?
+opciones:
+- texto:
+    es: Acceso solo a esa aplicación, con segundo factor y solo ese día
+    en: Access to that application only, with a second factor and only that day
+  correcta: true
+  porque:
+    es: No ve la red.
+    en: It does not see the network.
+- texto:
+    es: La contraseña de Marcos
+    en: Marcos's password
+  porque:
+    es: No se sabría quién entró.
+    en: It would not be known who came in.
+- texto:
+    es: Una VPN de sitio a sitio con su oficina
+    en: A site-to-site VPN with its office
+  porque:
+    es: Une dos redes enteras.
+    en: It joins two whole networks.
+- texto:
+    es: Una cuenta en la VPN como la del personal
+    en: A VPN account like the staff's
+  porque:
+    es: Alcanza mucho más.
+    en: It reaches much more.
+pistas:
+- es: ¿Necesitan una red o un programa?
+  en: Do they need a network or a program?
+explicacion:
+  es: Es el [[minimo-privilegio|mínimo privilegio]] aplicado al [[acceso-sin-vpn|acceso]].
+  en: It is [[minimo-privilegio|least privilege]] applied to [[acceso-sin-vpn|access]].

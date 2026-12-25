@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lo-que-no-hace-una-vpn
+enunciado:
+  es: Alguien contrata una VPN comercial "para ser anónimo". ¿Qué consigue de verdad?
+  en: Someone hires a commercial VPN "to be anonymous". What do they really get?
+opciones:
+- texto:
+    es: Que las webs no necesiten HTTPS
+    en: That websites do not need HTTPS
+  porque:
+    es: Entre la VPN y la web hace falta igual.
+    en: Between the VPN and the website it is needed all the same.
+- texto:
+    es: Que los virus no entren en su ordenador
+    en: That viruses do not get into their computer
+  porque:
+    es: No los mira.
+    en: It does not look at them.
+- texto:
+    es: Que su tráfico lo vea la empresa de la VPN en vez de la red donde está
+    en: That the VPN company sees their traffic instead of the network they are on
+  correcta: true
+  porque:
+    es: Cambia en quién confía.
+    en: They change whom they trust.
+- texto:
+    es: Que nadie en el mundo pueda saber qué hace
+    en: That nobody in the world can know what they do
+  porque:
+    es: La empresa lo ve, y las webs reconocen su cuenta.
+    en: The company sees it, and websites recognise their account.
+pistas:
+- es: ¿Dónde acaba el túnel?
+  en: Where does the tunnel end?
+explicacion:
+  es: Una [[lo-que-no-hace-una-vpn|VPN]] mueve el punto de confianza, no lo quita.
+  en: A [[lo-que-no-hace-una-vpn|VPN]] moves the point of trust, it does not remove it.

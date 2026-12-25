@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- vpn-sobre-tls
+enunciado:
+  es: Una VPN sobre TCP va bien, hasta que la línea pierde paquetes; entonces casi se para. Sobre UDP,
+    la misma línea va mejor. ¿Por qué?
+  en: A VPN over TCP goes well, until the line loses packets; then it almost stops. Over UDP, the same
+    line goes better. Why?
+opciones:
+- texto:
+    es: Los dos TCP, el de dentro y el de fuera, reenvían y esperan a la vez
+    en: The two TCPs, inner and outer, resend and wait at once
+  correcta: true
+  porque:
+    es: Uno no sabe lo que hace el otro.
+    en: Each does not know what the other is doing.
+- texto:
+    es: UDP no pierde paquetes
+    en: UDP does not lose packets
+  porque:
+    es: Los pierde igual.
+    en: It loses them just the same.
+- texto:
+    es: UDP corrige los errores mejor que TCP
+    en: UDP corrects errors better than TCP
+  porque:
+    es: 'UDP no corrige ninguno: ya lo hace el TCP de dentro.'
+    en: 'UDP corrects none: the inner TCP already does.'
+- texto:
+    es: TCP no admite cifrado
+    en: TCP does not allow encryption
+  porque:
+    es: TLS va sobre TCP.
+    en: TLS goes over TCP.
+pistas:
+- es: ¿Quién reenvía un segmento perdido?
+  en: Who resends a lost segment?
+explicacion:
+  es: Con que reenvíe uno, basta. La [[vpn-sobre-tls|VPN sobre TCP]] se deja para redes que cortan UDP.
+  en: One resending is enough. [[vpn-sobre-tls|VPN over TCP]] is left for networks that block UDP.

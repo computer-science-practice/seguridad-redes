@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- politica-de-ipsec
+enunciado:
+  es: La política protege de 10.0.20.0/24 a 10.1.10.0/24. La segunda consulta añade la red 10.1.30.0/24,
+    y las pasarelas dejan pasar sin proteger lo que no está en la lista. ¿Qué pasa con el tráfico a la
+    nueva red?
+  en: The policy protects from 10.0.20.0/24 to 10.1.10.0/24. The second surgery adds the network 10.1.30.0/24,
+    and the gateways let through unprotected whatever is not on the list. What happens to the traffic
+    to the new network?
+opciones:
+- texto:
+    es: Sale hacia Internet sin cifrar
+    en: It goes out to the Internet unencrypted
+  correcta: true
+  porque:
+    es: Y nadie lo nota si no lo mira.
+    en: And nobody notices unless they look.
+- texto:
+    es: Se cifra con AH
+    en: It is encrypted with AH
+  porque:
+    es: AH no cifra, y no hay regla.
+    en: AH does not encrypt, and there is no rule.
+- texto:
+    es: IKE añade la regla solo
+    en: IKE adds the rule by itself
+  porque:
+    es: Hay que configurarla.
+    en: It has to be configured.
+- texto:
+    es: Va por el túnel, porque es la misma sede
+    en: It goes through the tunnel, because it is the same site
+  porque:
+    es: La política mira direcciones, no sedes.
+    en: The policy looks at addresses, not sites.
+pistas:
+- es: ¿Está esa red en la regla?
+  en: Is that network in the rule?
+explicacion:
+  es: Lo prudente es que lo que no esté en la [[politica-de-ipsec|política]] y vaya a redes internas se
+    descarte.
+  en: The prudent thing is for whatever is not in the [[politica-de-ipsec|policy]] and goes to internal
+    networks to be dropped.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tunel-dividido
+enunciado:
+  es: Marta teletrabaja con túnel dividido y ve un vídeo en Internet. ¿Por dónde va el vídeo?
+  en: Marta works from home with a split tunnel and watches a video on the Internet. Which way does the
+    video go?
+opciones:
+- texto:
+    es: La mitad por cada lado
+    en: Half each way
+  porque:
+    es: No se reparte así.
+    en: It is not shared out like that.
+- texto:
+    es: Por la clínica, como todo
+    en: Through the clinic, like everything
+  porque:
+    es: Eso es el túnel completo.
+    en: That is a full tunnel.
+- texto:
+    es: Directo desde su casa, sin pasar por la clínica
+    en: Straight from her home, without going through the clinic
+  correcta: true
+  porque:
+    es: Por el túnel solo va lo de la clínica.
+    en: Only the clinic's traffic goes through the tunnel.
+- texto:
+    es: No se puede ver
+    en: It cannot be watched
+  porque:
+    es: Sí se puede.
+    en: It can.
+pistas:
+- es: ¿Es tráfico de la clínica?
+  en: Is it the clinic's traffic?
+explicacion:
+  es: El [[tunel-dividido|túnel dividido]] ahorra línea, y a cambio la clínica no ve ese tráfico.
+  en: A [[tunel-dividido|split tunnel]] saves bandwidth, and in exchange the clinic does not see that
+    traffic.

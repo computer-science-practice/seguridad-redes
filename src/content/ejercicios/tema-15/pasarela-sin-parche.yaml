@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- la-pasarela-es-un-objetivo
+enunciado:
+  es: Sale un parche crítico para la pasarela VPN y otro para el programa de la impresora. ¿Cuál va antes?
+  en: A critical patch comes out for the VPN gateway and another for the printer program. Which goes first?
+opciones:
+- texto:
+    es: Da igual el orden
+    en: The order does not matter
+  porque:
+    es: El riesgo es muy distinto.
+    en: The risk is very different.
+- texto:
+    es: El de la pasarela
+    en: The gateway's
+  correcta: true
+  porque:
+    es: Está a la vista de todo Internet y da a la red interna.
+    en: It is in view of the whole Internet and leads to the internal network.
+- texto:
+    es: El de la impresora
+    en: The printer's
+  porque:
+    es: No se alcanza desde fuera.
+    en: It cannot be reached from outside.
+- texto:
+    es: 'Ninguno: los dos pueden esperar al verano'
+    en: 'Neither: both can wait until the summer'
+  porque:
+    es: Es así como empiezan muchos ataques.
+    en: That is how many attacks start.
+pistas:
+- es: ¿A cuál puede llegar cualquiera?
+  en: Which can anyone reach?
+explicacion:
+  es: Una [[la-pasarela-es-un-objetivo|pasarela]] sin parchear es una de las entradas favoritas.
+  en: An unpatched [[la-pasarela-es-un-objetivo|gateway]] is one of the favourite ways in.

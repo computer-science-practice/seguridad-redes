@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- ikev2
+- ipsec-y-nat
+enunciado:
+  es: La pasarela está detrás del cortafuegos, y las personas se conectan desde casa con NAT. ¿Qué hay
+    que dejar pasar hasta ella?
+  en: The gateway is behind the firewall, and people connect from home with NAT. What has to be allowed
+    through to it?
+opciones:
+- texto:
+    es: TCP 500 y TCP 443
+    en: TCP 500 and TCP 443
+  porque:
+    es: IKE usa UDP.
+    en: IKE uses UDP.
+- texto:
+    es: UDP 500 y UDP 4500
+    en: UDP 500 and UDP 4500
+  correcta: true
+  porque:
+    es: IKE, y ESP metido en UDP.
+    en: IKE, and ESP put into UDP.
+- texto:
+    es: Solo TCP 22
+    en: Only TCP 22
+  porque:
+    es: Es de SSH.
+    en: That is SSH's.
+- texto:
+    es: Todo, para que no falle
+    en: Everything, so that it does not fail
+  porque:
+    es: Dejaría la pasarela expuesta.
+    en: That would leave the gateway exposed.
+pistas:
+- es: Uno es para acordar claves; el otro aparece con el NAT.
+  en: One is for agreeing keys; the other appears with NAT.
+explicacion:
+  es: Entre sedes [[ipsec-y-nat|sin NAT]] haría falta además el protocolo ESP, que no lleva puertos.
+  en: Between sites [[ipsec-y-nat|without NAT]] the ESP protocol, which has no ports, would be needed
+    too.

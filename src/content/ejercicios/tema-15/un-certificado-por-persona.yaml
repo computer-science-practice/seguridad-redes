@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- autenticar-una-vpn
+enunciado:
+  es: Sesenta personas usan la VPN con la misma clave precompartida, y se pierde un portátil. ¿Qué problema
+    hay?
+  en: Sixty people use the VPN with the same pre-shared key, and a laptop is lost. What is the problem?
+opciones:
+- texto:
+    es: Que ya no se puede usar ESP
+    en: That ESP can no longer be used
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Ninguno, porque la clave es larga
+    en: None, because the key is long
+  porque:
+    es: Está guardada en el portátil perdido.
+    en: It is stored on the lost laptop.
+- texto:
+    es: Que el portátil deja de funcionar
+    en: That the laptop stops working
+  porque:
+    es: El problema es quien lo encuentre.
+    en: The problem is whoever finds it.
+- texto:
+    es: Hay que cambiar la clave a las sesenta
+    en: The key has to be changed for all sixty
+  correcta: true
+  porque:
+    es: Con certificados se revocaría uno.
+    en: With certificates, one would be revoked.
+pistas:
+- es: ¿Se puede anular solo lo de ese portátil?
+  en: Can only that laptop's be cancelled?
+explicacion:
+  es: Con una [[autenticar-una-vpn|clave común]], el secreto de uno es el de todos.
+  en: With a [[autenticar-una-vpn|shared key]], one person's secret is everyone's.

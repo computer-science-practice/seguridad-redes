@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- que-da-una-vpn
+- esp
+enunciado:
+  es: Un espía graba el túnel ESP entre las dos sedes durante un mes, sin poder descifrarlo. ¿Qué puede
+    averiguar?
+  en: A spy records the ESP tunnel between the two sites for a month, without being able to decrypt it.
+    What can they find out?
+opciones:
+- texto:
+    es: Cuándo y cuánto se comunican
+    en: When and how much they communicate
+  correcta: true
+  porque:
+    es: Eso no lo tapa el cifrado.
+    en: Encryption does not cover that.
+- texto:
+    es: Qué ordenadores hablan
+    en: Which computers talk
+  porque:
+    es: En modo túnel va cifrado.
+    en: In tunnel mode it is encrypted.
+- texto:
+    es: Nada en absoluto
+    en: Nothing at all
+  porque:
+    es: Ve paquetes, tamaños y horas.
+    en: They see packets, sizes and times.
+- texto:
+    es: Los nombres de los ficheros
+    en: The names of the files
+  porque:
+    es: Van dentro.
+    en: They go inside.
+pistas:
+- es: ¿Qué se ve de un sobre cerrado?
+  en: What can be seen of a sealed envelope?
+explicacion:
+  es: Una [[que-da-una-vpn|VPN]] protege el contenido, no el hecho de comunicarse.
+  en: A [[que-da-una-vpn|VPN]] protects the content, not the fact of communicating.

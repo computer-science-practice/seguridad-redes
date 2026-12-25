@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- renovar-las-claves
+enunciado:
+  es: Una VPN renueva claves cada hora, con un Diffie-Hellman nuevo cada vez. Alguien que lo graba todo
+    roba la clave que se usó de 10:00 a 11:00. ¿Qué puede leer?
+  en: A VPN renews keys every hour, with a new Diffie-Hellman each time. Someone recording everything
+    steals the key used from 10:00 to 11:00. What can they read?
+opciones:
+- texto:
+    es: Todo lo posterior a las 10:00
+    en: Everything after 10:00
+  porque:
+    es: A las 11:00 hubo otro intercambio.
+    en: At 11:00 there was another exchange.
+- texto:
+    es: Nada, porque ya no se usa
+    en: Nothing, because it is no longer used
+  porque:
+    es: Lo grabado se descifra igual.
+    en: What was recorded can be decrypted just the same.
+- texto:
+    es: Solo lo de esa hora
+    en: Only what was sent in that hour
+  correcta: true
+  porque:
+    es: Las demás claves no salen de esa.
+    en: The other keys do not come from that one.
+- texto:
+    es: Todo lo anterior a las 11:00
+    en: Everything before 11:00
+  porque:
+    es: Tampoco se saca hacia atrás.
+    en: It cannot be obtained backwards either.
+pistas:
+- es: ¿Depende cada clave de la anterior?
+  en: Does each key depend on the previous one?
+explicacion:
+  es: '[[renovar-las-claves|Renovar]] con un intercambio nuevo trocea el daño.'
+  en: '[[renovar-las-claves|Renewing]] with a new exchange chops up the damage.'

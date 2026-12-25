@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- ah
+- ipsec-y-nat
+enunciado:
+  es: Un portátil en casa, detrás de un router con NAT, usa AH hasta la clínica. La clínica descarta todo.
+    ¿Por qué?
+  en: A laptop at home, behind a router with NAT, uses AH to the clinic. The clinic drops everything.
+    Why?
+opciones:
+- texto:
+    es: El NAT cambia la dirección de origen, que AH autentica
+    en: The NAT changes the source address, which AH authenticates
+  correcta: true
+  porque:
+    es: El código ya no coincide.
+    en: The code no longer matches.
+- texto:
+    es: El NAT borra los números de secuencia
+    en: The NAT deletes the sequence numbers
+  porque:
+    es: No los toca.
+    en: It does not touch them.
+- texto:
+    es: El router de casa no admite UDP
+    en: The home router does not allow UDP
+  porque:
+    es: AH no usa UDP.
+    en: AH does not use UDP.
+- texto:
+    es: AH cifra las direcciones
+    en: AH encrypts the addresses
+  porque:
+    es: No cifra nada.
+    en: It encrypts nothing.
+pistas:
+- es: ¿Qué cambia un NAT y qué comprueba AH?
+  en: What does a NAT change and what does AH check?
+explicacion:
+  es: Para AH, un [[ipsec-y-nat|NAT]] es lo mismo que un atacante que cambia el paquete.
+  en: To AH, a [[ipsec-y-nat|NAT]] is the same as an attacker changing the packet.

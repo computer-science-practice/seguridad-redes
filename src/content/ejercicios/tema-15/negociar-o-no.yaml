@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- wireguard
+- agilidad-criptografica
+enunciado:
+  es: IPsec deja elegir algoritmos y WireGuard no. ¿Qué ventaja tiene no poder elegir?
+  en: IPsec allows algorithms to be chosen and WireGuard does not. What advantage is there in not being
+    able to choose?
+opciones:
+- texto:
+    es: Que funciona con cualquier otra VPN
+    en: That it works with any other VPN
+  porque:
+    es: Solo habla con otro WireGuard.
+    en: It only talks to another WireGuard.
+- texto:
+    es: Que no hacen falta claves
+    en: That no keys are needed
+  porque:
+    es: Hay un par por equipo.
+    en: There is one pair per device.
+- texto:
+    es: Nadie puede configurar uno débil ni forzarlo
+    en: Nobody can configure a weak one or force it
+  correcta: true
+  porque:
+    es: No hay opción mala.
+    en: There is no bad option.
+- texto:
+    es: Que los algoritmos no fallarán nunca
+    en: That the algorithms will never fail
+  porque:
+    es: Si fallan, hay que cambiar de versión en todos los equipos.
+    en: If they fail, the version has to be changed on all the devices.
+pistas:
+- es: ¿Qué errores desaparecen con una sola opción?
+  en: Which mistakes disappear with a single option?
+explicacion:
+  es: 'El precio es la [[agilidad-criptografica|agilidad]]: cambiar pide actualizar los dos lados a la
+    vez. Es la decisión de [[wireguard|WireGuard]].'
+  en: 'The price is [[agilidad-criptografica|agility]]: changing means updating both sides at once. That
+    is [[wireguard|WireGuard]]''s decision.'

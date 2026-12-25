@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-sitio-a-sitio
+enunciado:
+  es: La segunda consulta tiene diez ordenadores que usan los ficheros de la sede todo el día. ¿Qué VPN
+    conviene?
+  en: The second surgery has ten computers that use the main site's files all day. Which VPN is suitable?
+opciones:
+- texto:
+    es: De acceso remoto, una por ordenador
+    en: Remote access, one per computer
+  porque:
+    es: Funciona, pero son diez que mantener.
+    en: It works, but there are ten to maintain.
+- texto:
+    es: De sitio a sitio, entre las dos pasarelas
+    en: Site-to-site, between the two gateways
+  correcta: true
+  porque:
+    es: Los ordenadores no llevan nada instalado.
+    en: The computers have nothing installed.
+- texto:
+    es: 'Ninguna: basta con abrir los ficheros a Internet'
+    en: 'None: opening the files to the Internet is enough'
+  porque:
+    es: Sería exponerlos.
+    en: That would be exposing them.
+- texto:
+    es: Una VPN comercial
+    en: A commercial VPN
+  porque:
+    es: No une las redes de la clínica.
+    en: It does not join the clinic's networks.
+pistas:
+- es: Son dos redes fijas.
+  en: They are two fixed networks.
+explicacion:
+  es: La VPN [[de-sitio-a-sitio|de sitio a sitio]] hace que las dos redes se vean como si hubiera un cable.
+  en: The [[de-sitio-a-sitio|site-to-site]] VPN makes the two networks see each other as if there were
+    a cable.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- ventana-antirrepeticion
+enunciado:
+  es: La ventana es de 64 y el mayor número recibido es 500. ¿Cuál es el menor que todavía se acepta,
+    si no ha llegado antes?
+  en: The window is 64 and the highest number received is 500. What is the lowest that is still accepted,
+    if it has not arrived before?
+opciones:
+- texto:
+    es: '438'
+    en: '438'
+  porque:
+    es: Has sumado 2.
+    en: You have added 2.
+- texto:
+    es: '501'
+    en: '501'
+  porque:
+    es: Ese es el siguiente nuevo, no el menor.
+    en: That is the next new one, not the lowest.
+- texto:
+    es: '436'
+    en: '436'
+  porque:
+    es: 'Se queda fuera por uno: la ventana incluye el 500.'
+    en: 'It is out by one: the window includes 500.'
+- texto:
+    es: '437'
+    en: '437'
+  correcta: true
+  porque:
+    es: 500 − 64 + 1.
+    en: 500 − 64 + 1.
+pistas:
+- es: La ventana son 64 números acabando en 500.
+  en: The window is 64 numbers ending in 500.
+explicacion:
+  es: Del 437 al 500 hay 64 números. Es la [[ventana-antirrepeticion|ventana contra repeticiones]].
+  en: From 437 to 500 there are 64 numbers. It is the [[ventana-antirrepeticion|anti-replay window]].

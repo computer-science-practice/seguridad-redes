@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- asociacion-de-seguridad
+- malla-o-estrella
+enunciado:
+  es: Ocho sedes en estrella, contando la central, usan un túnel ESP cada una con ella. ¿Cuántas asociaciones
+    de ESP hay en total?
+  en: Eight sites in a star, including the central one, use one ESP tunnel each to it. How many ESP associations
+    are there in all?
+opciones:
+- texto:
+    es: '56'
+    en: '56'
+  porque:
+    es: Es una malla, con dos por túnel.
+    en: That is a mesh, with two per tunnel.
+- texto:
+    es: '7'
+    en: '7'
+  porque:
+    es: Faltan las del otro sentido.
+    en: Those of the other direction are missing.
+- texto:
+    es: '16'
+    en: '16'
+  porque:
+    es: La central no tiene un túnel consigo misma.
+    en: The central one has no tunnel to itself.
+- texto:
+    es: '14'
+    en: '14'
+  correcta: true
+  porque:
+    es: 7 túneles × 2 sentidos.
+    en: 7 tunnels × 2 directions.
+pistas:
+- es: Cuenta los túneles y luego los sentidos.
+  en: Count the tunnels and then the directions.
+explicacion:
+  es: 7 × 2 = 14. Una [[asociacion-de-seguridad|asociación]] vale para un sentido.
+  en: 7 × 2 = 14. An [[asociacion-de-seguridad|association]] is good for one direction.

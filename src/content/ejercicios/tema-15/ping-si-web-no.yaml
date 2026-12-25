@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- tamano-con-ipsec
+enunciado:
+  es: La VPN nueva conecta, el ping responde, pero las páginas grandes se quedan en blanco. ¿Qué es lo
+    más probable?
+  en: The new VPN connects, ping answers, but large pages stay blank. What is most likely?
+opciones:
+- texto:
+    es: La clave precompartida es incorrecta
+    en: The pre-shared key is wrong
+  porque:
+    es: Entonces no conectaría.
+    en: Then it would not connect.
+- texto:
+    es: El servidor web está apagado
+    en: The web server is off
+  porque:
+    es: Llegaría un error, no media página.
+    en: There would be an error, not half a page.
+- texto:
+    es: Hay un ataque de repetición
+    en: There is a replay attack
+  porque:
+    es: No explicaría que dependa del tamaño.
+    en: That would not explain its depending on the size.
+- texto:
+    es: Los paquetes grandes ya no caben tras añadir IPsec
+    en: Large packets no longer fit once IPsec is added
+  correcta: true
+  porque:
+    es: El ping es pequeño y pasa.
+    en: The ping is small and gets through.
+pistas:
+- es: ¿Qué diferencia hay entre un ping y una página?
+  en: What is the difference between a ping and a page?
+explicacion:
+  es: Se baja el [[tamano-con-ipsec|tamaño máximo]] en la pasarela.
+  en: The [[tamano-con-ipsec|maximum size]] is lowered on the gateway.

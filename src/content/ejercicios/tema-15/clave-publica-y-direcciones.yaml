@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- wireguard
+enunciado:
+  es: En WireGuard, la clave pública de la segunda consulta tiene permitida la red 10.1.10.0/24. Llega
+    por su túnel un paquete con origen 10.0.99.5. ¿Qué pasa?
+  en: In WireGuard, the second surgery's public key is allowed the network 10.1.10.0/24. A packet with
+    source 10.0.99.5 arrives through its tunnel. What happens?
+opciones:
+- texto:
+    es: Se descarta
+    en: It is dropped
+  correcta: true
+  porque:
+    es: Esa clave no puede usar esa dirección.
+    en: That key may not use that address.
+- texto:
+    es: Se cambia su origen por uno permitido
+    en: Its source is changed for an allowed one
+  porque:
+    es: WireGuard no hace NAT.
+    en: WireGuard does not do NAT.
+- texto:
+    es: Se renuevan las claves
+    en: The keys are renewed
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Se acepta, porque venía cifrado
+    en: It is accepted, because it came encrypted
+  porque:
+    es: También se mira la dirección.
+    en: The address is looked at too.
+pistas:
+- es: ¿A qué va unida cada clave?
+  en: What is each key joined to?
+explicacion:
+  es: '[[wireguard|Clave y direcciones]] van juntas, y así nadie se hace pasar por la red de gestión.'
+  en: '[[wireguard|Key and addresses]] go together, and so nobody passes themselves off as the management
+    network.'

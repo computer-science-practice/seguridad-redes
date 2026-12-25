@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- malla-o-estrella
+- de-sitio-a-sitio
+enunciado:
+  es: Cinco consultas en estrella; dos de ellas se mandan radiografías todo el día y la línea de la sede
+    se satura. ¿Qué cambio basta?
+  en: Five surgeries in a star; two of them send each other X-rays all day and the main site's line gets
+    saturated. Which change is enough?
+opciones:
+- texto:
+    es: Pasar todo a una malla
+    en: Changing everything to a mesh
+  porque:
+    es: Funciona, pero añade muchos túneles que no hacen falta.
+    en: It works, but adds many tunnels that are not needed.
+- texto:
+    es: Quitar el cifrado de las radiografías
+    en: Removing the encryption of the X-rays
+  porque:
+    es: Son datos de salud, y no ahorra casi nada.
+    en: They are health data, and it saves almost nothing.
+- texto:
+    es: Un túnel directo entre esas dos
+    en: A direct tunnel between those two
+  correcta: true
+  porque:
+    es: Ese tráfico deja de pasar por la central.
+    en: That traffic stops going through the central one.
+- texto:
+    es: Hacer cada paquete más pequeño
+    en: Making each packet smaller
+  porque:
+    es: Aumenta lo que se añade por paquete.
+    en: It increases what is added per packet.
+pistas:
+- es: ¿Qué dos sedes hablan más?
+  en: Which two sites talk most?
+explicacion:
+  es: Entre la [[malla-o-estrella|malla y la estrella]] hay términos medios.
+  en: Between [[malla-o-estrella|mesh and star]] there is a middle ground.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tamano-con-ipsec
+- ipsec-y-nat
+enunciado:
+  es: En modo túnel con AES-GCM, IPsec añade 54 bytes, más los del relleno. Con NAT-T se suma una cabecera
+    UDP de 8. Si el camino admite 1500 bytes y no hace falta relleno, ¿de cuánto puede ser como mucho
+    el paquete interior?
+  en: In tunnel mode with AES-GCM, IPsec adds 54 bytes, plus those of the padding. With NAT-T a UDP header
+    of 8 is added. If the path allows 1500 bytes and no padding is needed, how large can the inner packet
+    be at most?
+opciones:
+- texto:
+    es: 1492 bytes
+    en: 1492 bytes
+  porque:
+    es: Falta lo de IPsec.
+    en: The IPsec part is missing.
+- texto:
+    es: 1562 bytes
+    en: 1562 bytes
+  porque:
+    es: Has sumado en vez de restar.
+    en: You have added instead of subtracting.
+- texto:
+    es: 1438 bytes
+    en: 1438 bytes
+  correcta: true
+  porque:
+    es: 1500 − 54 − 8.
+    en: 1500 − 54 − 8.
+- texto:
+    es: 1446 bytes
+    en: 1446 bytes
+  porque:
+    es: Falta la cabecera UDP.
+    en: The UDP header is missing.
+pistas:
+- es: Lo que se añade tiene que caber también en los 1500.
+  en: What is added has to fit in the 1500 too.
+explicacion:
+  es: 1500 − 62 = 1438. Se suele configurar algo menos, para [[tamano-con-ipsec|dejar margen]].
+  en: 1500 − 62 = 1438. Somewhat less is usually configured, to [[tamano-con-ipsec|leave a margin]].

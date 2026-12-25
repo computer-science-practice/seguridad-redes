@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- wireguard
+enunciado:
+  es: Un escaneo de puertos no encuentra la VPN de WireGuard, aunque funciona. ¿Por qué?
+  en: A port scan does not find the WireGuard VPN, although it works. Why?
+opciones:
+- texto:
+    es: Cambia de puerto cada minuto
+    en: It changes port every minute
+  porque:
+    es: El puerto es fijo.
+    en: The port is fixed.
+- texto:
+    es: No contesta a quien no presenta una clave conocida
+    en: It does not answer those who do not present a known key
+  correcta: true
+  porque:
+    es: El silencio parece un puerto filtrado.
+    en: The silence looks like a filtered port.
+- texto:
+    es: Solo funciona a ciertas horas
+    en: It only works at certain times
+  porque:
+    es: Funciona siempre.
+    en: It always works.
+- texto:
+    es: No usa la red
+    en: It does not use the network
+  porque:
+    es: Va por UDP.
+    en: It goes over UDP.
+pistas:
+- es: ¿Qué se responde a un desconocido?
+  en: What is a stranger answered?
+explicacion:
+  es: '[[wireguard|WireGuard]] deja una superficie muy pequeña. Aun así, hay que mantenerlo al día.'
+  en: '[[wireguard|WireGuard]] leaves a very small surface. Even so, it has to be kept up to date.'

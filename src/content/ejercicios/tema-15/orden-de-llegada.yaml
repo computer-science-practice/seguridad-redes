@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ventana-antirrepeticion
+enunciado:
+  es: La ventana es de 64 y el mayor recibido es 200. Llegan, en este orden, 190 (nuevo), 260, 197 (nuevo)
+    y 190 otra vez. ¿Cuáles se aceptan?
+  en: The window is 64 and the highest received is 200. In this order, 190 (new), 260, 197 (new) and 190
+    again arrive. Which are accepted?
+opciones:
+- texto:
+    es: 190 y 260
+    en: 190 and 260
+  porque:
+    es: '260 − 64 + 1 = 197: justo entra.'
+    en: '260 − 64 + 1 = 197: it just fits.'
+- texto:
+    es: 190, 260 y 197
+    en: 190, 260 and 197
+  correcta: true
+  porque:
+    es: Tras el 260 valen desde el 197.
+    en: After 260, from 197 on are good.
+- texto:
+    es: Solo 260
+    en: Only 260
+  porque:
+    es: El 190 y el 197 estaban dentro al llegar.
+    en: 190 and 197 were inside on arrival.
+- texto:
+    es: Los cuatro
+    en: All four
+  porque:
+    es: El segundo 190 es repetido, y además queda fuera.
+    en: The second 190 is repeated, and also falls outside.
+pistas:
+- es: Después del 260, calcula el nuevo borde.
+  en: After 260, calculate the new edge.
+explicacion:
+  es: La [[ventana-antirrepeticion|ventana]] se mueve con el mayor recibido.
+  en: The [[ventana-antirrepeticion|window]] moves with the highest received.

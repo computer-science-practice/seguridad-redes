@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- donde-acaba-la-vpn
+enunciado:
+  es: Marta usa la VPN y abre una web interna por HTTP. ¿En qué tramo puede leerse la página?
+  en: Marta uses the VPN and opens an internal website over HTTP. On which stretch can the page be read?
+opciones:
+- texto:
+    es: De la pasarela al servidor
+    en: From the gateway to the server
+  correcta: true
+  porque:
+    es: El túnel ya ha acabado.
+    en: The tunnel has already ended.
+- texto:
+    es: En ninguno
+    en: On none
+  porque:
+    es: Falta el tramo de dentro.
+    en: The stretch inside is missing.
+- texto:
+    es: De su casa a la pasarela
+    en: From her home to the gateway
+  porque:
+    es: Ahí va cifrada.
+    en: There it is encrypted.
+- texto:
+    es: En todos
+    en: On all of them
+  porque:
+    es: El túnel sí protege su parte.
+    en: The tunnel does protect its part.
+pistas:
+- es: ¿Dónde se quita el cifrado de la VPN?
+  en: Where is the VPN's encryption removed?
+explicacion:
+  es: La VPN [[donde-acaba-la-vpn|acaba en la pasarela]]. Por eso también se usa HTTPS dentro.
+  en: The VPN [[donde-acaba-la-vpn|ends at the gateway]]. That is why HTTPS is used inside as well.

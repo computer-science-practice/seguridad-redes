@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- lo-que-no-hace-una-vpn
+- donde-acaba-la-vpn
+enunciado:
+  es: El portátil de Marcos tiene un gusano. Se conecta a la VPN desde casa. ¿Qué limita más el daño?
+  en: Marcos's laptop has a worm. It connects to the VPN from home. What limits the damage most?
+opciones:
+- texto:
+    es: Que la VPN sea de túnel dividido
+    en: The VPN having a split tunnel
+  porque:
+    es: Sigue llegando a la clínica.
+    en: It still reaches the clinic.
+- texto:
+    es: Que la zona de la VPN solo llegue a los servidores necesarios
+    en: The VPN zone only reaching the servers needed
+  correcta: true
+  porque:
+    es: El gusano no alcanza el resto.
+    en: The worm does not reach the rest.
+- texto:
+    es: Que el túnel use AES de 256 bits
+    en: The tunnel using 256-bit AES
+  porque:
+    es: El gusano viaja cifrado igual.
+    en: The worm travels encrypted just the same.
+- texto:
+    es: Que la clave se renueve más a menudo
+    en: The key being renewed more often
+  porque:
+    es: No para a quien ya está dentro.
+    en: That does not stop someone already inside.
+pistas:
+- es: El túnel protege el camino, no lo que viaja.
+  en: The tunnel protects the way, not what travels.
+explicacion:
+  es: Tras la pasarela hace falta un [[donde-acaba-la-vpn|cortafuegos]] con permisos justos.
+  en: Behind the gateway a [[donde-acaba-la-vpn|firewall]] with just the right permissions is needed.

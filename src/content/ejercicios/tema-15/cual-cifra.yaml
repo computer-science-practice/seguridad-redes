@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ah
+- esp
+enunciado:
+  es: Se quiere que nadie pueda leer los paquetes por el camino. ¿Qué protocolo de IPsec hace falta?
+  en: Nobody should be able to read the packets on the way. Which IPsec protocol is needed?
+opciones:
+- texto:
+    es: ESP
+    en: ESP
+  correcta: true
+  porque:
+    es: Cifra y autentica.
+    en: It encrypts and authenticates.
+- texto:
+    es: ARP
+    en: ARP
+  porque:
+    es: No es de IPsec.
+    en: It is not part of IPsec.
+- texto:
+    es: AH
+    en: AH
+  porque:
+    es: Autentica, pero todo se lee.
+    en: It authenticates, but everything can be read.
+- texto:
+    es: IKE
+    en: IKE
+  porque:
+    es: Acuerda claves; no lleva los datos.
+    en: It agrees keys; it does not carry the data.
+pistas:
+- es: Uno de los dos que protegen paquetes no cifra.
+  en: One of the two that protect packets does not encrypt.
+explicacion:
+  es: '[[ah|AH]] no da confidencialidad; [[esp|ESP]], sí.'
+  en: '[[ah|AH]] gives no confidentiality; [[esp|ESP]] does.'

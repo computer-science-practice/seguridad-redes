@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- modo-transporte
+- modo-tunel
+enunciado:
+  es: El servidor web y el de datos de la clínica hablan directamente y se quiere cifrar todo entre ellos
+    con IPsec. ¿Qué modo basta?
+  en: The clinic's web and data servers talk directly and everything between them should be encrypted
+    with IPsec. Which mode is enough?
+opciones:
+- texto:
+    es: 'Ninguno: IPsec solo une redes'
+    en: 'None: IPsec only joins networks'
+  porque:
+    es: También une equipos.
+    en: It joins computers too.
+- texto:
+    es: AH en modo transporte
+    en: AH in transport mode
+  porque:
+    es: AH no cifra.
+    en: AH does not encrypt.
+- texto:
+    es: Modo túnel, porque es el único que cifra
+    en: Tunnel mode, because it is the only one that encrypts
+  porque:
+    es: Los dos cifran con ESP.
+    en: Both encrypt with ESP.
+- texto:
+    es: Modo transporte
+    en: Transport mode
+  correcta: true
+  porque:
+    es: Los extremos del tráfico y del IPsec son los mismos.
+    en: The ends of the traffic and of IPsec are the same.
+pistas:
+- es: ¿Hay pasarelas de por medio?
+  en: Are there gateways in between?
+explicacion:
+  es: El [[modo-transporte|modo transporte]] ahorra la segunda cabecera IP.
+  en: '[[modo-transporte|Transport mode]] saves the second IP header.'

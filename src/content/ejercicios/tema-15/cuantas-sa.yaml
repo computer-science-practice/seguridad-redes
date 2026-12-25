@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asociacion-de-seguridad
+enunciado:
+  es: Entre dos pasarelas hay un túnel ESP con tráfico en los dos sentidos. ¿Cuántas asociaciones de seguridad
+    de ESP hay, como mínimo?
+  en: Between two gateways there is an ESP tunnel with traffic in both directions. How many ESP security
+    associations are there, at least?
+opciones:
+- texto:
+    es: '2'
+    en: '2'
+  correcta: true
+  porque:
+    es: Una por sentido.
+    en: One per direction.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: No hacen falta dos por sentido.
+    en: Two per direction are not needed.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Cada una vale para un solo sentido.
+    en: Each is good for one direction only.
+- texto:
+    es: Una por ordenador
+    en: One per computer
+  porque:
+    es: Los ordenadores no participan.
+    en: The computers do not take part.
+pistas:
+- es: ¿Vale la misma para la vuelta?
+  en: Is the same one good for the way back?
+explicacion:
+  es: Cada [[asociacion-de-seguridad|asociación]] tiene su SPI y sus claves.
+  en: Each [[asociacion-de-seguridad|association]] has its SPI and its keys.

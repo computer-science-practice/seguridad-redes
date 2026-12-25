@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vpn-anticuadas
+enunciado:
+  es: En un manual de 2005 se recomienda PPTP para teletrabajar. ¿Qué haces?
+  en: A 2005 manual recommends PPTP for working from home. What do you do?
+opciones:
+- texto:
+    es: Usarla sobre TCP
+    en: Use it over TCP
+  porque:
+    es: No lo arregla.
+    en: That does not fix it.
+- texto:
+    es: Usarla con una contraseña larga
+    en: Use it with a long password
+  porque:
+    es: El protocolo es el que falla.
+    en: It is the protocol that fails.
+- texto:
+    es: 'No usarla: está rota'
+    en: 'Not use it: it is broken'
+  correcta: true
+  porque:
+    es: Hay alternativas mejores y gratuitas.
+    en: There are better, free alternatives.
+- texto:
+    es: Usarla solo por la noche
+    en: Use it only at night
+  porque:
+    es: No cambia nada.
+    en: That changes nothing.
+pistas:
+- es: Es de los años noventa.
+  en: It is from the nineties.
+explicacion:
+  es: En su lugar, [[wireguard|WireGuard]], [[ikev2|IPsec con IKEv2]] o una VPN sobre TLS. PPTP es una
+    de las [[vpn-anticuadas|anticuadas]].
+  en: Instead, [[wireguard|WireGuard]], [[ikev2|IPsec with IKEv2]] or a VPN over TLS. PPTP is one of the
+    [[vpn-anticuadas|outdated ones]].
