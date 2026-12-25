@@ -1,0 +1,6 @@
+nombre: { es: "Vigilar el tráfico cifrado", en: "Watching encrypted traffic" }
+tipo: metodo
+definicion:
+  es: "Sin ver el contenido, quedan con quién se habla, cuándo, cuánto y cada cuánto."
+  en: "Without seeing the content, there remain who is being talked to, when, how much and how often."
+relacionados: [ids-de-red, inspeccion-de-tls, mando-y-control]

@@ -1,0 +1,7 @@
+nombre: { es: "IDS de equipo y EDR", en: "Host IDS and EDR" }
+tipo: definicion
+definicion:
+  es: "Programa en cada ordenador que vigila programas, cuentas y ficheros. Un EDR permite además aislar el equipo a distancia."
+  en: "Program on each computer that watches programs, accounts and files. An EDR also allows the computer to be isolated remotely."
+alias: { es: ["HIDS", "EDR"], en: ["HIDS", "EDR"] }
+relacionados: [ids, vigilar-los-ficheros]

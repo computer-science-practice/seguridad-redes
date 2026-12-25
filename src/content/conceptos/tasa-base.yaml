@@ -1,0 +1,9 @@
+nombre: { es: "Falacia de la tasa base", en: "Base rate fallacy" }
+tipo: regla
+definicion:
+  es: "Si los ataques son muy raros, casi todos los avisos son falsos aunque el detector acierte mucho."
+  en: "If attacks are very rare, almost all the alerts are false even if the detector is right very often."
+relacionados: [precision-de-las-alertas, fatiga-de-alertas]
+errores:
+  - es: "Creer que una detección del 99 % significa que el 99 % de los avisos son ataques."
+    en: "Believing that a detection rate of 99 % means that 99 % of the alerts are attacks."

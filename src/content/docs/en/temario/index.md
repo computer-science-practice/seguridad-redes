@@ -23,7 +23,7 @@ A full explanation of each topic in the subject.
 
 ## Detecting and responding
 
-8. Intrusion detection
+8. [Intrusion detection](tema-8/)
 9. Suricata rules
 10. Logs, SIEM and incident response
 

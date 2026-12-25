@@ -1,0 +1,6 @@
+nombre: { es: "Detección distribuida", en: "Distributed detection" }
+tipo: definicion
+definicion:
+  es: "Varios sensores mandan sus avisos a un sitio central, que une lo que cada uno ve por separado."
+  en: "Several sensors send their alerts to a central place, which puts together what each one sees separately."
+relacionados: [ids, donde-poner-el-sensor]

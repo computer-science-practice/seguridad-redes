@@ -1,0 +1,6 @@
+nombre: { es: "Fatiga de alertas", en: "Alert fatigue" }
+tipo: definicion
+definicion:
+  es: "Con demasiados avisos, quien los atiende acaba ignorándolos todos."
+  en: "With too many alerts, whoever attends to them ends up ignoring them all."
+relacionados: [afinar-un-ids, tasa-base]

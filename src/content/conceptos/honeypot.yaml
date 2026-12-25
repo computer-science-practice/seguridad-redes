@@ -1,0 +1,7 @@
+nombre: { es: "Señuelo", en: "Honeypot" }
+tipo: definicion
+definicion:
+  es: "Equipo falso puesto para que lo ataquen. Como nadie tiene motivo para usarlo, cualquier conexión es sospechosa."
+  en: "Fake computer placed there to be attacked. As nobody has any reason to use it, any connection is suspicious."
+alias: { es: ["honeypot"], en: ["decoy"] }
+relacionados: [interaccion-de-un-honeypot, honeytoken]

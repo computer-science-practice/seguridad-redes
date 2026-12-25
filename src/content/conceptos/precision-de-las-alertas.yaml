@@ -1,0 +1,6 @@
+nombre: { es: "Precisión de las alertas", en: "Precision of the alerts" }
+tipo: metodo
+definicion:
+  es: "De los avisos que saltan, cuántos son ataques de verdad: VP / (VP + FP)."
+  en: "Out of the alerts raised, how many are real attacks: TP / (TP + FP)."
+relacionados: [tasa-base, tasas-de-deteccion]

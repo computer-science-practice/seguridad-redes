@@ -1,0 +1,7 @@
+nombre: { es: "Sistema de detección de intrusos", en: "Intrusion detection system" }
+tipo: definicion
+definicion:
+  es: "Vigila una red o un equipo, busca señales de ataque y avisa. No corta nada."
+  en: "It watches a network or a computer, looks for signs of an attack and raises an alert. It cuts nothing off."
+alias: { es: ["IDS"], en: ["IDS"] }
+relacionados: [ips, ids-de-red, ids-de-equipo]

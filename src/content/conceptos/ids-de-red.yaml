@@ -1,0 +1,7 @@
+nombre: { es: "IDS de red", en: "Network IDS" }
+tipo: definicion
+definicion:
+  es: "Sensor que mira los paquetes que pasan por un punto de la red."
+  en: "Sensor that looks at the packets going through a point of the network."
+alias: { es: ["NIDS"], en: ["NIDS"] }
+relacionados: [ids, donde-poner-el-sensor, vigilar-lo-cifrado]

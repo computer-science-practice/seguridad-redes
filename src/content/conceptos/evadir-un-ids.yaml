@@ -1,0 +1,6 @@
+nombre: { es: "Evadir un IDS", en: "Evading an IDS" }
+tipo: regla
+definicion:
+  es: "Partir el ataque, escribirlo de otra manera o ir despacio. El sensor junta los paquetes, deshace los disfraces y guarda historia."
+  en: "Splitting the attack, writing it in another way or going slowly. The sensor puts the packets together, undoes the disguises and keeps history."
+relacionados: [deteccion-por-firmas, ids-de-red]

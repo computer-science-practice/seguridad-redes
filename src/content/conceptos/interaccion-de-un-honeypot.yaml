@@ -1,0 +1,6 @@
+nombre: { es: "Interacción baja y alta", en: "Low and high interaction" }
+tipo: definicion
+definicion:
+  es: "Baja: imita unos servicios. Alta: es un sistema de verdad, enseña más y es más peligroso."
+  en: "Low: it imitates some services. High: it is a real system, teaches more and is more dangerous."
+relacionados: [honeypot]

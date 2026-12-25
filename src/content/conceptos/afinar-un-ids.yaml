@@ -1,0 +1,6 @@
+nombre: { es: "Afinar un IDS", en: "Tuning an IDS" }
+tipo: metodo
+definicion:
+  es: "Quitar firmas que no tocan, hacer excepciones estrechas, agrupar repetidos y ordenar por gravedad."
+  en: "Removing signatures that do not apply, making narrow exceptions, grouping repeated ones and sorting by severity."
+relacionados: [fatiga-de-alertas, deteccion-por-firmas]

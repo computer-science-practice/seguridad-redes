@@ -1,0 +1,6 @@
+nombre: { es: "Detección por anomalías", en: "Anomaly-based detection" }
+tipo: definicion
+definicion:
+  es: "Aprende lo normal y avisa de lo que se sale. Puede ver ataques nuevos, con más falsas alarmas."
+  en: "It learns what is normal and raises an alert about what is out of the ordinary. It can see new attacks, with more false alarms."
+relacionados: [deteccion-por-firmas, deteccion-por-especificacion]

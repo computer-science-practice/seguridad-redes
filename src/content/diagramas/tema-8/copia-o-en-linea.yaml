@@ -1,0 +1,16 @@
+tipo: red
+descripcion: Dos montajes. Arriba, el tráfico va del cortafuegos al switch y a los servidores, y el sensor IDS, colgado del switch, recibe una copia. Abajo, el IPS está en medio, entre el cortafuegos y los servidores, y todo pasa por él.|Two set-ups. Above, the traffic goes from the firewall to the switch and the servers, and the IDS sensor, hanging from the switch, receives a copy. Below, the IPS is in the middle, between the firewall and the servers, and everything passes through it.
+equipos:
+  f1: { tipo: router, nombre: Cortafuegos|Firewall, en: [0, 0] }
+  s1: { tipo: switch, nombre: Switch, en: [1.4, 0] }
+  w1: { tipo: servidor, nombre: Servidores|Servers, en: [2.8, 0] }
+  ids: { tipo: servidor, nombre: IDS, en: [1.4, 1], nota: "recibe una copia|receives a copy" }
+  f2: { tipo: router, nombre: Cortafuegos|Firewall, en: [0, 2] }
+  ips: { tipo: servidor, nombre: IPS, en: [1.4, 2], nota: "todo pasa por él|everything goes through it" }
+  w2: { tipo: servidor, nombre: Servidores|Servers, en: [2.8, 2] }
+enlaces:
+  - { de: f1, a: s1 }
+  - { de: s1, a: w1 }
+  - { de: s1, a: ids }
+  - { de: f2, a: ips }
+  - { de: ips, a: w2 }

@@ -1,0 +1,6 @@
+nombre: { es: "Integridad de ficheros", en: "File integrity" }
+tipo: metodo
+definicion:
+  es: "Guardar un resumen de cada fichero importante y compararlo cada cierto tiempo. Los resúmenes se guardan en otro sitio."
+  en: "Keeping a hash of each important file and comparing it every so often. The hashes are kept elsewhere."
+relacionados: [ids-de-equipo, integridad]

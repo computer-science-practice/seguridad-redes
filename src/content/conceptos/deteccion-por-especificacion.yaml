@@ -1,0 +1,6 @@
+nombre: { es: "Detección por especificación", en: "Specification-based detection" }
+tipo: definicion
+definicion:
+  es: "Se escribe lo que está permitido y se avisa de lo demás. Va bien con equipos que hacen siempre lo mismo."
+  en: "What is allowed is written down and an alert is raised about the rest. It works well with devices that always do the same thing."
+relacionados: [deteccion-por-anomalias, politica-por-defecto]

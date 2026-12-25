@@ -1,0 +1,6 @@
+nombre: { es: "Detección por firmas", en: "Signature-based detection" }
+tipo: definicion
+definicion:
+  es: "Compara lo que ve con una lista de ataques conocidos. Se equivoca poco, pero no ve lo nuevo."
+  en: "It compares what it sees with a list of known attacks. It makes few mistakes, but does not see what is new."
+relacionados: [deteccion-por-anomalias, dia-cero]

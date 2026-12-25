@@ -1,0 +1,6 @@
+nombre: { es: "Escáner de vulnerabilidades", en: "Vulnerability scanner" }
+tipo: definicion
+definicion:
+  es: "Recorre los equipos propios y compara las versiones de sus programas con la lista de CVE. Busca agujeros, no atacantes."
+  en: "It goes round your own computers and compares the versions of their programs with the list of CVEs. It looks for holes, not attackers."
+relacionados: [cve, cvss, probar-con-permiso]

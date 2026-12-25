@@ -1,0 +1,6 @@
+nombre: { es: "Tasa de detección y de falsas alarmas", en: "Detection and false alarm rates" }
+tipo: metodo
+definicion:
+  es: "Detección: ataques avisados entre todos los ataques, VP / (VP + FN). Falsas alarmas: avisos por algo inocente entre todo lo inocente, FP / (FP + VN)."
+  en: "Detection: attacks alerted out of all the attacks, TP / (TP + FN). False alarms: alerts about something innocent out of everything innocent, FP / (FP + TN)."
+relacionados: [aciertos-y-errores-de-un-ids, precision-de-las-alertas]

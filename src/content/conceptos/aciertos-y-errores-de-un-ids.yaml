@@ -1,0 +1,7 @@
+nombre: { es: "Falso positivo y falso negativo", en: "False positive and false negative" }
+tipo: definicion
+definicion:
+  es: "Falso positivo: avisa y no era un ataque. Falso negativo: era un ataque y no avisa."
+  en: "False positive: it raises an alert and it was not an attack. False negative: it was an attack and it raises none."
+alias: { es: ["verdadero positivo", "falsa alarma"], en: ["true positive", "false alarm"] }
+relacionados: [tasas-de-deteccion, precision-de-las-alertas]

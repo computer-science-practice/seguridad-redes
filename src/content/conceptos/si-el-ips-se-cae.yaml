@@ -1,0 +1,7 @@
+nombre: { es: "Fallar abierto o cerrado", en: "Failing open or closed" }
+tipo: definicion
+definicion:
+  es: "Abierto: si el equipo cae, el tráfico sigue sin vigilar. Cerrado: no pasa nada hasta que vuelva."
+  en: "Open: if the computer goes down, the traffic carries on unwatched. Closed: nothing gets through until it is back."
+alias: { es: ["fail-open", "fail-closed"], en: ["fail-open", "fail-closed"] }
+relacionados: [ips, disponibilidad]

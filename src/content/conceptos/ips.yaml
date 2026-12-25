@@ -1,0 +1,7 @@
+nombre: { es: "Sistema de prevención de intrusos", en: "Intrusion prevention system" }
+tipo: definicion
+definicion:
+  es: "Está en medio del tráfico y puede tirar los paquetes malos. Sus falsas alarmas cortan a gente."
+  en: "It is in the middle of the traffic and can throw away the bad packets. Its false alarms cut people off."
+alias: { es: ["IPS"], en: ["IPS"] }
+relacionados: [ids, si-el-ips-se-cae]

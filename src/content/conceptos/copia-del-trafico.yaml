@@ -1,0 +1,7 @@
+nombre: { es: "Copia del tráfico", en: "Copy of the traffic" }
+tipo: definicion
+definicion:
+  es: "Lo que se le da al sensor: una boca del switch que repite otras, o un aparato que duplica el cable."
+  en: "What the sensor is given: a switch port that repeats others, or a device that duplicates the cable."
+alias: { es: ["port mirroring", "tap"], en: ["port mirroring", "tap"] }
+relacionados: [ids-de-red, escuchar-en-un-switch]

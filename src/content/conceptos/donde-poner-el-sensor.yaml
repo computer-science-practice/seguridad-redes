@@ -1,0 +1,6 @@
+nombre: { es: "Dónde poner el sensor", en: "Where to place the sensor" }
+tipo: metodo
+definicion:
+  es: "Fuera ve todos los intentos; en la DMZ, lo que ha pasado las reglas; dentro, el movimiento lateral."
+  en: "Outside it sees all the attempts; in the DMZ, what has got past the rules; inside, lateral movement."
+relacionados: [ids-de-red, dmz]

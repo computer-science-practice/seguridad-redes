@@ -1,0 +1,7 @@
+nombre: { es: "Dato trampa", en: "Honeytoken" }
+tipo: definicion
+definicion:
+  es: "Cuenta, fichero o registro falso que nadie debería tocar. Si alguien lo usa, salta un aviso."
+  en: "Fake account, file or record that nobody should touch. If someone uses it, an alert goes off."
+alias: { es: ["honeytoken"], en: ["canary token"] }
+relacionados: [honeypot]

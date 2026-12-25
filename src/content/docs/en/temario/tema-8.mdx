@@ -1,0 +1,225 @@
+---
+title: 'Topic 8. Intrusion detection'
+description: 'How an intruder is discovered: network and host sensors, signatures and anomalies, false alarms, automatic blocking, traps and vulnerability scanners.'
+sidebar:
+  label: '8. Intrusion detection'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+A firewall is a door with a lock. But some day someone will get in, and may spend months inside without anyone noticing. An alarm is needed.
+
+## An alarm for the network
+
+<Explica concepto="ids">
+
+An **intrusion detection system** (*IDS*) watches what happens on a network or on a computer, looks for signs of an attack and **raises an alert**. It cuts nothing off: someone has to look at the alert and act.
+
+</Explica>
+
+<Explica concepto="ids-de-red">
+
+A **network IDS** (NIDS) looks at the packets going through a point. A single sensor watches many computers, and an attacker does not know it is there. In exchange, it does not see what happens inside each computer or the content of what is encrypted. **Suricata**, which we will see in the next topic, is one of the most used.
+
+</Explica>
+
+<Explica concepto="ids-de-equipo">
+
+A **host IDS** (HIDS) is a program installed on each computer. It sees what the network does not show: which programs are opened, which accounts log in, which files change. It has to be installed and looked after on all of them, and if an attacker takes the computer they can switch it off.
+
+Today's products that also allow the computer to be isolated remotely are called **EDR**.
+
+</Explica>
+
+<Explica concepto="vigilar-los-ficheros">
+
+A typical host technique is **watching the integrity of files**. A hash of each important file is kept and calculated again every so often. If one changes without anyone having updated it, it has to be looked into. The good hashes are kept elsewhere: otherwise, the attacker changes them too.
+
+</Explica>
+
+## Where the sensor is placed
+
+<Explica concepto="donde-poner-el-sensor">
+
+A sensor only sees what goes through where it is:
+
+- **Outside the firewall**: it sees all the attempts, including those that will not get through. A lot of noise.
+- **Behind it, in the DMZ**: it sees what has got past the rules and is going to the servers. It is the first place chosen.
+- **On the internal network**: it sees lateral movement and infected computers calling out.
+
+</Explica>
+
+<Explica concepto="copia-del-trafico">
+
+A switch sends each frame only to its destination, so the sensor would see almost nothing. It has to be given a **copy of the traffic**: with a special switch port that repeats what goes through others (*port mirroring*), or with a device placed in the cable that duplicates it (*tap*).
+
+</Explica>
+
+<Explica concepto="ips">
+
+If the computer is placed **in the middle**, besides raising an alert it can throw away the bad packets. It is an **intrusion prevention system** (*IPS*).
+
+</Explica>
+
+<Diagrama nombre="tema-8/copia-o-en-linea" />
+
+The IDS works with a copy: when it raises the alert, the packet has already arrived. The IPS is in time, but its mistakes cost more: a false alarm cuts off a patient.
+
+<Explica concepto="si-el-ips-se-cae">
+
+As everything goes through it, you have to decide what happens **if the IPS goes down**:
+
+- **Open** (*fail-open*): the traffic carries on unwatched. It is chosen when not stopping comes first.
+- **Closed** (*fail-closed*): nothing gets through until it is back. It is chosen when not letting an attack through comes first.
+
+</Explica>
+
+## How it recognises an attack
+
+<Explica concepto="deteccion-por-firmas">
+
+**Signature-based detection** compares what it sees with a list of known attacks. A signature can be a text in a request, such as `/etc/passwd`, or the address of a command and control server.
+
+It makes few mistakes and says which attack it is. But it only finds what is on the list: a zero-day attack has no signature. It has to be updated often.
+
+</Explica>
+
+<Explica concepto="deteccion-por-anomalias">
+
+**Anomaly-based detection** first learns what a **normal** day is like and then raises an alert about what is out of the ordinary. The file server sends 2 GB a day; today it has sent 80 to somewhere outside. No packet carries a signature, but something is going on.
+
+It can see new attacks. In exchange, it gives more false alarms, because what is odd is not always bad, and it does not say what is happening. And if what is normal is learned with an intruder already inside, the intruder will be normal.
+
+</Explica>
+
+<Explica concepto="deteccion-por-especificacion">
+
+There is a middle way: writing down **what is allowed** and raising an alert about the rest. The camera only talks to the recorder; if one day it asks something over DNS, something is wrong. It works very well with devices that always do the same thing.
+
+</Explica>
+
+## Counting the hits
+
+<Explica concepto="aciertos-y-errores-de-un-ids">
+
+Each event ends up in one of four boxes:
+
+| | It was an attack | It was not |
+|---|---|---|
+| **Raises an alert** | True positive | False positive |
+| **Raises none** | False negative | True negative |
+
+A **false positive** is a false alarm: it wastes time. A **false negative** is an attack nobody has seen: it is the more serious one, and it goes unnoticed.
+
+</Explica>
+
+<Explica concepto="tasas-de-deteccion">
+
+They are measured with two rates:
+
+- **Detection rate**: out of the attacks, how many raise an alert. TP / (TP + FN).
+- **False alarm rate**: out of what is innocent, how much raises an alert. FP / (FP + TN).
+
+They go up and down together. If the detector is made more sensitive, it catches more attacks and gives more false alarms.
+
+</Explica>
+
+<Explica concepto="precision-de-las-alertas">
+
+For whoever attends to the alarms, the question is another one: **if it goes off, is it true?** That is the **precision**: TP / (TP + FP).
+
+</Explica>
+
+<Explica concepto="tasa-base">
+
+Precision can be very low with a very good detector, because attacks are very rare. One day there are 1 000 000 connections and 100 are attacks. The detector catches 99 % of the attacks and only gives 1 % of false alarms:
+
+- Attacks alerted: 99 % of 100 = **99**.
+- False alarms: 1 % of 999 900 = **9999**.
+- Precision: 99 / (99 + 9999) = **0,98 %**.
+
+Out of every hundred alerts, ninety-nine are false. This effect is called the **base rate fallacy**: people forget that what is being looked for is very rare.
+
+</Explica>
+
+<Explica concepto="fatiga-de-alertas">
+
+Nobody looks at ten thousand alerts a day. After a week they are all ignored, including the good one. That is **alert fatigue**. In more than one big data theft the alarm had gone off, and nobody attended to it.
+
+</Explica>
+
+<Explica concepto="afinar-un-ids">
+
+That is why it has to be **tuned**:
+
+- Removing the signatures for programs you do not have.
+- Making exceptions for what is known, such as your own scanner, as narrow as possible.
+- Grouping repeated alerts.
+- Sorting by severity and by how valuable the computer is.
+
+</Explica>
+
+## What the attacker tries
+
+<Explica concepto="evadir-un-ids">
+
+An attacker tries to get the attack through without it looking like one. They can split it into very small pieces, write it in another way (`%2e%2e` instead of `..`) or go so slowly that it does not draw attention.
+
+Against the first, the sensor **puts the packets together** and looks at the whole conversation, as the destination will. Against the second, it **undoes the disguises** before comparing. Against the third, history has to be kept.
+
+</Explica>
+
+<Explica concepto="vigilar-lo-cifrado">
+
+With encrypted traffic the content signatures are no use, but clues remain: who is being talked to, at what time, how much and how often. A computer that sends 300 bytes to the same place every 60 seconds exactly is not a person. For the rest there is the host sensor, which sees the data before it is encrypted.
+
+</Explica>
+
+## Traps
+
+<Explica concepto="honeypot">
+
+A **honeypot** is a fake computer placed there to be attacked. Nobody has any reason to use it, so **any connection is suspicious**: there are almost no false alarms. It is useful for discovering whoever is already inside and for learning how they work.
+
+</Explica>
+
+<Explica concepto="interaccion-de-un-honeypot">
+
+According to what they let you do:
+
+- **Low interaction**: it only imitates some services. Easy and not very dangerous, but it can be told apart.
+- **High interaction**: it is a real system. It teaches much more, and it has to be very well isolated so that it is not used against others.
+
+</Explica>
+
+<Explica concepto="honeytoken">
+
+A **honeytoken** is the same without a computer: an account nobody uses, a file called "passwords.xlsx", an invented patient. If someone touches it, the alert goes off.
+
+</Explica>
+
+## Looking at yourself
+
+<Explica concepto="escaner-de-vulnerabilidades">
+
+A **vulnerability scanner** does not look for attackers, but for holes. It goes round your own computers, finds out which version of each program they have, compares it with the list of CVEs and gives a report by severity.
+
+If it is given an account to log in to the computers, it is right much more often than looking from outside. It also makes mistakes: a version may look old and have the patch applied. And you only scan what is yours or what you have written permission for.
+
+</Explica>
+
+<Explica concepto="deteccion-distribuida">
+
+With several sensors, each one sees a piece. One password attempt on each of fifty computers draws no attention on any of them; together, they are an attack. **Distributed detection** sends everyone's alerts to a central place that puts them together. That will be the SIEM's role, two topics further on.
+
+</Explica>
+
+## To practise
+
+1. Where would you put Clínica Olmeda's first sensor? And the second?
+2. A detector raises alerts for 40 out of 50 attacks. What is its detection rate?
+3. Repeat the base rate calculation with 0,1 % of false alarms.
+4. Invent a honeytoken for the patient database. What would give it away?
+5. What would you choose if the IPS in front of the appointments website goes down: open or closed?

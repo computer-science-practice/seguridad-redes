@@ -1,0 +1,225 @@
+---
+title: 'Tema 8. Detección de intrusos'
+description: 'Cómo se descubre a un intruso: sensores de red y de equipo, firmas y anomalías, falsas alarmas, bloqueo automático, trampas y escáneres de vulnerabilidades.'
+sidebar:
+  label: '8. Detección de intrusos'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Un cortafuegos es una puerta con cerradura. Pero alguna vez alguien entrará, y puede pasar meses dentro sin que nadie lo note. Hace falta una alarma.
+
+## Una alarma para la red
+
+<Explica concepto="ids">
+
+Un **sistema de detección de intrusos** (en inglés, *IDS*) vigila lo que pasa en una red o en un equipo, busca señales de ataque y **avisa**. No corta nada: alguien tiene que mirar el aviso y actuar.
+
+</Explica>
+
+<Explica concepto="ids-de-red">
+
+Un **IDS de red** (NIDS) mira los paquetes que pasan por un punto. Con un solo sensor se vigilan muchos equipos, y un atacante no sabe que está. A cambio, no ve lo que ocurre dentro de cada ordenador ni el contenido de lo cifrado. **Suricata**, que veremos en el próximo tema, es uno de los más usados.
+
+</Explica>
+
+<Explica concepto="ids-de-equipo">
+
+Un **IDS de equipo** (HIDS) es un programa instalado en cada ordenador. Ve lo que la red no enseña: qué programas se abren, qué cuentas entran, qué ficheros cambian. Hay que instalarlo y cuidarlo en todos, y si un atacante toma el equipo puede apagarlo.
+
+Los productos actuales que además permiten aislar el equipo a distancia se llaman **EDR**.
+
+</Explica>
+
+<Explica concepto="vigilar-los-ficheros">
+
+Una técnica típica de equipo es **vigilar la integridad de los ficheros**. Se guarda un resumen de cada fichero importante y se vuelve a calcular cada cierto tiempo. Si uno cambia sin que nadie lo haya actualizado, hay que mirar. Los resúmenes buenos se guardan en otro sitio: si no, el atacante los cambia también.
+
+</Explica>
+
+## Dónde se pone el sensor
+
+<Explica concepto="donde-poner-el-sensor">
+
+Un sensor solo ve lo que pasa por donde está:
+
+- **Fuera del cortafuegos**: ve todos los intentos, también los que no pasarán. Mucho ruido.
+- **Detrás, en la DMZ**: ve lo que ha pasado las reglas y va a los servidores. Es el primer sitio que se elige.
+- **En la red interna**: ve el movimiento lateral y los equipos infectados que llaman fuera.
+
+</Explica>
+
+<Explica concepto="copia-del-trafico">
+
+Un switch manda cada trama solo a su destino, así que el sensor no vería casi nada. Hay que darle una **copia del tráfico**: con una boca especial del switch que repite lo que pasa por otras (en inglés, *port mirroring*), o con un aparato que se intercala en el cable y lo duplica (*tap*).
+
+</Explica>
+
+<Explica concepto="ips">
+
+Si el equipo se pone **en medio**, además de avisar puede tirar los paquetes malos. Es un **sistema de prevención de intrusos** (en inglés, *IPS*).
+
+</Explica>
+
+<Diagrama nombre="tema-8/copia-o-en-linea" />
+
+El IDS trabaja con una copia: cuando avisa, el paquete ya ha llegado. El IPS llega a tiempo, pero sus errores cuestan más: una falsa alarma corta a un paciente.
+
+<Explica concepto="si-el-ips-se-cae">
+
+Como todo pasa por él, hay que decidir qué ocurre **si el IPS se cae**:
+
+- **Abierto** (*fail-open*): el tráfico sigue sin vigilar. Se elige cuando lo primero es no parar.
+- **Cerrado** (*fail-closed*): no pasa nada hasta que vuelva. Se elige cuando lo primero es no dejar pasar un ataque.
+
+</Explica>
+
+## Cómo reconoce un ataque
+
+<Explica concepto="deteccion-por-firmas">
+
+La **detección por firmas** compara lo que ve con una lista de ataques conocidos. Una firma puede ser un texto en una petición, como `/etc/passwd`, o la dirección de un mando y control.
+
+Se equivoca poco y dice qué ataque es. Pero solo encuentra lo que está en la lista: un ataque de día cero no tiene firma. Hay que actualizarla a menudo.
+
+</Explica>
+
+<Explica concepto="deteccion-por-anomalias">
+
+La **detección por anomalías** aprende primero cómo es un día **normal** y después avisa de lo que se sale. El servidor de ficheros envía 2 GB al día; hoy ha enviado 80 a un sitio de fuera. Ningún paquete lleva una firma, pero algo pasa.
+
+Puede ver ataques nuevos. A cambio, da más falsas alarmas, porque lo raro no siempre es malo, y no dice qué ocurre. Y si se aprende lo normal con un intruso ya dentro, el intruso será normal.
+
+</Explica>
+
+<Explica concepto="deteccion-por-especificacion">
+
+Hay un camino intermedio: escribir **lo que está permitido** y avisar de lo demás. La cámara solo habla con el grabador; si un día pregunta por DNS, algo va mal. Funciona muy bien con equipos que hacen siempre lo mismo.
+
+</Explica>
+
+## Contar los aciertos
+
+<Explica concepto="aciertos-y-errores-de-un-ids">
+
+Cada suceso acaba en una de cuatro casillas:
+
+| | Era un ataque | No lo era |
+|---|---|---|
+| **Avisa** | Verdadero positivo | Falso positivo |
+| **No avisa** | Falso negativo | Verdadero negativo |
+
+Un **falso positivo** es una falsa alarma: hace perder tiempo. Un **falso negativo** es un ataque que nadie ha visto: es el más grave, y no se nota.
+
+</Explica>
+
+<Explica concepto="tasas-de-deteccion">
+
+Se miden con dos tasas:
+
+- **Tasa de detección**: de los ataques, cuántos se avisan. VP / (VP + FN).
+- **Tasa de falsas alarmas**: de lo inocente, cuánto se avisa. FP / (FP + VN).
+
+Suben y bajan juntas. Si se hace el detector más sensible, pilla más ataques y da más falsas alarmas.
+
+</Explica>
+
+<Explica concepto="precision-de-las-alertas">
+
+Para quien atiende las alarmas, la pregunta es otra: **si suena, ¿es verdad?** Es la **precisión**: VP / (VP + FP).
+
+</Explica>
+
+<Explica concepto="tasa-base">
+
+La precisión puede ser muy baja con un detector muy bueno, porque los ataques son muy raros. Un día hay 1 000 000 de conexiones y 100 son ataques. El detector pilla el 99 % de los ataques y solo da un 1 % de falsas alarmas:
+
+- Ataques avisados: 99 % de 100 = **99**.
+- Falsas alarmas: 1 % de 999 900 = **9999**.
+- Precisión: 99 / (99 + 9999) = **0,98 %**.
+
+De cada cien avisos, noventa y nueve son falsos. Este efecto se llama **falacia de la tasa base**: se olvida que lo que se busca es muy raro.
+
+</Explica>
+
+<Explica concepto="fatiga-de-alertas">
+
+Nadie mira diez mil avisos al día. Al cabo de una semana se ignoran todos, también el bueno. Es la **fatiga de alertas**. En más de un gran robo de datos la alarma había sonado, y nadie la atendió.
+
+</Explica>
+
+<Explica concepto="afinar-un-ids">
+
+Por eso hay que **afinar**:
+
+- Quitar las firmas de programas que no se tienen.
+- Hacer excepciones para lo conocido, como el escáner propio, lo más estrechas posible.
+- Agrupar los avisos repetidos.
+- Ordenar por gravedad y por lo valioso que es el equipo.
+
+</Explica>
+
+## Lo que intenta el atacante
+
+<Explica concepto="evadir-un-ids">
+
+Un atacante intenta que el ataque pase sin parecerlo. Puede partirlo en trozos muy pequeños, escribirlo de otra manera (`%2e%2e` en lugar de `..`) o ir tan despacio que no llame la atención.
+
+Contra lo primero, el sensor **junta los paquetes** y mira la conversación entera, como hará el destino. Contra lo segundo, **deshace los disfraces** antes de comparar. Contra lo tercero, hay que guardar historia.
+
+</Explica>
+
+<Explica concepto="vigilar-lo-cifrado">
+
+Con el tráfico cifrado las firmas del contenido no sirven, pero quedan pistas: con quién se habla, a qué hora, cuánto y cada cuánto. Un equipo que manda 300 bytes al mismo sitio cada 60 segundos exactos no es una persona. Para lo demás está el sensor de equipo, que ve los datos antes de cifrarse.
+
+</Explica>
+
+## Trampas
+
+<Explica concepto="honeypot">
+
+Un **señuelo** (en inglés, *honeypot*) es un equipo falso puesto para que lo ataquen. Nadie tiene motivo para usarlo, así que **cualquier conexión es sospechosa**: casi no hay falsas alarmas. Sirve para descubrir a quien ya está dentro y para aprender cómo trabaja.
+
+</Explica>
+
+<Explica concepto="interaccion-de-un-honeypot">
+
+Según lo que dejan hacer:
+
+- **Interacción baja**: solo imita unos servicios. Fácil y poco peligroso, pero se le nota.
+- **Interacción alta**: es un sistema de verdad. Enseña mucho más, y hay que aislarlo muy bien para que no lo usen contra otros.
+
+</Explica>
+
+<Explica concepto="honeytoken">
+
+Un **dato trampa** (en inglés, *honeytoken*) es lo mismo sin equipo: una cuenta que nadie usa, un fichero "contraseñas.xlsx", un paciente inventado. Si alguien lo toca, salta el aviso.
+
+</Explica>
+
+## Mirarse a uno mismo
+
+<Explica concepto="escaner-de-vulnerabilidades">
+
+Un **escáner de vulnerabilidades** no busca atacantes, sino agujeros. Recorre los equipos propios, averigua qué versión de cada programa tienen, la compara con la lista de CVE y da un informe por gravedad.
+
+Si se le da una cuenta para entrar en los equipos, acierta mucho más que mirando desde fuera. También se equivoca: una versión puede parecer vieja y tener el parche puesto. Y solo se escanea lo propio o con permiso por escrito.
+
+</Explica>
+
+<Explica concepto="deteccion-distribuida">
+
+Con varios sensores, cada uno ve un trozo. Un intento de contraseña en cada uno de cincuenta equipos no llama la atención en ninguno; juntos, son un ataque. La **detección distribuida** manda los avisos de todos a un sitio central que los une. Será el papel del SIEM, dos temas más adelante.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Dónde pondrías el primer sensor de la Clínica Olmeda? ¿Y el segundo?
+2. Un detector avisa de 40 de 50 ataques. ¿Cuál es su tasa de detección?
+3. Repite la cuenta de la tasa base con un 0,1 % de falsas alarmas.
+4. Inventa un dato trampa para la base de datos de pacientes. ¿Qué lo delataría?
+5. ¿Qué elegirías si se cae el IPS que está delante de la web de citas: abierto o cerrado?
