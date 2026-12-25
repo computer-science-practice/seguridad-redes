@@ -1,0 +1,18 @@
+tipo: red
+descripcion: Un cortafuegos con tres lados. A la izquierda, Internet. Arriba, la zona desmilitarizada, con la web y el correo. Abajo, la red interna, con la oficina y la base de datos.|A firewall with three sides. On the left, the Internet. Above, the demilitarised zone, with the website and the mail. Below, the internal network, with the office and the database.
+equipos:
+  internet: { tipo: nube, nombre: Internet, en: [0, 1] }
+  cortafuegos: { tipo: router, nombre: Cortafuegos|Firewall, en: [1.5, 1] }
+  web: { tipo: servidor, nombre: Web|Website, en: [1.5, 0], nota: 10.0.50.10 }
+  correo: { tipo: servidor, nombre: Correo|Mail, en: [2.8, 0], nota: 10.0.50.25 }
+  oficina: { tipo: ordenador, nombre: Oficina|Office, en: [1.5, 2], nota: 10.0.10.0/24 }
+  datos: { tipo: servidor, nombre: Base de datos|Database, en: [2.8, 2], nota: 10.0.20.5 }
+enlaces:
+  - { de: internet, a: cortafuegos }
+  - { de: cortafuegos, a: web }
+  - { de: web, a: correo }
+  - { de: cortafuegos, a: oficina }
+  - { de: oficina, a: datos }
+zonas:
+  - { nombre: DMZ, equipos: [web, correo] }
+  - { nombre: Red interna|Internal network, equipos: [oficina, datos] }

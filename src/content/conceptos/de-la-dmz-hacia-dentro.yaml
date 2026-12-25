@@ -1,0 +1,6 @@
+nombre: { es: "De la DMZ hacia dentro", en: "From the DMZ inwards" }
+tipo: regla
+definicion:
+  es: "Nada o lo mínimo: un origen, un destino y un puerto. Los datos importantes no se guardan en la DMZ."
+  en: "Nothing or the minimum: one source, one destination and one port. Important data is not kept in the DMZ."
+relacionados: [dmz, minimo-privilegio]

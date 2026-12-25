@@ -1,0 +1,6 @@
+nombre: { es: "Pasar a la confianza cero", en: "Moving to zero trust" }
+tipo: metodo
+definicion:
+  es: "Saber qué recursos hay y quién los usa, y pasarlos de uno en uno, los más valiosos primero. El cortafuegos sigue."
+  en: "Know which resources there are and who uses them, and move them one at a time, the most valuable first. The firewall stays."
+relacionados: [confianza-cero, activo]

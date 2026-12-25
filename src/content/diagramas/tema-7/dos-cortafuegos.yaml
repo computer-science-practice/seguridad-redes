@@ -1,0 +1,16 @@
+tipo: red
+descripcion: En fila, Internet, el cortafuegos exterior, la zona desmilitarizada con la web, el cortafuegos interior y la red interna. Para llegar de Internet a la red interna hay que cruzar los dos cortafuegos.|In a row, the Internet, the outer firewall, the demilitarised zone with the website, the inner firewall and the internal network. To get from the Internet to the internal network both firewalls have to be crossed.
+equipos:
+  internet: { tipo: nube, nombre: Internet, en: [0, 0] }
+  fuera: { tipo: router, nombre: Exterior|Outer, en: [1, 0] }
+  web: { tipo: servidor, nombre: Web|Website, en: [2, 0] }
+  dentro: { tipo: router, nombre: Interior|Inner, en: [3, 0] }
+  datos: { tipo: servidor, nombre: Base de datos|Database, en: [4, 0] }
+enlaces:
+  - { de: internet, a: fuera }
+  - { de: fuera, a: web }
+  - { de: web, a: dentro }
+  - { de: dentro, a: datos }
+zonas:
+  - { nombre: DMZ, equipos: [web] }
+  - { nombre: Dentro|Inside, equipos: [datos] }

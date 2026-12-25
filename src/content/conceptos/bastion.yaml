@@ -1,0 +1,7 @@
+nombre: { es: "Bastión", en: "Bastion" }
+tipo: definicion
+definicion:
+  es: "Equipo expuesto a los ataques y preparado para ellos, con una sola función."
+  en: "Computer exposed to attacks and prepared for them, with a single function."
+alias: { es: ["equipo bastión"], en: ["bastion host"] }
+relacionados: [endurecer-un-equipo, host-de-salto]

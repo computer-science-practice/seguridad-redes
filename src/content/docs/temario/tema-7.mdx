@@ -1,0 +1,195 @@
+---
+title: 'Tema 7. Zonas desmilitarizadas, bastiones y confianza cero'
+description: 'Cómo repartir una red en zonas: DMZ, VLAN, bastiones, segmentación y el modelo de confianza cero, que no se fía de nadie por estar dentro.'
+sidebar:
+  label: '7. Zonas desmilitarizadas, bastiones y confianza cero'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Un cortafuegos separa lo de dentro de lo de fuera. Pero la web de la clínica tiene que atender a desconocidos, y las historias de los pacientes no pueden estar a su lado. Hace falta algo más que dentro y fuera.
+
+## Repartir en zonas
+
+<Explica concepto="zonas-de-red">
+
+Una **zona** es un grupo de equipos con las mismas necesidades de seguridad. Entre zona y zona hay un cortafuegos, y dentro de cada una los equipos se ven.
+
+Repartir la red en zonas se llama **segmentar**. Si cae un equipo, el atacante tiene su zona, no todo: el movimiento lateral se encuentra una puerta cerrada.
+
+</Explica>
+
+<Explica concepto="dmz">
+
+La **zona desmilitarizada** (DMZ) es la red de los servidores que se ven desde Internet: la web, el correo, el DNS público. Está separada de Internet **y** de la red interna.
+
+La idea es dar por hecho que un día uno de esos servidores caerá. Cuando pase, el atacante estará en la DMZ, y para seguir tendrá que cruzar otro control.
+
+</Explica>
+
+## Dónde se pone la DMZ
+
+<Explica concepto="dmz-de-tres-patas">
+
+Lo más sencillo es **un cortafuegos de tres patas**, con una tarjeta para cada zona:
+
+<Diagrama nombre="tema-7/tres-patas" />
+
+Es barato y las reglas están en un solo sitio. A cambio, si ese cortafuegos cae o está mal configurado, caen todas las zonas a la vez.
+
+</Explica>
+
+<Explica concepto="dmz-con-dos-cortafuegos">
+
+La otra manera es poner la DMZ **entre dos cortafuegos**:
+
+<Diagrama nombre="tema-7/dos-cortafuegos" />
+
+Para llegar a los datos hay que pasar los dos. Si además son de fabricantes distintos, un mismo fallo no abre ambos. Cuesta más y hay el doble de reglas que cuidar.
+
+</Explica>
+
+## Quién puede hablar con quién
+
+<Explica concepto="matriz-de-zonas">
+
+Antes de escribir reglas conviene llenar una **matriz de zonas**: de dónde, hacia dónde y qué se permite **empezar**. La de la clínica:
+
+| De \ A | Internet | DMZ | Oficina | Servidores internos |
+|---|---|---|---|---|
+| **Internet** | – | Web 443, correo 25 | Nada | Nada |
+| **DMZ** | Correo 25 | – | Nada | Web a la base de datos, 5432 |
+| **Oficina** | 443 | Web 443, correo 993 | – | Ficheros 445 |
+| **Servidores internos** | Nada | Nada | Nada | – |
+
+Cada casilla con algo es una regla. Las que dicen "nada" las resuelve la política por defecto.
+
+</Explica>
+
+<Explica concepto="de-la-dmz-hacia-dentro">
+
+La casilla más delicada es la que va **de la DMZ hacia dentro**: es el camino de quien haya tomado la web. Lo mejor es que esté vacía. Si la web necesita datos, se abre lo mínimo: un origen, un destino y un puerto. Y la base de datos le da a la web un usuario que solo puede hacer lo necesario.
+
+Los datos importantes no se guardan nunca en la DMZ.
+
+</Explica>
+
+<Explica concepto="dns-dividido">
+
+Con el DNS pasa algo parecido. En el **DNS dividido** hay dos servidores: el de la DMZ contesta a Internet y solo conoce los nombres públicos, y el interno contesta a los de dentro y los conoce todos. Así, nadie de fuera puede preguntar cómo se llaman los servidores internos.
+
+</Explica>
+
+## Zonas sin más cables
+
+<Explica concepto="vlan">
+
+Una **VLAN** (red local virtual) divide un switch en varias redes que no se ven entre sí. A cada boca del switch se le asigna un número de VLAN. Dos equipos en bocas vecinas, uno en la VLAN 10 y otro en la 20, están en redes distintas, y para hablarse tienen que pasar por un router o un cortafuegos.
+
+Cuando varias VLAN comparten un cable, cada trama lleva una **etiqueta** con su número. Es la norma IEEE 802.1Q.
+
+</Explica>
+
+<Explica concepto="la-vlan-no-filtra">
+
+La VLAN separa, pero **no filtra**. Si el router que las une lo deja pasar todo, es como si no estuvieran. Las reglas van en ese paso.
+
+</Explica>
+
+<Explica concepto="red-de-invitados">
+
+Los móviles de los pacientes, los de los empleados y aparatos como la cafetera o las cámaras van a su propia zona: la **red de invitados** o la de aparatos. Salen a Internet y nada más. Nadie sabe qué traen, y muchos aparatos no se actualizan nunca.
+
+</Explica>
+
+## Equipos preparados para el golpe
+
+<Explica concepto="bastion">
+
+Un **bastión** es un equipo que está a la vista de los ataques y se ha preparado para ello. Hace una sola cosa, y todo lo demás se le quita.
+
+</Explica>
+
+<Explica concepto="endurecer-un-equipo">
+
+Prepararlo así se llama **endurecer** (en inglés, *hardening*):
+
+- Quitar los programas, servicios y cuentas que no hacen falta.
+- Cambiar las contraseñas de fábrica.
+- Poner los parches pronto.
+- Dar a cada servicio los permisos justos.
+- Mandar los registros a otro equipo, para que un atacante no los pueda borrar.
+
+</Explica>
+
+<Explica concepto="host-de-salto">
+
+Un uso muy común es el **equipo de salto** (en inglés, *jump host*). Para administrar los servidores, primero se entra en él y desde él a los demás. Los servidores solo aceptan administración desde esa dirección.
+
+Queda un único camino que vigilar: se exige autenticación fuerte y se graba lo que se hace. Eso sí, hay que cuidarlo como a ninguno, porque quien lo tome llega a todos.
+
+</Explica>
+
+<Explica concepto="red-de-gestion">
+
+Por lo mismo, las páginas de configuración de los switches, los routers y los cortafuegos se ponen en una **red de gestión** aparte. Desde la recepción no se ve ni la pantalla para entrar.
+
+</Explica>
+
+## No fiarse de estar dentro
+
+<Explica concepto="problema-del-perimetro">
+
+Todo lo anterior supone que lo peligroso está fuera. Es el modelo del **castillo**: una muralla y, dentro, confianza. Tiene dos problemas:
+
+- Con un solo correo engañoso, el atacante ya está dentro.
+- El "dentro" se ha deshecho: se trabaja desde casa y los programas están en la nube.
+
+</Explica>
+
+<Explica concepto="confianza-cero">
+
+La **confianza cero** (en inglés, *zero trust*) parte de otra idea: estar en la red de la clínica **no da ningún derecho**. Cada acceso a cada recurso se decide por separado:
+
+- **Verificar siempre**: quién es la persona y en qué estado está su equipo, no desde qué red viene.
+- **Mínimo privilegio**: se entra a ese programa, no a la red entera, y por un tiempo.
+- **Dar por hecho que ya han entrado**: cifrar también lo de dentro, separar y vigilarlo todo.
+
+No es un producto que se compra, sino una manera de organizarse.
+
+</Explica>
+
+<Explica concepto="decidir-cada-acceso">
+
+La guía más usada es la SP 800-207 del NIST. Separa dos papeles:
+
+- El **punto de decisión** mira quién pide, con qué equipo, qué quiere y si hay algo raro, y responde sí o no.
+- El **punto de aplicación** está delante del recurso y hace cumplir la respuesta: abre o corta.
+
+Si a mitad de la sesión el equipo deja de ser de fiar, el acceso se corta.
+
+</Explica>
+
+Administración abre las facturas desde su casa. El sistema comprueba su identidad con dos pruebas y que su portátil es de la clínica, está cifrado y al día. Entonces le abre las facturas, y solo las facturas. Mañana, desde un ordenador prestado, la misma persona con la misma contraseña no entra.
+
+<Explica concepto="microsegmentacion">
+
+Llevada a la red, la confianza cero es la **microsegmentación**: zonas tan pequeñas como un solo servidor o un solo programa. La hace el cortafuegos de cada equipo, con reglas que se reparten desde un sitio central. Dos servidores vecinos solo se hablan si alguien lo ha permitido.
+
+</Explica>
+
+<Explica concepto="perimetro-y-confianza-cero">
+
+La confianza cero no obliga a tirar el cortafuegos ni la DMZ. Se empieza por saber qué recursos hay y quién los usa, y se van pasando de uno en uno, los más valiosos primero. Durante años conviven las dos cosas.
+
+</Explica>
+
+## Para practicar
+
+1. Añade a la matriz de zonas una fila para la red de invitados.
+2. ¿Por qué el servidor de copias de seguridad no debe estar en la DMZ?
+3. Escribe las dos reglas de iptables que salen de la fila de Internet.
+4. ¿Qué puede hacer un atacante que toma el equipo de salto? ¿Cómo lo dificultarías?
+5. Da un ejemplo de acceso que el modelo del castillo permite y la confianza cero no.

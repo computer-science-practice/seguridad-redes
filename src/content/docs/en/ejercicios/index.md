@@ -20,3 +20,4 @@ case, some firewall rules, a log or an exchange of messages.
 
 5. [Firewalls](tema-5/) · [exam](tema-5/examen/)
 6. [Filtering rules with iptables](tema-6/) · [exam](tema-6/examen/)
+7. [Demilitarised zones, bastions and zero trust](tema-7/) · [exam](tema-7/examen/)

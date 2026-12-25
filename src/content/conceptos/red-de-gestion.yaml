@@ -1,0 +1,6 @@
+nombre: { es: "Red de gestión", en: "Management network" }
+tipo: definicion
+definicion:
+  es: "Zona aparte donde están las páginas de configuración de switches, routers y cortafuegos."
+  en: "Separate zone where the configuration pages of switches, routers and firewalls are."
+relacionados: [host-de-salto, zonas-de-red]

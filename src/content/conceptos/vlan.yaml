@@ -1,0 +1,7 @@
+nombre: { es: "VLAN", en: "VLAN" }
+tipo: definicion
+definicion:
+  es: "Red local virtual: varias redes separadas en un mismo switch. En los cables compartidos, cada trama lleva una etiqueta 802.1Q con su número."
+  en: "Virtual local area network: several separate networks on one switch. On shared cables, each frame carries an 802.1Q tag with its number."
+alias: { es: ["red local virtual", "802.1Q"], en: ["virtual local area network", "802.1Q"] }
+relacionados: [la-vlan-no-filtra, zonas-de-red]

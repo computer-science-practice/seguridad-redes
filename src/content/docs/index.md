@@ -43,7 +43,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 5. [Cortafuegos](temario/tema-5/) · [resumen](resumen/tema-5/) · [ejercicios](ejercicios/tema-5/) · [examen](ejercicios/tema-5/examen/)
 6. [Reglas de filtrado con iptables](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
-7. Zonas desmilitarizadas, bastiones y confianza cero
+7. [Zonas desmilitarizadas, bastiones y confianza cero](temario/tema-7/) · [resumen](resumen/tema-7/) · [ejercicios](ejercicios/tema-7/) · [examen](ejercicios/tema-7/examen/)
 
 ### Detectar y responder
 

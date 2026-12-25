@@ -1,0 +1,7 @@
+nombre: { es: "Confianza cero", en: "Zero trust" }
+tipo: definicion
+definicion:
+  es: "Estar en la red no da derechos. Cada acceso se verifica, con mínimo privilegio y dando por hecho que ya han entrado."
+  en: "Being on the network gives no rights. Each access is verified, with least privilege and assuming they are already in."
+alias: { es: ["zero trust"], en: ["zero trust"] }
+relacionados: [decidir-cada-acceso, microsegmentacion, minimo-privilegio]

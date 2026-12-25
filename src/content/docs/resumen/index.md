@@ -19,7 +19,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 5. [Cortafuegos](tema-5/)
 6. [Reglas de filtrado con iptables](tema-6/)
-7. Zonas desmilitarizadas, bastiones y confianza cero
+7. [Zonas desmilitarizadas, bastiones y confianza cero](tema-7/)
 
 ## Detectar y responder
 

@@ -43,7 +43,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 5. [Firewalls](temario/tema-5/) · [summary](resumen/tema-5/) · [exercises](ejercicios/tema-5/) · [exam](ejercicios/tema-5/examen/)
 6. [Filtering rules with iptables](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
-7. Demilitarised zones, bastions and zero trust
+7. [Demilitarised zones, bastions and zero trust](temario/tema-7/) · [summary](resumen/tema-7/) · [exercises](ejercicios/tema-7/) · [exam](ejercicios/tema-7/examen/)
 
 ### Detecting and responding
 

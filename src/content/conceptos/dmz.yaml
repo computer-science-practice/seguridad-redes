@@ -1,0 +1,7 @@
+nombre: { es: "Zona desmilitarizada", en: "Demilitarised zone" }
+tipo: definicion
+definicion:
+  es: "Red de los servidores que se ven desde Internet, separada tanto de Internet como de la red interna."
+  en: "Network of the servers seen from the Internet, separated both from the Internet and from the internal network."
+alias: { es: ["DMZ"], en: ["DMZ"] }
+relacionados: [dmz-de-tres-patas, dmz-con-dos-cortafuegos, de-la-dmz-hacia-dentro]

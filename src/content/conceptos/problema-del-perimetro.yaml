@@ -1,0 +1,6 @@
+nombre: { es: "Límites del modelo del castillo", en: "Limits of the castle model" }
+tipo: regla
+definicion:
+  es: "Si solo hay muralla, quien consigue entrar se mueve sin trabas. Y con el trabajo en casa y la nube, casi no hay dentro."
+  en: "If there is only a wall, whoever manages to get in moves about freely. And with working from home and the cloud, there is hardly any inside."
+relacionados: [confianza-cero, lo-que-no-para-un-cortafuegos]

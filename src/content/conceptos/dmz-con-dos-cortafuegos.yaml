@@ -1,0 +1,6 @@
+nombre: { es: "DMZ entre dos cortafuegos", en: "DMZ between two firewalls" }
+tipo: definicion
+definicion:
+  es: "La DMZ queda entre un cortafuegos exterior y otro interior. Para llegar dentro hay que pasar los dos."
+  en: "The DMZ lies between an outer firewall and an inner one. To get inside both have to be passed."
+relacionados: [dmz, defensa-en-profundidad]

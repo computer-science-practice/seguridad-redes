@@ -1,0 +1,6 @@
+nombre: { es: "Matriz de zonas", en: "Zone matrix" }
+tipo: metodo
+definicion:
+  es: "Tabla que dice, para cada par de zonas, qué conexiones se pueden empezar. De ella salen las reglas."
+  en: "Table that says, for each pair of zones, which connections may be started. The rules come out of it."
+relacionados: [zonas-de-red, politica-por-defecto]

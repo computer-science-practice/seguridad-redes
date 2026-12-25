@@ -1,0 +1,195 @@
+---
+title: 'Topic 7. Demilitarised zones, bastions and zero trust'
+description: 'How to divide a network into zones: DMZ, VLANs, bastions, segmentation and the zero trust model, which trusts nobody for being inside.'
+sidebar:
+  label: '7. Demilitarised zones, bastions and zero trust'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+A firewall separates the inside from the outside. But the clinic's website has to serve strangers, and the patients' records cannot be next to it. Something more than inside and outside is needed.
+
+## Dividing into zones
+
+<Explica concepto="zonas-de-red">
+
+A **zone** is a group of computers with the same security needs. Between one zone and another there is a firewall, and within each one the computers can see each other.
+
+Dividing the network into zones is called **segmenting**. If a computer falls, the attacker has its zone, not everything: lateral movement finds a closed door.
+
+</Explica>
+
+<Explica concepto="dmz">
+
+The **demilitarised zone** (DMZ) is the network of the servers seen from the Internet: the website, the mail, the public DNS. It is separated from the Internet **and** from the internal network.
+
+The idea is to take for granted that one day one of those servers will fall. When that happens, the attacker will be in the DMZ, and to go on they will have to cross another control.
+
+</Explica>
+
+## Where the DMZ is placed
+
+<Explica concepto="dmz-de-tres-patas">
+
+The simplest is **a three-legged firewall**, with one card for each zone:
+
+<Diagrama nombre="tema-7/tres-patas" />
+
+It is cheap and the rules are in a single place. In exchange, if that firewall falls or is badly configured, all the zones fall at once.
+
+</Explica>
+
+<Explica concepto="dmz-con-dos-cortafuegos">
+
+The other way is to put the DMZ **between two firewalls**:
+
+<Diagrama nombre="tema-7/dos-cortafuegos" />
+
+To reach the data both have to be passed. If they are also from different manufacturers, the same flaw does not open both. It costs more and there are twice as many rules to look after.
+
+</Explica>
+
+## Who can talk to whom
+
+<Explica concepto="matriz-de-zonas">
+
+Before writing rules it is best to fill in a **zone matrix**: from where, to where and what may be **started**. The clinic's:
+
+| From \ To | Internet | DMZ | Office | Internal servers |
+|---|---|---|---|---|
+| **Internet** | – | Website 443, mail 25 | Nothing | Nothing |
+| **DMZ** | Mail 25 | – | Nothing | Website to the database, 5432 |
+| **Office** | 443 | Website 443, mail 993 | – | Files 445 |
+| **Internal servers** | Nothing | Nothing | Nothing | – |
+
+Each box with something in it is a rule. Those that say "nothing" are taken care of by the default policy.
+
+</Explica>
+
+<Explica concepto="de-la-dmz-hacia-dentro">
+
+The most delicate box is the one going **from the DMZ inwards**: it is the path of whoever has taken the website. The best thing is for it to be empty. If the website needs data, the minimum is opened: one source, one destination and one port. And the database gives the website a user that can only do what is needed.
+
+Important data is never kept in the DMZ.
+
+</Explica>
+
+<Explica concepto="dns-dividido">
+
+Something similar happens with DNS. In **split DNS** there are two servers: the one in the DMZ answers the Internet and only knows the public names, and the internal one answers those inside and knows them all. That way, nobody outside can ask what the internal servers are called.
+
+</Explica>
+
+## Zones without more cables
+
+<Explica concepto="vlan">
+
+A **VLAN** (virtual local area network) divides a switch into several networks that cannot see each other. Each port of the switch is given a VLAN number. Two computers on neighbouring ports, one in VLAN 10 and the other in 20, are on different networks, and to talk to each other they have to go through a router or a firewall.
+
+When several VLANs share a cable, each frame carries a **tag** with its number. It is the IEEE 802.1Q standard.
+
+</Explica>
+
+<Explica concepto="la-vlan-no-filtra">
+
+The VLAN separates, but **does not filter**. If the router joining them lets everything through, it is as if they were not there. The rules go in that passage.
+
+</Explica>
+
+<Explica concepto="red-de-invitados">
+
+Patients' phones, employees' phones and devices such as the coffee machine or the cameras go in their own zone: the **guest network** or the one for devices. They go out to the Internet and nothing else. Nobody knows what they bring, and many devices are never updated.
+
+</Explica>
+
+## Computers prepared for the blow
+
+<Explica concepto="bastion">
+
+A **bastion** is a computer that is exposed to attacks and has been prepared for them. It does one single thing, and everything else is taken away from it.
+
+</Explica>
+
+<Explica concepto="endurecer-un-equipo">
+
+Preparing it like that is called **hardening**:
+
+- Removing the programs, services and accounts that are not needed.
+- Changing the factory passwords.
+- Applying patches soon.
+- Giving each service just the right permissions.
+- Sending the logs to another computer, so that an attacker cannot delete them.
+
+</Explica>
+
+<Explica concepto="host-de-salto">
+
+A very common use is the **jump host**. To administer the servers, you first log in to it and from it to the others. The servers only accept administration from that address.
+
+There is a single path left to watch: strong authentication is required and what is done is recorded. It does have to be looked after like no other, because whoever takes it reaches them all.
+
+</Explica>
+
+<Explica concepto="red-de-gestion">
+
+For the same reason, the configuration pages of the switches, routers and firewalls are placed on a separate **management network**. From reception not even the login screen can be seen.
+
+</Explica>
+
+## Not trusting being inside
+
+<Explica concepto="problema-del-perimetro">
+
+All of the above assumes that danger is outside. It is the **castle** model: a wall and, inside, trust. It has two problems:
+
+- With a single deceptive email, the attacker is already inside.
+- The "inside" has come apart: people work from home and the programs are in the cloud.
+
+</Explica>
+
+<Explica concepto="confianza-cero">
+
+**Zero trust** starts from another idea: being on the clinic's network **gives no rights at all**. Each access to each resource is decided separately:
+
+- **Always verify**: who the person is and what state their computer is in, not which network they come from.
+- **Least privilege**: they get into that program, not the whole network, and for a time.
+- **Assume they are already in**: encrypt what is inside too, separate and watch everything.
+
+It is not a product you buy, but a way of organising yourself.
+
+</Explica>
+
+<Explica concepto="decidir-cada-acceso">
+
+The most used guide is NIST's SP 800-207. It separates two roles:
+
+- The **decision point** looks at who is asking, with which computer, what they want and whether anything is odd, and answers yes or no.
+- The **enforcement point** stands in front of the resource and enforces the answer: it opens or cuts off.
+
+If half-way through the session the computer is no longer trustworthy, the access is cut off.
+
+</Explica>
+
+Administration opens the invoices from home. The system checks their identity with two proofs and that their laptop belongs to the clinic, is encrypted and is up to date. Then it opens the invoices for them, and only the invoices. Tomorrow, from a borrowed computer, the same person with the same password does not get in.
+
+<Explica concepto="microsegmentacion">
+
+Taken to the network, zero trust is **microsegmentation**: zones as small as a single server or a single program. It is done by each computer's firewall, with rules handed out from a central place. Two neighbouring servers only talk to each other if someone has allowed it.
+
+</Explica>
+
+<Explica concepto="perimetro-y-confianza-cero">
+
+Zero trust does not force you to throw away the firewall or the DMZ. You start by knowing which resources there are and who uses them, and they are moved over one at a time, the most valuable first. For years the two things live side by side.
+
+</Explica>
+
+## To practise
+
+1. Add a row for the guest network to the zone matrix.
+2. Why must the backup server not be in the DMZ?
+3. Write the two iptables rules that come out of the Internet row.
+4. What can an attacker who takes the jump host do? How would you make it harder?
+5. Give an example of an access that the castle model allows and zero trust does not.

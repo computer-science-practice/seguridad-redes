@@ -1,0 +1,7 @@
+nombre: { es: "DNS dividido", en: "Split DNS" }
+tipo: definicion
+definicion:
+  es: "Un servidor DNS público que solo conoce los nombres públicos y otro interno que los conoce todos."
+  en: "A public DNS server that only knows the public names and an internal one that knows them all."
+alias: { es: ["split DNS"], en: ["split-horizon DNS"] }
+relacionados: [dmz, reconocimiento-pasivo]

@@ -1,0 +1,6 @@
+nombre: { es: "Cortafuegos de tres patas", en: "Three-legged firewall" }
+tipo: definicion
+definicion:
+  es: "Un solo cortafuegos con una tarjeta para Internet, otra para la DMZ y otra para la red interna."
+  en: "A single firewall with one card for the Internet, one for the DMZ and one for the internal network."
+relacionados: [dmz, dmz-con-dos-cortafuegos]

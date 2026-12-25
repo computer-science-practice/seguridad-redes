@@ -1,0 +1,6 @@
+nombre: { es: "La VLAN separa, no filtra", en: "The VLAN separates, it does not filter" }
+tipo: regla
+definicion:
+  es: "Entre dos VLAN se pasa por un router. Si no hay reglas en él, todo pasa."
+  en: "Between two VLANs you go through a router. If there are no rules on it, everything gets through."
+relacionados: [vlan, cortafuegos]

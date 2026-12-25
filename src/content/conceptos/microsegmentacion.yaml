@@ -1,0 +1,6 @@
+nombre: { es: "Microsegmentación", en: "Microsegmentation" }
+tipo: definicion
+definicion:
+  es: "Zonas tan pequeñas como un servidor o un programa, con reglas en el cortafuegos de cada equipo repartidas desde un sitio central."
+  en: "Zones as small as a server or a program, with rules on each computer's firewall handed out from a central place."
+relacionados: [confianza-cero, cortafuegos-del-equipo, zonas-de-red]

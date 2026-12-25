@@ -1,0 +1,6 @@
+nombre: { es: "Red de invitados", en: "Guest network" }
+tipo: metodo
+definicion:
+  es: "Zona aparte para móviles y aparatos que no se controlan. Solo sale a Internet."
+  en: "Separate zone for phones and devices that are not controlled. It only goes out to the Internet."
+relacionados: [zonas-de-red, vlan]

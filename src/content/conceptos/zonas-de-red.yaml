@@ -1,0 +1,7 @@
+nombre: { es: "Zona y segmentación", en: "Zone and segmentation" }
+tipo: definicion
+definicion:
+  es: "Zona: grupo de equipos con las mismas necesidades de seguridad. Segmentar es repartir la red en zonas con un cortafuegos entre ellas."
+  en: "Zone: group of computers with the same security needs. Segmenting is dividing the network into zones with a firewall between them."
+alias: { es: ["segmentación", "segmentar"], en: ["segmentation", "segmenting"] }
+relacionados: [dmz, fases-de-un-ataque, matriz-de-zonas]

@@ -1,0 +1,7 @@
+nombre: { es: "Equipo de salto", en: "Jump host" }
+tipo: definicion
+definicion:
+  es: "Único equipo desde el que se pueden administrar los demás. Se entra primero en él."
+  en: "The only computer from which the others can be administered. You log in to it first."
+alias: { es: ["jump host"], en: ["jump server"] }
+relacionados: [bastion, red-de-gestion]

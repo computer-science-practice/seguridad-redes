@@ -1,0 +1,7 @@
+nombre: { es: "Endurecer un equipo", en: "Hardening a computer" }
+tipo: metodo
+definicion:
+  es: "Quitar lo que sobra, cambiar lo de fábrica, poner parches, dar permisos justos y mandar los registros a otro equipo."
+  en: "Removing what is not needed, changing the factory settings, applying patches, giving just the right permissions and sending the logs to another computer."
+alias: { es: ["hardening"], en: ["hardening"] }
+relacionados: [superficie-de-ataque, bastion]

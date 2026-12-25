@@ -1,0 +1,7 @@
+nombre: { es: "Punto de decisión y de aplicación", en: "Decision and enforcement points" }
+tipo: definicion
+definicion:
+  es: "El de decisión responde si un acceso se permite; el de aplicación, delante del recurso, lo hace cumplir."
+  en: "The decision one answers whether an access is allowed; the enforcement one, in front of the resource, enforces it."
+alias: { es: ["PDP", "PEP"], en: ["PDP", "PEP"] }
+relacionados: [confianza-cero]

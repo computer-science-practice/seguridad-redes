@@ -19,7 +19,7 @@ A condensed version of each topic, for revision.
 
 5. [Firewalls](tema-5/)
 6. [Filtering rules with iptables](tema-6/)
-7. Demilitarised zones, bastions and zero trust
+7. [Demilitarised zones, bastions and zero trust](tema-7/)
 
 ## Detecting and responding
 
