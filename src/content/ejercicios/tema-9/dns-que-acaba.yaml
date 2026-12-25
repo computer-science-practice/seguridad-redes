@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-de-dns-y-tls
+- posicion-de-un-content
+enunciado:
+  es: ¿Cuál de estos nombres **no** hace saltar la regla?
+  en: Which of these names does **not** set off the rule?
+figura:
+  codigo:
+    es: alert dns $HOME_NET any -> any any (msg:"DNS malo"; dns.query; content:"ordenes.example"; nocase;
+      endswith; sid:1000002; rev:1;)
+    en: alert dns $HOME_NET any -> any any (msg:"DNS malo"; dns.query; content:"ordenes.example"; nocase;
+      endswith; sid:1000002; rev:1;)
+opciones:
+- texto:
+    es: '`ordenes.example.net`'
+    en: '`ordenes.example.net`'
+  correcta: true
+  porque:
+    es: No acaba en `ordenes.example`.
+    en: It does not end in `ordenes.example`.
+- texto:
+    es: '`misordenes.example`'
+    en: '`misordenes.example`'
+  porque:
+    es: 'Acaba igual, aunque es otro sitio: es una falsa alarma.'
+    en: 'It has the same ending, even though it is another site: it is a false alarm.'
+- texto:
+    es: '`a7.ordenes.example`'
+    en: '`a7.ordenes.example`'
+  porque:
+    es: Acaba igual.
+    en: It has the same ending.
+- texto:
+    es: '`Ordenes.Example`'
+    en: '`Ordenes.Example`'
+  porque:
+    es: '`nocase` lo admite.'
+    en: '`nocase` accepts it.'
+pistas:
+- es: Fíjate en `endswith`.
+  en: Look at `endswith`.
+explicacion:
+  es: Para no confundir `misordenes.example`, haría falta otra regla con `.ordenes.example`, con el punto
+    delante. Cada detalle de la [[posicion-de-un-content|posición]] cuenta.
+  en: So as not to confuse `misordenes.example`, another rule with `.ordenes.example`, with the dot in
+    front, would be needed. Every detail of the [[posicion-de-un-content|position]] counts.

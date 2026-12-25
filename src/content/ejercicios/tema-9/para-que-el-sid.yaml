@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- identificar-una-regla
+enunciado:
+  es: ¿Para qué sirve el `sid` de una regla?
+  en: What is a rule's `sid` for?
+opciones:
+- texto:
+    es: Es la gravedad del aviso
+    en: It is the severity of the alert
+  porque:
+    es: Sale de la clase o de `priority`.
+    en: It comes from the class or from `priority`.
+- texto:
+    es: Es la versión de la regla
+    en: It is the version of the rule
+  porque:
+    es: Eso es `rev`.
+    en: That is `rev`.
+- texto:
+    es: Es su número, único
+    en: It is its number, unique
+  correcta: true
+  porque:
+    es: Con él se la nombra en los avisos y en las excepciones.
+    en: It is used to name it in the alerts and in the exceptions.
+- texto:
+    es: Es el puerto que se vigila
+    en: It is the port being watched
+  porque:
+    es: Va en la cabecera.
+    en: It goes in the header.
+pistas:
+- es: Viene de *signature ID*.
+  en: It comes from *signature ID*.
+explicacion:
+  es: '[[identificar-una-regla|sid]] la identifica, `rev` cuenta sus cambios y `msg` es el texto.'
+  en: '[[identificar-una-regla|sid]] identifies it, `rev` counts its changes and `msg` is the text.'

@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- buferes-de-suricata
+enunciado:
+  es: Alguien usa el programa sqlmap contra la web, y el nombre va solo en el `User-Agent`. ¿Qué regla
+    lo ve?
+  en: Someone uses the sqlmap program against the website, and the name is only in the `User-Agent`. Which
+    rule sees it?
+figura:
+  codigo:
+    es: 'alert http any any -> 10.0.50.10 any (msg:"A"; http.user_agent; content:"sqlmap"; sid:1000031;
+      rev:1;)
+
+      alert http any any -> 10.0.50.10 any (msg:"B"; content:"sqlmap"; http.user_agent; content:"Mozilla";
+      sid:1000032; rev:1;)
+
+      alert http any any -> 10.0.50.10 any (msg:"C"; http.uri; content:"sqlmap"; sid:1000033; rev:1;)'
+    en: 'alert http any any -> 10.0.50.10 any (msg:"A"; http.user_agent; content:"sqlmap"; sid:1000031;
+      rev:1;)
+
+      alert http any any -> 10.0.50.10 any (msg:"B"; content:"sqlmap"; http.user_agent; content:"Mozilla";
+      sid:1000032; rev:1;)
+
+      alert http any any -> 10.0.50.10 any (msg:"C"; http.uri; content:"sqlmap"; sid:1000033; rev:1;)'
+opciones:
+- texto:
+    es: La A y la B
+    en: A and B
+  porque:
+    es: En la B, el búfer se nombra después de "sqlmap", y se aplica a "Mozilla".
+    en: In B, the buffer is named after "sqlmap", and applies to "Mozilla".
+- texto:
+    es: Solo la B
+    en: Only B
+  porque:
+    es: Exige además que el agente diga "Mozilla".
+    en: It also requires the agent to say "Mozilla".
+- texto:
+    es: Solo la A
+    en: Only A
+  correcta: true
+  porque:
+    es: Busca en el búfer correcto.
+    en: It looks in the right buffer.
+- texto:
+    es: Solo la C
+    en: Only C
+  porque:
+    es: Mira la dirección pedida.
+    en: It looks at the address requested.
+pistas:
+- es: El búfer afecta a los `content` que van detrás.
+  en: The buffer affects the `content` options that come after it.
+explicacion:
+  es: Primero el [[buferes-de-suricata|búfer]], después el texto.
+  en: First the [[buferes-de-suricata|buffer]], then the text.

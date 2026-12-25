@@ -1,0 +1,46 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- content
+- buferes-de-suricata
+- posicion-de-un-content
+enunciado:
+  es: Llegan de Internet estas cuatro peticiones. ¿Cuántas hacen saltar la regla?
+  en: These four requests arrive from the Internet. How many set off the rule?
+figura:
+  codigo:
+    es: 'alert http $EXTERNAL_NET any -> 10.0.50.10 any (msg:"WEB pago"; flow:established,to_server; http.method;
+      content:"POST"; http.uri; content:"/pago"; startswith; sid:1000010; rev:1;)
+
+
+      POST /pago/nuevo
+
+      GET  /pago
+
+      POST /citas/pago
+
+      POST /pagos'
+    en: 'alert http $EXTERNAL_NET any -> 10.0.50.10 any (msg:"WEB pago"; flow:established,to_server; http.method;
+      content:"POST"; http.uri; content:"/pago"; startswith; sid:1000010; rev:1;)
+
+
+      POST /pago/nuevo
+
+      GET  /pago
+
+      POST /citas/pago
+
+      POST /pagos'
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Tienen que cumplirse las dos cosas, y `startswith` mira el principio.
+  en: Both things have to be met, and `startswith` looks at the start.
+explicacion:
+  es: 'La 1 y la 4. La 2 es GET. La 3 no **empieza** por `/pago`. La 4 sí, aunque sea otra página: por
+    eso conviene [[posicion-de-un-content|concretar]] más, por ejemplo con `/pago/`.'
+  en: '1 and 4. 2 is a GET. 3 does not **start** with `/pago`. 4 does, even though it is another page:
+    that is why it is best to be more [[posicion-de-un-content|specific]], for example with `/pago/`.'

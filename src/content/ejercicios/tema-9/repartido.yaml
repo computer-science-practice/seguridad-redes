@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- threshold
+- deteccion-distribuida
+enunciado:
+  es: Tres equipos distintos mandan 4 SYN cada uno en el mismo minuto al 22 de la web. ¿Cuántos avisos
+    da la regla?
+  en: Three different computers send 4 SYNs each in the same minute to 22 on the website. How many alerts
+    does the rule give?
+figura:
+  codigo:
+    es: 'alert tcp any any -> $HOME_NET 22 (msg:"SSH intentos"; flags:S; threshold: type threshold, track
+      by_src, count 5, seconds 60; sid:1000005; rev:1;)'
+    en: 'alert tcp any any -> $HOME_NET 22 (msg:"SSH intentos"; flags:S; threshold: type threshold, track
+      by_src, count 5, seconds 60; sid:1000005; rev:1;)'
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: '`track by_src`: ¿cuántas cuentas hay?'
+  en: '`track by_src`: how many counts are there?'
+explicacion:
+  es: Hay una cuenta por origen y ninguna pasa de 4. Con `by_dst` se sumarían los 12, y avisaría. Repartir
+    el ataque es una manera de esquivar el [[threshold|umbral]].
+  en: There is one count per source and none goes beyond 4. With `by_dst` the 12 would be added up, and
+    it would raise an alert. Spreading the attack is a way of dodging the [[threshold|threshold]].

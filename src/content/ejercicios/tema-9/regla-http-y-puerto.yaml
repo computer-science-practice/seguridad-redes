@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cabecera-de-suricata
+enunciado:
+  es: Una regla empieza por `alert http any any -> 10.0.50.10 any`. Alguien monta otra web en el puerto
+    8080 de ese equipo. ¿La vigila?
+  en: A rule starts with `alert http any any -> 10.0.50.10 any`. Someone sets up another website on port
+    8080 of that computer. Does it watch it?
+opciones:
+- texto:
+    es: 'No: HTTP es solo el puerto 80'
+    en: 'No: HTTP is only port 80'
+  porque:
+    es: El 80 es la costumbre.
+    en: 80 is the custom.
+- texto:
+    es: Solo si 8080 está en `$HOME_NET`
+    en: Only if 8080 is in `$HOME_NET`
+  porque:
+    es: Esa variable tiene direcciones.
+    en: That variable holds addresses.
+- texto:
+    es: 'No: haría falta `alert tcp`'
+    en: 'No: `alert tcp` would be needed'
+  porque:
+    es: Con `http` basta.
+    en: '`http` is enough.'
+- texto:
+    es: 'Sí: reconoce HTTP por lo que se dice'
+    en: 'Yes: it recognises HTTP by what is said'
+  correcta: true
+  porque:
+    es: Y el puerto es `any`.
+    en: And the port is `any`.
+pistas:
+- es: ¿En qué se fija Suricata para saber el protocolo?
+  en: What does Suricata go by to know the protocol?
+explicacion:
+  es: Los protocolos de [[cabecera-de-suricata|aplicación]] se reconocen en cualquier puerto.
+  en: '[[cabecera-de-suricata|Application]] protocols are recognised on any port.'

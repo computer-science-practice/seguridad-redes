@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- flowbits
+enunciado:
+  es: Muchos prueban `/admin` y reciben un 403, "prohibido". Solo quieres un aviso cuando alguien pida
+    `/admin` **y** la web le conteste 200. ¿Cómo se hace?
+  en: Many try `/admin` and get a 403, "forbidden". You only want an alert when someone asks for `/admin`
+    **and** the website answers 200. How is it done?
+opciones:
+- texto:
+    es: 'Con una regla y dos `content`: `/admin` y `200`'
+    en: 'With one rule and two `content` options: `/admin` and `200`'
+  porque:
+    es: No están en el mismo mensaje.
+    en: They are not in the same message.
+- texto:
+    es: 'Con dos reglas y `flowbits`: una marca y otra consulta'
+    en: 'With two rules and `flowbits`: one marks and the other looks it up'
+  correcta: true
+  porque:
+    es: La petición y la respuesta son mensajes distintos.
+    en: The request and the answer are different messages.
+- texto:
+    es: Con `threshold`, contando hasta 200
+    en: With `threshold`, counting up to 200
+  porque:
+    es: 200 es un código, no una cuenta.
+    en: 200 is a code, not a count.
+- texto:
+    es: Con `pass` para los 403
+    en: With `pass` for the 403s
+  porque:
+    es: Al ver el 403, el aviso de la petición ya ha salido.
+    en: By the time the 403 is seen, the alert for the request has already gone out.
+pistas:
+- es: ¿Cuántos mensajes hay que mirar?
+  en: How many messages have to be looked at?
+explicacion:
+  es: '[[flowbits|flowbits]] guarda la marca en la conexión, y `noalert` hace callar a la primera.'
+  en: '[[flowbits|flowbits]] keeps the mark in the connection, and `noalert` silences the first one.'

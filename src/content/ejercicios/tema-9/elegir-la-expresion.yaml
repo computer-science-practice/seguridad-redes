@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pcre
+- content
+enunciado:
+  es: 'Una regla debe avisar si `id` lleva seis cifras o más: `/ficha?id=1234567`. ¿Qué opciones son las
+    mejores?'
+  en: 'A rule has to raise an alert if `id` has six digits or more: `/ficha?id=1234567`. Which options
+    are best?'
+opciones:
+- texto:
+    es: '`pcre:"/\d/";`'
+    en: '`pcre:"/\d/";`'
+  porque:
+    es: Salta con cualquier cifra, en cualquier sitio, y es lenta.
+    en: It goes off with any digit, anywhere, and it is slow.
+- texto:
+    es: '`http.uri; content:"id=123456";`'
+    en: '`http.uri; content:"id=123456";`'
+  porque:
+    es: Solo encuentra ese número.
+    en: It only finds that number.
+- texto:
+    es: '`http.uri; content:"/ficha?id="; pcre:"/id=\d{6,}/";`'
+    en: '`http.uri; content:"/ficha?id="; pcre:"/id=\d{6,}/";`'
+  correcta: true
+  porque:
+    es: El `content` descarta casi todo y la expresión afina.
+    en: The `content` rules out almost everything and the expression refines.
+- texto:
+    es: '`http.uri; content:"id="; dsize:>6;`'
+    en: '`http.uri; content:"id="; dsize:>6;`'
+  porque:
+    es: '`dsize` mide el paquete entero, no el número.'
+    en: '`dsize` measures the whole packet, not the number.'
+pistas:
+- es: Un texto fijo para ir rápido y un patrón para lo variable.
+  en: A fixed text to go fast and a pattern for what varies.
+explicacion:
+  es: 'Se combinan: [[content|content]] primero, [[pcre|pcre]] para lo que queda.'
+  en: 'They are combined: [[content|content]] first, [[pcre|pcre]] for what is left.'

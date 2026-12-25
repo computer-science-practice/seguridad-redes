@@ -1,0 +1,48 @@
+tipo: test
+dificultad: baja
+conceptos:
+- partes-de-una-regla-de-suricata
+- cabecera-de-suricata
+enunciado:
+  es: ¿A quién vigila esta regla?
+  en: Who does this rule watch?
+figura:
+  codigo:
+    es: alert http $EXTERNAL_NET any -> 10.0.50.10 any (msg:"WEB admin"; flow:established,to_server; http.uri;
+      content:"/admin"; sid:1000001; rev:1;)
+    en: alert http $EXTERNAL_NET any -> 10.0.50.10 any (msg:"WEB admin"; flow:established,to_server; http.uri;
+      content:"/admin"; sid:1000001; rev:1;)
+opciones:
+- texto:
+    es: A cualquiera que use el puerto 80
+    en: Anyone using port 80
+  porque:
+    es: El puerto es `any`.
+    en: The port is `any`.
+- texto:
+    es: A la web cuando contesta a alguien
+    en: The website when it answers someone
+  porque:
+    es: '`to_server` es la petición.'
+    en: '`to_server` is the request.'
+- texto:
+    es: A los de dentro que navegan por Internet
+    en: Those inside who browse the Internet
+  porque:
+    es: La flecha va hacia 10.0.50.10.
+    en: The arrow goes towards 10.0.50.10.
+- texto:
+    es: A los de fuera que piden algo a la web
+    en: Those outside who ask the website for something
+  correcta: true
+  porque:
+    es: De `$EXTERNAL_NET` a 10.0.50.10.
+    en: From `$EXTERNAL_NET` to 10.0.50.10.
+pistas:
+- es: 'La cabecera: de quién a quién.'
+  en: 'The header: from whom to whom.'
+explicacion:
+  es: La [[cabecera-de-suricata|cabecera]] dice el origen a la izquierda de la flecha y el destino a la
+    derecha.
+  en: The [[cabecera-de-suricata|header]] says the source to the left of the arrow and the destination
+    to the right.

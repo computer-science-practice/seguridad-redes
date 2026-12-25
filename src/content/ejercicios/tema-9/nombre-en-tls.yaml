@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-de-dns-y-tls
+enunciado:
+  es: Un equipo se conecta por HTTPS a un sitio peligroso. Sin descifrar nada, ¿dónde puede ver Suricata
+    el **nombre** del sitio?
+  en: A computer connects over HTTPS to a dangerous site. Without decrypting anything, where can Suricata
+    see the site's **name**?
+opciones:
+- texto:
+    es: En `http.uri`
+    en: In `http.uri`
+  porque:
+    es: Va cifrado.
+    en: It is encrypted.
+- texto:
+    es: En `tls.sni`
+    en: In `tls.sni`
+  correcta: true
+  porque:
+    es: Se manda al empezar la conexión, muchas veces sin cifrar.
+    en: It is sent when the connection starts, often unencrypted.
+- texto:
+    es: En `http.request_body`
+    en: In `http.request_body`
+  porque:
+    es: También va cifrado.
+    en: It is encrypted too.
+- texto:
+    es: En `itype`
+    en: In `itype`
+  porque:
+    es: Es de ICMP.
+    en: It belongs to ICMP.
+pistas:
+- es: ¿Cuál de los cuatro es de TLS?
+  en: Which of the four belongs to TLS?
+explicacion:
+  es: También suele verse antes, en la [[regla-de-dns-y-tls|pregunta al DNS]].
+  en: It can usually be seen earlier too, in the [[regla-de-dns-y-tls|question to DNS]].

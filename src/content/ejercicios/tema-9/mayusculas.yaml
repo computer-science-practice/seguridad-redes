@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- content
+enunciado:
+  es: Un atacante escribe `UNION SELECT` en mayúsculas y esta regla no salta. ¿Qué falta?
+  en: An attacker writes `UNION SELECT` in capitals and this rule does not go off. What is missing?
+figura:
+  codigo:
+    es: alert http any any -> 10.0.50.10 any (msg:"WEB SQL"; http.uri; content:"union select"; sid:1000011;
+      rev:1;)
+    en: alert http any any -> 10.0.50.10 any (msg:"WEB SQL"; http.uri; content:"union select"; sid:1000011;
+      rev:1;)
+opciones:
+- texto:
+    es: '`nocase` detrás del `content`'
+    en: '`nocase` after the `content`'
+  correcta: true
+  porque:
+    es: Sin él, distingue mayúsculas.
+    en: Without it, it is case sensitive.
+- texto:
+    es: '`<>` en la cabecera'
+    en: '`<>` in the header'
+  porque:
+    es: El sentido ya es el correcto.
+    en: The direction is already right.
+- texto:
+    es: '`!` delante del `content`'
+    en: '`!` before the `content`'
+  porque:
+    es: Avisaría cuando **no** está.
+    en: It would raise an alert when it is **not** there.
+- texto:
+    es: '`rev:2` al final'
+    en: '`rev:2` at the end'
+  porque:
+    es: Solo cambia la versión.
+    en: It only changes the version.
+pistas:
+- es: SQL no distingue mayúsculas; `content`, sí.
+  en: SQL is not case sensitive; `content` is.
+explicacion:
+  es: '[[content|content]] compara letra por letra.'
+  en: '[[content|content]] compares letter by letter.'

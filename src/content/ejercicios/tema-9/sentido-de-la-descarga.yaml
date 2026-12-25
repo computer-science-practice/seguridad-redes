@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- flow
+- cabecera-de-suricata
+enunciado:
+  es: Quieres avisar cuando un equipo de dentro **descarga** un programa de Windows, que empieza por `MZ`.
+    ¿Qué cabecera es la correcta?
+  en: You want an alert when an inside computer **downloads** a Windows program, which starts with `MZ`.
+    Which header is right?
+figura:
+  codigo:
+    es: '... (flow:established,to_client; file.data; content:"MZ"; startswith; ...)'
+    en: '... (flow:established,to_client; file.data; content:"MZ"; startswith; ...)'
+opciones:
+- texto:
+    es: '`alert http $EXTERNAL_NET any -> $HOME_NET any`'
+    en: '`alert http $EXTERNAL_NET any -> $HOME_NET any`'
+  correcta: true
+  porque:
+    es: El fichero viaja de fuera hacia dentro.
+    en: The file travels from outside to inside.
+- texto:
+    es: '`alert http $HOME_NET any -> $EXTERNAL_NET any`'
+    en: '`alert http $HOME_NET any -> $EXTERNAL_NET any`'
+  porque:
+    es: Así va la petición; aquí se mira la respuesta.
+    en: That is how the request goes; here the answer is being looked at.
+- texto:
+    es: '`alert dns $EXTERNAL_NET any -> $HOME_NET any`'
+    en: '`alert dns $EXTERNAL_NET any -> $HOME_NET any`'
+  porque:
+    es: Por DNS no se descargan ficheros así.
+    en: Files are not downloaded like that over DNS.
+- texto:
+    es: '`alert http $HOME_NET any <- $EXTERNAL_NET any`'
+    en: '`alert http $HOME_NET any <- $EXTERNAL_NET any`'
+  porque:
+    es: '`<-` no existe.'
+    en: '`<-` does not exist.'
+pistas:
+- es: La cabecera y `flow` tienen que hablar del mismo mensaje.
+  en: The header and `flow` have to be about the same message.
+explicacion:
+  es: 'Es la respuesta: va hacia el cliente, y el cliente está [[cabecera-de-suricata|dentro]].'
+  en: 'It is the answer: it goes to the client, and the client is [[cabecera-de-suricata|inside]].'

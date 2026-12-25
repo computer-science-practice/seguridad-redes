@@ -25,3 +25,4 @@ un caso, unas reglas de cortafuegos, un registro o un intercambio de mensajes.
 ## Detectar y responder
 
 8. [Detección de intrusos](tema-8/) · [examen](tema-8/examen/)
+9. [Reglas de Suricata](tema-9/) · [examen](tema-9/examen/)

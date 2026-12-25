@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- buena-regla
+- evadir-un-ids
+enunciado:
+  es: Un ataque aprovecha un fallo en `/informes/exportar` con un parámetro `plantilla` que lleva una
+    dirección de Internet. ¿Qué regla es más difícil de esquivar?
+  en: An attack takes advantage of a flaw in `/informes/exportar` with a `plantilla` parameter that carries
+    an Internet address. Which rule is harder to dodge?
+opciones:
+- texto:
+    es: Buscar el `User-Agent` del programa que lo lanza
+    en: Looking for the `User-Agent` of the program launching it
+  porque:
+    es: Se cambia en un segundo.
+    en: It is changed in a second.
+- texto:
+    es: Buscar la IP desde la que llegó la primera vez
+    en: Looking for the IP it came from the first time
+  porque:
+    es: El atacante usará otra.
+    en: The attacker will use another.
+- texto:
+    es: Buscar `/informes/exportar` y `plantilla=http` en `http.uri`
+    en: Looking for `/informes/exportar` and `plantilla=http` in `http.uri`
+  correcta: true
+  porque:
+    es: Sin eso no hay ataque.
+    en: Without that there is no attack.
+- texto:
+    es: Buscar el puerto de origen de la captura
+    en: Looking for the source port in the capture
+  porque:
+    es: Cambia en cada conexión.
+    en: It changes with every connection.
+pistas:
+- es: ¿Qué no puede cambiar el atacante sin que deje de funcionar?
+  en: What can the attacker not change without it ceasing to work?
+explicacion:
+  es: Una [[buena-regla|buena regla]] describe el fallo, no al atacante.
+  en: A [[buena-regla|good rule]] describes the flaw, not the attacker.

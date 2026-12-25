@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- orden-de-las-acciones
+- afinar-un-ids
+enunciado:
+  es: Para que el escáner no moleste, alguien escribe `pass ip any any -> $HOME_NET any (msg:"ok"; sid:1000070;
+    rev:1;)`. ¿Qué consigue?
+  en: So that the scanner is not a nuisance, someone writes `pass ip any any -> $HOME_NET any (msg:"ok";
+    sid:1000070; rev:1;)`. What do they achieve?
+opciones:
+- texto:
+    es: Que no avise solo de lo que manda el escáner
+    en: That it only raises no alert about what the scanner sends
+  porque:
+    es: El origen es `any`.
+    en: The source is `any`.
+- texto:
+    es: Que no avise de nada que vaya a la clínica
+    en: That it raises no alert about anything going to the clinic
+  correcta: true
+  porque:
+    es: '`pass` gana a todas las demás.'
+    en: '`pass` beats all the others.'
+- texto:
+    es: Que corte todo el tráfico hacia la clínica
+    en: That it cuts off all traffic to the clinic
+  porque:
+    es: '`pass` no corta: deja de mirar.'
+    en: '`pass` does not cut off: it stops looking.'
+- texto:
+    es: Nada, porque hay reglas `alert` escritas antes
+    en: Nothing, because there are `alert` rules written before it
+  porque:
+    es: El orden del fichero no cuenta.
+    en: The order in the file does not count.
+pistas:
+- es: ¿Con qué paquetes cuadra esa cabecera?
+  en: Which packets does that header match?
+explicacion:
+  es: 'La excepción tiene que decir el origen, 10.0.99.7, y si se puede, la firma: hay que [[afinar-un-ids|afinar]]
+    con cuidado.'
+  en: 'The exception has to state the source, 10.0.99.7, and if possible the signature: [[afinar-un-ids|tuning]]
+    takes care.'

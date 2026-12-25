@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- probar-una-regla
+enunciado:
+  es: Has escrito una regla que reconoce muy bien el ataque de una captura. ¿Qué falta antes de ponerla
+    en `drop`?
+  en: You have written a rule that recognises the attack in a capture very well. What is missing before
+    setting it to `drop`?
+opciones:
+- texto:
+    es: Quitarle el `msg`, para que vaya más rápida
+    en: Removing its `msg`, to make it faster
+  porque:
+    es: No se sabría qué ha cortado.
+    en: You would not know what it has cut off.
+- texto:
+    es: Repetir la prueba con la misma captura
+    en: Repeating the test with the same capture
+  porque:
+    es: Daría lo mismo.
+    en: It would give the same.
+- texto:
+    es: Subir `sid` a dos millones
+    en: Raising `sid` to two million
+  porque:
+    es: El número no cambia nada.
+    en: The number changes nothing.
+- texto:
+    es: Ver que calla con el tráfico de un día normal
+    en: Seeing that it keeps quiet with a normal day's traffic
+  correcta: true
+  porque:
+    es: Si no, cortará a pacientes.
+    en: Otherwise it will cut off patients.
+pistas:
+- es: Has comprobado los falsos negativos. ¿Y los otros?
+  en: You have checked the false negatives. And the others?
+explicacion:
+  es: Una regla se [[probar-una-regla|prueba]] con el ataque **y** sin él.
+  en: A rule is [[probar-una-regla|tested]] with the attack **and** without it.

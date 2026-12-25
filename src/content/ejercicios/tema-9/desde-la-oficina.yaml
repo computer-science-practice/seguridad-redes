@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- home-net
+- cabecera-de-suricata
+enunciado:
+  es: Administración, 10.0.10.40, abre `/admin` en la web. ¿Salta la regla?
+  en: Administration, 10.0.10.40, opens `/admin` on the website. Does the rule go off?
+figura:
+  codigo:
+    es: alert http $EXTERNAL_NET any -> 10.0.50.10 any (msg:"WEB admin"; flow:established,to_server; http.uri;
+      content:"/admin"; sid:1000001; rev:1;)
+    en: alert http $EXTERNAL_NET any -> 10.0.50.10 any (msg:"WEB admin"; flow:established,to_server; http.uri;
+      content:"/admin"; sid:1000001; rev:1;)
+opciones:
+- texto:
+    es: 'No: su dirección no está en `$EXTERNAL_NET`'
+    en: 'No: its address is not in `$EXTERNAL_NET`'
+  correcta: true
+  porque:
+    es: Está en 10.0.0.0/16, que es la red propia.
+    en: It is in 10.0.0.0/16, which is your own network.
+- texto:
+    es: 'Sí: las reglas `http` no miran el origen'
+    en: 'Yes: `http` rules do not look at the source'
+  porque:
+    es: Lo miran todas.
+    en: They all look at it.
+- texto:
+    es: 'No: `flow` solo vale para lo que viene de fuera'
+    en: 'No: `flow` is only good for what comes from outside'
+  porque:
+    es: Habla de cliente y servidor.
+    en: It is about client and server.
+- texto:
+    es: 'Sí: la dirección pedida contiene `/admin`'
+    en: 'Yes: the address requested contains `/admin`'
+  porque:
+    es: Tiene que cumplirse también la cabecera.
+    en: The header has to be met too.
+pistas:
+- es: Primero la cabecera.
+  en: The header first.
+explicacion:
+  es: Si se quiere ver también a quien ataca [[home-net|desde dentro]], el origen tiene que ser `any`.
+  en: If you also want to see whoever attacks [[home-net|from inside]], the source has to be `any`.

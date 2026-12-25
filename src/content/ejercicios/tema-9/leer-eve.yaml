@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- eve-json
+- identificar-una-regla
+enunciado:
+  es: ¿Qué dice esta línea de `eve.json`?
+  en: What does this line of `eve.json` say?
+figura:
+  codigo:
+    es: "{\"timestamp\":\"2026-11-03T02:14:07\",\"event_type\":\"alert\",\n \"src_ip\":\"10.0.10.40\"\
+      ,\"dest_ip\":\"10.0.50.53\",\"dest_port\":53,\n \"alert\":{\"signature_id\":1000002,\"signature\"\
+      :\"DNS malo\",\"severity\":1}}"
+    en: "{\"timestamp\":\"2026-11-03T02:14:07\",\"event_type\":\"alert\",\n \"src_ip\":\"10.0.10.40\"\
+      ,\"dest_ip\":\"10.0.50.53\",\"dest_port\":53,\n \"alert\":{\"signature_id\":1000002,\"signature\"\
+      :\"DNS malo\",\"severity\":1}}"
+opciones:
+- texto:
+    es: Que el aviso es de los menos graves
+    en: That the alert is one of the least serious
+  porque:
+    es: '`severity` 1 es la más grave.'
+    en: '`severity` 1 is the most serious.'
+- texto:
+    es: Que 10.0.10.40 ha preguntado por un nombre peligroso
+    en: That 10.0.10.40 has asked for a dangerous name
+  correcta: true
+  porque:
+    es: Es el origen, y va al puerto 53.
+    en: It is the source, and it goes to port 53.
+- texto:
+    es: Que la pregunta se ha bloqueado
+    en: That the question has been blocked
+  porque:
+    es: Solo dice que hay un aviso.
+    en: It only says there is an alert.
+- texto:
+    es: Que el servidor DNS está atacando a 10.0.10.40
+    en: That the DNS server is attacking 10.0.10.40
+  porque:
+    es: El origen es 10.0.10.40.
+    en: The source is 10.0.10.40.
+pistas:
+- es: ¿Quién habla con quién, y a qué puerto?
+  en: Who is talking to whom, and to which port?
+explicacion:
+  es: 'Hay que mirar el equipo de administración: puede estar infectado. [[eve-json|eve.json]] da el quién,
+    el cuándo y la regla.'
+  en: 'Administration''s computer has to be looked at: it may be infected. [[eve-json|eve.json]] gives
+    the who, the when and the rule.'

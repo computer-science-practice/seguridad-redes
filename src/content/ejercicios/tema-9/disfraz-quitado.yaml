@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- buferes-de-suricata
+- evadir-un-ids
+enunciado:
+  es: Un atacante pide `/%61dmin`, que el servidor entiende como `/admin`. La regla busca `/admin` en
+    `http.uri`. ¿Salta?
+  en: An attacker asks for `/%61dmin`, which the server understands as `/admin`. The rule looks for `/admin`
+    in `http.uri`. Does it go off?
+opciones:
+- texto:
+    es: 'No: el texto que viaja no contiene `/admin`'
+    en: 'No: the text travelling does not contain `/admin`'
+  porque:
+    es: Sería así con `http.uri.raw`.
+    en: It would be so with `http.uri.raw`.
+- texto:
+    es: Solo si se añade `nocase`
+    en: Only if `nocase` is added
+  porque:
+    es: '`%61` no es una mayúscula.'
+    en: '`%61` is not a capital letter.'
+- texto:
+    es: 'No: haría falta otra regla con cada letra cambiada'
+    en: 'No: another rule would be needed with each letter changed'
+  porque:
+    es: Serían muchísimas.
+    en: There would be a huge number.
+- texto:
+    es: 'Sí: ese búfer ya viene convertido de `%61` a `a`'
+    en: 'Yes: that buffer comes already converted from `%61` to `a`'
+  correcta: true
+  porque:
+    es: Se compara lo mismo que entenderá el servidor.
+    en: What is compared is the same as the server will understand.
+pistas:
+- es: ¿Qué diferencia hay entre `http.uri` y `http.uri.raw`?
+  en: What is the difference between `http.uri` and `http.uri.raw`?
+explicacion:
+  es: El [[buferes-de-suricata|búfer limpio]] deshace este tipo de [[evadir-un-ids|disfraz]].
+  en: The [[buferes-de-suricata|clean buffer]] undoes this type of [[evadir-un-ids|disguise]].

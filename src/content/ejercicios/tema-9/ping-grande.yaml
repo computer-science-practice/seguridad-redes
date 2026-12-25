@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- flags-e-itype
+enunciado:
+  es: ¿Qué hace saltar esta regla?
+  en: What sets off this rule?
+figura:
+  codigo:
+    es: alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"ICMP grande"; itype:8; dsize:>800; sid:1000060;
+      rev:1;)
+    en: alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"ICMP grande"; itype:8; dsize:>800; sid:1000060;
+      rev:1;)
+opciones:
+- texto:
+    es: Un ping de fuera con 1000 bytes de datos
+    en: A ping from outside with 1000 bytes of data
+  correcta: true
+  porque:
+    es: Tipo 8 y más de 800.
+    en: Type 8 and more than 800.
+- texto:
+    es: Un ping de la oficina con 1000 bytes
+    en: A ping from the office with 1000 bytes
+  porque:
+    es: El origen es de dentro.
+    en: The source is inside.
+- texto:
+    es: Una respuesta a un ping con 1000 bytes
+    en: An answer to a ping with 1000 bytes
+  porque:
+    es: La respuesta es de tipo 0.
+    en: The answer is type 0.
+- texto:
+    es: Un ping de fuera con 56 bytes de datos
+    en: A ping from outside with 56 bytes of data
+  porque:
+    es: Es pequeño.
+    en: It is small.
+pistas:
+- es: '`itype:8` es la pregunta.'
+  en: '`itype:8` is the question.'
+explicacion:
+  es: 'Hay quien esconde datos en los pings: el [[flags-e-itype|tamaño]] lo delata.'
+  en: 'Some people hide data in pings: the [[flags-e-itype|size]] gives it away.'

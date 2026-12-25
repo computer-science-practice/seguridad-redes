@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conjuntos-de-reglas
+enunciado:
+  es: ¿Dónde se escriben las reglas propias si se usa también un conjunto gratuito que se baja cada día?
+  en: Where are your own rules written if you also use a free set downloaded every day?
+opciones:
+- texto:
+    es: En `eve.json`
+    en: In `eve.json`
+  porque:
+    es: Ahí salen los avisos.
+    en: That is where the alerts come out.
+- texto:
+    es: Dentro del fichero descargado, al principio
+    en: Inside the downloaded file, at the start
+  porque:
+    es: Mañana ya no estarían.
+    en: Tomorrow they would be gone.
+- texto:
+    es: En un fichero aparte
+    en: In a separate file
+  correcta: true
+  porque:
+    es: La actualización no las toca.
+    en: The update does not touch them.
+- texto:
+    es: Dentro del fichero descargado, al final
+    en: Inside the downloaded file, at the end
+  porque:
+    es: También se perderían.
+    en: They would be lost too.
+pistas:
+- es: ¿Qué le pasa al fichero descargado cada noche?
+  en: What happens to the downloaded file every night?
+explicacion:
+  es: Y con [[identificar-una-regla|sid]] del rango propio, para no chocar con las del [[conjuntos-de-reglas|conjunto]].
+  en: And with a [[identificar-una-regla|sid]] from your own range, so as not to clash with those in the
+    [[conjuntos-de-reglas|set]].

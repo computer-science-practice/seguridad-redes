@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-de-las-acciones
+enunciado:
+  es: El escáner propio, 10.0.99.7, manda un SYN al 22 de la web. ¿Qué pasa?
+  en: Your own scanner, 10.0.99.7, sends a SYN to 22 on the website. What happens?
+figura:
+  codigo:
+    es: 'alert tcp any any -> $HOME_NET 22 (msg:"SSH"; flags:S; sid:1000020; rev:1;)
+
+      pass tcp 10.0.99.7 any -> $HOME_NET any (msg:"Escáner propio"; sid:1000021; rev:1;)'
+    en: 'alert tcp any any -> $HOME_NET 22 (msg:"SSH"; flags:S; sid:1000020; rev:1;)
+
+      pass tcp 10.0.99.7 any -> $HOME_NET any (msg:"Own scanner"; sid:1000021; rev:1;)'
+opciones:
+- texto:
+    es: Hay aviso y después se deja pasar el paquete
+    en: There is an alert and then the packet is let through
+  porque:
+    es: '`pass` evita también el aviso.'
+    en: '`pass` avoids the alert too.'
+- texto:
+    es: Suricata da un error, porque se contradicen
+    en: Suricata gives an error, because they contradict each other
+  porque:
+    es: Es la manera normal de hacer excepciones.
+    en: It is the normal way of making exceptions.
+- texto:
+    es: 'Hay aviso: la regla `alert` está la primera'
+    en: 'There is an alert: the `alert` rule comes first'
+  porque:
+    es: Aquí no decide el orden del fichero.
+    en: Here the order in the file does not decide.
+- texto:
+    es: 'No hay aviso: `pass` va antes que `alert`'
+    en: 'There is no alert: `pass` goes before `alert`'
+  correcta: true
+  porque:
+    es: Aunque esté escrita después.
+    en: Even though it is written later.
+pistas:
+- es: 'No es un cortafuegos: ¿qué orden se sigue?'
+  en: 'It is not a firewall: which order is followed?'
+explicacion:
+  es: El [[orden-de-las-acciones|orden]] es pass, drop, reject, alert.
+  en: The [[orden-de-las-acciones|order]] is pass, drop, reject, alert.

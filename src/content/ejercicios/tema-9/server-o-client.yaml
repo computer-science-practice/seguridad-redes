@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- flow
+enunciado:
+  es: Quieres avisar si la web de la clínica **contesta** con un listado de contraseñas. ¿Qué `flow` va
+    en la regla?
+  en: You want an alert if the clinic's website **answers** with a list of passwords. Which `flow` goes
+    in the rule?
+opciones:
+- texto:
+    es: '`flow:established,to_client`'
+    en: '`flow:established,to_client`'
+  correcta: true
+  porque:
+    es: La respuesta va al cliente.
+    en: The answer goes to the client.
+- texto:
+    es: 'Ninguno: la cabecera ya dice el sentido'
+    en: 'None: the header already says the direction'
+  porque:
+    es: Dice las redes, no quién es el cliente.
+    en: It says the networks, not who the client is.
+- texto:
+    es: '`flow:not_established`'
+    en: '`flow:not_established`'
+  porque:
+    es: Las respuestas van en conexiones abiertas.
+    en: Answers go in open connections.
+- texto:
+    es: '`flow:established,to_server`'
+    en: '`flow:established,to_server`'
+  porque:
+    es: Eso es la petición.
+    en: That is the request.
+pistas:
+- es: ¿Quién pregunta y quién contesta?
+  en: Who asks and who answers?
+explicacion:
+  es: '[[flow|flow]] habla de los papeles: el cliente es quien empezó.'
+  en: '[[flow|flow]] is about roles: the client is whoever started.'

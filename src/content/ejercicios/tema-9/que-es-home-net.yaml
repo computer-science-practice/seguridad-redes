@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- home-net
+enunciado:
+  es: ¿Qué valor debe tener `$HOME_NET` en la clínica?
+  en: What value should `$HOME_NET` have in the clinic?
+opciones:
+- texto:
+    es: '`any`, para no olvidar nada'
+    en: '`any`, so as not to forget anything'
+  porque:
+    es: Entonces no habría nada fuera.
+    en: Then there would be nothing outside.
+- texto:
+    es: La dirección del sensor
+    en: The sensor's address
+  porque:
+    es: El sensor es un equipo entre muchos.
+    en: The sensor is one computer among many.
+- texto:
+    es: 'Las direcciones de sus redes: 10.0.0.0/16'
+    en: 'The addresses of its networks: 10.0.0.0/16'
+  correcta: true
+  porque:
+    es: Es lo que hay que proteger.
+    en: It is what has to be protected.
+- texto:
+    es: La del proveedor de Internet
+    en: The Internet provider's
+  porque:
+    es: Esa red no es suya.
+    en: That network is not theirs.
+pistas:
+- es: ¿Qué es "casa" para el sensor?
+  en: What is "home" for the sensor?
+explicacion:
+  es: 'Casi todas las reglas usan [[home-net|estas variables]]: si están mal, fallan todas a la vez.'
+  en: 'Almost all rules use [[home-net|these variables]]: if they are wrong, they all fail at once.'

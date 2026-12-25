@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- posicion-de-un-content
+enunciado:
+  es: ¿Qué mensaje hace saltar esta regla?
+  en: Which message sets off this rule?
+figura:
+  codigo:
+    es: alert tcp any any -> $HOME_NET 9000 (msg:"Orden de borrar"; content:"CMD"; depth:3; content:"DEL";
+      distance:1; within:3; sid:1000013; rev:1;)
+    en: alert tcp any any -> $HOME_NET 9000 (msg:"Orden de borrar"; content:"CMD"; depth:3; content:"DEL";
+      distance:1; within:3; sid:1000013; rev:1;)
+opciones:
+- texto:
+    es: '`CMD   DEL historias`'
+    en: '`CMD   DEL historias`'
+  porque:
+    es: '"DEL" queda demasiado lejos para `within:3`.'
+    en: '"DEL" is too far away for `within:3`.'
+- texto:
+    es: '`XCMD DEL historias`'
+    en: '`XCMD DEL historias`'
+  porque:
+    es: '"CMD" no cabe en los 3 primeros bytes.'
+    en: '"CMD" does not fit in the first 3 bytes.'
+- texto:
+    es: '`CMD DEL historias`'
+    en: '`CMD DEL historias`'
+  correcta: true
+  porque:
+    es: '"CMD" al principio, un byte en medio y "DEL".'
+    en: '"CMD" at the start, one byte in between and "DEL".'
+- texto:
+    es: '`CMDDEL historias`'
+    en: '`CMDDEL historias`'
+  porque:
+    es: '`distance:1` pide al menos un byte en medio.'
+    en: '`distance:1` asks for at least one byte in between.'
+pistas:
+- es: '`depth` cuenta desde el principio; `distance` y `within`, desde el final de "CMD".'
+  en: '`depth` counts from the start; `distance` and `within`, from the end of "CMD".'
+explicacion:
+  es: Tras "CMD" se salta 1 byte, y "DEL" tiene que caber en los 3 siguientes. Son las opciones de [[posicion-de-un-content|posición]].
+  en: After "CMD" 1 byte is skipped, and "DEL" has to fit in the next 3. These are the [[posicion-de-un-content|position]]
+    options.

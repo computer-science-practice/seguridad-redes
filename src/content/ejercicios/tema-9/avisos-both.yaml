@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- threshold
+enunciado:
+  es: Un equipo manda 12 SYN en 12 segundos al puerto 22 de la web. ¿Cuántos avisos da la regla?
+  en: A computer sends 12 SYNs in 12 seconds to the website's port 22. How many alerts does the rule give?
+figura:
+  codigo:
+    es: 'alert tcp any any -> $HOME_NET 22 (msg:"SSH intentos"; flags:S; threshold: type both, track by_src,
+      count 5, seconds 60; sid:1000005; rev:1;)'
+    en: 'alert tcp any any -> $HOME_NET 22 (msg:"SSH intentos"; flags:S; threshold: type both, track by_src,
+      count 5, seconds 60; sid:1000005; rev:1;)'
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: '`both` junta las dos ideas: esperar a la cuenta y no repetirse.'
+  en: '`both` joins the two ideas: waiting for the count and not repeating itself.'
+explicacion:
+  es: 'Avisa en el 5.º y calla el resto del minuto: un solo aviso por ataque. Es el mejor tipo contra
+    la [[fatiga-de-alertas|fatiga]].'
+  en: 'It raises an alert on the 5th and keeps quiet for the rest of the minute: a single alert per attack.
+    It is the best type against [[fatiga-de-alertas|fatigue]].'

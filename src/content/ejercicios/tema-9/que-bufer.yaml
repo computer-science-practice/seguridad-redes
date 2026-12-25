@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- buferes-de-suricata
+enunciado:
+  es: Quieres encontrar un texto en la dirección que se pide a la web. ¿Qué búfer nombras?
+  en: You want to find a text in the address requested from the website. Which buffer do you name?
+opciones:
+- texto:
+    es: '`http.uri`'
+    en: '`http.uri`'
+  correcta: true
+  porque:
+    es: Es la dirección pedida.
+    en: It is the address requested.
+- texto:
+    es: '`http.user_agent`'
+    en: '`http.user_agent`'
+  porque:
+    es: Es el programa que pide.
+    en: It is the program asking.
+- texto:
+    es: '`dns.query`'
+    en: '`dns.query`'
+  porque:
+    es: Es la pregunta al DNS, antes de conectarse.
+    en: It is the question to DNS, before connecting.
+- texto:
+    es: '`http.host`'
+    en: '`http.host`'
+  porque:
+    es: Es el nombre del sitio.
+    en: It is the name of the site.
+pistas:
+- es: En `/citas?dia=3`, ¿qué parte es?
+  en: In `/citas?dia=3`, which part is it?
+explicacion:
+  es: El [[buferes-de-suricata|búfer]] se nombra **antes** del `content`.
+  en: The [[buferes-de-suricata|buffer]] is named **before** the `content`.

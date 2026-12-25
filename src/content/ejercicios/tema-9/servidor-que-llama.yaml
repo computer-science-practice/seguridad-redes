@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- content
+- regla-de-dns-y-tls
+- filtrar-la-salida
+enunciado:
+  es: La web solo debería conectarse a sitios que acaben en `clinicaolmeda.example`. ¿Qué hace esta regla
+    si se conecta a `ordenes.example`?
+  en: The website should only connect to sites ending in `clinicaolmeda.example`. What does this rule
+    do if it connects to `ordenes.example`?
+figura:
+  codigo:
+    es: alert tls $HOME_NET any -> $EXTERNAL_NET 443 (msg:"TLS otro sitio"; tls.sni; content:!"clinicaolmeda.example";
+      endswith; sid:1000040; rev:1;)
+    en: alert tls $HOME_NET any -> $EXTERNAL_NET 443 (msg:"TLS otro sitio"; tls.sni; content:!"clinicaolmeda.example";
+      endswith; sid:1000040; rev:1;)
+opciones:
+- texto:
+    es: 'Calla: el contenido va cifrado y no puede leerlo'
+    en: 'It keeps quiet: the content is encrypted and it cannot read it'
+  porque:
+    es: El SNI va en claro.
+    en: The SNI is in the clear.
+- texto:
+    es: Corta la conexión con ese sitio
+    en: It cuts off the connection to that site
+  porque:
+    es: La acción es `alert`.
+    en: The action is `alert`.
+- texto:
+    es: 'Calla: `ordenes.example` no está en la regla'
+    en: 'It keeps quiet: `ordenes.example` is not in the rule'
+  porque:
+    es: Por eso justamente avisa.
+    en: That is precisely why it raises an alert.
+- texto:
+    es: 'Avisa: el nombre no acaba como debe'
+    en: 'It raises an alert: the name does not end as it should'
+  correcta: true
+  porque:
+    es: '`!` pide que el texto no esté.'
+    en: '`!` requires the text not to be there.'
+pistas:
+- es: Lee el `!` despacio.
+  en: Read the `!` slowly.
+explicacion:
+  es: 'Es [[deteccion-por-especificacion|detección por especificación]]: se escribe lo permitido y se
+    avisa del resto.'
+  en: 'It is [[deteccion-por-especificacion|specification-based detection]]: what is allowed is written
+    down and an alert is raised about the rest.'

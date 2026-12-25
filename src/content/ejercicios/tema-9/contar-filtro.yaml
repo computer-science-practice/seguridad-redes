@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- detection-filter
+- threshold
+enunciado:
+  es: Un equipo manda 12 SYN en 12 segundos al puerto 22. ¿Cuántos avisos da esta regla?
+  en: A computer sends 12 SYNs in 12 seconds to port 22. How many alerts does this rule give?
+figura:
+  codigo:
+    es: 'alert tcp any any -> $HOME_NET 22 (msg:"SSH intentos"; flags:S; detection_filter: track by_src,
+      count 5, seconds 60; sid:1000005; rev:1;)'
+    en: 'alert tcp any any -> $HOME_NET 22 (msg:"SSH intentos"; flags:S; detection_filter: track by_src,
+      count 5, seconds 60; sid:1000005; rev:1;)'
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: Calla las cinco primeras.
+  en: It keeps quiet about the first five.
+explicacion:
+  es: 'Avisa del 6.º al 12.º: siete. Con `drop`, [[detection-filter|detection_filter]] deja pasar cinco
+    intentos y corta los demás.'
+  en: 'It raises an alert from the 6th to the 12th: seven. With `drop`, [[detection-filter|detection_filter]]
+    lets five attempts through and cuts off the rest.'

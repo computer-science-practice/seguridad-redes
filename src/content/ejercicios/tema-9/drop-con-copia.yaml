@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- acciones-de-suricata
+enunciado:
+  es: Suricata recibe una copia del tráfico. Cambias una regla de `alert` a `drop`. ¿Qué pasa con el ataque?
+  en: Suricata receives a copy of the traffic. You change a rule from `alert` to `drop`. What happens
+    to the attack?
+opciones:
+- texto:
+    es: Se devuelve al atacante
+    en: It is returned to the attacker
+  porque:
+    es: No se devuelve nada.
+    en: Nothing is returned.
+- texto:
+    es: 'Llega igual: no puede tirar el original'
+    en: 'It arrives all the same: it cannot throw away the original'
+  correcta: true
+  porque:
+    es: Solo tiene una copia.
+    en: It only has a copy.
+- texto:
+    es: Se corta, pero sin avisar
+    en: It is cut off, but without an alert
+  porque:
+    es: No se corta.
+    en: It is not cut off.
+- texto:
+    es: Se corta antes de llegar al servidor
+    en: It is cut off before it reaches the server
+  porque:
+    es: Tendría que estar en medio.
+    en: It would have to be in the middle.
+pistas:
+- es: ¿Está en el camino del paquete?
+  en: Is it on the packet's path?
+explicacion:
+  es: Para [[acciones-de-suricata|cortar]] hay que ponerlo como [[ips|IPS]].
+  en: To [[acciones-de-suricata|cut off]] it has to be placed as an [[ips|IPS]].
