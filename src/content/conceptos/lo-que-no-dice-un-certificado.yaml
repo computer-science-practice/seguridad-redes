@@ -1,0 +1,6 @@
+nombre: { es: "Lo que no garantiza un certificado", en: "What a certificate does not guarantee" }
+tipo: regla
+definicion:
+  es: "Dice con quién hablas, no si es honrado. Un sitio de phishing puede tener el suyo."
+  en: "It says who you are talking to, not whether they are honest. A phishing site can have its own."
+relacionados: [certificado-digital, leer-un-enlace]

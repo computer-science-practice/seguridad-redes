@@ -1,0 +1,6 @@
+nombre: { es: "Registro CAA", en: "CAA record" }
+tipo: definicion
+definicion:
+  es: "Registro del DNS que dice qué autoridades pueden emitir certificados para un dominio."
+  en: "DNS record that says which authorities can issue certificates for a domain."
+relacionados: [transparencia-de-certificados]

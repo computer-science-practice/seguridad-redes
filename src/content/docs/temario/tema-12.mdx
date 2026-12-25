@@ -1,0 +1,208 @@
+---
+title: 'Tema 12. Certificados y PKI'
+description: 'Cómo se sabe de quién es una clave pública: certificados, autoridades, cadenas de confianza, caducidad, revocación, transparencia y autoridades propias.'
+sidebar:
+  label: '12. Certificados y PKI'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Un paciente abre `clinicaolmeda.example` y recibe una clave pública. ¿Cómo sabe que es la de la clínica y no la de alguien que se ha puesto en medio? La criptografía del tema anterior no responde a esa pregunta. Hace falta que alguien de fiar lo diga.
+
+## Un documento firmado
+
+<Explica concepto="certificado-digital">
+
+Un **certificado** une un **nombre** con una **clave pública**, y lleva la firma de quien lo garantiza, una **autoridad de certificación** (CA). Es público: se enseña a todo el mundo. Lo secreto es la clave privada, que no está en él.
+
+</Explica>
+
+<Explica concepto="contenido-de-un-certificado">
+
+Casi todos siguen el formato **X.509**. Lo que más importa:
+
+| Campo | En la web de la clínica |
+|---|---|
+| Nombres (SAN) | clinicaolmeda.example, www.clinicaolmeda.example |
+| Clave pública | Una curva elíptica de 256 bits |
+| Emisor | La autoridad que lo firma |
+| Validez | Del 1 oct. 2026 al 30 dic. 2026 |
+| Usos | Autenticar un servidor |
+| ¿Es CA? | No |
+| Firma | La del emisor, sobre todo lo anterior |
+
+Si alguien cambia un solo dato, la firma deja de cuadrar.
+
+</Explica>
+
+<Explica concepto="nombres-del-certificado">
+
+El navegador compara el sitio que has pedido con la lista de nombres, el campo **SAN**. Un certificado con `*.clinicaolmeda.example` vale para `citas.clinicaolmeda.example`, pero no para `clinicaolmeda.example` ni para `a.citas.clinicaolmeda.example`: el asterisco cubre **un solo nivel**.
+
+</Explica>
+
+<Explica concepto="lo-que-no-dice-un-certificado">
+
+Un certificado dice **con quién** hablas, no si es **honrado**. Un sitio de phishing también puede tener el suyo, bien hecho, para su propio nombre. El candado solo significa: la conexión es privada y es con el dueño de este nombre.
+
+</Explica>
+
+## Quién firma a quién
+
+<Explica concepto="cadena-de-certificados">
+
+¿Y quién garantiza a la autoridad? Otra por encima. Se forma una **cadena**:
+
+<Diagrama nombre="tema-12/cadena" />
+
+- La **raíz** se firma a sí misma. Su clave se guarda desconectada y casi no se usa.
+- Las **intermedias** firman el trabajo diario. Si una cae, se retira sin tocar la raíz.
+- El **certificado final** es el del servidor, y no puede firmar otros.
+
+El servidor envía el suyo y los intermedios.
+
+</Explica>
+
+<Explica concepto="almacen-de-confianza">
+
+La cadena acaba en una raíz en la que tu equipo **ya confía**. Esa lista, el **almacén de confianza**, viene con el sistema operativo o el navegador: algo más de cien autoridades de todo el mundo. **Cualquiera de ellas** puede firmar para cualquier nombre. Es el punto débil del sistema.
+
+</Explica>
+
+<Explica concepto="infraestructura-de-clave-publica">
+
+Al conjunto de autoridades, normas y programas que crean, reparten, comprueban y retiran certificados se le llama **infraestructura de clave pública** (PKI).
+
+</Explica>
+
+<Explica concepto="validar-un-certificado">
+
+Al recibir uno, el navegador comprueba:
+
+1. Que cada **firma** de la cadena es correcta, hasta una raíz de su almacén.
+2. Que **hoy** está dentro de su validez, y que los de arriba también.
+3. Que el **nombre** pedido está en el SAN.
+4. Que quien firma **es una CA** y el uso es el que toca.
+5. Que no está **revocado**.
+
+Y el servidor, además, tiene que demostrar que tiene la clave privada, firmando algo nuevo. Copiar un certificado no sirve de nada.
+
+</Explica>
+
+## Conseguir uno
+
+<Explica concepto="solicitar-un-certificado">
+
+La clínica crea su par de claves y envía una **solicitud** (CSR) con el nombre y la clave pública, firmada con la privada. La clave privada **no sale** del servidor. La autoridad comprueba, firma y devuelve el certificado.
+
+</Explica>
+
+<Explica concepto="tipos-de-validacion">
+
+Lo que se comprueba puede ser:
+
+- **Dominio** (DV): que controlas ese nombre. Es automático y muchas veces gratuito.
+- **Organización** (OV) y **extendida** (EV): además, que la empresa existe.
+
+Los navegadores enseñan los tres casi igual, así que la mayoría de las webs usa DV.
+
+</Explica>
+
+<Explica concepto="acme">
+
+**ACME** es el protocolo que lo automatiza. La autoridad pide una prueba, como poner un fichero en la web o un dato en el DNS; el programa la pone, la autoridad la mira y emite el certificado. Lo popularizó **Let's Encrypt**, que los da gratis.
+
+</Explica>
+
+## Cuando deja de valer
+
+<Explica concepto="caducidad-de-un-certificado">
+
+Un certificado **caduca**. Cuanto menos dura, menos tiempo sirve uno robado. Los navegadores y las autoridades han acordado acortar la vida máxima de los de webs públicas:
+
+| Emitidos desde | Duran como mucho |
+|---|---|
+| 15 mar. 2026 | 200 días |
+| 15 mar. 2027 | 100 días |
+| 15 mar. 2029 | 47 días |
+
+Con 47 días no se puede hacer a mano: hay que automatizar la renovación. Que caduque el certificado y se caiga la web es uno de los fallos más comunes.
+
+</Explica>
+
+<Explica concepto="revocar-un-certificado">
+
+Si roban la clave privada antes de que caduque, hay que **revocar** el certificado: la autoridad anuncia que ya no vale. Hay dos maneras de saberlo:
+
+- **CRL**: una lista de los revocados, que se descarga. Es grande.
+- **OCSP**: preguntar por uno concreto. La autoridad se entera de qué webs visitas, y cada vez se usa menos.
+
+</Explica>
+
+<Explica concepto="fallo-blando">
+
+¿Y si la autoridad no contesta? La mayoría de los navegadores **siguen adelante**. Se llama fallo blando, y tiene un problema: el atacante que está en medio solo tiene que cortar esa consulta. Por eso los navegadores descargan listas ya preparadas, y por eso interesa que los certificados duren poco.
+
+</Explica>
+
+<Explica concepto="grapado-ocsp">
+
+Otra solución es el **grapado** (en inglés, *OCSP stapling*): el servidor pide él mismo la respuesta firmada, con su hora, y la entrega junto al certificado. El visitante no tiene que preguntar a nadie.
+
+</Explica>
+
+## Vigilar a las autoridades
+
+<Explica concepto="autoridad-comprometida">
+
+En 2011, unos atacantes entraron en DigiNotar, una autoridad neerlandesa, y emitieron certificados falsos, entre ellos uno para Google. Se usó para espiar el correo de muchas personas. Los navegadores retiraron la autoridad de sus almacenes, y quebró en semanas.
+
+</Explica>
+
+<Explica concepto="transparencia-de-certificados">
+
+De ahí salió la **transparencia de certificados** (CT): cada certificado se apunta en registros **públicos** en los que solo se puede añadir. Los principales navegadores no aceptan uno que no esté apuntado. Así, la clínica puede vigilar si alguien ha sacado uno con su nombre. El otro lado: también lo ve cualquiera, y los nombres de tus servidores quedan a la vista.
+
+</Explica>
+
+<Explica concepto="registro-caa">
+
+Con un registro **CAA** en el DNS, el dueño del dominio dice **qué autoridades** pueden emitir para él. Las demás tienen que negarse.
+
+</Explica>
+
+## Autoridades propias
+
+<Explica concepto="autoridad-privada">
+
+Para los equipos internos, la clínica puede tener su **autoridad privada**: instala su raíz en los ordenadores de la casa y firma lo que quiera. Fuera nadie confía en ella. Hay que guardar esa clave muy bien: quien la tenga puede hacerse pasar por **cualquier** web ante esos ordenadores.
+
+</Explica>
+
+<Explica concepto="certificado-autofirmado">
+
+Un **certificado autofirmado** lo firma su propia clave. Cifra igual, pero no demuestra quién es: cualquiera puede hacer uno con tu nombre. Acostumbrar a la gente a "aceptar de todos modos" es enseñarle a caer en un intermediario.
+
+</Explica>
+
+<Explica concepto="autenticacion-mutua">
+
+Lo normal es que solo se identifique el servidor. En la **autenticación mutua** (mTLS) también el cliente enseña un certificado y demuestra que tiene su clave. Se usa mucho entre programas y para dejar entrar solo a los equipos de la empresa.
+
+</Explica>
+
+<Explica concepto="firma-electronica-legal">
+
+Las personas también tienen certificados. En la Unión Europea, el reglamento eIDAS distingue tres **firmas electrónicas**: la simple, la **avanzada**, que identifica a quien firma y descubre los cambios, y la **cualificada**, hecha con un certificado y un dispositivo especiales. Solo la cualificada vale siempre lo mismo que la firma a mano. En España, el DNI electrónico permite hacerla.
+
+</Explica>
+
+## Para practicar
+
+1. Mira el certificado de una web que uses. ¿Quién lo firma, cuántos nombres tiene y cuándo caduca?
+2. ¿Vale un certificado para `*.example` en `clinica.example`? ¿Y en `www.clinica.example`?
+3. Escribe los pasos si descubres que la clave privada de la web se ha publicado por error.
+4. ¿Por qué no se instala la raíz de una empresa en el móvil personal de sus trabajadores?
+5. ¿Qué consigue un atacante que copia el certificado de la clínica en su servidor?

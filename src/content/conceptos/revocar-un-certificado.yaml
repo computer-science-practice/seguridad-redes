@@ -1,0 +1,7 @@
+nombre: { es: "Revocación: CRL y OCSP", en: "Revocation: CRL and OCSP" }
+tipo: definicion
+definicion:
+  es: "Anunciar que un certificado ya no vale antes de que caduque. CRL es una lista; OCSP, una consulta por uno concreto."
+  en: "Announcing that a certificate is no longer valid before it expires. CRL is a list; OCSP, a query about a particular one."
+alias: { es: ["CRL", "OCSP"], en: ["CRL", "OCSP"] }
+relacionados: [fallo-blando, grapado-ocsp, caducidad-de-un-certificado]

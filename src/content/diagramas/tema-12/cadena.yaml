@@ -1,0 +1,18 @@
+tipo: campos
+descripcion: "Una cadena de tres certificados. El de la raíz está ya en el equipo del visitante, y lo firma ella misma. El de la autoridad intermedia lo firma la raíz. El de clinicaolmeda.example lo firma la intermedia. El servidor envía los dos últimos.|A chain of three certificates. The root's is already on the visitor's computer, and is signed by itself. The intermediate authority's is signed by the root. That of clinicaolmeda.example is signed by the intermediate. The server sends the last two."
+escala: 10
+filas:
+  - titulo: En tu equipo|On your computer
+    campos:
+      - { texto: "Autoridad raíz|Root authority", ancho: 24, tono: 1 }
+      - { texto: "Su clave pública|Its public key", ancho: 16 }
+      - { texto: "Firma: la raíz|Signed: the root", ancho: 18, tono: 1 }
+  - titulo: Los envía el servidor|Sent by the server
+    campos:
+      - { texto: "Autoridad intermedia|Intermediate authority", ancho: 24, tono: 2 }
+      - { texto: "Su clave pública|Its public key", ancho: 16 }
+      - { texto: "Firma: la raíz|Signed: the root", ancho: 18, tono: 1 }
+  - campos:
+      - { texto: "clinicaolmeda.example", ancho: 24, tono: 3 }
+      - { texto: "Su clave pública|Its public key", ancho: 16 }
+      - { texto: "Firma: la intermedia|Signed: intermediate", ancho: 18, tono: 2 }

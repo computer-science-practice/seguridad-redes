@@ -1,0 +1,6 @@
+nombre: { es: "Validación DV, OV y EV", en: "DV, OV and EV validation" }
+tipo: definicion
+definicion:
+  es: "DV comprueba que controlas el dominio; OV y EV, además, que la organización existe."
+  en: "DV checks that you control the domain; OV and EV, also, that the organisation exists."
+relacionados: [acme, solicitar-un-certificado]

@@ -1,0 +1,7 @@
+nombre: { es: "Transparencia de certificados", en: "Certificate transparency" }
+tipo: definicion
+definicion:
+  es: "Registros públicos, en los que solo se añade, con todos los certificados emitidos. Permiten descubrir los falsos."
+  en: "Public logs, which only allow additions, with all the certificates issued. They allow false ones to be discovered."
+alias: { es: ["CT"], en: ["CT"] }
+relacionados: [autoridad-comprometida, registro-caa, reconocimiento-pasivo]

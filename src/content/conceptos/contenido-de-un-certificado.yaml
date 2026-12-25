@@ -1,0 +1,7 @@
+nombre: { es: "Certificado X.509", en: "X.509 certificate" }
+tipo: definicion
+definicion:
+  es: "Formato con los nombres, la clave pública, el emisor, la validez, los usos, si es una CA y la firma del emisor."
+  en: "Format with the names, the public key, the issuer, the validity, the uses, whether it is a CA and the issuer's signature."
+alias: { es: ["X.509"], en: ["X.509"] }
+relacionados: [nombres-del-certificado, certificado-digital]

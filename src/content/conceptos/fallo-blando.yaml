@@ -1,0 +1,6 @@
+nombre: { es: "Fallo blando", en: "Soft fail" }
+tipo: regla
+definicion:
+  es: "Si no se puede consultar la revocación, el navegador sigue. Un intermediario puede cortar la consulta."
+  en: "If revocation cannot be looked up, the browser carries on. A man in the middle can cut off the query."
+relacionados: [revocar-un-certificado, si-el-ips-se-cae]

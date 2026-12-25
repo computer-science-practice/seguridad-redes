@@ -1,0 +1,7 @@
+nombre: { es: "Solicitud de certificado (CSR)", en: "Certificate signing request (CSR)" }
+tipo: metodo
+definicion:
+  es: "Nombre y clave pública, firmados con la privada, que se envían a la autoridad. La clave privada no sale del servidor."
+  en: "Name and public key, signed with the private one, sent to the authority. The private key does not leave the server."
+alias: { es: ["CSR"], en: ["CSR"] }
+relacionados: [acme, tipos-de-validacion]

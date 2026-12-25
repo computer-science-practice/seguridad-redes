@@ -1,0 +1,6 @@
+nombre: { es: "Autoridad privada", en: "Private authority" }
+tipo: definicion
+definicion:
+  es: "Autoridad propia de una organización, en la que solo confían los equipos donde se ha instalado su raíz."
+  en: "An organisation's own authority, trusted only by the computers where its root has been installed."
+relacionados: [almacen-de-confianza, certificado-autofirmado, inspeccion-de-tls]

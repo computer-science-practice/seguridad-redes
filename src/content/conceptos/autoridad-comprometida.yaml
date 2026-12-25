@@ -1,0 +1,9 @@
+nombre: { es: "Autoridad comprometida", en: "Compromised authority" }
+tipo: regla
+definicion:
+  es: "Cualquier autoridad del almacén puede emitir para cualquier nombre: si una cae, afecta a todos."
+  en: "Any authority in the store can issue for any name: if one falls, it affects everyone."
+ejemplo:
+  es: "DigiNotar, 2011."
+  en: "DigiNotar, 2011."
+relacionados: [almacen-de-confianza, transparencia-de-certificados]

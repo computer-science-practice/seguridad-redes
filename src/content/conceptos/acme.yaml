@@ -1,0 +1,7 @@
+nombre: { es: "ACME", en: "ACME" }
+tipo: definicion
+definicion:
+  es: "Protocolo que automatiza pedir y renovar certificados, demostrando el control del dominio en la web o en el DNS."
+  en: "Protocol that automates requesting and renewing certificates, by proving control of the domain on the website or in DNS."
+alias: { es: ["Let's Encrypt"], en: ["Let's Encrypt"] }
+relacionados: [caducidad-de-un-certificado, tipos-de-validacion]

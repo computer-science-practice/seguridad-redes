@@ -1,0 +1,7 @@
+nombre: { es: "Cadena de certificados", en: "Certificate chain" }
+tipo: definicion
+definicion:
+  es: "El certificado final lo firma una autoridad intermedia, y a esta, otra, hasta una raíz que se firma a sí misma."
+  en: "The end certificate is signed by an intermediate authority, and that one by another, up to a root that signs itself."
+alias: { es: ["raíz", "intermedia"], en: ["root", "intermediate"] }
+relacionados: [almacen-de-confianza, validar-un-certificado]

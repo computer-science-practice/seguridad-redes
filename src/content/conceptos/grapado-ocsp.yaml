@@ -1,0 +1,7 @@
+nombre: { es: "Grapado OCSP", en: "OCSP stapling" }
+tipo: definicion
+definicion:
+  es: "El servidor consigue la respuesta firmada de la autoridad y la entrega con su certificado."
+  en: "The server gets the authority's signed answer and hands it over with its certificate."
+alias: { es: ["OCSP stapling"], en: ["stapling"] }
+relacionados: [revocar-un-certificado, fallo-blando]

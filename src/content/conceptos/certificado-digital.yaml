@@ -1,0 +1,7 @@
+nombre: { es: "Certificado digital", en: "Digital certificate" }
+tipo: definicion
+definicion:
+  es: "Documento público que une un nombre con una clave pública, firmado por una autoridad."
+  en: "Public document that joins a name with a public key, signed by an authority."
+alias: { es: ["CA", "autoridad de certificación"], en: ["CA", "certificate authority"] }
+relacionados: [contenido-de-un-certificado, cadena-de-certificados, { id: redes-computadores/certificado, nombre: { es: "Certificado", en: "Certificate" } }]

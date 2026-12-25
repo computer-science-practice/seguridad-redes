@@ -1,0 +1,7 @@
+nombre: { es: "Infraestructura de clave pública (PKI)", en: "Public key infrastructure (PKI)" }
+tipo: definicion
+definicion:
+  es: "Autoridades, normas y programas que crean, reparten, comprueban y retiran certificados."
+  en: "Authorities, rules and programs that create, hand out, check and withdraw certificates."
+alias: { es: ["PKI"], en: ["PKI"] }
+relacionados: [certificado-digital, cadena-de-certificados]

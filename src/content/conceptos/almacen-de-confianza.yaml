@@ -1,0 +1,6 @@
+nombre: { es: "Almacén de confianza", en: "Trust store" }
+tipo: definicion
+definicion:
+  es: "Lista de autoridades raíz en las que un sistema o un navegador confía de antemano."
+  en: "List of root authorities that a system or a browser trusts beforehand."
+relacionados: [cadena-de-certificados, autoridad-privada]

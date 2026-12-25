@@ -1,0 +1,6 @@
+nombre: { es: "Duración de un certificado", en: "Life of a certificate" }
+tipo: regla
+definicion:
+  es: "En webs públicas, como mucho 200 días desde marzo de 2026, 100 desde marzo de 2027 y 47 desde marzo de 2029."
+  en: "On public websites, at most 200 days from March 2026, 100 from March 2027 and 47 from March 2029."
+relacionados: [acme, revocar-un-certificado]

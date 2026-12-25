@@ -1,0 +1,208 @@
+---
+title: 'Topic 12. Certificates and PKI'
+description: 'How to know whose public key it is: certificates, authorities, chains of trust, expiry, revocation, transparency and private authorities.'
+sidebar:
+  label: '12. Certificates and PKI'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+A patient opens `clinicaolmeda.example` and receives a public key. How do they know it is the clinic's and not that of someone who has got in the middle? The previous topic's cryptography does not answer that question. Someone trustworthy has to say so.
+
+## A signed document
+
+<Explica concepto="certificado-digital">
+
+A **certificate** joins a **name** with a **public key**, and carries the signature of whoever vouches for it, a **certificate authority** (CA). It is public: it is shown to everyone. What is secret is the private key, which is not in it.
+
+</Explica>
+
+<Explica concepto="contenido-de-un-certificado">
+
+Almost all of them follow the **X.509** format. What matters most:
+
+| Field | On the clinic's website |
+|---|---|
+| Names (SAN) | clinicaolmeda.example, www.clinicaolmeda.example |
+| Public key | A 256-bit elliptic curve |
+| Issuer | The authority that signs it |
+| Validity | From 1 Oct 2026 to 30 Dec 2026 |
+| Uses | Authenticating a server |
+| Is it a CA? | No |
+| Signature | The issuer's, over all of the above |
+
+If someone changes a single detail, the signature no longer matches.
+
+</Explica>
+
+<Explica concepto="nombres-del-certificado">
+
+The browser compares the site you have asked for with the list of names, the **SAN** field. A certificate with `*.clinicaolmeda.example` is good for `citas.clinicaolmeda.example`, but not for `clinicaolmeda.example` or for `a.citas.clinicaolmeda.example`: the asterisk covers **a single level**.
+
+</Explica>
+
+<Explica concepto="lo-que-no-dice-un-certificado">
+
+A certificate says **who** you are talking to, not whether they are **honest**. A phishing site can have its own too, properly made, for its own name. The padlock only means: the connection is private and it is with the owner of this name.
+
+</Explica>
+
+## Who signs whom
+
+<Explica concepto="cadena-de-certificados">
+
+And who vouches for the authority? Another one above it. A **chain** is formed:
+
+<Diagrama nombre="tema-12/cadena" />
+
+- The **root** signs itself. Its key is kept offline and is hardly ever used.
+- The **intermediates** sign the daily work. If one falls, it is withdrawn without touching the root.
+- The **end certificate** is the server's, and cannot sign others.
+
+The server sends its own and the intermediate ones.
+
+</Explica>
+
+<Explica concepto="almacen-de-confianza">
+
+The chain ends in a root your computer **already trusts**. That list, the **trust store**, comes with the operating system or the browser: somewhat over a hundred authorities from all over the world. **Any of them** can sign for any name. It is the system's weak point.
+
+</Explica>
+
+<Explica concepto="infraestructura-de-clave-publica">
+
+The set of authorities, rules and programs that create, hand out, check and withdraw certificates is called a **public key infrastructure** (PKI).
+
+</Explica>
+
+<Explica concepto="validar-un-certificado">
+
+On receiving one, the browser checks:
+
+1. That each **signature** in the chain is right, up to a root in its store.
+2. That **today** is within its validity, and that of those above too.
+3. That the **name** requested is in the SAN.
+4. That whoever signs **is a CA** and the use is the right one.
+5. That it is not **revoked**.
+
+And the server also has to prove that it has the private key, by signing something new. Copying a certificate is no use at all.
+
+</Explica>
+
+## Getting one
+
+<Explica concepto="solicitar-un-certificado">
+
+The clinic creates its key pair and sends a **request** (CSR) with the name and the public key, signed with the private one. The private key **does not leave** the server. The authority checks, signs and returns the certificate.
+
+</Explica>
+
+<Explica concepto="tipos-de-validacion">
+
+What is checked can be:
+
+- **Domain** (DV): that you control that name. It is automatic and often free.
+- **Organisation** (OV) and **extended** (EV): also, that the company exists.
+
+Browsers show all three almost alike, so most websites use DV.
+
+</Explica>
+
+<Explica concepto="acme">
+
+**ACME** is the protocol that automates it. The authority asks for a proof, such as placing a file on the website or a piece of data in DNS; the program places it, the authority looks at it and issues the certificate. It was made popular by **Let's Encrypt**, which gives them for free.
+
+</Explica>
+
+## When it is no longer valid
+
+<Explica concepto="caducidad-de-un-certificado">
+
+A certificate **expires**. The shorter it lasts, the less time a stolen one is useful. Browsers and authorities have agreed to shorten the maximum life of those for public websites:
+
+| Issued from | Last at most |
+|---|---|
+| 15 Mar 2026 | 200 days |
+| 15 Mar 2027 | 100 days |
+| 15 Mar 2029 | 47 days |
+
+With 47 days it cannot be done by hand: renewal has to be automated. The certificate expiring and the website going down is one of the most common failures.
+
+</Explica>
+
+<Explica concepto="revocar-un-certificado">
+
+If the private key is stolen before it expires, the certificate has to be **revoked**: the authority announces that it is no longer valid. There are two ways of knowing:
+
+- **CRL**: a list of the revoked ones, which is downloaded. It is large.
+- **OCSP**: asking about a particular one. The authority finds out which websites you visit, and it is used less and less.
+
+</Explica>
+
+<Explica concepto="fallo-blando">
+
+And if the authority does not answer? Most browsers **carry on**. It is called soft fail, and it has a problem: the attacker in the middle only has to cut off that query. That is why browsers download ready-made lists, and that is why it is good for certificates to be short-lived.
+
+</Explica>
+
+<Explica concepto="grapado-ocsp">
+
+Another solution is **OCSP stapling**: the server itself asks for the signed answer, with its time, and hands it over together with the certificate. The visitor does not have to ask anyone.
+
+</Explica>
+
+## Watching the authorities
+
+<Explica concepto="autoridad-comprometida">
+
+In 2011, attackers got into DigiNotar, a Dutch authority, and issued false certificates, among them one for Google. It was used to spy on many people's email. Browsers removed the authority from their stores, and it went bankrupt within weeks.
+
+</Explica>
+
+<Explica concepto="transparencia-de-certificados">
+
+**Certificate transparency** (CT) came out of that: each certificate is noted down in **public** logs that only allow additions. The main browsers do not accept one that is not noted down. That way, the clinic can watch whether someone has obtained one with its name. The other side: anyone else can see it too, and the names of your servers are left in view.
+
+</Explica>
+
+<Explica concepto="registro-caa">
+
+With a **CAA** record in DNS, the owner of the domain says **which authorities** can issue for it. The rest have to refuse.
+
+</Explica>
+
+## Authorities of your own
+
+<Explica concepto="autoridad-privada">
+
+For its internal computers, the clinic can have its own **private authority**: it installs its root on the house's computers and signs whatever it wants. Nobody outside trusts it. That key has to be kept very well: whoever has it can pass themselves off as **any** website to those computers.
+
+</Explica>
+
+<Explica concepto="certificado-autofirmado">
+
+A **self-signed certificate** is signed by its own key. It encrypts just the same, but does not prove who it is: anyone can make one with your name. Getting people used to "accept anyway" is teaching them to fall for a man in the middle.
+
+</Explica>
+
+<Explica concepto="autenticacion-mutua">
+
+Normally only the server identifies itself. In **mutual authentication** (mTLS) the client also shows a certificate and proves it has its key. It is used a lot between programs and to let in only the company's computers.
+
+</Explica>
+
+<Explica concepto="firma-electronica-legal">
+
+People have certificates too. In the European Union, the eIDAS regulation distinguishes three **electronic signatures**: the simple one, the **advanced** one, which identifies whoever signs and discovers changes, and the **qualified** one, made with a special certificate and device. Only the qualified one is always worth the same as a handwritten signature. In Spain, the electronic national identity card allows it to be made.
+
+</Explica>
+
+## To practise
+
+1. Look at the certificate of a website you use. Who signs it, how many names does it have and when does it expire?
+2. Is a certificate for `*.example` good for `clinica.example`? And for `www.clinica.example`?
+3. Write down the steps if you discover that the website's private key has been published by mistake.
+4. Why is a company's root not installed on its workers' personal phones?
+5. What does an attacker who copies the clinic's certificate onto their server achieve?

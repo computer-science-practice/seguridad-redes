@@ -1,0 +1,10 @@
+nombre: { es: "Nombres (SAN) y comodín", en: "Names (SAN) and wildcard" }
+tipo: regla
+definicion:
+  es: "El nombre pedido tiene que estar en el campo SAN. Un asterisco cubre un solo nivel."
+  en: "The name requested has to be in the SAN field. An asterisk covers a single level."
+ejemplo:
+  es: "`*.clinica.example` vale para `www.clinica.example`, no para `clinica.example`."
+  en: "`*.clinica.example` is good for `www.clinica.example`, not for `clinica.example`."
+alias: { es: ["SAN", "comodín"], en: ["SAN", "wildcard"] }
+relacionados: [validar-un-certificado]

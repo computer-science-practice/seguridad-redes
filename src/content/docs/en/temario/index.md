@@ -30,7 +30,7 @@ A full explanation of each topic in the subject.
 ## Cryptography and authentication
 
 11. [Applied cryptography](tema-11/)
-12. Certificates and PKI
+12. [Certificates and PKI](tema-12/)
 13. Authentication
 
 ## Secure protocols

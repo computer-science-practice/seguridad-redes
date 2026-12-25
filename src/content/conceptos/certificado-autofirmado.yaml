@@ -1,0 +1,6 @@
+nombre: { es: "Certificado autofirmado", en: "Self-signed certificate" }
+tipo: definicion
+definicion:
+  es: "Firmado con su propia clave. Cifra, pero no demuestra de quién es."
+  en: "Signed with its own key. It encrypts, but does not prove whose it is."
+relacionados: [autoridad-privada, intermediario]

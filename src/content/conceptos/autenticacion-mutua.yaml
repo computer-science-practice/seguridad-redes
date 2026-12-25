@@ -1,0 +1,7 @@
+nombre: { es: "Autenticación mutua (mTLS)", en: "Mutual authentication (mTLS)" }
+tipo: definicion
+definicion:
+  es: "El cliente también presenta un certificado y demuestra que tiene la clave."
+  en: "The client also presents a certificate and proves it has the key."
+alias: { es: ["mTLS"], en: ["mTLS"] }
+relacionados: [validar-un-certificado, confianza-cero]

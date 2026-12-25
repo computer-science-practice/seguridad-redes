@@ -1,0 +1,7 @@
+nombre: { es: "Firma simple, avanzada y cualificada", en: "Simple, advanced and qualified signature" }
+tipo: definicion
+definicion:
+  es: "Tres niveles del reglamento europeo eIDAS. La cualificada equivale siempre a la firma a mano."
+  en: "Three levels in the European eIDAS regulation. The qualified one is always equivalent to a handwritten signature."
+alias: { es: ["eIDAS"], en: ["eIDAS"] }
+relacionados: [certificado-digital, que-firma-usar]

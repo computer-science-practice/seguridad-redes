@@ -31,3 +31,4 @@ case, some firewall rules, a log or an exchange of messages.
 ## Cryptography and authentication
 
 11. [Applied cryptography](tema-11/) · [exam](tema-11/examen/)
+12. [Certificates and PKI](tema-12/) · [exam](tema-12/examen/)

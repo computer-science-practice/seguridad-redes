@@ -1,0 +1,6 @@
+nombre: { es: "Validar un certificado", en: "Validating a certificate" }
+tipo: metodo
+definicion:
+  es: "Firmas hasta una raíz de confianza, fechas, nombre, que firme una CA y revocación. Además, el servidor demuestra que tiene la clave privada."
+  en: "Signatures up to a trusted root, dates, name, that a CA signs and revocation. Also, the server proves that it has the private key."
+relacionados: [cadena-de-certificados, nombres-del-certificado, revocar-un-certificado]
