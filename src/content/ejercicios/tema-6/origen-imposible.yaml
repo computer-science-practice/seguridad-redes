@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- spoofing-en-el-borde
+- ordenes-de-iptables
+enunciado:
+  es: Por `eth0`, la tarjeta de Internet, llega un paquete con origen 10.0.10.40, y una regla permite
+    a ese equipo entrar en el servidor de ficheros. ¿Cuál es la mejor defensa?
+  en: Through `eth0`, the Internet card, arrives a packet with source 10.0.10.40, and a rule allows that
+    computer into the file server. What is the best defence?
+opciones:
+- texto:
+    es: Apuntar con LOG los paquetes que tengan ese origen
+    en: Noting down with LOG the packets that have that source
+  porque:
+    es: Se sabría, pero pasarían.
+    en: It would be known, but they would get through.
+- texto:
+    es: Quitar la regla de 10.0.10.40 y permitir a toda la oficina
+    en: Removing the rule for 10.0.10.40 and allowing the whole office
+  porque:
+    es: Abre más, y el origen se sigue pudiendo falsear.
+    en: It opens more, and the source can still be faked.
+- texto:
+    es: Cambiar la dirección de ese equipo cada semana
+    en: Changing that computer's address every week
+  porque:
+    es: El atacante puede averiguar la nueva.
+    en: The attacker can find out the new one.
+- texto:
+    es: Una primera regla que tire lo que llega por `eth0` con origen de dentro
+    en: A first rule that throws away what arrives through `eth0` with an inside source
+  correcta: true
+  porque:
+    es: Ese origen es imposible por ese lado.
+    en: That source is impossible on that side.
+pistas:
+- es: ¿Por qué tarjeta llega el auténtico 10.0.10.40?
+  en: Through which card does the real 10.0.10.40 arrive?
+explicacion:
+  es: Es [[spoofing-en-el-borde|filtrar en el borde]]. También ayuda que cada regla diga su tarjeta de
+    entrada, con `-i`.
+  en: That is [[spoofing-en-el-borde|filtering at the border]]. It also helps if each rule states its
+    incoming card, with `-i`.

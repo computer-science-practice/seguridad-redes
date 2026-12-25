@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- politica-de-una-cadena
+enunciado:
+  es: Un Linux recién instalado, sin ninguna regla de iptables, atraviesa paquetes de una red a otra.
+    ¿Qué hace con ellos la cadena FORWARD?
+  en: A freshly installed Linux, with no iptables rules, passes packets from one network to another. What
+    does the FORWARD chain do with them?
+opciones:
+- texto:
+    es: Los apunta en el registro del sistema
+    en: It notes them down in the system log
+  porque:
+    es: Eso pide una regla LOG.
+    en: That takes a LOG rule.
+- texto:
+    es: Los rechaza, porque nadie los ha permitido
+    en: It rejects them, because nobody has allowed them
+  porque:
+    es: REJECT ni siquiera puede ser política.
+    en: REJECT cannot even be a policy.
+- texto:
+    es: Los descarta, porque su política de fábrica es DROP
+    en: It drops them, because its policy out of the box is DROP
+  porque:
+    es: DROP hay que ponerlo.
+    en: DROP has to be set.
+- texto:
+    es: Los acepta, porque su política de fábrica es ACCEPT
+    en: It accepts them, because its policy out of the box is ACCEPT
+  correcta: true
+  porque:
+    es: Sin reglas, decide la política.
+    en: With no rules, the policy decides.
+pistas:
+- es: ¿Qué se aplica cuando no hay reglas?
+  en: What is applied when there are no rules?
+explicacion:
+  es: Lo primero de un cortafuegos es [[politica-de-una-cadena|cambiar la política]] a DROP.
+  en: The first thing in a firewall is to [[politica-de-una-cadena|change the policy]] to DROP.

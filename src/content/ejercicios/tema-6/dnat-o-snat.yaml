@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- nat-con-iptables
+enunciado:
+  es: La oficina tiene direcciones 10.0.10.x y sale a Internet con una dirección pública que cambia cada
+    día. ¿Qué se usa?
+  en: The office has 10.0.10.x addresses and goes out to the Internet with a public address that changes
+    every day. What is used?
+opciones:
+- texto:
+    es: DNAT en PREROUTING
+    en: DNAT in PREROUTING
+  porque:
+    es: Cambia el destino, para lo que entra.
+    en: It changes the destination, for what comes in.
+- texto:
+    es: ACCEPT en FORWARD
+    en: ACCEPT in FORWARD
+  porque:
+    es: Hace falta, pero no traduce.
+    en: It is needed, but it does not translate.
+- texto:
+    es: SNAT con una dirección fija
+    en: SNAT with a fixed address
+  porque:
+    es: Mañana la dirección será otra.
+    en: Tomorrow the address will be different.
+- texto:
+    es: MASQUERADE en POSTROUTING
+    en: MASQUERADE in POSTROUTING
+  correcta: true
+  porque:
+    es: Cambia el origen por la dirección que haya en ese momento.
+    en: It changes the source to whichever address there is at that moment.
+pistas:
+- es: ¿Se cambia el origen o el destino? ¿Es fija la dirección?
+  en: Is the source or the destination changed? Is the address fixed?
+explicacion:
+  es: '[[nat-con-iptables|MASQUERADE]] es un SNAT que mira la dirección de la tarjeta de salida.'
+  en: '[[nat-con-iptables|MASQUERADE]] is an SNAT that looks at the outgoing card''s address.'

@@ -1,0 +1,56 @@
+tipo: test
+dificultad: media
+conceptos:
+- acciones-de-iptables
+- un-cortafuegos-completo
+enunciado:
+  es: Alguien prueba el puerto 22 de la web desde fuera, y en el registro no aparece nada. ¿Por qué?
+  en: Someone tries port 22 of the website from outside, and nothing appears in the log. Why?
+figura:
+  codigo:
+    es: 'iptables -P FORWARD ACCEPT
+
+      iptables -A FORWARD -i eth0 -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+
+      iptables -A FORWARD -i eth0 -d 10.0.50.10 -j DROP
+
+      iptables -A FORWARD -i eth0 -d 10.0.50.10 -j LOG'
+    en: 'iptables -P FORWARD ACCEPT
+
+      iptables -A FORWARD -i eth0 -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+
+      iptables -A FORWARD -i eth0 -d 10.0.50.10 -j DROP
+
+      iptables -A FORWARD -i eth0 -d 10.0.50.10 -j LOG'
+opciones:
+- texto:
+    es: LOG solo apunta los paquetes aceptados
+    en: LOG only notes down accepted packets
+  porque:
+    es: Apunta cualquiera que cuadre.
+    en: It notes down any that match.
+- texto:
+    es: Con la política en ACCEPT no se puede registrar
+    en: With the policy set to ACCEPT logging is not possible
+  porque:
+    es: No tienen relación.
+    en: They are unrelated.
+- texto:
+    es: La regla 1 lo acepta y no llega a LOG
+    en: Rule 1 accepts it and it does not reach LOG
+  porque:
+    es: La 1 es para el 443.
+    en: 1 is for 443.
+- texto:
+    es: La regla 2 lo descarta antes de llegar a LOG
+    en: Rule 2 drops it before it reaches LOG
+  correcta: true
+  porque:
+    es: DROP termina el recorrido.
+    en: DROP ends the journey.
+pistas:
+- es: Sigue el paquete regla a regla.
+  en: Follow the packet rule by rule.
+explicacion:
+  es: '[[acciones-de-iptables|LOG]] tiene que ir **antes** que el DROP.'
+  en: '[[acciones-de-iptables|LOG]] has to go **before** the DROP.'

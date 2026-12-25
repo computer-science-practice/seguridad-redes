@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- estados-de-conntrack
+enunciado:
+  es: ¿Qué estado de conntrack tiene el primer SYN de una conexión que nadie había empezado?
+  en: What conntrack state does the first SYN of a connection nobody had started have?
+respuestas:
+  es:
+  - NEW
+  en:
+  - NEW
+pistas:
+- es: Empieza algo.
+  en: It starts something.
+explicacion:
+  es: '[[estados-de-conntrack|NEW]]. Cuando haya paquetes en los dos sentidos será ESTABLISHED.'
+  en: '[[estados-de-conntrack|NEW]]. Once there are packets in both directions it will be ESTABLISHED.'

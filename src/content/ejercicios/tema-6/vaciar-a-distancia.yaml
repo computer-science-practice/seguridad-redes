@@ -1,0 +1,60 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-quedarse-fuera
+- ordenes-de-iptables
+enunciado:
+  es: Estás conectado por la red desde 10.0.10.40 al cortafuegos, con estas reglas, y escribes la última
+    orden para empezar de cero. ¿Qué pasa?
+  en: You are connected over the network from 10.0.10.40 to the firewall, with these rules, and you type
+    the last command to start from scratch. What happens?
+figura:
+  codigo:
+    es: 'iptables -P INPUT DROP
+
+      iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      iptables -A INPUT -s 10.0.10.40 -p tcp --dport 22 -j ACCEPT
+
+      iptables -F INPUT'
+    en: 'iptables -P INPUT DROP
+
+      iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      iptables -A INPUT -s 10.0.10.40 -p tcp --dport 22 -j ACCEPT
+
+      iptables -F INPUT'
+opciones:
+- texto:
+    es: La orden falla mientras haya alguien conectado
+    en: The command fails while someone is connected
+  porque:
+    es: No lo comprueba.
+    en: It does not check that.
+- texto:
+    es: 'Nada: tu conexión ya estaba establecida'
+    en: 'Nothing: your connection was already established'
+  porque:
+    es: La regla que lo aceptaba ya no está.
+    en: The rule that accepted it is gone.
+- texto:
+    es: Todo queda abierto, porque no hay reglas
+    en: Everything is left open, because there are no rules
+  porque:
+    es: Sería así con la política en ACCEPT.
+    en: It would be so with the policy set to ACCEPT.
+- texto:
+    es: 'Te quedas fuera: la política sigue en DROP'
+    en: 'You are locked out: the policy is still DROP'
+  correcta: true
+  porque:
+    es: '`-F` borra las reglas, no la política.'
+    en: '`-F` deletes the rules, not the policy.'
+pistas:
+- es: ¿Qué queda cuando no hay reglas?
+  en: What is left when there are no rules?
+explicacion:
+  es: Antes de vaciar, pon la política en ACCEPT, o carga las nuevas de golpe con [[guardar-las-reglas|iptables-restore]].
+    Es la manera más típica de [[no-quedarse-fuera|quedarse fuera]].
+  en: Before emptying, set the policy to ACCEPT, or load the new ones all at once with [[guardar-las-reglas|iptables-restore]].
+    It is the most typical way of [[no-quedarse-fuera|locking yourself out]].

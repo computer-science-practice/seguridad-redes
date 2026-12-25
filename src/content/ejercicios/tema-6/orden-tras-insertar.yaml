@@ -1,0 +1,43 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- ordenes-de-iptables
+enunciado:
+  es: Se escriben estas órdenes, en este orden. ¿En qué puesto de FORWARD queda la regla del puerto 25?
+  en: These commands are typed, in this order. At which position of FORWARD does the port 25 rule end
+    up?
+figura:
+  codigo:
+    es: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+
+      iptables -A FORWARD -d 10.0.50.25 -p tcp --dport 25 -j ACCEPT
+
+      iptables -I FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      iptables -I FORWARD 2 -i eth0 -s 10.0.0.0/8 -j DROP'
+    en: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+
+      iptables -A FORWARD -d 10.0.50.25 -p tcp --dport 25 -j ACCEPT
+
+      iptables -I FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      iptables -I FORWARD 2 -i eth0 -s 10.0.0.0/8 -j DROP'
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: Escribe la lista después de cada orden.
+  en: Write the list after each command.
+explicacion:
+  es: 'Tras las dos primeras `-A`: 443, 25. El `-I` sin número pone la de la vuelta la primera. El `-I
+    FORWARD 2` pone la de `eth0` en el segundo puesto. Queda: vuelta, `eth0`, 443, 25. [[ordenes-de-iptables|Insertar]]
+    empuja las demás.'
+  en: 'After the first two `-A`: 443, 25. The `-I` with no number puts the way-back one first. `-I FORWARD
+    2` puts the `eth0` one in second place. The result: way back, `eth0`, 443, 25. [[ordenes-de-iptables|Inserting]]
+    pushes the rest down.'

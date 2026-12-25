@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- un-cortafuegos-completo
+- acciones-de-iptables
+enunciado:
+  es: En un cortafuegos con política DROP, la regla `-j LOG` sin condiciones se pone la primera de FORWARD
+    en vez de la última. ¿Qué cambia?
+  en: In a firewall with a DROP policy, the `-j LOG` rule with no conditions is put first in FORWARD instead
+    of last. What changes?
+opciones:
+- texto:
+    es: No se apunta nada, porque aún no se ha decidido
+    en: Nothing is noted down, because nothing has been decided yet
+  porque:
+    es: Apunta al cuadrar, no al decidir.
+    en: It notes down on matching, not on deciding.
+- texto:
+    es: Se acepta todo, porque la primera regla cuadra
+    en: Everything is accepted, because the first rule matches
+  porque:
+    es: LOG no acepta.
+    en: LOG does not accept.
+- texto:
+    es: Se apunta todo, también lo que se permite
+    en: Everything is noted down, including what is allowed
+  correcta: true
+  porque:
+    es: Pasa lo mismo que antes, pero el registro se llena.
+    en: The same things get through as before, but the log fills up.
+- texto:
+    es: No pasa nada, porque LOG corta el recorrido
+    en: Nothing gets through, because LOG cuts the journey short
+  porque:
+    es: LOG no corta.
+    en: LOG does not cut it short.
+pistas:
+- es: ¿Qué paquetes llegan a la primera regla? ¿Y a la última?
+  en: Which packets reach the first rule? And the last?
+explicacion:
+  es: La decisión no cambia. Pero al final solo llega [[un-cortafuegos-completo|lo que se va a denegar]],
+    que es lo que interesa.
+  en: The decision does not change. But only [[un-cortafuegos-completo|what is about to be denied]] reaches
+    the end, which is what matters.

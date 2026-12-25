@@ -1,0 +1,63 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cadenas-propias
+enunciado:
+  es: Recepción, por `eth2`, se conecta a 10.0.50.25, que está en `eth1`, por TCP 993. ¿Qué pasa?
+  en: Reception, through `eth2`, connects to 10.0.50.25, which is on `eth1`, over TCP 993. What happens?
+figura:
+  codigo:
+    es: 'iptables -P FORWARD DROP
+
+      iptables -N SERVIDORES
+
+      iptables -A FORWARD -o eth1 -j SERVIDORES
+
+      iptables -A FORWARD -i eth2 -j ACCEPT
+
+      iptables -A SERVIDORES -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+
+      iptables -A SERVIDORES -i eth0 -j DROP'
+    en: 'iptables -P FORWARD DROP
+
+      iptables -N SERVERS
+
+      iptables -A FORWARD -o eth1 -j SERVERS
+
+      iptables -A FORWARD -i eth2 -j ACCEPT
+
+      iptables -A SERVERS -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+
+      iptables -A SERVERS -i eth0 -j DROP'
+opciones:
+- texto:
+    es: La primera regla de la cadena propia lo acepta
+    en: The first rule of the user-defined chain accepts it
+  porque:
+    es: Es para 10.0.50.10 y el 443.
+    en: It is for 10.0.50.10 and 443.
+- texto:
+    es: La segunda regla de la cadena propia lo descarta
+    en: The second rule of the user-defined chain drops it
+  porque:
+    es: Solo vale para lo que entra por `eth0`.
+    en: It is only good for what comes in through `eth0`.
+- texto:
+    es: Vuelve de la cadena propia y la regla 2 de FORWARD lo acepta
+    en: It goes back from the user-defined chain and rule 2 of FORWARD accepts it
+  correcta: true
+  porque:
+    es: Entra por `eth2`.
+    en: It comes in through `eth2`.
+- texto:
+    es: No cuadra con ninguna y la política lo descarta
+    en: It matches none and the policy drops it
+  porque:
+    es: Falta mirar una regla de FORWARD.
+    en: There is one rule of FORWARD left to look at.
+pistas:
+- es: Primero la cadena propia, y luego de vuelta.
+  en: First the user-defined chain, and then back.
+explicacion:
+  es: Sus dos reglas no cuadran, así que se [[cadenas-propias|vuelve]] a FORWARD.
+  en: Neither of its two rules matches, so it [[cadenas-propias|goes back]] to FORWARD.

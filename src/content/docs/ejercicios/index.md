@@ -19,3 +19,4 @@ un caso, unas reglas de cortafuegos, un registro o un intercambio de mensajes.
 ## Proteger la red
 
 5. [Cortafuegos](tema-5/) · [examen](tema-5/examen/)
+6. [Reglas de filtrado con iptables](tema-6/) · [examen](tema-6/examen/)

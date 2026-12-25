@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nat-con-iptables
+enunciado:
+  es: Hay un DNAT de 203.0.113.10 a 10.0.50.10, y estas reglas. La web no se abre desde fuera. ¿Qué se
+    cambia?
+  en: There is a DNAT from 203.0.113.10 to 10.0.50.10, and these rules. The website does not open from
+    outside. What is changed?
+figura:
+  codigo:
+    es: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -i eth0 -o eth1 -d 203.0.113.10 -p tcp --dport 443 -j ACCEPT'
+    en: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -i eth0 -o eth1 -d 203.0.113.10 -p tcp --dport 443 -j ACCEPT'
+opciones:
+- texto:
+    es: El DNAT, por un SNAT con las mismas direcciones
+    en: The DNAT, to an SNAT with the same addresses
+  porque:
+    es: Lo que hay que cambiar es el destino.
+    en: What has to be changed is the destination.
+- texto:
+    es: El destino de la regla, por 10.0.50.10
+    en: The rule's destination, to 10.0.50.10
+  correcta: true
+  porque:
+    es: FORWARD se mira después de traducir.
+    en: FORWARD is looked at after translating.
+- texto:
+    es: La cadena de la regla, por INPUT
+    en: The rule's chain, to INPUT
+  porque:
+    es: El paquete sigue hacia la web.
+    en: The packet carries on to the website.
+- texto:
+    es: La tarjeta de salida, por `eth0`
+    en: The outgoing card, to `eth0`
+  porque:
+    es: La web está en `eth1`.
+    en: The website is on `eth1`.
+pistas:
+- es: ¿Qué dirección lleva ya el paquete al llegar a FORWARD?
+  en: Which address does the packet already carry on reaching FORWARD?
+explicacion:
+  es: '[[nat-con-iptables|PREROUTING]] va antes que FORWARD: la regla nunca ve la dirección pública.'
+  en: '[[nat-con-iptables|PREROUTING]] comes before FORWARD: the rule never sees the public address.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estados-de-conntrack
+- regla-de-la-vuelta
+enunciado:
+  es: Recepción manda un paquete demasiado grande y un router de Internet contesta con un ICMP que lo
+    avisa. Nadie había hablado antes con ese router. ¿Por qué pasa el aviso el cortafuegos?
+  en: Reception sends a packet that is too big and an Internet router answers with an ICMP saying so.
+    Nobody had talked to that router before. Why does the notice get through the firewall?
+opciones:
+- texto:
+    es: Los paquetes de los routers pasan siempre
+    en: Packets from routers always get through
+  porque:
+    es: No hay ninguna excepción así.
+    en: There is no such exception.
+- texto:
+    es: Conntrack lo marca como RELATED con la conexión de recepción
+    en: Conntrack marks it as RELATED to reception's connection
+  correcta: true
+  porque:
+    es: El aviso lleva dentro el principio del paquete que lo causó.
+    en: The notice carries inside the start of the packet that caused it.
+- texto:
+    es: ICMP no tiene puertos, y por eso no se puede filtrar
+    en: ICMP has no ports, and that is why it cannot be filtered
+  porque:
+    es: Se filtra con `-p icmp`.
+    en: It is filtered with `-p icmp`.
+- texto:
+    es: Conntrack lo marca como NEW, y lo nuevo se acepta
+    en: Conntrack marks it as NEW, and what is new is accepted
+  porque:
+    es: Lo nuevo que llega de fuera se deniega.
+    en: What is new arriving from outside is denied.
+pistas:
+- es: No es la respuesta del servidor, pero viene de esa conexión.
+  en: It is not the server's answer, but it comes from that connection.
+explicacion:
+  es: Por eso [[regla-de-la-vuelta|la regla]] acepta ESTABLISHED **y** [[estados-de-conntrack|RELATED]].
+  en: That is why [[regla-de-la-vuelta|the rule]] accepts ESTABLISHED **and** [[estados-de-conntrack|RELATED]].

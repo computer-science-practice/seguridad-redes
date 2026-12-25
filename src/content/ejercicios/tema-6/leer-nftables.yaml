@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nftables
+enunciado:
+  es: ¿Qué regla de iptables equivale a esta de nftables?
+  en: Which iptables rule is equivalent to this nftables one?
+figura:
+  codigo:
+    es: nft add rule inet filter forward ip saddr 10.0.10.0/24 tcp dport 443 accept
+    en: nft add rule inet filter forward ip saddr 10.0.10.0/24 tcp dport 443 accept
+opciones:
+- texto:
+    es: '`-A FORWARD -s 10.0.10.0/24 -p tcp --dport 443 -j ACCEPT`'
+    en: '`-A FORWARD -s 10.0.10.0/24 -p tcp --dport 443 -j ACCEPT`'
+  correcta: true
+  porque:
+    es: '`saddr` es la dirección de origen.'
+    en: '`saddr` is the source address.'
+- texto:
+    es: '`-A FORWARD -d 10.0.10.0/24 -p tcp --dport 443 -j ACCEPT`'
+    en: '`-A FORWARD -d 10.0.10.0/24 -p tcp --dport 443 -j ACCEPT`'
+  porque:
+    es: El destino sería `daddr`.
+    en: The destination would be `daddr`.
+- texto:
+    es: '`-A INPUT -s 10.0.10.0/24 -p tcp --dport 443 -j ACCEPT`'
+    en: '`-A INPUT -s 10.0.10.0/24 -p tcp --dport 443 -j ACCEPT`'
+  porque:
+    es: La cadena es `forward`.
+    en: The chain is `forward`.
+- texto:
+    es: '`-I FORWARD -s 10.0.10.0/24 -p tcp --sport 443 -j ACCEPT`'
+    en: '`-I FORWARD -s 10.0.10.0/24 -p tcp --sport 443 -j ACCEPT`'
+  porque:
+    es: '`dport` es el puerto de destino.'
+    en: '`dport` is the destination port.'
+pistas:
+- es: 'La `s` y la `d` son las de siempre: *source* y *destination*.'
+  en: 'The `s` and the `d` are the usual ones: *source* and *destination*.'
+explicacion:
+  es: '[[nftables|nftables]] cambia la escritura, no las ideas.'
+  en: '[[nftables|nftables]] changes the syntax, not the ideas.'

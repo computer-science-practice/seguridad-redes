@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-de-la-vuelta
+- politica-de-una-cadena
+enunciado:
+  es: En este cortafuegos, un paquete llega de 192.0.2.80, puerto 443, al 50122 de recepción. Recepción
+    no ha abierto nada. ¿Qué pasa?
+  en: On this firewall, a packet arrives from 192.0.2.80, port 443, at reception's 50122. Reception has
+    not opened anything. What happens?
+figura:
+  codigo:
+    es: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      iptables -A FORWARD -i eth2 -o eth0 -p tcp --dport 443 -j ACCEPT'
+    en: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      iptables -A FORWARD -i eth2 -o eth0 -p tcp --dport 443 -j ACCEPT'
+opciones:
+- texto:
+    es: Conntrack lo marca como RELATED con otra conexión
+    en: Conntrack marks it as RELATED to another connection
+  porque:
+    es: No hay ninguna.
+    en: There is none.
+- texto:
+    es: La regla 2 lo acepta, porque habla del puerto 443
+    en: Rule 2 accepts it, because it is about port 443
+  porque:
+    es: Es el de destino, y de `eth2` hacia `eth0`.
+    en: It is the destination one, and from `eth2` to `eth0`.
+- texto:
+    es: La regla 1 lo acepta, porque viene del puerto 443
+    en: Rule 1 accepts it, because it comes from port 443
+  porque:
+    es: La 1 mira el estado, no el puerto.
+    en: 1 looks at the state, not at the port.
+- texto:
+    es: Conntrack lo ve como nuevo y la política lo descarta
+    en: Conntrack sees it as new and the policy drops it
+  correcta: true
+  porque:
+    es: No está en la tabla y entra por `eth0`.
+    en: It is not in the table and it comes in through `eth0`.
+pistas:
+- es: ¿Está esa conexión en la tabla de estados?
+  en: Is that connection in the state table?
+explicacion:
+  es: 'Es [[el-problema-de-la-vuelta|el problema de la vuelta]] resuelto: un origen 443 inventado ya no
+    abre nada.'
+  en: 'It is [[el-problema-de-la-vuelta|the problem of the way back]] solved: an invented source 443 no
+    longer opens anything.'

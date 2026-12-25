@@ -1,0 +1,52 @@
+tipo: test
+dificultad: media
+conceptos:
+- ordenes-de-iptables
+- tabla-de-reglas
+enunciado:
+  es: El equipo 10.0.10.66 no debería navegar, pero navega. ¿Qué orden lo arregla?
+  en: Computer 10.0.10.66 should not be browsing, but it is. Which command fixes it?
+figura:
+  codigo:
+    es: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -s 10.0.10.0/24 -p tcp --dport 443 -j ACCEPT
+
+      iptables -A FORWARD -s 10.0.10.66 -j DROP'
+    en: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -s 10.0.10.0/24 -p tcp --dport 443 -j ACCEPT
+
+      iptables -A FORWARD -s 10.0.10.66 -j DROP'
+opciones:
+- texto:
+    es: '`iptables -P FORWARD DROP`'
+    en: '`iptables -P FORWARD DROP`'
+  porque:
+    es: Ya lo está, y la regla 1 decide antes.
+    en: It already is, and rule 1 decides first.
+- texto:
+    es: '`iptables -I FORWARD -s 10.0.10.66 -j DROP`'
+    en: '`iptables -I FORWARD -s 10.0.10.66 -j DROP`'
+  correcta: true
+  porque:
+    es: Queda la primera.
+    en: It ends up first.
+- texto:
+    es: '`iptables -A FORWARD -s 10.0.10.66 -j DROP`'
+    en: '`iptables -A FORWARD -s 10.0.10.66 -j DROP`'
+  porque:
+    es: 'Queda la última: igual de tapada.'
+    en: 'It ends up last: just as shadowed.'
+- texto:
+    es: '`iptables -D FORWARD 2`'
+    en: '`iptables -D FORWARD 2`'
+  porque:
+    es: Quita la regla que lo prohíbe.
+    en: It removes the rule that forbids it.
+pistas:
+- es: ¿Qué regla se mira antes para ese equipo?
+  en: Which rule is looked at first for that computer?
+explicacion:
+  es: La regla 2 está [[regla-tapada|tapada]] por la 1. Con [[ordenes-de-iptables|-I]] se pone delante.
+  en: Rule 2 is [[regla-tapada|shadowed]] by 1. With [[ordenes-de-iptables|-I]] it is put in front.

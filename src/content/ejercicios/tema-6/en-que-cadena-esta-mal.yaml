@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- cadenas
+enunciado:
+  es: En el cortafuegos se escriben estas reglas para que nadie de fuera use el puerto 22 de la web, 10.0.50.10.
+    Sigue abierto. ¿Por qué?
+  en: On the firewall these rules are written so that nobody outside uses port 22 of the website, 10.0.50.10.
+    It is still open. Why?
+figura:
+  codigo:
+    es: 'iptables -P INPUT ACCEPT
+
+      iptables -P FORWARD ACCEPT
+
+      iptables -A INPUT -d 10.0.50.10 -p tcp --dport 22 -j DROP'
+    en: 'iptables -P INPUT ACCEPT
+
+      iptables -P FORWARD ACCEPT
+
+      iptables -A INPUT -d 10.0.50.10 -p tcp --dport 22 -j DROP'
+opciones:
+- texto:
+    es: DROP solo funciona como política
+    en: DROP only works as a policy
+  porque:
+    es: También es una acción.
+    en: It is an action too.
+- texto:
+    es: La política de INPUT tiene que ser DROP
+    en: The INPUT policy has to be DROP
+  porque:
+    es: Seguiría siendo la cadena equivocada.
+    en: It would still be the wrong chain.
+- texto:
+    es: Falta decir el origen de los paquetes
+    en: The packets' source is missing
+  porque:
+    es: Sin origen vale para todos.
+    en: With no source it is good for all.
+- texto:
+    es: Ese tráfico pasa por FORWARD, no por INPUT
+    en: That traffic goes through FORWARD, not INPUT
+  correcta: true
+  porque:
+    es: Atraviesa el cortafuegos hacia la web.
+    en: It crosses the firewall towards the website.
+pistas:
+- es: ¿El destino es el cortafuegos o un equipo de detrás?
+  en: Is the destination the firewall or a computer behind it?
+explicacion:
+  es: La regla está bien escrita en [[cadenas|una cadena]] por la que ese paquete no pasa.
+  en: The rule is well written in [[cadenas|a chain]] that packet does not go through.

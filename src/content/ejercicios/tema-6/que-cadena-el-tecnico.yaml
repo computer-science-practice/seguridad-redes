@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cadenas
+enunciado:
+  es: Administración se conecta al propio cortafuegos para cambiar una regla. ¿En qué cadena se permite?
+  en: Administration connects to the firewall itself to change a rule. In which chain is it allowed?
+opciones:
+- texto:
+    es: FORWARD
+    en: FORWARD
+  porque:
+    es: 'No atraviesa: se queda.'
+    en: 'It does not cross: it stays.'
+- texto:
+    es: OUTPUT
+    en: OUTPUT
+  porque:
+    es: Es para lo que el cortafuegos crea.
+    en: It is for what the firewall creates.
+- texto:
+    es: INPUT
+    en: INPUT
+  correcta: true
+  porque:
+    es: El destino es el cortafuegos.
+    en: The destination is the firewall.
+- texto:
+    es: POSTROUTING
+    en: POSTROUTING
+  porque:
+    es: Sirve para cambiar el origen de lo que sale.
+    en: It is for changing the source of what goes out.
+pistas:
+- es: ¿Quién es el destinatario?
+  en: Who is the recipient?
+explicacion:
+  es: '[[cadenas|INPUT]]: lo que es para el equipo mismo.'
+  en: '[[cadenas|INPUT]]: what is for the computer itself.'

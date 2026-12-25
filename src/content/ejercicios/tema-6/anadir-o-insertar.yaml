@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ordenes-de-iptables
+enunciado:
+  es: Quieres que una regla nueva se mire **antes** que todas las demás de FORWARD. ¿Cómo empieza la orden?
+  en: You want a new rule to be looked at **before** all the others in FORWARD. How does the command start?
+opciones:
+- texto:
+    es: '`iptables -P FORWARD`'
+    en: '`iptables -P FORWARD`'
+  porque:
+    es: Cambia la política.
+    en: It changes the policy.
+- texto:
+    es: '`iptables -I FORWARD`'
+    en: '`iptables -I FORWARD`'
+  correcta: true
+  porque:
+    es: Sin número, inserta en el primer puesto.
+    en: With no number, it inserts at the first position.
+- texto:
+    es: '`iptables -F FORWARD`'
+    en: '`iptables -F FORWARD`'
+  porque:
+    es: Borra todas las reglas.
+    en: It deletes all the rules.
+- texto:
+    es: '`iptables -A FORWARD`'
+    en: '`iptables -A FORWARD`'
+  porque:
+    es: La pone la última.
+    en: It puts it last.
+pistas:
+- es: '*Insertar*.'
+  en: '*Insert*.'
+explicacion:
+  es: '[[ordenes-de-iptables|-I]] al principio, `-A` al final.'
+  en: '[[ordenes-de-iptables|-I]] at the start, `-A` at the end.'

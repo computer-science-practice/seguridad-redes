@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-de-la-vuelta
+- estados-de-conntrack
+enunciado:
+  es: Con estas reglas, recepción no consigue abrir ninguna web. ¿Qué falta?
+  en: With these rules, reception cannot open any website. What is missing?
+figura:
+  codigo:
+    es: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -i eth2 -o eth0 -p tcp --dport 443 -j ACCEPT'
+    en: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -i eth2 -o eth0 -p tcp --dport 443 -j ACCEPT'
+opciones:
+- texto:
+    es: Permitir también el puerto de origen 443 en `eth2`
+    en: Also allowing source port 443 on `eth2`
+  porque:
+    es: El que sale tiene origen alto y destino 443.
+    en: The one going out has a high source and destination 443.
+- texto:
+    es: Aceptar NEW desde `eth0` hacia `eth2`
+    en: Accepting NEW from `eth0` to `eth2`
+  porque:
+    es: Dejaría empezar a los de fuera.
+    en: It would let those outside start.
+- texto:
+    es: Poner la política de INPUT en ACCEPT
+    en: Setting the INPUT policy to ACCEPT
+  porque:
+    es: Este tráfico no pasa por INPUT.
+    en: This traffic does not go through INPUT.
+- texto:
+    es: Aceptar ESTABLISHED,RELATED
+    en: Accepting ESTABLISHED,RELATED
+  correcta: true
+  porque:
+    es: El SYN sale, pero la respuesta se descarta.
+    en: The SYN goes out, but the answer is dropped.
+pistas:
+- es: El SYN-ACK entra por `eth0`. ¿Qué regla lo deja pasar?
+  en: The SYN-ACK comes in through `eth0`. Which rule lets it through?
+explicacion:
+  es: La [[regla-de-la-vuelta|regla de la vuelta]] deja pasar las respuestas de lo que se ha permitido.
+  en: The [[regla-de-la-vuelta|way-back rule]] lets through the answers to what has been allowed.

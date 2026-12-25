@@ -1,0 +1,57 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- condiciones-de-iptables
+- anatomia-de-una-regla
+enunciado:
+  es: Los cuatro paquetes empiezan una conexión. ¿Cuántos pasan?
+  en: The four packets start a connection. How many get through?
+figura:
+  codigo:
+    es: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -i eth0 -d 10.0.50.10 -p tcp -m multiport --dports 80,443 -j ACCEPT
+
+      iptables -A FORWARD ! -s 10.0.10.0/24 -d 10.0.20.0/24 -j DROP
+
+      iptables -A FORWARD -d 10.0.20.5 -p tcp --dport 5432 -j ACCEPT
+
+
+      eth2: 10.0.10.21 > 10.0.20.5, TCP 5432
+
+      eth1: 10.0.50.10 > 10.0.20.5, TCP 5432
+
+      eth0: 198.51.100.7 > 10.0.50.10, TCP 80
+
+      eth2: 10.0.10.21 > 10.0.50.10, TCP 80'
+    en: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -i eth0 -d 10.0.50.10 -p tcp -m multiport --dports 80,443 -j ACCEPT
+
+      iptables -A FORWARD ! -s 10.0.10.0/24 -d 10.0.20.0/24 -j DROP
+
+      iptables -A FORWARD -d 10.0.20.5 -p tcp --dport 5432 -j ACCEPT
+
+
+      eth2: 10.0.10.21 > 10.0.20.5, TCP 5432
+
+      eth1: 10.0.50.10 > 10.0.20.5, TCP 5432
+
+      eth0: 198.51.100.7 > 10.0.50.10, TCP 80
+
+      eth2: 10.0.10.21 > 10.0.50.10, TCP 80'
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: '`!` niega: la segunda regla es para lo que **no** viene de la oficina.'
+  en: '`!` negates: the second rule is for what does **not** come from the office.'
+explicacion:
+  es: Pasan el 1 (llega a la regla 3) y el 3 (regla 1). El 2 lo descarta la regla 2, porque la web no
+    es de la oficina. El 4 entra por `eth2`, no por `eth0`, y lo descarta la política. Cada [[condiciones-de-iptables|condición]]
+    cuenta.
+  en: 1 (it reaches rule 3) and 3 (rule 1) get through. 2 is dropped by rule 2, because the web server
+    is not in the office. 4 comes in through `eth2`, not `eth0`, and the policy drops it. Every [[condiciones-de-iptables|condition]]
+    counts.

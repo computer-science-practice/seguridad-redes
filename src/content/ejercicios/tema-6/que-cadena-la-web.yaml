@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cadenas
+enunciado:
+  es: Un paciente abre la web de la clínica, que está en un servidor detrás del cortafuegos. ¿Por qué
+    cadena de filter pasa su paquete en el cortafuegos?
+  en: A patient opens the clinic's website, which is on a server behind the firewall. Which filter chain
+    does their packet go through on the firewall?
+opciones:
+- texto:
+    es: OUTPUT
+    en: OUTPUT
+  porque:
+    es: No lo ha creado el cortafuegos.
+    en: The firewall did not create it.
+- texto:
+    es: FORWARD
+    en: FORWARD
+  correcta: true
+  porque:
+    es: Atraviesa el cortafuegos.
+    en: It crosses the firewall.
+- texto:
+    es: PREROUTING
+    en: PREROUTING
+  porque:
+    es: Es de la tabla nat, no de filter.
+    en: It belongs to the nat table, not to filter.
+- texto:
+    es: INPUT
+    en: INPUT
+  porque:
+    es: No es para el cortafuegos, sino para la web.
+    en: It is not for the firewall, but for the website.
+pistas:
+- es: ¿Se queda en el cortafuegos o sigue?
+  en: Does it stay at the firewall or carry on?
+explicacion:
+  es: '[[cadenas|FORWARD]] es para lo que va de una red a otra.'
+  en: '[[cadenas|FORWARD]] is for what goes from one network to another.'

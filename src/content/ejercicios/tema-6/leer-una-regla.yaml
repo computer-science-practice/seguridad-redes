@@ -1,0 +1,44 @@
+tipo: test
+dificultad: baja
+conceptos:
+- anatomia-de-una-regla
+- condiciones-de-iptables
+enunciado:
+  es: ¿Qué permite esta regla?
+  en: What does this rule allow?
+figura:
+  codigo:
+    es: iptables -A FORWARD -s 10.0.10.0/24 -d 10.0.50.25 -p tcp --dport 993 -j ACCEPT
+    en: iptables -A FORWARD -s 10.0.10.0/24 -d 10.0.50.25 -p tcp --dport 993 -j ACCEPT
+opciones:
+- texto:
+    es: Que la oficina use cualquier puerto del servidor
+    en: The office to use any port on the server
+  porque:
+    es: Solo el 993.
+    en: Only 993.
+- texto:
+    es: Que el servidor de correo se conecte a la oficina
+    en: The mail server to connect to the office
+  porque:
+    es: '`-s` es el origen y `-d`, el destino.'
+    en: '`-s` is the source and `-d`, the destination.'
+- texto:
+    es: Que cualquiera lea el correo desde fuera
+    en: Anyone to read email from outside
+  porque:
+    es: El origen tiene que ser 10.0.10.0/24.
+    en: The source has to be 10.0.10.0/24.
+- texto:
+    es: Que la oficina lea el correo en el servidor 10.0.50.25
+    en: The office to read email on server 10.0.50.25
+  correcta: true
+  porque:
+    es: Origen, la oficina; destino, el correo por el 993.
+    en: Source, the office; destination, the mail through 993.
+pistas:
+- es: 'Lee cada opción: origen, destino, protocolo, puerto.'
+  en: 'Read each option: source, destination, protocol, port.'
+explicacion:
+  es: Tienen que cumplirse [[anatomia-de-una-regla|todas las condiciones]] a la vez.
+  en: '[[anatomia-de-una-regla|All the conditions]] have to be met at once.'

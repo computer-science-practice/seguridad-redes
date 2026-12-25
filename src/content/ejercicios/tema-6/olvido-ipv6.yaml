@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ipv6-aparte
+enunciado:
+  es: La clínica cierra con iptables todos los puertos de un servidor. Un atacante entra igualmente por
+    IPv6. ¿Por qué?
+  en: The clinic closes all of a server's ports with iptables. An attacker gets in over IPv6 all the same.
+    Why?
+opciones:
+- texto:
+    es: IPv6 va cifrado y no se puede filtrar
+    en: IPv6 is encrypted and cannot be filtered
+  porque:
+    es: No va cifrado por ser IPv6.
+    en: It is not encrypted for being IPv6.
+- texto:
+    es: IPv6 pasa por la cadena OUTPUT
+    en: IPv6 goes through the OUTPUT chain
+  porque:
+    es: Lo que entra pasa por INPUT, pero de ip6tables.
+    en: What comes in goes through INPUT, but ip6tables' one.
+- texto:
+    es: iptables solo filtra IPv4
+    en: iptables only filters IPv4
+  correcta: true
+  porque:
+    es: Para IPv6 está ip6tables.
+    en: For IPv6 there is ip6tables.
+- texto:
+    es: IPv6 no tiene puertos
+    en: IPv6 has no ports
+  porque:
+    es: Los puertos son de TCP y UDP, también sobre IPv6.
+    en: Ports belong to TCP and UDP, over IPv6 as well.
+pistas:
+- es: Son dos listas de reglas.
+  en: They are two lists of rules.
+explicacion:
+  es: Un equipo con las dos versiones necesita [[ipv6-aparte|reglas en las dos]].
+  en: A computer with both versions needs [[ipv6-aparte|rules in both]].

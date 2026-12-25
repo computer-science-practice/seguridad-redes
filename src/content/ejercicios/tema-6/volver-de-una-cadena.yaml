@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cadenas-propias
+enunciado:
+  es: Un paquete salta a una cadena propia y no cuadra con ninguna de sus reglas. ¿Qué pasa?
+  en: A packet jumps to a user-defined chain and matches none of its rules. What happens?
+opciones:
+- texto:
+    es: Se aplica la política de la cadena propia
+    en: The user-defined chain's policy is applied
+  porque:
+    es: No tiene.
+    en: It has none.
+- texto:
+    es: Vuelve a la primera regla de la cadena que llamó
+    en: It goes back to the first rule of the chain that called
+  porque:
+    es: Daría vueltas sin fin.
+    en: It would go round forever.
+- texto:
+    es: Vuelve a la cadena que llamó, a la regla siguiente
+    en: It goes back to the chain that called, to the next rule
+  correcta: true
+  porque:
+    es: Como si la llamada no hubiera decidido nada.
+    en: As if the call had decided nothing.
+- texto:
+    es: Se descarta siempre, por no cuadrar
+    en: It is always dropped, for not matching
+  porque:
+    es: Aún quedan reglas por mirar.
+    en: There are still rules to look at.
+pistas:
+- es: Es como llamar a una función.
+  en: It is like calling a function.
+explicacion:
+  es: 'Solo las cadenas de serie tienen política: las [[cadenas-propias|propias]] vuelven.'
+  en: 'Only the built-in chains have a policy: the [[cadenas-propias|user-defined ones]] go back.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- acciones-de-iptables
+enunciado:
+  es: Un paquete cuadra con una regla que acaba en `-j LOG`. ¿Qué le pasa?
+  en: A packet matches a rule ending in `-j LOG`. What happens to it?
+opciones:
+- texto:
+    es: Se guarda hasta que alguien lo revise
+    en: It is kept until someone reviews it
+  porque:
+    es: Se guarda la nota, no el paquete.
+    en: The note is kept, not the packet.
+- texto:
+    es: Se apunta y se acepta
+    en: It is noted down and accepted
+  porque:
+    es: LOG no acepta nada.
+    en: LOG accepts nothing.
+- texto:
+    es: Se apunta y pasa a la regla siguiente
+    en: It is noted down and goes on to the next rule
+  correcta: true
+  porque:
+    es: LOG no decide.
+    en: LOG does not decide.
+- texto:
+    es: Se apunta y se descarta
+    en: It is noted down and dropped
+  porque:
+    es: Hace falta otra regla, o la política.
+    en: Another rule is needed, or the policy.
+pistas:
+- es: Es la única acción de las cuatro que no termina.
+  en: It is the only one of the four actions that does not end.
+explicacion:
+  es: Por eso [[acciones-de-iptables|LOG]] va justo antes de la regla que deniega.
+  en: That is why [[acciones-de-iptables|LOG]] goes just before the rule that denies.

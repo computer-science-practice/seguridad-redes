@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- limitar-con-iptables
+enunciado:
+  es: FORWARD tiene estas dos reglas y política DROP. Llegan 1000 paquetes no permitidos en un minuto.
+    ¿Qué pasa?
+  en: FORWARD has these two rules and a DROP policy. 1000 packets that are not allowed arrive in a minute.
+    What happens?
+figura:
+  codigo:
+    es: 'iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      iptables -A FORWARD -m limit --limit 5/min -j LOG'
+    en: 'iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      iptables -A FORWARD -m limit --limit 5/min -j LOG'
+opciones:
+- texto:
+    es: Se apuntan todos, y se descartan solo cinco
+    en: They are all noted down, and only five are dropped
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Pasan cinco por minuto y se descarta el resto
+    en: Five a minute get through and the rest are dropped
+  porque:
+    es: Pasaría si la acción fuera ACCEPT.
+    en: That would be so if the action were ACCEPT.
+- texto:
+    es: Se descartan todos y se apuntan unos pocos
+    en: They are all dropped and a few are noted down
+  correcta: true
+  porque:
+    es: El límite solo afecta a LOG.
+    en: The limit only affects LOG.
+- texto:
+    es: Se descartan cinco y los demás pasan
+    en: Five are dropped and the rest get through
+  porque:
+    es: El límite no es de la política.
+    en: The limit is not on the policy.
+pistas:
+- es: Lo que no cuadra con el límite sigue adelante. ¿Hacia dónde?
+  en: What does not match the limit carries on. Where to?
+explicacion:
+  es: '[[limitar-con-iptables|limit]] es una condición más: si no se cumple, se pasa a lo siguiente, que
+    aquí es la política.'
+  en: '[[limitar-con-iptables|limit]] is one more condition: if it is not met, it goes on to what follows,
+    which here is the policy.'

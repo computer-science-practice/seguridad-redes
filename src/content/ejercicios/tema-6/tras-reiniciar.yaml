@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- guardar-las-reglas
+enunciado:
+  es: Has escrito a mano las reglas del cortafuegos con iptables y no has hecho nada más. Se va la luz
+    y el equipo arranca de nuevo. ¿Qué reglas hay?
+  en: You have typed the firewall's rules by hand with iptables and done nothing else. The power goes
+    out and the computer starts again. Which rules are there?
+opciones:
+- texto:
+    es: 'Ninguna: vivían en memoria'
+    en: 'None: they lived in memory'
+  correcta: true
+  porque:
+    es: Hay que guardarlas y cargarlas al arrancar.
+    en: They have to be saved and loaded on starting.
+- texto:
+    es: Solo las políticas, que nunca se pierden
+    en: Only the policies, which are never lost
+  porque:
+    es: También se pierden.
+    en: They are lost too.
+- texto:
+    es: 'Las mismas: se guardan solas en el disco'
+    en: 'The same: they are saved to disk on their own'
+  porque:
+    es: No se guardan solas.
+    en: They are not saved on their own.
+- texto:
+    es: Solo las que hayan cuadrado con algún paquete
+    en: Only those that have matched some packet
+  porque:
+    es: Los contadores no tienen que ver.
+    en: The counters have nothing to do with it.
+pistas:
+- es: ¿Se ha usado `iptables-save`?
+  en: Has `iptables-save` been used?
+explicacion:
+  es: '[[guardar-las-reglas|iptables-save]] las escribe e `iptables-restore` las carga.'
+  en: '[[guardar-las-reglas|iptables-save]] writes them and `iptables-restore` loads them.'

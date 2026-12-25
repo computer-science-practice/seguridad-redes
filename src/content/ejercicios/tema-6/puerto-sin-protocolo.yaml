@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- condiciones-de-iptables
+enunciado:
+  es: ¿Por qué falla esta orden?
+  en: Why does this command fail?
+figura:
+  codigo:
+    es: iptables -A FORWARD -d 10.0.50.10 --dport 443 -j ACCEPT
+    en: iptables -A FORWARD -d 10.0.50.10 --dport 443 -j ACCEPT
+opciones:
+- texto:
+    es: Falta decir el origen
+    en: The source is missing
+  porque:
+    es: Si no se dice, vale cualquiera.
+    en: If it is not stated, any will do.
+- texto:
+    es: Falta decir la tabla
+    en: The table is missing
+  porque:
+    es: Sin `-t` se usa filter.
+    en: Without `-t`, filter is used.
+- texto:
+    es: Falta decir el protocolo antes del puerto
+    en: The protocol is missing before the port
+  correcta: true
+  porque:
+    es: Solo TCP y UDP tienen puertos.
+    en: Only TCP and UDP have ports.
+- texto:
+    es: Falta decir la tarjeta de entrada
+    en: The incoming card is missing
+  porque:
+    es: Es opcional.
+    en: It is optional.
+pistas:
+- es: ¿Todos los paquetes tienen puerto?
+  en: Do all packets have a port?
+explicacion:
+  es: 'Hay que escribir `-p tcp --dport 443`: son dos [[condiciones-de-iptables|condiciones]], y en ese
+    orden.'
+  en: 'You have to write `-p tcp --dport 443`: they are two [[condiciones-de-iptables|conditions]], and
+    in that order.'

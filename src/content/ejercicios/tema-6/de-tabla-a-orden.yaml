@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- anatomia-de-una-regla
+- condiciones-de-iptables
+enunciado:
+  es: ¿Qué regla dice "la web, 10.0.50.10, puede **empezar** conexiones a la base de datos, 10.0.20.5,
+    por TCP 5432"?
+  en: Which rule says "the website, 10.0.50.10, may **start** connections to the database, 10.0.20.5,
+    over TCP 5432"?
+opciones:
+- texto:
+    es: '`-A FORWARD -s 10.0.50.10 -d 10.0.20.5 -p tcp --dport 5432 -j ACCEPT`'
+    en: '`-A FORWARD -s 10.0.50.10 -d 10.0.20.5 -p tcp --dport 5432 -j ACCEPT`'
+  correcta: true
+  porque:
+    es: El 5432 es el destino de quien empieza.
+    en: 5432 is the destination of whoever starts.
+- texto:
+    es: '`-A FORWARD -s 10.0.50.10 -d 10.0.20.5 -p tcp --sport 5432 -j ACCEPT`'
+    en: '`-A FORWARD -s 10.0.50.10 -d 10.0.20.5 -p tcp --sport 5432 -j ACCEPT`'
+  porque:
+    es: El puerto de origen de la web es uno alto cualquiera.
+    en: The website's source port is any high one.
+- texto:
+    es: '`-A OUTPUT -s 10.0.50.10 -d 10.0.20.5 -p tcp --dport 5432 -j ACCEPT`'
+    en: '`-A OUTPUT -s 10.0.50.10 -d 10.0.20.5 -p tcp --dport 5432 -j ACCEPT`'
+  porque:
+    es: El paquete atraviesa el cortafuegos, no lo crea él.
+    en: The packet crosses the firewall, which does not create it.
+- texto:
+    es: '`-A FORWARD -s 10.0.20.5 -d 10.0.50.10 -p tcp --dport 5432 -j ACCEPT`'
+    en: '`-A FORWARD -s 10.0.20.5 -d 10.0.50.10 -p tcp --dport 5432 -j ACCEPT`'
+  porque:
+    es: 'Está al revés: empezaría la base de datos.'
+    en: 'It is the wrong way round: the database would start.'
+pistas:
+- es: Quien empieza es el origen, y va al puerto del servicio.
+  en: Whoever starts is the source, and it goes to the service's port.
+explicacion:
+  es: Origen, destino, [[condiciones-de-iptables|puerto de destino]] y la [[cadenas|cadena]] de lo que
+    atraviesa.
+  en: Source, destination, [[condiciones-de-iptables|destination port]] and the [[cadenas|chain]] for
+    what crosses.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- nat-con-iptables
+enunciado:
+  es: Con DNAT, lo que llega al 443 de 203.0.113.10 va a 10.0.50.10. La política de FORWARD es DROP y
+    no hay reglas. ¿Funciona la web desde fuera?
+  en: With DNAT, what arrives at 443 of 203.0.113.10 goes to 10.0.50.10. The FORWARD policy is DROP and
+    there are no rules. Does the website work from outside?
+opciones:
+- texto:
+    es: 'No: DNAT traduce, pero FORWARD lo descarta'
+    en: 'No: DNAT translates, but FORWARD drops it'
+  correcta: true
+  porque:
+    es: Hay que permitirlo además.
+    en: It has to be allowed as well.
+- texto:
+    es: 'Sí: la tabla nat se mira en vez de filter'
+    en: 'Yes: the nat table is looked at instead of filter'
+  porque:
+    es: Se miran las dos.
+    en: Both are looked at.
+- texto:
+    es: 'No: DNAT solo sirve para lo que sale'
+    en: 'No: DNAT is only for what goes out'
+  porque:
+    es: Eso es SNAT.
+    en: That is SNAT.
+- texto:
+    es: 'Sí: lo que se traduce con DNAT queda permitido'
+    en: 'Yes: what is translated with DNAT is allowed'
+  porque:
+    es: Son dos decisiones distintas.
+    en: They are two different decisions.
+pistas:
+- es: ¿Qué tabla decide si algo pasa?
+  en: Which table decides whether something gets through?
+explicacion:
+  es: '[[nat-con-iptables|DNAT]] cambia la dirección. Quien [[tabla-filter-y-nat|decide]] es filter.'
+  en: '[[nat-con-iptables|DNAT]] changes the address. The one that [[tabla-filter-y-nat|decides]] is filter.'
