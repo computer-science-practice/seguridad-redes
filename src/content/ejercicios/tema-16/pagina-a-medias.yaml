@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contenido-mixto
+enunciado:
+  es: Una página HTTPS carga un programa de `http://estadisticas.example`. ¿Qué riesgo hay si el navegador
+    lo permite?
+  en: An HTTPS page loads a program from `http://estadisticas.example`. What is the risk if the browser
+    allows it?
+opciones:
+- texto:
+    es: Alguien en medio cambia ese programa y controla la página
+    en: Someone in the middle changes that program and controls the page
+  correcta: true
+  porque:
+    es: El programa actúa dentro de ella.
+    en: The program acts inside it.
+- texto:
+    es: Que el certificado caduque antes
+    en: That the certificate expires sooner
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: 'Ninguno: la página tiene candado'
+    en: 'None: the page has a padlock'
+  porque:
+    es: Esa parte no va protegida.
+    en: That part is not protected.
+- texto:
+    es: Que las estadísticas salgan mal
+    en: That the statistics come out wrong
+  porque:
+    es: Es lo menos grave.
+    en: That is the least serious part.
+pistas:
+- es: ¿Qué puede hacer un programa cargado en una página?
+  en: What can a program loaded in a page do?
+explicacion:
+  es: Por eso los navegadores bloquean el [[contenido-mixto|contenido mixto]] peligroso.
+  en: That is why browsers block dangerous [[contenido-mixto|mixed content]].

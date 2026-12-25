@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-da-tls
+enunciado:
+  es: La web de la clínica usa TLS con un certificado normal. ¿Qué no consigue TLS por sí solo?
+  en: The clinic's website uses TLS with a normal certificate. What does TLS not achieve by itself?
+opciones:
+- texto:
+    es: Que el visitante sepa con qué nombre habla
+    en: That the visitor knows which name they are talking to
+  porque:
+    es: 'Lo da: autenticidad.'
+    en: 'It gives that: authenticity.'
+- texto:
+    es: Que nadie cambie la página por el camino
+    en: That nobody changes the page on the way
+  porque:
+    es: 'Lo da: integridad.'
+    en: 'It gives that: integrity.'
+- texto:
+    es: Que nadie lea la página por el camino
+    en: That nobody reads the page on the way
+  porque:
+    es: 'Lo da: confidencialidad.'
+    en: 'It gives that: confidentiality.'
+- texto:
+    es: Que el servidor sepa quién es el visitante
+    en: That the server knows who the visitor is
+  correcta: true
+  porque:
+    es: El cliente no presenta certificado.
+    en: The client presents no certificate.
+pistas:
+- es: ¿Quién se autentica en una web normal?
+  en: Who authenticates on a normal website?
+explicacion:
+  es: '[[que-da-tls|TLS]] autentica al servidor. Para la persona hace falta la contraseña o la passkey.'
+  en: '[[que-da-tls|TLS]] authenticates the server. For the person, a password or passkey is needed.'

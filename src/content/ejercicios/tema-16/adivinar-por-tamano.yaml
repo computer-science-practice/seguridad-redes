@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lo-que-se-ve-con-tls
+enunciado:
+  es: Un hospital ofrece por HTTPS cien folletos de enfermedades, cada uno de un tamaño distinto y todos
+    públicos. ¿Qué puede saber quien mira la red de Marta?
+  en: A hospital offers a hundred leaflets on illnesses over HTTPS, each of a different size and all public.
+    What can someone watching Marta's network know?
+opciones:
+- texto:
+    es: Su nombre de usuario
+    en: Her username
+  porque:
+    es: También va cifrado.
+    en: It is encrypted too.
+- texto:
+    es: El texto exacto que ha escrito
+    en: The exact text she has typed
+  porque:
+    es: Va cifrado.
+    en: It is encrypted.
+- texto:
+    es: 'Nada: va cifrado'
+    en: 'Nothing: it is encrypted'
+  porque:
+    es: El tamaño se ve.
+    en: The size is visible.
+- texto:
+    es: Qué folleto ha leído, por su tamaño
+    en: Which leaflet she has read, by its size
+  correcta: true
+  porque:
+    es: Puede descargarlos todos y comparar.
+    en: They can download them all and compare.
+pistas:
+- es: ¿Qué no cambia al cifrar?
+  en: What does not change on encrypting?
+explicacion:
+  es: Se reduce con relleno, para que muchos [[lo-que-se-ve-con-tls|midan lo mismo]].
+  en: It is reduced with padding, so that many [[lo-que-se-ve-con-tls|measure the same]].

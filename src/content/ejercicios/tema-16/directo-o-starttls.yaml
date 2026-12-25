@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tls-desde-el-principio-o-despues
+enunciado:
+  es: ¿Qué puede hacer un intermediario con STARTTLS que no puede con TLS directo?
+  en: What can a middleman do with STARTTLS that they cannot with direct TLS?
+opciones:
+- texto:
+    es: Robar la clave privada del servidor
+    en: Steal the server's private key
+  porque:
+    es: No viaja.
+    en: It does not travel.
+- texto:
+    es: Borrar la petición de cifrar y que se siga sin cifrar
+    en: Delete the request to encrypt so that it carries on unencrypted
+  correcta: true
+  porque:
+    es: Esa petición va a la vista.
+    en: That request goes in view.
+- texto:
+    es: Descifrar AES
+    en: Decrypt AES
+  porque:
+    es: En ningún caso.
+    en: In no case.
+- texto:
+    es: Leer lo que va cifrado
+    en: Read what is encrypted
+  porque:
+    es: Una vez cifrado, son iguales.
+    en: Once encrypted, they are the same.
+pistas:
+- es: ¿Cómo empieza una conexión con STARTTLS?
+  en: How does a connection with STARTTLS begin?
+explicacion:
+  es: Con [[tls-desde-el-principio-o-despues|STARTTLS]] el programa debe negarse a seguir si no hay cifrado.
+  en: With [[tls-desde-el-principio-o-despues|STARTTLS]] the program must refuse to continue if there
+    is no encryption.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- el-candado-no-es-honradez
+enunciado:
+  es: '`clinica-olmeda-citas.example` es una web falsa y tiene candado. ¿Cómo es posible?'
+  en: '`clinica-olmeda-citas.example` is a fake website and has a padlock. How is that possible?'
+opciones:
+- texto:
+    es: Ha robado el certificado de la clínica
+    en: It has stolen the clinic's certificate
+  porque:
+    es: No le valdría para otro nombre.
+    en: It would be no good for another name.
+- texto:
+    es: Tiene un certificado correcto para su propio nombre
+    en: It has a correct certificate for its own name
+  correcta: true
+  porque:
+    es: TLS no juzga a quien lo usa.
+    en: TLS does not judge who uses it.
+- texto:
+    es: TLS está roto
+    en: TLS is broken
+  porque:
+    es: Hace lo que promete.
+    en: It does what it promises.
+- texto:
+    es: El candado es una imagen pegada
+    en: The padlock is a pasted image
+  porque:
+    es: 'No hace falta: es de verdad.'
+    en: 'There is no need: it is real.'
+pistas:
+- es: ¿Qué dice exactamente el certificado?
+  en: What exactly does the certificate say?
+explicacion:
+  es: El candado dice "hablas con este nombre". [[el-candado-no-es-honradez|No dice que sea honrado]].
+  en: The padlock says "you are talking to this name". [[el-candado-no-es-honradez|It does not say it
+    is honest]].

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- configurar-un-servidor-tls
+- versiones-de-tls
+enunciado:
+  es: 'Una prueba de un servidor da: TLS 1.0, 1.2 y 1.3 activos; `ECDHE` con AES-GCM; cadena completa;
+    HSTS de un año. ¿Qué se corrige?'
+  en: 'A test of a server gives: TLS 1.0, 1.2 and 1.3 active; `ECDHE` with AES-GCM; full chain; HSTS for
+    a year. What is corrected?'
+opciones:
+- texto:
+    es: Apagar TLS 1.3 por ser demasiado nuevo
+    en: Switch off TLS 1.3 for being too new
+  porque:
+    es: Es la recomendada.
+    en: It is the recommended one.
+- texto:
+    es: Quitar HSTS
+    en: Remove HSTS
+  porque:
+    es: Está bien puesto.
+    en: It is well set.
+- texto:
+    es: Apagar TLS 1.0
+    en: Switch off TLS 1.0
+  correcta: true
+  porque:
+    es: Es lo único que sobra.
+    en: It is the only thing to go.
+- texto:
+    es: Cambiar AES-GCM por CBC
+    en: Change AES-GCM for CBC
+  porque:
+    es: Es ir hacia atrás.
+    en: That is going backwards.
+pistas:
+- es: Repasa la lista punto por punto.
+  en: Go over the list point by point.
+explicacion:
+  es: La [[configurar-un-servidor-tls|lista]] se repasa cada cierto tiempo, porque lo correcto cambia.
+  en: The [[configurar-un-servidor-tls|list]] is gone over every so often, because what is right changes.

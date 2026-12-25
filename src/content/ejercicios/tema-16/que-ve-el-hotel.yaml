@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lo-que-se-ve-con-tls
+enunciado:
+  es: Entras por HTTPS en `clinicaolmeda.example/citas` desde un hotel. Sin ECH, ¿qué puede ver la red
+    del hotel?
+  en: You access `clinicaolmeda.example/citas` over HTTPS from a hotel. Without ECH, what can the hotel's
+    network see?
+opciones:
+- texto:
+    es: El nombre `clinicaolmeda.example`
+    en: The name `clinicaolmeda.example`
+  correcta: true
+  porque:
+    es: Va en el primer saludo.
+    en: It goes in the first hello.
+- texto:
+    es: La cookie de sesión
+    en: The session cookie
+  porque:
+    es: También.
+    en: That too.
+- texto:
+    es: La parte `/citas`
+    en: The `/citas` part
+  porque:
+    es: Va dentro, cifrada.
+    en: It goes inside, encrypted.
+- texto:
+    es: Tu contraseña
+    en: Your password
+  porque:
+    es: También va cifrada.
+    en: It is encrypted too.
+pistas:
+- es: ¿Qué se manda antes de tener claves?
+  en: What is sent before there are keys?
+explicacion:
+  es: Es el [[lo-que-se-ve-con-tls|SNI]]. Además se ven tamaños y horas.
+  en: It is the [[lo-que-se-ve-con-tls|SNI]]. Sizes and times are visible too.

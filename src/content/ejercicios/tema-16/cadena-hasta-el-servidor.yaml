@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- donde-acaba-tls
+enunciado:
+  es: La clínica contrata una red de distribución de contenidos. El visitante ve HTTPS, pero de esa red
+    al servidor va por HTTP. ¿Qué falla?
+  en: The clinic hires a content distribution network. The visitor sees HTTPS, but from that network to
+    the server it goes over HTTP. What is wrong?
+opciones:
+- texto:
+    es: HTTP no puede llevar páginas
+    en: HTTP cannot carry pages
+  porque:
+    es: Puede, sin protección.
+    en: It can, without protection.
+- texto:
+    es: El segundo tramo cruza Internet sin cifrar
+    en: The second stretch crosses the Internet unencrypted
+  correcta: true
+  porque:
+    es: Y el visitante no puede saberlo.
+    en: And the visitor cannot know.
+- texto:
+    es: 'Nada: el visitante tiene candado'
+    en: 'Nothing: the visitor has a padlock'
+  porque:
+    es: El candado habla solo del primer tramo.
+    en: The padlock only speaks for the first stretch.
+- texto:
+    es: El certificado deja de valer
+    en: The certificate stops being valid
+  porque:
+    es: Vale en su tramo.
+    en: It is valid on its stretch.
+pistas:
+- es: ¿Cuántas conexiones hay?
+  en: How many connections are there?
+explicacion:
+  es: Cada conexión [[donde-acaba-tls|acaba]] en un sitio, y cada tramo necesita su TLS.
+  en: Each connection [[donde-acaba-tls|ends]] somewhere, and each stretch needs its TLS.

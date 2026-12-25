@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tls-sobre-udp
+enunciado:
+  es: Con una ida y vuelta de 40 ms, ¿cuánto tarda la primera respuesta con QUIC, sin 0-RTT?
+  en: With a 40 ms round trip, how long does the first response take with QUIC, without 0-RTT?
+opciones:
+- texto:
+    es: 160 ms
+    en: 160 ms
+  porque:
+    es: Es TCP con TLS 1.2.
+    en: That is TCP with TLS 1.2.
+- texto:
+    es: 40 ms
+    en: 40 ms
+  porque:
+    es: Sería con 0-RTT.
+    en: That would be with 0-RTT.
+- texto:
+    es: 80 ms
+    en: 80 ms
+  correcta: true
+  porque:
+    es: Una vuelta para conectar y cifrar, y otra para la petición.
+    en: One round trip to connect and encrypt, and another for the request.
+- texto:
+    es: 120 ms
+    en: 120 ms
+  porque:
+    es: Es TCP con TLS 1.3.
+    en: That is TCP with TLS 1.3.
+pistas:
+- es: QUIC junta la conexión y el cifrado.
+  en: QUIC joins the connection and the encryption.
+explicacion:
+  es: 2 × 40 = 80 ms. [[tls-sobre-udp|QUIC]] ahorra la vuelta de TCP.
+  en: 2 × 40 = 80 ms. [[tls-sobre-udp|QUIC]] saves TCP's round trip.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- no-apagar-la-comprobacion
+enunciado:
+  es: Un programa de la clínica falla con "certificado no válido" al conectar con el servidor de citas.
+    Alguien propone apagar la comprobación. ¿Qué opinas?
+  en: A clinic program fails with "invalid certificate" on connecting to the appointments server. Someone
+    suggests switching off the check. What do you think?
+opciones:
+- texto:
+    es: Es mejor pasar a HTTP
+    en: Switching to HTTP is better
+  porque:
+    es: Se perdería todo.
+    en: Everything would be lost.
+- texto:
+    es: Es correcto si es una red interna
+    en: It is right if it is an internal network
+  porque:
+    es: También ahí hay intermediarios.
+    en: There are middlemen there too.
+- texto:
+    es: 'Es correcto: seguirá cifrado'
+    en: 'It is right: it will still be encrypted'
+  porque:
+    es: Quizá con el atacante.
+    en: Perhaps with the attacker.
+- texto:
+    es: Hay que arreglar el certificado o añadir su autoridad
+    en: The certificate has to be fixed or its authority added
+  correcta: true
+  porque:
+    es: Sin comprobar, se cifra con cualquiera.
+    en: Without checking, it encrypts with anyone.
+pistas:
+- es: ¿Con quién estaría hablando el programa?
+  en: Who would the program be talking to?
+explicacion:
+  es: '[[no-apagar-la-comprobacion|Apagar la comprobación]] quita la autenticidad, y sin ella el cifrado
+    vale poco.'
+  en: '[[no-apagar-la-comprobacion|Switching off the check]] removes authenticity, and without it encryption
+    is worth little.'

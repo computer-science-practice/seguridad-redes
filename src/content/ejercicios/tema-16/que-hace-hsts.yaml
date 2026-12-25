@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hsts
+enunciado:
+  es: ¿Qué hace el navegador después de recibir HSTS de una web?
+  en: What does the browser do after receiving HSTS from a website?
+opciones:
+- texto:
+    es: Guarda la contraseña de esa web
+    en: It saves that website's password
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Usa siempre HTTPS con ella, aunque se escriba http
+    en: It always uses HTTPS with it, even if http is typed
+  correcta: true
+  porque:
+    es: Lo recuerda el tiempo indicado.
+    en: It remembers for the time stated.
+- texto:
+    es: Carga la página más deprisa
+    en: It loads the page faster
+  porque:
+    es: No es su fin.
+    en: That is not its purpose.
+- texto:
+    es: Acepta cualquier certificado suyo
+    en: It accepts any certificate from it
+  porque:
+    es: 'Al revés: no deja saltarse avisos.'
+    en: 'The opposite: it does not allow warnings to be skipped.'
+pistas:
+- es: ¿Qué le pide la web al navegador?
+  en: What does the website ask of the browser?
+explicacion:
+  es: '[[hsts|HSTS]] cierra la puerta al truco de [[quitar-https|quitar HTTPS]].'
+  en: '[[hsts|HSTS]] closes the door on the [[quitar-https|HTTPS stripping]] trick.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- no-apagar-la-comprobacion
+- autenticacion-mutua
+enunciado:
+  es: Un servicio interno pide certificado al cliente, pero el programa cliente no comprueba el del servidor.
+    ¿Qué ataque sigue siendo posible?
+  en: An internal service asks the client for a certificate, but the client program does not check the
+    server's. Which attack is still possible?
+opciones:
+- texto:
+    es: Que un cliente sin certificado entre en el servidor de verdad
+    en: A client without a certificate getting into the real server
+  porque:
+    es: Ese sí lo comprueba.
+    en: That one does check.
+- texto:
+    es: Que un servidor falso reciba los datos que manda el cliente
+    en: A fake server receiving the data the client sends
+  correcta: true
+  porque:
+    es: El cliente habla con cualquiera.
+    en: The client talks to anyone.
+- texto:
+    es: Ninguno, porque uno de los dos comprueba
+    en: None, because one of the two checks
+  porque:
+    es: Cada lado protege una cosa.
+    en: Each side protects one thing.
+- texto:
+    es: Que se copie la clave privada del cliente
+    en: The client's private key being copied
+  porque:
+    es: No viaja, solo firma.
+    en: It does not travel, it only signs.
+pistas:
+- es: ¿Quién se deja engañar?
+  en: Who is being deceived?
+explicacion:
+  es: La [[autenticacion-mutua|autenticación mutua]] solo es mutua si comprueban los dos.
+  en: '[[autenticacion-mutua|Mutual authentication]] is only mutual if both check.'

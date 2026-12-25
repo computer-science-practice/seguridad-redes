@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ataques-que-ensenan
+enunciado:
+  es: Heartbleed permitía leer la memoria de un servidor con OpenSSL. ¿Qué había que hacer, además de
+    actualizar?
+  en: Heartbleed allowed the memory of a server with OpenSSL to be read. What had to be done, besides
+    updating?
+opciones:
+- texto:
+    es: Nada más
+    en: Nothing else
+  porque:
+    es: La clave podía estar ya robada.
+    en: The key might already have been stolen.
+- texto:
+    es: Pasar a SSL 3
+    en: Switch to SSL 3
+  porque:
+    es: Es peor.
+    en: That is worse.
+- texto:
+    es: Cambiar la clave privada y el certificado
+    en: Change the private key and the certificate
+  correcta: true
+  porque:
+    es: Podían haberse leído.
+    en: They might have been read.
+- texto:
+    es: Cambiar el nombre de la web
+    en: Change the website's name
+  porque:
+    es: No arregla la clave.
+    en: That does not fix the key.
+pistas:
+- es: ¿Qué secretos hay en la memoria de un servidor TLS?
+  en: Which secrets are in a TLS server's memory?
+explicacion:
+  es: Y [[revocar-un-certificado|revocar]] el viejo. El protocolo estaba bien; falló un programa. Son
+    [[ataques-que-ensenan|lecciones distintas]].
+  en: And [[revocar-un-certificado|revoke]] the old one. The protocol was fine; a program failed. They
+    are [[ataques-que-ensenan|different lessons]].

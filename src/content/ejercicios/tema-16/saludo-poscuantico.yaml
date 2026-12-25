@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- tls-poscuantico
+enunciado:
+  es: En `X25519MLKEM768`, el navegador manda una clave de ML-KEM-768 de 1184 bytes y una de X25519 de
+    32. ¿Cuántas veces ocupa lo que ocupaba solo X25519?
+  en: In `X25519MLKEM768`, the browser sends a 1184-byte ML-KEM-768 key and a 32-byte X25519 one. How
+    many times what X25519 alone took up does it occupy?
+opciones:
+- texto:
+    es: '38'
+    en: '38'
+  correcta: true
+  porque:
+    es: (1184 + 32) / 32.
+    en: (1184 + 32) / 32.
+- texto:
+    es: '1216'
+    en: '1216'
+  porque:
+    es: Son los bytes totales, no las veces.
+    en: Those are the total bytes, not the times.
+- texto:
+    es: '39'
+    en: '39'
+  porque:
+    es: Has contado dos veces la de X25519.
+    en: You have counted X25519's twice.
+- texto:
+    es: '37'
+    en: '37'
+  porque:
+    es: Falta contar la propia clave de X25519.
+    en: The X25519 key itself is missing from the count.
+pistas:
+- es: Suma las dos y divide entre 32.
+  en: Add both and divide by 32.
+explicacion:
+  es: 1216 / 32 = 38. El saludo puede no caber en un solo paquete, y de ahí los problemas con [[tls-poscuantico|aparatos
+    viejos]].
+  en: 1216 / 32 = 38. The hello may not fit in a single packet, hence the problems with [[tls-poscuantico|old
+    devices]].

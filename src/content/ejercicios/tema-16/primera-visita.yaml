@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- hsts
+- quitar-https
+enunciado:
+  es: Una persona visita por primera vez una web con HSTS, escribiendo solo su nombre, en una Wi-Fi con
+    un intermediario. El navegador empieza por HTTP. ¿Está protegida?
+  en: A person visits a website with HSTS for the first time, typing only its name, on a Wi-Fi network
+    with a middleman. The browser starts with HTTP. Are they protected?
+opciones:
+- texto:
+    es: Solo si la web está en la lista de precarga
+    en: Only if the website is on the preload list
+  correcta: true
+  porque:
+    es: Todavía no ha recibido la cabecera.
+    en: They have not yet received the header.
+- texto:
+    es: 'Sí: HSTS protege siempre'
+    en: 'Yes: HSTS always protects'
+  porque:
+    es: Hay que haberlo recibido antes.
+    en: It has to have been received before.
+- texto:
+    es: No, aunque esté en la lista
+    en: No, even if it is on the list
+  porque:
+    es: La lista viene en el navegador.
+    en: The list comes in the browser.
+- texto:
+    es: 'Sí: el intermediario no puede ver HTTP'
+    en: 'Yes: the middleman cannot see HTTP'
+  porque:
+    es: Lo ve y lo cambia.
+    en: They see it and change it.
+pistas:
+- es: ¿Cuándo aprende el navegador que esa web pide HTTPS?
+  en: When does the browser learn that this website asks for HTTPS?
+explicacion:
+  es: El hueco de [[hsts|HSTS]] es la primera vez. Los navegadores que prueban antes HTTPS lo reducen.
+  en: The gap in [[hsts|HSTS]] is the first time. Browsers that try HTTPS first reduce it.

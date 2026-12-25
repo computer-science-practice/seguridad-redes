@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lo-que-se-ve-con-tls
+- vigilar-lo-cifrado
+enunciado:
+  es: El IDS de la clínica apuntaba las webs visitadas mirando el certificado de cada conexión. Con TLS
+    1.3 deja de ver certificados. ¿Por qué, y qué le queda?
+  en: The clinic's IDS noted the websites visited by looking at each connection's certificate. With TLS
+    1.3 it stops seeing certificates. Why, and what is left?
+opciones:
+- texto:
+    es: En 1.3 el certificado va sin firmar; le queda la firma
+    en: In 1.3 the certificate goes unsigned; the signature is left
+  porque:
+    es: No es así.
+    en: That is not so.
+- texto:
+    es: En 1.3 no hay certificados; no le queda nada
+    en: In 1.3 there are no certificates; nothing is left
+  porque:
+    es: Sí los hay, cifrados.
+    en: There are, encrypted.
+- texto:
+    es: En 1.3 el certificado va cifrado; le queda el nombre del saludo
+    en: In 1.3 the certificate is encrypted; the name in the hello is left
+  correcta: true
+  porque:
+    es: Mientras no se use ECH.
+    en: As long as ECH is not used.
+- texto:
+    es: En 1.3 el certificado va en el DNS; le queda la cookie
+    en: In 1.3 the certificate goes in the DNS; the cookie is left
+  porque:
+    es: La cookie va cifrada.
+    en: The cookie is encrypted.
+pistas:
+- es: ¿Desde qué mensaje se cifra en 1.3?
+  en: From which message on is there encryption in 1.3?
+explicacion:
+  es: Lo que gana la intimidad lo pierde la vigilancia. Por eso se vigila más [[vigilar-lo-cifrado|en
+    los equipos]].
+  en: What privacy gains, monitoring loses. That is why there is more monitoring [[vigilar-lo-cifrado|on
+    the machines]].

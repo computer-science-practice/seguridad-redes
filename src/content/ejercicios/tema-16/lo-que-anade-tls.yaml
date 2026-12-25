@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lo-que-se-ve-con-tls
+- que-da-tls
+enunciado:
+  es: 'TLS 1.3 parte los datos en registros de hasta 16 384 bytes y añade 22 a cada uno: 5 de cabecera,
+    1 de tipo y 16 de código. ¿Cuánto se ve pasar por la red, a nivel TLS, al mandar un fichero de 100
+    000 bytes sin relleno?'
+  en: 'TLS 1.3 splits the data into records of up to 16 384 bytes and adds 22 to each: 5 of header, 1
+    of type and 16 of code. How much can be seen crossing the network, at TLS level, on sending a 100
+    000-byte file without padding?'
+opciones:
+- texto:
+    es: 100 132 bytes
+    en: 100 132 bytes
+  porque:
+    es: 'Son 7: el último va a medias.'
+    en: 'There are 7: the last is partly full.'
+- texto:
+    es: 100 154 bytes
+    en: 100 154 bytes
+  correcta: true
+  porque:
+    es: 7 registros × 22 = 154 de más.
+    en: 7 records × 22 = 154 extra.
+- texto:
+    es: 100 022 bytes
+    en: 100 022 bytes
+  porque:
+    es: Solo has contado un registro.
+    en: You have only counted one record.
+- texto:
+    es: 114 842 bytes
+    en: 114 842 bytes
+  porque:
+    es: El último registro no se llena.
+    en: The last record is not filled.
+pistas:
+- es: ¿Cuántos registros hacen falta?
+  en: How many records are needed?
+explicacion:
+  es: '100 000 / 16 384 = 6,1, así que 7 registros. El cifrado [[lo-que-se-ve-con-tls|no tapa el tamaño]]:
+    quien mira puede reconocer un fichero por lo que ocupa.'
+  en: '100 000 / 16 384 = 6,1, so 7 records. Encryption [[lo-que-se-ve-con-tls|does not cover the size]]:
+    whoever is watching can recognise a file by how much it takes up.'

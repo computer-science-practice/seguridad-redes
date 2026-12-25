@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- degradacion
+- negociacion-de-tls
+enunciado:
+  es: Un intermediario borra "TLS 1.3" del saludo del navegador. El servidor, que sabe 1.3 y 1.2, contesta
+    con 1.2. ¿Cómo lo descubre el navegador?
+  en: A middleman deletes "TLS 1.3" from the browser's hello. The server, which knows 1.3 and 1.2, answers
+    with 1.2. How does the browser discover it?
+opciones:
+- texto:
+    es: Por la marca que el servidor pone en su número al azar, que va firmado
+    en: By the mark the server puts in its random number, which is signed
+  correcta: true
+  porque:
+    es: Dice "yo sabía 1.3".
+    en: It says "I knew 1.3".
+- texto:
+    es: Porque el certificado es distinto
+    en: Because the certificate is different
+  porque:
+    es: Es el mismo.
+    en: It is the same.
+- texto:
+    es: No lo descubre
+    en: It does not discover it
+  porque:
+    es: Sí, y corta la conexión.
+    en: It does, and cuts the connection.
+- texto:
+    es: Porque TLS 1.2 tarda más
+    en: Because TLS 1.2 takes longer
+  porque:
+    es: No es una prueba.
+    en: That is not a proof.
+pistas:
+- es: ¿Qué parte del mensaje no puede tocar el intermediario?
+  en: Which part of the message can the middleman not touch?
+explicacion:
+  es: 'Es la defensa contra la [[degradacion|degradación]]: el servidor avisa por un camino que va firmado.'
+  en: 'It is the defence against [[degradacion|downgrading]]: the server warns by a path that is signed.'

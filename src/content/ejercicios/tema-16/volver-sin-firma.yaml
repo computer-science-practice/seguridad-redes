@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- reanudar-una-sesion
+enunciado:
+  es: Vuelves a una web a los diez minutos y el servidor no manda el certificado. ¿Es un ataque?
+  en: You return to a website after ten minutes and the server does not send the certificate. Is it an
+    attack?
+opciones:
+- texto:
+    es: 'No: los certificados duran diez minutos'
+    en: 'No: certificates last ten minutes'
+  porque:
+    es: Duran semanas o meses.
+    en: They last weeks or months.
+- texto:
+    es: 'Sí: alguien ha quitado HTTPS'
+    en: 'Yes: someone has removed HTTPS'
+  porque:
+    es: Entonces no habría TLS.
+    en: Then there would be no TLS.
+- texto:
+    es: 'Sí: sin certificado no hay TLS'
+    en: 'Yes: without a certificate there is no TLS'
+  porque:
+    es: Ya se comprobó en la primera visita.
+    en: It was already checked on the first visit.
+- texto:
+    es: 'No: se ha reanudado la sesión con un tique'
+    en: 'No: the session has been resumed with a ticket'
+  correcta: true
+  porque:
+    es: Solo el servidor de antes puede usarlo.
+    en: Only the previous server can use it.
+pistas:
+- es: ¿Qué te llevaste de la visita anterior?
+  en: What did you take away from the previous visit?
+explicacion:
+  es: '[[reanudar-una-sesion|Reanudar]] ahorra la firma, que es lo más costoso para el servidor.'
+  en: '[[reanudar-una-sesion|Resuming]] saves the signature, which is the most costly part for the server.'

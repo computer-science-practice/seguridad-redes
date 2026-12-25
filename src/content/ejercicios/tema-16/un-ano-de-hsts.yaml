@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuidado-con-hsts
+enunciado:
+  es: La clínica activa HSTS por un año con `includeSubDomains`. Al día siguiente, la intranet `intranet.clinicaolmeda.example`,
+    que solo tiene HTTP, no abre. ¿Cuál es la solución buena?
+  en: The clinic turns on HSTS for a year with `includeSubDomains`. The next day, the intranet `intranet.clinicaolmeda.example`,
+    which only has HTTP, does not open. What is the good solution?
+opciones:
+- texto:
+    es: Poner HTTPS en la intranet
+    en: Put HTTPS on the intranet
+  correcta: true
+  porque:
+    es: Quien ya recibió HSTS lo recuerda.
+    en: Those who already received HSTS remember it.
+- texto:
+    es: Quitar la cabecera y esperar unos minutos
+    en: Remove the header and wait a few minutes
+  porque:
+    es: Los navegadores la recuerdan un año.
+    en: Browsers remember it for a year.
+- texto:
+    es: Pedir a todos que usen otra contraseña
+    en: Ask everyone to use another password
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Poner la intranet en el puerto 8080
+    en: Put the intranet on port 8080
+  porque:
+    es: HSTS también exige HTTPS ahí.
+    en: HSTS demands HTTPS there too.
+pistas:
+- es: ¿Se olvida HSTS al quitar la cabecera?
+  en: Is HSTS forgotten when the header is removed?
+explicacion:
+  es: También se podría mandar `max-age=0`, pero solo llega a quien vuelva por HTTPS. Se empieza [[cuidado-con-hsts|poco
+    a poco]].
+  en: '`max-age=0` could also be sent, but it only reaches those who return over HTTPS. You start [[cuidado-con-hsts|little
+    by little]].'

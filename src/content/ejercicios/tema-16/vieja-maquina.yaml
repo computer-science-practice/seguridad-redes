@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- degradacion
+- versiones-de-tls
+enunciado:
+  es: Un aparato de análisis de la clínica solo sabe TLS 1.0 y manda resultados al servidor de datos.
+    No tiene actualización. ¿Qué se hace?
+  en: An analysis device at the clinic only knows TLS 1.0 and sends results to the data server. It has
+    no update. What is done?
+opciones:
+- texto:
+    es: Pasarlo a HTTP, que es más sencillo
+    en: Move it to HTTP, which is simpler
+  porque:
+    es: Son datos de salud.
+    en: They are health data.
+- texto:
+    es: Activar TLS 1.0 en el servidor para todos
+    en: Turn on TLS 1.0 on the server for everyone
+  porque:
+    es: Debilita a los demás.
+    en: It weakens the others.
+- texto:
+    es: Ponerlo en su red, con un equipo delante que hable TLS 1.3 con el servidor
+    en: Put it on its own network, with a machine in front that speaks TLS 1.3 to the server
+  correcta: true
+  porque:
+    es: Lo débil queda encerrado en un tramo corto.
+    en: The weak part is enclosed in a short stretch.
+- texto:
+    es: Dejarlo salir a Internet para que se actualice
+    en: Let it out to the Internet so that it updates
+  porque:
+    es: No hay actualización.
+    en: There is no update.
+pistas:
+- es: ¿Cómo se trató el Wi-Fi viejo?
+  en: How was old Wi-Fi dealt with?
+explicacion:
+  es: 'Es la misma idea que con el [[modo-de-transicion|modo de transición]]: aislar lo viejo en vez de
+    bajar a todos.'
+  en: 'It is the same idea as with [[modo-de-transicion|transition mode]]: isolate the old instead of
+    lowering everyone.'

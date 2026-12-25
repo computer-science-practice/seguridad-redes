@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nombre-de-un-cifrado
+enunciado:
+  es: En `ECDHE-RSA-AES256-GCM-SHA384`, ¿para qué se usa RSA?
+  en: In `ECDHE-RSA-AES256-GCM-SHA384`, what is RSA used for?
+opciones:
+- texto:
+    es: Para cifrar los datos
+    en: To encrypt the data
+  porque:
+    es: Eso es AES.
+    en: That is AES.
+- texto:
+    es: Para mandar la clave de sesión
+    en: To send the session key
+  porque:
+    es: Con ECDHE no se manda.
+    en: With ECDHE it is not sent.
+- texto:
+    es: Para comprimir la página
+    en: To compress the page
+  porque:
+    es: RSA no comprime.
+    en: RSA does not compress.
+- texto:
+    es: Para la firma del servidor
+    en: For the server's signature
+  correcta: true
+  porque:
+    es: El intercambio lo hace ECDHE.
+    en: ECDHE does the exchange.
+pistas:
+- es: 'El orden es: intercambio, firma, cifrado y hash.'
+  en: 'The order is: exchange, signature, cipher and hash.'
+explicacion:
+  es: Con el [[nombre-de-un-cifrado|nombre]] ya se sabe que hay secreto hacia adelante.
+  en: From the [[nombre-de-un-cifrado|name]] you already know there is forward secrecy.

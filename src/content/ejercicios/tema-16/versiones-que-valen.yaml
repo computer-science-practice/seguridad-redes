@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- versiones-de-tls
+enunciado:
+  es: ¿Qué versiones deja encendidas un servidor bien configurado en 2026?
+  en: Which versions does a well configured server leave switched on in 2026?
+opciones:
+- texto:
+    es: SSL 3 y TLS 1.3
+    en: SSL 3 and TLS 1.3
+  porque:
+    es: SSL 3 está rota.
+    en: SSL 3 is broken.
+- texto:
+    es: Todas, para no dejar a nadie fuera
+    en: All of them, so as not to leave anyone out
+  porque:
+    es: Lo viejo pone en peligro a todos.
+    en: The old puts everyone in danger.
+- texto:
+    es: TLS 1.0 y TLS 1.1
+    en: TLS 1.0 and TLS 1.1
+  porque:
+    es: Se retiraron en 2021.
+    en: They were withdrawn in 2021.
+- texto:
+    es: TLS 1.2 y TLS 1.3
+    en: TLS 1.2 and TLS 1.3
+  correcta: true
+  porque:
+    es: Las anteriores están retiradas.
+    en: Earlier ones are withdrawn.
+pistas:
+- es: Dos se retiraron en 2021 y otras dos mucho antes.
+  en: Two were withdrawn in 2021 and another two long before.
+explicacion:
+  es: 'Es el primer punto al [[configurar-un-servidor-tls|configurar un servidor]]: las [[versiones-de-tls|versiones]].'
+  en: 'It is the first point when [[configurar-un-servidor-tls|configuring a server]]: the [[versiones-de-tls|versions]].'

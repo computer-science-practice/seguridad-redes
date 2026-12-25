@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tls-desde-el-principio-o-despues
+- quitar-https
+enunciado:
+  es: ¿En qué se parecen quitar HTTPS y borrar la petición de STARTTLS?
+  en: How are HTTPS stripping and deleting the STARTTLS request alike?
+opciones:
+- texto:
+    es: Los dos roban la clave privada
+    en: Both steal the private key
+  porque:
+    es: Ninguno la necesita.
+    en: Neither needs it.
+- texto:
+    es: Los dos aprovechan que la conexión empieza sin cifrar
+    en: Both take advantage of the connection starting unencrypted
+  correcta: true
+  porque:
+    es: No rompen ningún cifrado.
+    en: They break no encryption.
+- texto:
+    es: Los dos solo funcionan con SSL 3
+    en: Both only work with SSL 3
+  porque:
+    es: No dependen de la versión.
+    en: They do not depend on the version.
+- texto:
+    es: Los dos necesitan un certificado falso
+    en: Both need a false certificate
+  porque:
+    es: Ninguno llega a TLS con la víctima.
+    en: Neither gets as far as TLS with the victim.
+pistas:
+- es: ¿En qué momento actúa el intermediario?
+  en: At what moment does the middleman act?
+explicacion:
+  es: 'La cura es la misma: que el cliente **exija** cifrado desde el principio. En la web es [[hsts|HSTS]];
+    en el correo, el [[tls-desde-el-principio-o-despues|TLS directo]].'
+  en: 'The cure is the same: the client **demanding** encryption from the start. On the web it is [[hsts|HSTS]];
+    in email, [[tls-desde-el-principio-o-despues|direct TLS]].'

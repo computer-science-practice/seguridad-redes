@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-quito-tls13
+enunciado:
+  es: El viaje de ida y vuelta hasta un servidor es de 40 ms. Con TCP y TLS 1.3, sin contar cálculos,
+    ¿cuánto pasa desde que el navegador empieza hasta que le llega la primera respuesta HTTP?
+  en: The round trip to a server is 40 ms. With TCP and TLS 1.3, ignoring computation, how long is it
+    from when the browser starts until it receives the first HTTP response?
+opciones:
+- texto:
+    es: 40 ms
+    en: 40 ms
+  porque:
+    es: Es solo la de TCP.
+    en: That is only TCP's.
+- texto:
+    es: 160 ms
+    en: 160 ms
+  porque:
+    es: Es TLS 1.2, que necesita dos vueltas.
+    en: That is TLS 1.2, which needs two round trips.
+- texto:
+    es: 80 ms
+    en: 80 ms
+  porque:
+    es: Falta la vuelta de la petición.
+    en: The request's round trip is missing.
+- texto:
+    es: 120 ms
+    en: 120 ms
+  correcta: true
+  porque:
+    es: 'TCP, TLS y la petición: tres vueltas.'
+    en: 'TCP, TLS and the request: three round trips.'
+pistas:
+- es: Cuenta una vuelta por cada paso.
+  en: Count one round trip for each step.
+explicacion:
+  es: 3 × 40 = 120 ms. Con [[que-quito-tls13|TLS 1.2]] serían 160.
+  en: 3 × 40 = 120 ms. With [[que-quito-tls13|TLS 1.2]] it would be 160.

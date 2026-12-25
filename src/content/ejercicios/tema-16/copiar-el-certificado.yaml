@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- negociacion-de-tls
+enunciado:
+  es: Alguien copia el certificado de la clínica, que es público, y lo pone en su servidor. ¿Por qué no
+    puede hacerse pasar por ella?
+  en: Someone copies the clinic's certificate, which is public, and puts it on their server. Why can they
+    not pass themselves off as it?
+opciones:
+- texto:
+    es: El navegador mira la dirección IP
+    en: The browser looks at the IP address
+  porque:
+    es: No va en la comprobación normal.
+    en: That is not in the normal check.
+- texto:
+    es: El certificado solo se manda una vez al año
+    en: The certificate is only sent once a year
+  porque:
+    es: Se manda en cada negociación completa.
+    en: It is sent in each full negotiation.
+- texto:
+    es: El certificado se borra al copiarlo
+    en: The certificate is deleted on being copied
+  porque:
+    es: Es un fichero como otro.
+    en: It is a file like any other.
+- texto:
+    es: No puede firmar la negociación sin la clave privada
+    en: They cannot sign the negotiation without the private key
+  correcta: true
+  porque:
+    es: La firma cambia en cada conexión.
+    en: The signature changes on each connection.
+pistas:
+- es: ¿Qué demuestra que el certificado es tuyo?
+  en: What proves that the certificate is yours?
+explicacion:
+  es: El certificado dice de quién es la clave pública; la [[negociacion-de-tls|firma]] demuestra que
+    se tiene la privada.
+  en: The certificate says whose the public key is; the [[negociacion-de-tls|signature]] proves the private
+    one is held.

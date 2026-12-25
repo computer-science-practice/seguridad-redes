@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ech
+enunciado:
+  es: Una web tiene ECH, pero está sola en su dirección IP. ¿Qué gana quien la visita?
+  en: A website has ECH, but is alone on its IP address. What does a visitor gain?
+opciones:
+- texto:
+    es: Que la web cargue antes
+    en: That the website loads sooner
+  porque:
+    es: No es su fin.
+    en: That is not its purpose.
+- texto:
+    es: Que no haga falta certificado
+    en: That no certificate is needed
+  porque:
+    es: Sigue haciendo falta.
+    en: It is still needed.
+- texto:
+    es: 'Muy poco: la dirección ya dice qué web es'
+    en: 'Very little: the address already says which website it is'
+  correcta: true
+  porque:
+    es: El nombre se deduce.
+    en: The name is deduced.
+- texto:
+    es: Anonimato total
+    en: Total anonymity
+  porque:
+    es: Se ve la dirección.
+    en: The address is visible.
+pistas:
+- es: ¿Qué otra pista queda a la vista?
+  en: Which other clue stays in view?
+explicacion:
+  es: '[[ech|ECH]] esconde una web entre muchas; si no hay muchas, no hay dónde esconderse.'
+  en: '[[ech|ECH]] hides one website among many; if there are not many, there is nowhere to hide.'
