@@ -1,0 +1,6 @@
+nombre: { es: "Riesgo", en: "Risk" }
+tipo: definicion
+definicion:
+  es: "Probabilidad de que algo malo pase, junto con el daño que haría: probabilidad × impacto."
+  en: "Probability of something bad happening, together with the harm it would do: probability × impact."
+relacionados: [matriz-de-riesgos, perdida-anual-esperada, tratar-el-riesgo]

@@ -1,0 +1,9 @@
+nombre: { es: "Cuándo compensa una medida", en: "When a measure is worth it" }
+tipo: metodo
+definicion:
+  es: "Si lo que baja la pérdida anual es más de lo que cuesta la medida al año."
+  en: "If the annual loss drops by more than the measure costs per year."
+relacionados: [perdida-anual-esperada, tratar-el-riesgo]
+errores:
+  - es: "Comparar el coste con la pérdida de antes, sin restar lo que sigue quedando."
+    en: "Comparing the cost with the earlier loss, without subtracting what still remains."

@@ -1,0 +1,6 @@
+nombre: { es: "Amenaza", en: "Threat" }
+tipo: definicion
+definicion:
+  es: "Algo que podría causar daño, tengas o no una debilidad que aprovechar."
+  en: "Something that could cause harm, whether or not you have a weakness to take advantage of."
+relacionados: [vulnerabilidad, ataque, quien-ataca]

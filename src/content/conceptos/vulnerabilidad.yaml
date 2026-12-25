@@ -1,0 +1,9 @@
+nombre: { es: "Vulnerabilidad", en: "Vulnerability" }
+tipo: definicion
+definicion:
+  es: "Debilidad que alguien puede aprovechar. Está ahí aunque nadie la use."
+  en: "Weakness someone can take advantage of. It is there even if nobody uses it."
+relacionados: [amenaza, ataque, cve, parche]
+errores:
+  - es: "Llamar vulnerabilidad a una amenaza: la banda que ataca es la amenaza, el fallo es la vulnerabilidad."
+    en: "Calling a threat a vulnerability: the gang that attacks is the threat, the flaw is the vulnerability."

@@ -1,0 +1,6 @@
+nombre: { es: "Autenticidad", en: "Authenticity" }
+tipo: definicion
+definicion:
+  es: "Cada mensaje y cada persona son de verdad quien dicen ser."
+  en: "Each message and each person really are who they say they are."
+relacionados: [integridad, { id: redes-computadores/firma-digital, nombre: { es: "Firma digital", en: "Digital signature" } }]

@@ -1,0 +1,6 @@
+nombre: { es: "Activo", en: "Asset" }
+tipo: definicion
+definicion:
+  es: "Algo que tiene valor para la organización y hay que proteger: datos, servicios, equipos, buena fama."
+  en: "Something that has value for the organisation and has to be protected: data, services, equipment, good name."
+relacionados: [confidencialidad, integridad, disponibilidad]

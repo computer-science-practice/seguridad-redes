@@ -1,0 +1,10 @@
+nombre: { es: "Pérdida anual esperada", en: "Annualised loss expectancy" }
+tipo: metodo
+definicion:
+  es: "Coste de cada incidente por el número de incidentes que se esperan al año."
+  en: "Cost of each incident times the number of incidents expected per year."
+ejemplo:
+  es: "40 000 € una vez cada cinco años: 40 000 × 0,2 = 8000 € al año."
+  en: "40 000 € once every five years: 40 000 × 0,2 = 8000 € a year."
+alias: { es: ["ALE"], en: ["ALE"] }
+relacionados: [compensa-una-medida, riesgo]

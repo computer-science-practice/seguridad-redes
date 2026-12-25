@@ -1,0 +1,6 @@
+nombre: { es: "Integridad", en: "Integrity" }
+tipo: definicion
+definicion:
+  es: "Nadie cambia la información sin permiso o por error y, si pasa, se nota."
+  en: "Nobody changes the information without permission or by mistake and, if it happens, it shows."
+relacionados: [confidencialidad, disponibilidad, autenticidad]

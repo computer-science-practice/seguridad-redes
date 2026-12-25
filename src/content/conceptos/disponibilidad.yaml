@@ -1,0 +1,6 @@
+nombre: { es: "Disponibilidad", en: "Availability" }
+tipo: definicion
+definicion:
+  es: "La información y los servicios están cuando hacen falta."
+  en: "Information and services are there when they are needed."
+relacionados: [confidencialidad, integridad]

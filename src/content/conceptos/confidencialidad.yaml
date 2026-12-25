@@ -1,0 +1,6 @@
+nombre: { es: "Confidencialidad", en: "Confidentiality" }
+tipo: definicion
+definicion:
+  es: "Solo ve la información quien debe verla."
+  en: "Only those who should see the information do."
+relacionados: [integridad, disponibilidad, { id: redes-computadores/propiedades-de-seguridad, nombre: { es: "Qué es una red segura", en: "What a secure network is" } }]

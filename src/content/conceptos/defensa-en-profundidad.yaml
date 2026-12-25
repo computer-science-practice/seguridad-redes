@@ -1,0 +1,6 @@
+nombre: { es: "Defensa en profundidad", en: "Defence in depth" }
+tipo: regla
+definicion:
+  es: "Varias barreras seguidas, para que el fallo de una no baste."
+  en: "Several barriers in a row, so that the failure of one is not enough."
+relacionados: [minimo-privilegio, tipos-de-controles]

@@ -10,7 +10,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Amenazas
 
-1. Seguridad y riesgo
+1. [Seguridad y riesgo](tema-1/)
 2. Ataques a las redes TCP/IP
 3. Denegación de servicio
 4. Ataques a personas y programas

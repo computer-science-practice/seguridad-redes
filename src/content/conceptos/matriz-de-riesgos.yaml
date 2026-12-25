@@ -1,0 +1,6 @@
+nombre: { es: "Matriz de riesgos", en: "Risk matrix" }
+tipo: metodo
+definicion:
+  es: "Se puntúan la probabilidad y el impacto de cada riesgo, se multiplican y se empieza por el mayor."
+  en: "The probability and the impact of each risk are scored and multiplied, and you start with the highest."
+relacionados: [riesgo]

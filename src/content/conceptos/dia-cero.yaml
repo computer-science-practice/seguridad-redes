@@ -1,0 +1,7 @@
+nombre: { es: "Día cero", en: "Zero-day" }
+tipo: definicion
+definicion:
+  es: "Vulnerabilidad que se aprovecha antes de que exista el parche."
+  en: "Vulnerability that is exploited before the patch exists."
+alias: { es: ["zero-day"], en: ["0-day"] }
+relacionados: [parche, defensa-en-profundidad]

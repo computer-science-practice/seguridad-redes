@@ -12,7 +12,7 @@ Un mismo ejemplo recorre la asignatura: la Clínica Olmeda, un centro médico in
 los historiales de sus pacientes. En cada tema se le añade una protección o se descubre un fallo.
 
 Los ataques se explican para poder reconocerlos y evitarlos: cómo funcionan, cómo se detectan y cómo se paran, sin
-instrucciones para lanzarlos. Probarlos en una red ajena sin permiso es un delito.
+instrucciones para lanzarlos. Probarlos en una red ajena sin permiso puede ser un delito.
 
 Se da por sabido lo que se explica en
 [Redes de Computadores](https://computer-science-practice.github.io/redes-computadores/): direcciones, puertos, TCP, DNS y
@@ -34,7 +34,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Amenazas
 
-1. Seguridad y riesgo
+1. [Seguridad y riesgo](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
 2. Ataques a las redes TCP/IP
 3. Denegación de servicio
 4. Ataques a personas y programas

@@ -1,0 +1,6 @@
+nombre: { es: "Quién ataca", en: "Who attacks" }
+tipo: definicion
+definicion:
+  es: "Delincuentes (dinero), personal de dentro (ya tiene acceso), activistas (publicidad) y Estados (espionaje y sabotaje)."
+  en: "Criminals (money), insiders (they already have access), activists (publicity) and states (espionage and sabotage)."
+relacionados: [amenaza]

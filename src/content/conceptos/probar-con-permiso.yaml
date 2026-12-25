@@ -1,0 +1,7 @@
+nombre: { es: "Prueba de penetración", en: "Penetration test" }
+tipo: definicion
+definicion:
+  es: "Intento de entrar en un sistema con permiso por escrito y límites, para encontrar los fallos. Sin permiso puede ser delito."
+  en: "Attempt to get into a system with written permission and limits, to find its flaws. Without permission it can be a crime."
+alias: { es: ["pentest"], en: ["pentest"] }
+relacionados: [fases-de-un-ataque, vulnerabilidad]

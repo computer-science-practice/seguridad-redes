@@ -1,0 +1,6 @@
+nombre: { es: "Superficie de ataque", en: "Attack surface" }
+tipo: definicion
+definicion:
+  es: "Todo lo que se puede intentar atacar: servicios, cuentas, programas. Se reduce apagando lo que no se usa."
+  en: "Everything someone can try to attack: services, accounts, programs. It is reduced by switching off what is not used."
+relacionados: [minimo-privilegio]

@@ -1,0 +1,6 @@
+nombre: { es: "Riesgo residual", en: "Residual risk" }
+tipo: definicion
+definicion:
+  es: "El que queda después de poner las medidas."
+  en: "What remains after the measures are in place."
+relacionados: [tratar-el-riesgo]

@@ -1,0 +1,6 @@
+nombre: { es: "Mínimo privilegio", en: "Least privilege" }
+tipo: regla
+definicion:
+  es: "Cada persona y cada programa tiene solo los permisos que necesita."
+  en: "Each person and each program has only the permissions they need."
+relacionados: [superficie-de-ataque, defensa-en-profundidad]

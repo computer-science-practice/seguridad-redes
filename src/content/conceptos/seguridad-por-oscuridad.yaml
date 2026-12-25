@@ -1,0 +1,6 @@
+nombre: { es: "Seguridad por oscuridad", en: "Security through obscurity" }
+tipo: definicion
+definicion:
+  es: "Confiar en que nadie sepa cómo funciona algo. No vale como única defensa."
+  en: "Trusting that nobody knows how something works. It is no good as the only defence."
+relacionados: [defensa-en-profundidad]

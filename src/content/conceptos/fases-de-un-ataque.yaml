@@ -1,0 +1,7 @@
+nombre: { es: "Fases de un ataque", en: "Phases of an attack" }
+tipo: definicion
+definicion:
+  es: "Reconocimiento, acceso inicial, asentarse, movimiento lateral y objetivo. Cortar una basta para pararlo."
+  en: "Reconnaissance, initial access, settling in, lateral movement and goal. Cutting one is enough to stop it."
+alias: { es: ["movimiento lateral", "reconocimiento"], en: ["lateral movement", "reconnaissance"] }
+relacionados: [ataque, defensa-en-profundidad]

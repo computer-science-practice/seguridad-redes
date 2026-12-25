@@ -1,0 +1,257 @@
+---
+title: 'Tema 1. Seguridad y riesgo'
+description: 'Qué se protege en una red, vulnerabilidades y amenazas, cómo se mide un riesgo y qué se hace con él, y las fases de un ataque.'
+sidebar:
+  label: '1. Seguridad y riesgo'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+La Clínica Olmeda es un centro médico inventado, con unas sesenta personas trabajando. Da citas por su web, manda correos a sus pacientes y guarda sus historiales. Un lunes por la mañana, los ordenadores no arrancan: alguien ha cifrado los ficheros y pide dinero.
+
+¿Qué ha fallado? ¿Se podía haber evitado? ¿Cuánto tendría que haber gastado la clínica en evitarlo? Este tema da las palabras y las cuentas para responder. En los siguientes se verá cada ataque y cada defensa, siempre en esta clínica.
+
+## Qué se protege
+
+<Explica concepto="activo">
+
+Un **activo** es algo que tiene valor para la organización y que hay que proteger: los historiales, la web de citas, el servidor de correo, la buena fama. Lo primero es hacer la lista. Nadie protege bien lo que no sabe que tiene.
+
+</Explica>
+
+De cada activo interesa que se cumplan tres cosas.
+
+<Explica concepto="confidencialidad">
+
+**Confidencialidad**: solo lo ve quien debe. Se rompe si alguien de fuera lee un historial, o si lo lee un empleado que no tenía por qué.
+
+</Explica>
+
+<Explica concepto="integridad">
+
+**Integridad**: nadie lo cambia sin permiso o por error y, si pasa, se nota. Se rompe si alguien modifica el grupo sanguíneo de un paciente.
+
+</Explica>
+
+<Explica concepto="disponibilidad">
+
+**Disponibilidad**: está cuando hace falta. Se rompe si la web de citas se cae, sea por un ataque o por un corte de luz.
+
+</Explica>
+
+Suelen llamarse la tríada CIA, por sus iniciales en inglés. No siempre pesan lo mismo. En la web de noticias de la clínica todo es público, así que la confidencialidad casi no importa, y la integridad, mucho.
+
+<Explica concepto="autenticidad">
+
+A las tres se añade a menudo la **autenticidad**: que cada mensaje y cada persona sean de verdad quien dicen ser. Un correo con el nombre de la directora que no ha escrito ella no es auténtico, aunque nadie lo haya leído ni cambiado por el camino.
+
+</Explica>
+
+## Vulnerabilidad, amenaza y ataque
+
+Son tres palabras que se confunden a menudo.
+
+<Explica concepto="vulnerabilidad">
+
+Una **vulnerabilidad** es una debilidad que alguien puede aprovechar: un programa con un fallo, una contraseña que es "1234", una puerta que no cierra. Está ahí aunque nadie la use.
+
+</Explica>
+
+<Explica concepto="amenaza">
+
+Una **amenaza** es algo que podría causar daño: una banda que pide rescates, un empleado enfadado, un incendio. Existe aunque tú no tengas ninguna debilidad.
+
+</Explica>
+
+<Explica concepto="ataque">
+
+Un **ataque** es el intento de aprovechar una vulnerabilidad. Si sale bien y afecta a un activo, hay un **incidente**.
+
+</Explica>
+
+En la clínica, el servidor de ficheros lleva meses sin actualizar (vulnerabilidad). Hay bandas que buscan servidores así (amenaza). El domingo por la noche, una lo encuentra y entra (ataque).
+
+<Explica concepto="quien-ataca">
+
+No todos los atacantes buscan lo mismo, y eso cambia qué defensa hace falta:
+
+- **Delincuentes**: quieren dinero. Atacan a muchos a la vez y se quedan con los más fáciles.
+- **Personal de dentro**: ya tiene acceso. Puede actuar con mala intención o por descuido.
+- **Activistas**: quieren que se hable de su causa.
+- **Estados**: espían o sabotean. Tienen tiempo y medios.
+
+A la clínica le preocupan sobre todo los dos primeros.
+
+</Explica>
+
+## Vulnerabilidades con nombre
+
+<Explica concepto="cve">
+
+Cuando se descubre un fallo en un programa conocido, se le da un identificador público, un **CVE**, con el año y un número: CVE-2021-44228. Así todos hablan del mismo fallo: el fabricante, quien escribe la alerta y quien tiene que instalar el arreglo.
+
+</Explica>
+
+<Explica concepto="cvss">
+
+La gravedad se mide con el **CVSS**, una nota de 0 a 10. Tiene en cuenta, por ejemplo, si se puede atacar desde la red, si hace falta una contraseña y a qué afecta.
+
+| Nota | Gravedad |
+|---|---|
+| 0,1 a 3,9 | Baja |
+| 4,0 a 6,9 | Media |
+| 7,0 a 8,9 | Alta |
+| 9,0 a 10 | Crítica |
+
+</Explica>
+
+La nota habla del fallo, no de tu red. Un fallo crítico en un equipo apagado en un cajón corre menos prisa que uno medio en la web de citas, sobre todo si ya hay quien lo está usando para atacar.
+
+<Explica concepto="parche">
+
+Un **parche** es la actualización que arregla un fallo. Instalarlos pronto es una de las defensas más baratas y eficaces: muchos ataques usan fallos para los que ya había parche.
+
+</Explica>
+
+<Explica concepto="dia-cero">
+
+Un **día cero** (en inglés, *zero-day*) es una vulnerabilidad que se aprovecha antes de que exista el parche. El nombre viene de los días que ha tenido el fabricante para arreglarla: cero. Contra él no sirve actualizar; ayudan las demás defensas.
+
+</Explica>
+
+## Medir el riesgo
+
+No se puede proteger todo al máximo. Hay que elegir, y para elegir hay que comparar.
+
+<Explica concepto="riesgo">
+
+El **riesgo** junta dos cosas: la **probabilidad** de que algo pase y el **impacto**, el daño que haría.
+
+> riesgo = probabilidad × impacto
+
+Si falta una de las dos, no hay riesgo que tratar: una vulnerabilidad en un equipo sin valor y sin conexión importa poco.
+
+</Explica>
+
+<Explica concepto="matriz-de-riesgos">
+
+Lo más sencillo es puntuar cada una de 1 (muy baja) a 5 (muy alta) y multiplicar. Es una **matriz de riesgos**:
+
+| Riesgo | Probabilidad | Impacto | Resultado |
+|---|---|---|---|
+| Cifran los ficheros y piden rescate | 3 | 5 | 15 |
+| Roban un portátil con historiales | 3 | 4 | 12 |
+| Se cae la web de citas una hora | 4 | 2 | 8 |
+| Se inunda la sala de servidores | 1 | 5 | 5 |
+
+Se empieza por arriba. Las notas las ponen personas, así que sirven para ordenar, no como medida exacta.
+
+</Explica>
+
+<Explica concepto="perdida-anual-esperada">
+
+Si se puede poner en dinero, se calcula la **pérdida anual esperada** (en inglés, *annualised loss expectancy* o ALE):
+
+> pérdida anual = coste de cada incidente × incidentes al año
+
+Si que cifren los ficheros costaría 40 000 € y se espera una vez cada cinco años, son 0,2 veces al año. La pérdida anual es 40 000 × 0,2 = 8000 €.
+
+</Explica>
+
+<Explica concepto="compensa-una-medida">
+
+Una medida compensa si cuesta menos de lo que ahorra. Con buenas copias de seguridad, el mismo incidente costaría 5000 €: la pérdida anual baja a 5000 × 0,2 = 1000 €. Ahorra 7000 € al año. Si las copias cuestan 3000 € al año, compensan: se ganan 4000 €.
+
+</Explica>
+
+## Qué hacer con un riesgo
+
+<Explica concepto="tratar-el-riesgo">
+
+Hay cuatro salidas:
+
+- **Reducirlo**: poner una medida que baje la probabilidad o el impacto. Es lo más común.
+- **Transferirlo**: que otro pague el daño, por ejemplo con un seguro. El golpe te lo llevas igual.
+- **Evitarlo**: dejar de hacer lo que lo causa, como no guardar un dato que no necesitas.
+- **Aceptarlo**: no hacer nada, porque la medida cuesta más que el daño. Tiene que ser una decisión, y por escrito, no un olvido.
+
+</Explica>
+
+<Explica concepto="riesgo-residual">
+
+Después de poner medidas siempre queda algo: el **riesgo residual**. En el ejemplo, los 1000 € al año que quedan con las copias. La seguridad total no existe; lo que se decide es cuánto riesgo se acepta.
+
+</Explica>
+
+<Explica concepto="tipos-de-controles">
+
+Cada medida, o **control**, actúa en un momento distinto:
+
+- **Preventivo**: impide el ataque. Una puerta con llave, una buena contraseña.
+- **De detección**: avisa de que está pasando. Un registro que alguien mira, una alarma.
+- **Correctivo**: arregla el daño. Recuperar una copia de seguridad.
+
+Hacen falta los tres. Si solo previenes, el día que falle no te enterarás.
+
+</Explica>
+
+## Ideas que se repiten
+
+<Explica concepto="defensa-en-profundidad">
+
+**Defensa en profundidad**: varias barreras, una detrás de otra, para que el fallo de una no baste. Si un correo malicioso pasa el filtro, que el ordenador esté actualizado; si aun así entra, que desde ese ordenador no se llegue a los historiales; si se llega, que haya copias.
+
+</Explica>
+
+<Explica concepto="minimo-privilegio">
+
+**Mínimo privilegio**: cada persona y cada programa tiene solo los permisos que necesita. Recepción ve las citas, no los diagnósticos. Así, quien robe la contraseña de recepción tampoco los ve.
+
+</Explica>
+
+<Explica concepto="superficie-de-ataque">
+
+La **superficie de ataque** es todo lo que se puede intentar atacar: servicios abiertos, cuentas, programas instalados. Cuanto menos haya, mejor. Un servicio que nadie usa se apaga.
+
+</Explica>
+
+<Explica concepto="seguridad-por-oscuridad">
+
+La **seguridad por oscuridad** es confiar en que nadie sepa cómo funciona algo, como poner la página de administración en una dirección rara. Ocultar puede sumar, pero no vale como única defensa: el día que se descubre, no queda nada.
+
+</Explica>
+
+## Las fases de un ataque
+
+<Explica concepto="fases-de-un-ataque">
+
+Un ataque serio no es un solo golpe. Suele seguir unas fases:
+
+1. **Reconocimiento**: averiguar qué hay y quién trabaja allí.
+2. **Acceso inicial**: entrar por algún sitio, casi siempre pequeño.
+3. **Asentarse**: conseguir volver a entrar aunque se reinicie el equipo.
+4. **Movimiento lateral**: pasar de ese equipo a otros más interesantes.
+5. **Objetivo**: robar los datos, cifrarlos o destruirlos.
+
+En la clínica: buscaron servidores antiguos, entraron por uno, crearon una cuenta, llegaron al de ficheros y lo cifraron.
+
+</Explica>
+
+Entre la primera fase y la última pueden pasar días o semanas. Es una buena noticia para quien defiende: basta con cortar **una** de las fases, y hay tiempo para darse cuenta.
+
+<Explica concepto="probar-con-permiso">
+
+Para encontrar los fallos antes que otros, muchas organizaciones encargan una **prueba de penetración** (en inglés, *pentest*): alguien intenta entrar, con permiso por escrito y límites claros, y cuenta cómo lo ha hecho.
+
+El permiso lo cambia todo. En España, saltarse la seguridad de un sistema ajeno para entrar sin autorización es delito (artículo 197 bis del Código Penal), aunque no se rompa ni se robe nada.
+
+</Explica>
+
+## Para practicar
+
+1. Haz una lista de cinco activos de tu casa o de tu trabajo. ¿Qué te importa más en cada uno: confidencialidad, integridad o disponibilidad?
+2. En una tienda por Internet, busca un ejemplo de vulnerabilidad, uno de amenaza y uno de ataque que tengan que ver entre sí.
+3. Robar un portátil de la clínica costaría 6000 €, y pasa una vez cada dos años. Cifrar los discos baja el coste a 1000 € por portátil robado, y cuesta 500 € al año. ¿Compensa?
+4. Pon un ejemplo de cada una de las cuatro maneras de tratar un riesgo, para una empresa de mensajería.
+5. Elige una de las fases de un ataque y piensa un control preventivo y uno de detección para ella.

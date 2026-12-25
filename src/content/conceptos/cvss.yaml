@@ -1,0 +1,9 @@
+nombre: { es: "CVSS", en: "CVSS" }
+tipo: definicion
+definicion:
+  es: "Nota de 0 a 10 de la gravedad de una vulnerabilidad. Baja hasta 3,9; media hasta 6,9; alta hasta 8,9; crítica desde 9."
+  en: "Score from 0 to 10 for the severity of a vulnerability. Low up to 3,9; medium up to 6,9; high up to 8,9; critical from 9."
+relacionados: [cve, riesgo]
+errores:
+  - es: "Tomar la nota como el riesgo: no sabe si tu equipo está expuesto ni lo que vale."
+    en: "Taking the score as the risk: it does not know whether your computer is exposed or what it is worth."

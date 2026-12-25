@@ -1,0 +1,6 @@
+nombre: { es: "Parche", en: "Patch" }
+tipo: definicion
+definicion:
+  es: "Actualización que arregla un fallo de un programa."
+  en: "Update that fixes a flaw in a program."
+relacionados: [vulnerabilidad, dia-cero]

@@ -1,0 +1,7 @@
+nombre: { es: "Tipos de controles", en: "Types of controls" }
+tipo: definicion
+definicion:
+  es: "Preventivos, que impiden; de detección, que avisan; y correctivos, que arreglan el daño."
+  en: "Preventive, which stop; detective, which warn; and corrective, which repair the damage."
+alias: { es: ["control preventivo", "control de detección", "control correctivo"], en: ["preventive control", "detective control", "corrective control"] }
+relacionados: [defensa-en-profundidad]

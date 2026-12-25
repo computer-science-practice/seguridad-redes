@@ -12,7 +12,7 @@ A single example runs through the subject: Clínica Olmeda, an invented medical 
 Internet and keeps its patients' records. In each topic a protection is added or a flaw is discovered.
 
 Attacks are explained so that you can recognise and prevent them: how they work, how they are detected and how they are
-stopped, with no instructions for launching them. Trying them on someone else's network without permission is a crime.
+stopped, with no instructions for launching them. Trying them on someone else's network without permission can be a crime.
 
 It takes for granted what is explained in
 [Computer Networks](https://computer-science-practice.github.io/redes-computadores/en/): addresses, ports, TCP, DNS and the
@@ -34,7 +34,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Threats
 
-1. Security and risk
+1. [Security and risk](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
 2. Attacks on TCP/IP networks
 3. Denial of service
 4. Attacks on people and programs

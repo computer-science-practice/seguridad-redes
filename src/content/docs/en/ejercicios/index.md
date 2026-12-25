@@ -1,0 +1,14 @@
+---
+title: Exercises
+description: Interactive exercises for Network Security.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Interactive exercises, each linked to the concepts it practises. Almost all are multiple-choice questions, many about a
+case, some firewall rules, a log or an exchange of messages.
+
+## Threats
+
+1. [Security and risk](tema-1/) · [exam](tema-1/examen/)

@@ -1,0 +1,9 @@
+nombre: { es: "CVE", en: "CVE" }
+tipo: definicion
+definicion:
+  es: "Identificador público de una vulnerabilidad, con el año y un número."
+  en: "Public identifier of a vulnerability, with the year and a number."
+ejemplo:
+  es: "CVE-2021-44228"
+  en: "CVE-2021-44228"
+relacionados: [cvss, vulnerabilidad, parche]

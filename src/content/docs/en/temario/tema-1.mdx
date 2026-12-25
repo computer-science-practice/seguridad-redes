@@ -1,0 +1,257 @@
+---
+title: 'Topic 1. Security and risk'
+description: 'What is protected on a network, vulnerabilities and threats, how a risk is measured and what is done about it, and the phases of an attack.'
+sidebar:
+  label: '1. Security and risk'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Clínica Olmeda is an invented medical centre with about sixty people working in it. It gives appointments through its website, sends emails to its patients and keeps their records. One Monday morning, the computers do not start: someone has encrypted the files and is asking for money.
+
+What went wrong? Could it have been prevented? How much should the clinic have spent on preventing it? This topic gives the words and the sums to answer. The following ones look at each attack and each defence, always in this clinic.
+
+## What is protected
+
+<Explica concepto="activo">
+
+An **asset** is something that has value for the organisation and has to be protected: the records, the appointments website, the mail server, its good name. The first step is to make the list. Nobody protects well what they do not know they have.
+
+</Explica>
+
+Of each asset we want three things to hold.
+
+<Explica concepto="confidencialidad">
+
+**Confidentiality**: only those who should see it do. It is broken if someone from outside reads a record, or if an employee with no reason to read it does.
+
+</Explica>
+
+<Explica concepto="integridad">
+
+**Integrity**: nobody changes it without permission or by mistake and, if it happens, it shows. It is broken if someone modifies a patient's blood group.
+
+</Explica>
+
+<Explica concepto="disponibilidad">
+
+**Availability**: it is there when needed. It is broken if the appointments website goes down, whether because of an attack or a power cut.
+
+</Explica>
+
+They are often called the CIA triad, after their initials. They do not always weigh the same. On the clinic's news page everything is public, so confidentiality hardly matters, and integrity matters a lot.
+
+<Explica concepto="autenticidad">
+
+**Authenticity** is often added to the three: that each message and each person really are who they say they are. An email with the director's name that the director did not write is not authentic, even if nobody has read or changed it on the way.
+
+</Explica>
+
+## Vulnerability, threat and attack
+
+These three words are often confused.
+
+<Explica concepto="vulnerabilidad">
+
+A **vulnerability** is a weakness someone can take advantage of: a program with a flaw, a password that is "1234", a door that does not close. It is there even if nobody uses it.
+
+</Explica>
+
+<Explica concepto="amenaza">
+
+A **threat** is something that could cause harm: a gang that demands ransoms, an angry employee, a fire. It exists even if you have no weakness at all.
+
+</Explica>
+
+<Explica concepto="ataque">
+
+An **attack** is the attempt to take advantage of a vulnerability. If it works and affects an asset, there is an **incident**.
+
+</Explica>
+
+In the clinic, the file server has gone months without updates (vulnerability). There are gangs looking for servers like that (threat). On Sunday night, one finds it and gets in (attack).
+
+<Explica concepto="quien-ataca">
+
+Not all attackers are after the same thing, and that changes which defence is needed:
+
+- **Criminals**: they want money. They attack many at once and keep the easiest ones.
+- **Insiders**: they already have access. They may act with bad intentions or out of carelessness.
+- **Activists**: they want people to talk about their cause.
+- **States**: they spy or sabotage. They have time and means.
+
+The clinic is mostly worried about the first two.
+
+</Explica>
+
+## Vulnerabilities with a name
+
+<Explica concepto="cve">
+
+When a flaw is discovered in a well-known program, it is given a public identifier, a **CVE**, with the year and a number: CVE-2021-44228. That way everyone talks about the same flaw: the manufacturer, whoever writes the alert and whoever has to install the fix.
+
+</Explica>
+
+<Explica concepto="cvss">
+
+Severity is measured with **CVSS**, a score from 0 to 10. It takes into account, for example, whether it can be attacked over the network, whether a password is needed and what it affects.
+
+| Score | Severity |
+|---|---|
+| 0,1 to 3,9 | Low |
+| 4,0 to 6,9 | Medium |
+| 7,0 to 8,9 | High |
+| 9,0 to 10 | Critical |
+
+</Explica>
+
+The score is about the flaw, not about your network. A critical flaw in a computer switched off in a drawer is less urgent than a medium one in the appointments website, above all if someone is already using it to attack.
+
+<Explica concepto="parche">
+
+A **patch** is the update that fixes a flaw. Installing them soon is one of the cheapest and most effective defences: many attacks use flaws for which there already was a patch.
+
+</Explica>
+
+<Explica concepto="dia-cero">
+
+A **zero-day** is a vulnerability that is exploited before the patch exists. The name comes from the days the manufacturer has had to fix it: zero. Updating does not help against it; the other defences do.
+
+</Explica>
+
+## Measuring risk
+
+Not everything can be protected to the maximum. You have to choose, and to choose you have to compare.
+
+<Explica concepto="riesgo">
+
+**Risk** brings two things together: the **probability** of something happening and the **impact**, the harm it would do.
+
+> risk = probability × impact
+
+If either is missing, there is no risk to treat: a vulnerability in a computer with no value and no connection matters little.
+
+</Explica>
+
+<Explica concepto="matriz-de-riesgos">
+
+The simplest thing is to score each from 1 (very low) to 5 (very high) and multiply. It is a **risk matrix**:
+
+| Risk | Probability | Impact | Result |
+|---|---|---|---|
+| Files are encrypted and a ransom is demanded | 3 | 5 | 15 |
+| A laptop with records is stolen | 3 | 4 | 12 |
+| The appointments website is down for an hour | 4 | 2 | 8 |
+| The server room is flooded | 1 | 5 | 5 |
+
+You start at the top. The scores are given by people, so they are useful for sorting, not as an exact measurement.
+
+</Explica>
+
+<Explica concepto="perdida-anual-esperada">
+
+If it can be put in money, the **annualised loss expectancy** (ALE) is calculated:
+
+> annual loss = cost of each incident × incidents per year
+
+If having the files encrypted would cost 40 000 € and is expected once every five years, that is 0,2 times a year. The annual loss is 40 000 × 0,2 = 8000 €.
+
+</Explica>
+
+<Explica concepto="compensa-una-medida">
+
+A measure is worth it if it costs less than it saves. With good backups, the same incident would cost 5000 €: the annual loss drops to 5000 × 0,2 = 1000 €. It saves 7000 € a year. If the backups cost 3000 € a year, they are worth it: 4000 € are gained.
+
+</Explica>
+
+## What to do about a risk
+
+<Explica concepto="tratar-el-riesgo">
+
+There are four ways out:
+
+- **Reduce it**: put in a measure that lowers the probability or the impact. It is the most common.
+- **Transfer it**: have someone else pay for the damage, for example with insurance. You still take the blow.
+- **Avoid it**: stop doing what causes it, such as not keeping data you do not need.
+- **Accept it**: do nothing, because the measure costs more than the damage. It has to be a decision, and in writing, not an oversight.
+
+</Explica>
+
+<Explica concepto="riesgo-residual">
+
+After putting measures in place something always remains: the **residual risk**. In the example, the 1000 € a year that remain with the backups. Total security does not exist; what is decided is how much risk is accepted.
+
+</Explica>
+
+<Explica concepto="tipos-de-controles">
+
+Each measure, or **control**, acts at a different moment:
+
+- **Preventive**: it stops the attack. A locked door, a good password.
+- **Detective**: it warns that it is happening. A log that someone looks at, an alarm.
+- **Corrective**: it repairs the damage. Restoring a backup.
+
+All three are needed. If you only prevent, the day it fails you will not find out.
+
+</Explica>
+
+## Ideas that come up again and again
+
+<Explica concepto="defensa-en-profundidad">
+
+**Defence in depth**: several barriers, one behind another, so that the failure of one is not enough. If a malicious email gets past the filter, let the computer be up to date; if it still gets in, let that computer not reach the records; if it does, let there be backups.
+
+</Explica>
+
+<Explica concepto="minimo-privilegio">
+
+**Least privilege**: each person and each program has only the permissions they need. Reception sees the appointments, not the diagnoses. That way, whoever steals reception's password does not see them either.
+
+</Explica>
+
+<Explica concepto="superficie-de-ataque">
+
+The **attack surface** is everything someone can try to attack: open services, accounts, installed programs. The less there is, the better. A service nobody uses is switched off.
+
+</Explica>
+
+<Explica concepto="seguridad-por-oscuridad">
+
+**Security through obscurity** is trusting that nobody knows how something works, such as putting the administration page at an odd address. Hiding can add something, but it is no good as the only defence: the day it is discovered, nothing is left.
+
+</Explica>
+
+## The phases of an attack
+
+<Explica concepto="fases-de-un-ataque">
+
+A serious attack is not a single blow. It usually follows some phases:
+
+1. **Reconnaissance**: finding out what there is and who works there.
+2. **Initial access**: getting in somewhere, almost always somewhere small.
+3. **Settling in**: making it possible to get back in even if the computer is restarted.
+4. **Lateral movement**: going from that computer to other, more interesting ones.
+5. **Goal**: stealing the data, encrypting it or destroying it.
+
+In the clinic: they looked for old servers, got in through one, created an account, reached the file server and encrypted it.
+
+</Explica>
+
+Days or weeks can go by between the first phase and the last. That is good news for the defenders: it is enough to cut **one** of the phases, and there is time to notice.
+
+<Explica concepto="probar-con-permiso">
+
+To find the flaws before others do, many organisations commission a **penetration test** (*pentest*): someone tries to get in, with written permission and clear limits, and explains how they did it.
+
+Permission changes everything. In Spain, bypassing the security of someone else's system to get in without authorisation is a crime (article 197 bis of the Criminal Code), even if nothing is broken or stolen.
+
+</Explica>
+
+## To practise
+
+1. Make a list of five assets in your home or at your work. What matters most to you in each one: confidentiality, integrity or availability?
+2. In an online shop, find an example of a vulnerability, one of a threat and one of an attack that are related to one another.
+3. Having a laptop stolen would cost the clinic 6000 €, and it happens once every two years. Encrypting the disks lowers the cost to 1000 € per stolen laptop, and costs 500 € a year. Is it worth it?
+4. Give an example of each of the four ways of treating a risk, for a courier company.
+5. Choose one of the phases of an attack and think of a preventive control and a detective one for it.

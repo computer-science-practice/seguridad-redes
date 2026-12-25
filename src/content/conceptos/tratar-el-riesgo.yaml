@@ -1,0 +1,6 @@
+nombre: { es: "Tratar un riesgo", en: "Treating a risk" }
+tipo: metodo
+definicion:
+  es: "Reducirlo, transferirlo, evitarlo o aceptarlo."
+  en: "Reduce it, transfer it, avoid it or accept it."
+relacionados: [riesgo, riesgo-residual]

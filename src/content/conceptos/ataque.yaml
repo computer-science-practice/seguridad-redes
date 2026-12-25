@@ -1,0 +1,7 @@
+nombre: { es: "Ataque e incidente", en: "Attack and incident" }
+tipo: definicion
+definicion:
+  es: "Ataque: intento de aprovechar una vulnerabilidad. Si afecta a un activo, hay un incidente."
+  en: "Attack: attempt to take advantage of a vulnerability. If it affects an asset, there is an incident."
+alias: { es: ["incidente"], en: ["incident"] }
+relacionados: [vulnerabilidad, amenaza, fases-de-un-ataque]
