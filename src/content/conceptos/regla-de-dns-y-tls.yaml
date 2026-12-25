@@ -1,0 +1,6 @@
+nombre: { es: "Buscar nombres en DNS y TLS", en: "Looking for names in DNS and TLS" }
+tipo: metodo
+definicion:
+  es: "`dns.query` y `tls.sni` enseñan con qué sitio se quiere hablar, aunque el contenido vaya cifrado."
+  en: "`dns.query` and `tls.sni` show which site someone wants to talk to, even if the content is encrypted."
+relacionados: [buferes-de-suricata, mando-y-control, vigilar-lo-cifrado]

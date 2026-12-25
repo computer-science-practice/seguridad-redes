@@ -1,0 +1,256 @@
+---
+title: 'Tema 9. Reglas de Suricata'
+description: 'Cómo leer y escribir reglas de Suricata: cabecera, contenidos, búferes de HTTP, DNS y TLS, umbrales, modo de bloqueo y cómo probarlas.'
+sidebar:
+  label: '9. Reglas de Suricata'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En la DMZ de la Clínica Olmeda hay ya un sensor. Ahora hay que decirle qué buscar. Lo haremos con Suricata, que es libre, y cuyas reglas se parecen mucho a las de otros programas.
+
+Para que pueda leer las peticiones a la web, el cortafuegos descifra ese tráfico y le pasa al sensor una copia ya abierta.
+
+## Las partes de una regla
+
+<Explica concepto="suricata">
+
+**Suricata** es un programa libre que puede trabajar como IDS, con una copia del tráfico, o como IPS, en medio. Junta los paquetes de cada conexión, reconoce el protocolo y compara lo que ve con sus reglas.
+
+</Explica>
+
+<Explica concepto="partes-de-una-regla-de-suricata">
+
+Una regla tiene tres partes: la **acción**, la **cabecera** y, entre paréntesis, las **opciones**.
+
+```text
+alert http $EXTERNAL_NET any -> 10.0.50.10 any (msg:"WEB admin"; flow:established,to_server; http.uri; content:"/admin"; sid:1000001; rev:1;)
+```
+
+- **Acción**: `alert`, avisar.
+- **Cabecera**: `http $EXTERNAL_NET any -> 10.0.50.10 any`. De quién a quién.
+- **Opciones**: qué hay que encontrar y cómo se llama el aviso. Cada una acaba en `;`, también la última.
+
+Avisa si alguien de fuera pide a la web una dirección que contiene `/admin`.
+
+</Explica>
+
+<Explica concepto="cabecera-de-suricata">
+
+La cabecera dice **protocolo, origen, puerto, dirección, destino y puerto**.
+
+- El protocolo puede ser de los de abajo (`tcp`, `udp`, `icmp`, `ip`) o de aplicación (`http`, `dns`, `tls`, `ssh`). Con `http`, la regla vale en **cualquier puerto**, porque Suricata reconoce el protocolo por lo que se dice, no por el número.
+- `->` va de izquierda a derecha. `<>` vale para los dos sentidos. No existe `<-`.
+- `any` es cualquiera, `!` niega y los corchetes hacen listas: `[80,443]`, `[10.0.0.0/16,!10.0.50.10]`.
+
+</Explica>
+
+<Explica concepto="home-net">
+
+`$HOME_NET` y `$EXTERNAL_NET` son **variables** que se definen en la configuración: la red propia y lo demás. En la clínica, `$HOME_NET` es 10.0.0.0/16 y `$EXTERNAL_NET`, `!$HOME_NET`. Si están mal puestas, casi ninguna regla funciona.
+
+</Explica>
+
+<Explica concepto="identificar-una-regla">
+
+Tres opciones identifican la regla:
+
+- `msg`: el texto del aviso.
+- `sid`: su número, único. Para las propias se usan del 1 000 000 al 1 999 999.
+- `rev`: la versión. Se sube al cambiarla.
+
+`classtype` dice de qué clase de ataque se trata, y de ahí sale la prioridad.
+
+</Explica>
+
+## Encontrar un texto
+
+<Explica concepto="content">
+
+`content` busca un texto exacto. Distingue mayúsculas, salvo que le siga `nocase`. Los bytes que no son letras se escriben en hexadecimal entre barras: `|0d 0a|` es un salto de línea. También se escriben así `"`, `;`, `:` y `|`, que en una regla tienen otro papel.
+
+Con `!` delante se pide que el texto **no** esté: `content:!"clinicaolmeda"`.
+
+Si hay varios `content`, tienen que aparecer **todos**, en cualquier orden.
+
+</Explica>
+
+<Explica concepto="posicion-de-un-content">
+
+Se puede decir **dónde** buscar:
+
+| Opción | Cuenta desde | Dice |
+|---|---|---|
+| `offset:4` | El principio | Empieza a buscar en el byte 4 |
+| `depth:8` | El principio (o el `offset`) | Busca solo en 8 bytes |
+| `distance:2` | El final del `content` anterior | Deja al menos 2 bytes en medio |
+| `within:10` | El final del `content` anterior | Cabe entero en los 10 siguientes |
+
+`startswith` y `endswith` piden que el texto esté justo al principio o al final. Cuanto más concreta es la posición, menos falsas alarmas.
+
+</Explica>
+
+<Explica concepto="buferes-de-suricata">
+
+Suricata separa cada mensaje en trozos, los **búferes**. Se escribe el nombre del búfer y, **después**, los `content` que se buscan en él:
+
+| Búfer | Contiene |
+|---|---|
+| `http.method` | GET, POST… |
+| `http.uri` | La dirección pedida, ya sin disfraces |
+| `http.host` | El nombre del sitio, en minúsculas |
+| `http.user_agent` | El programa que hace la petición |
+| `http.request_body` | Lo que se envía |
+| `dns.query` | El nombre por el que se pregunta |
+| `tls.sni` | El nombre del sitio al empezar una conexión TLS |
+
+El búfer vale hasta que se nombra otro.
+
+</Explica>
+
+`http.uri` llega limpio: si alguien escribe `/%61dmin`, el sensor ya ve `/admin`. Si interesa lo que se escribió tal cual, está `http.uri.raw`.
+
+<Explica concepto="regla-de-dns-y-tls">
+
+Aunque el contenido vaya cifrado, el nombre del sitio muchas veces se ve. Con esta regla, la clínica se entera si un equipo de dentro busca un sitio de mando y control:
+
+```text
+alert dns $HOME_NET any -> any any (msg:"DNS mando y control"; dns.query; content:"ordenes.example"; nocase; endswith; sid:1000002; rev:1;)
+```
+
+`endswith` hace que valga también para `a7.ordenes.example`.
+
+</Explica>
+
+<Explica concepto="pcre">
+
+Para lo que no es un texto fijo está `pcre`, que usa una **expresión regular**: `pcre:"/id=\d{6,}/"`. Es más lenta, así que se pone junto a un `content` que descarte antes casi todo.
+
+</Explica>
+
+## Mirar la conexión
+
+<Explica concepto="flow">
+
+`flow` dice en qué momento y en qué sentido:
+
+- `established`: la conexión ya está abierta. Un paquete suelto e inventado no hace saltar la regla.
+- `to_server` y `to_client`: hacia el servidor o hacia el cliente. Son **los papeles de la conexión**, no las redes.
+
+</Explica>
+
+<Explica concepto="flags-e-itype">
+
+Otras opciones miran las cabeceras:
+
+- `flags:S`: el paquete TCP lleva solo la marca SYN. Sirve para contar intentos de conexión.
+- `itype:8`: ICMP de tipo 8, un ping.
+- `dsize:>800`: el paquete lleva más de 800 bytes de datos.
+
+</Explica>
+
+<Explica concepto="flowbits">
+
+A veces hacen falta **dos reglas**: una apunta algo en la conexión y otra lo consulta. Eso es `flowbits`:
+
+```text
+alert http any any -> 10.0.50.10 any (msg:"Entra en admin"; http.uri; content:"/admin"; flowbits:set,admin; flowbits:noalert; sid:1000003; rev:1;)
+alert http 10.0.50.10 any -> any any (msg:"Admin responde 200"; http.stat_code; content:"200"; flowbits:isset,admin; sid:1000004; rev:1;)
+```
+
+La primera no avisa (`noalert`), solo pone la marca. La segunda avisa si, en esa misma conexión, la web contesta 200: ha dejado entrar.
+
+</Explica>
+
+## Contar antes de avisar
+
+<Explica concepto="threshold">
+
+Un fallo de contraseña es normal; veinte en un minuto, no. `threshold` cuenta las veces que la regla cuadra:
+
+```text
+alert tcp any any -> $HOME_NET 22 (msg:"SSH muchos intentos"; flags:S; threshold: type threshold, track by_src, count 5, seconds 60; sid:1000005; rev:1;)
+```
+
+`track by_src` lleva una cuenta por cada origen; `by_dst`, por cada destino. Hay tres tipos principales:
+
+| Tipo | Con `count 5, seconds 60` |
+|---|---|
+| `threshold` | Avisa la 5.ª vez, y vuelve a contar: la 10.ª, la 15.ª… |
+| `limit` | Avisa las 5 primeras veces del minuto, y calla el resto |
+| `both` | Avisa una sola vez por minuto, al llegar a 5 |
+
+</Explica>
+
+<Explica concepto="detection-filter">
+
+`detection_filter` se parece, pero avisa en **todas** las veces a partir de pasar la cuenta. Con `count 5`, avisa en la 6.ª, la 7.ª, la 8.ª… Es útil para bloquear: deja pasar unas pocas y corta las siguientes.
+
+</Explica>
+
+## De avisar a cortar
+
+<Explica concepto="acciones-de-suricata">
+
+Si está en medio, como IPS, puede hacer más:
+
+- `alert`: avisa.
+- `drop`: tira el paquete y avisa.
+- `reject`: lo tira y además contesta que no, con un RST o un ICMP.
+- `pass`: no mira más ese paquete. Es una excepción.
+
+Con una copia del tráfico, `drop` no puede cortar nada.
+
+</Explica>
+
+<Explica concepto="orden-de-las-acciones">
+
+Aquí **no** decide la primera regla del fichero, como en un cortafuegos. Se miran todas, y las acciones van en este orden: `pass`, `drop`, `reject`, `alert`. Una regla `pass` gana aunque esté escrita al final.
+
+</Explica>
+
+## Trabajar con reglas
+
+<Explica concepto="conjuntos-de-reglas">
+
+Nadie escribe todas las reglas a mano. Hay **conjuntos** que se actualizan a diario, como Emerging Threats Open, que es gratuito. Se bajan con `suricata-update`. Las propias van en un fichero aparte, para que la actualización no las pise.
+
+</Explica>
+
+<Explica concepto="eve-json">
+
+Los avisos salen en un fichero, `eve.json`, con una línea por suceso:
+
+```json
+{"timestamp":"2026-11-03T02:14:07","event_type":"alert","src_ip":"198.51.100.7","dest_ip":"10.0.50.10","dest_port":443,"alert":{"signature_id":1000001,"signature":"WEB admin","severity":3}}
+```
+
+Está pensado para que lo lea otro programa. En la gravedad (`severity`), 1 es lo **más** grave.
+
+</Explica>
+
+<Explica concepto="probar-una-regla">
+
+Una regla no se pone sin probarla:
+
+1. Comprobar que está bien escrita: `suricata -T`.
+2. Pasarle una captura **con** el ataque: tiene que avisar.
+3. Pasarle una captura de un día **normal**: tiene que callar.
+4. Dejarla avisando unos días, y solo entonces cambiarla a `drop`.
+
+</Explica>
+
+<Explica concepto="buena-regla">
+
+Una buena regla busca **lo que el ataque no puede cambiar**. El nombre del programa que hace la petición se cambia en un segundo; el fallo que aprovecha, no. Y dice sentido, búfer y posición, para no saltar con cualquier cosa.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe una regla que avise si alguien de la oficina pide un nombre que acabe en `.onion`.
+2. ¿Qué cambia si en la primera regla del tema se quita `http.uri`?
+3. Con `type both, count 3, seconds 60`, ¿cuántos avisos dan diez intentos en un minuto?
+4. ¿Por qué `$HOME_NET any -> $EXTERNAL_NET any` no ve un ataque entre dos equipos de la oficina?
+5. Escribe la excepción para que el escáner propio, 10.0.99.7, no haga saltar nada. ¿Qué riesgo tiene?

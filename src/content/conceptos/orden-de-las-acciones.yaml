@@ -1,0 +1,9 @@
+nombre: { es: "Orden de las acciones", en: "Order of the actions" }
+tipo: regla
+definicion:
+  es: "Primero `pass`, después `drop`, `reject` y `alert`, estén donde estén en el fichero."
+  en: "First `pass`, then `drop`, `reject` and `alert`, wherever they are in the file."
+relacionados: [acciones-de-suricata, tabla-de-reglas]
+errores:
+  - es: "Creer que decide la primera del fichero, como en un cortafuegos."
+    en: "Believing that the first in the file decides, as in a firewall."

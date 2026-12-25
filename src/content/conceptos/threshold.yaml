@@ -1,0 +1,6 @@
+nombre: { es: "Opción threshold", en: "threshold option" }
+tipo: definicion
+definicion:
+  es: "Cuenta las veces que cuadra. `threshold` avisa cada N, `limit` solo las N primeras y `both` una vez por periodo al llegar a N."
+  en: "It counts the times it matches. `threshold` raises an alert every N, `limit` only the first N and `both` once per period on reaching N."
+relacionados: [detection-filter, fatiga-de-alertas]

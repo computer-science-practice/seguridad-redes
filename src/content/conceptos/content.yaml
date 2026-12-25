@@ -1,0 +1,6 @@
+nombre: { es: "Opción content", en: "content option" }
+tipo: definicion
+definicion:
+  es: "Busca un texto exacto, distinguiendo mayúsculas salvo con `nocase`. Con `!`, exige que no esté. Si hay varios, tienen que estar todos."
+  en: "It looks for an exact text, case sensitive except with `nocase`. With `!`, it requires it not to be there. If there are several, they all have to be there."
+relacionados: [posicion-de-un-content, buferes-de-suricata, pcre]

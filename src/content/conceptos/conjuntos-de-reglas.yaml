@@ -1,0 +1,7 @@
+nombre: { es: "Conjuntos de reglas", en: "Rule sets" }
+tipo: definicion
+definicion:
+  es: "Reglas hechas por otros y actualizadas a menudo. Se bajan con `suricata-update`; las propias van aparte."
+  en: "Rules made by others and updated often. They are downloaded with `suricata-update`; your own go separately."
+alias: { es: ["suricata-update"], en: ["suricata-update"] }
+relacionados: [afinar-un-ids]

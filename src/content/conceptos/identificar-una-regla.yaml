@@ -1,0 +1,7 @@
+nombre: { es: "msg, sid y rev", en: "msg, sid and rev" }
+tipo: regla
+definicion:
+  es: "Texto del aviso, número único de la regla y su versión. Las propias usan números a partir de 1 000 000."
+  en: "Text of the alert, unique number of the rule and its version. Your own use numbers from 1 000 000 on."
+alias: { es: ["sid"], en: ["sid"] }
+relacionados: [partes-de-una-regla-de-suricata, conjuntos-de-reglas]

@@ -1,0 +1,6 @@
+nombre: { es: "Qué hace buena a una regla", en: "What makes a rule good" }
+tipo: regla
+definicion:
+  es: "Busca lo que el ataque no puede cambiar y dice sentido, búfer y posición."
+  en: "It looks for what the attack cannot change and states direction, buffer and position."
+relacionados: [content, evadir-un-ids]

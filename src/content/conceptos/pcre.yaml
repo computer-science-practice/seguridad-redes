@@ -1,0 +1,6 @@
+nombre: { es: "Opción pcre", en: "pcre option" }
+tipo: definicion
+definicion:
+  es: "Busca con una expresión regular. Es lenta: se acompaña de un `content`."
+  en: "It searches with a regular expression. It is slow: it goes together with a `content`."
+relacionados: [content]

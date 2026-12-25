@@ -1,0 +1,6 @@
+nombre: { es: "Probar una regla", en: "Testing a rule" }
+tipo: metodo
+definicion:
+  es: "Comprobar la escritura, ver que avisa con el ataque y que calla con tráfico normal, y solo después bloquear."
+  en: "Checking the syntax, seeing that it raises an alert with the attack and keeps quiet with normal traffic, and only then blocking."
+relacionados: [afinar-un-ids, acciones-de-suricata]

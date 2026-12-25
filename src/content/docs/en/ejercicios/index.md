@@ -25,3 +25,4 @@ case, some firewall rules, a log or an exchange of messages.
 ## Detecting and responding
 
 8. [Intrusion detection](tema-8/) · [exam](tema-8/examen/)
+9. [Suricata rules](tema-9/) · [exam](tema-9/examen/)

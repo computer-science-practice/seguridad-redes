@@ -1,0 +1,6 @@
+nombre: { es: "Opción flowbits", en: "flowbits option" }
+tipo: definicion
+definicion:
+  es: "Una regla pone una marca en la conexión y otra la consulta. Con `noalert`, la primera no avisa."
+  en: "One rule sets a mark on the connection and another looks it up. With `noalert`, the first raises no alert."
+relacionados: [flow]

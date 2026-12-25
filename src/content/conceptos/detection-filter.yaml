@@ -1,0 +1,6 @@
+nombre: { es: "Opción detection_filter", en: "detection_filter option" }
+tipo: definicion
+definicion:
+  es: "Calla las N primeras veces y avisa en todas las siguientes del periodo."
+  en: "It keeps quiet the first N times and raises an alert on all the following ones in the period."
+relacionados: [threshold, limitar-el-ritmo]

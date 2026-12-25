@@ -1,0 +1,6 @@
+nombre: { es: "Fichero eve.json", en: "eve.json file" }
+tipo: definicion
+definicion:
+  es: "Salida de Suricata, con una línea por suceso, pensada para que la lea otro programa."
+  en: "Suricata's output, with one line per event, meant to be read by another program."
+relacionados: [suricata, deteccion-distribuida]

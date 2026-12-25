@@ -1,0 +1,9 @@
+nombre: { es: "Cabecera de una regla", en: "Header of a rule" }
+tipo: regla
+definicion:
+  es: "Protocolo, origen, puerto, sentido, destino y puerto. Con un protocolo de aplicación vale en cualquier puerto."
+  en: "Protocol, source, port, direction, destination and port. With an application protocol it is good on any port."
+relacionados: [home-net, partes-de-una-regla-de-suricata]
+errores:
+  - es: "Escribir `<-`: no existe. Se cambian de sitio origen y destino."
+    en: "Writing `<-`: it does not exist. Source and destination are swapped round."

@@ -1,0 +1,6 @@
+nombre: { es: "flags, itype y dsize", en: "flags, itype and dsize" }
+tipo: regla
+definicion:
+  es: "Miran las marcas de TCP, el tipo de ICMP y cuántos datos lleva el paquete."
+  en: "They look at the TCP flags, the ICMP type and how much data the packet carries."
+relacionados: [threshold, escaneo-de-puertos]

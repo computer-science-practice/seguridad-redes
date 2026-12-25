@@ -1,0 +1,6 @@
+nombre: { es: "Acciones alert, drop, reject y pass", en: "alert, drop, reject and pass actions" }
+tipo: regla
+definicion:
+  es: "Avisar; tirar y avisar; tirar y contestar que no; y no mirar más. Cortar solo se puede estando en medio."
+  en: "Raise an alert; throw away and raise an alert; throw away and answer no; and look no further. Cutting off is only possible when in the middle."
+relacionados: [ips, orden-de-las-acciones]

@@ -1,0 +1,6 @@
+nombre: { es: "Variables HOME_NET y EXTERNAL_NET", en: "HOME_NET and EXTERNAL_NET variables" }
+tipo: definicion
+definicion:
+  es: "La red propia y todo lo demás. Se definen en la configuración y se usan en las cabeceras."
+  en: "Your own network and everything else. They are defined in the configuration and used in the headers."
+relacionados: [cabecera-de-suricata]

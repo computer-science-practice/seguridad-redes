@@ -1,0 +1,256 @@
+---
+title: 'Topic 9. Suricata rules'
+description: 'How to read and write Suricata rules: header, contents, HTTP, DNS and TLS buffers, thresholds, blocking mode and how to test them.'
+sidebar:
+  label: '9. Suricata rules'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+There is already a sensor in Clínica Olmeda's DMZ. Now it has to be told what to look for. We will do it with Suricata, which is free software, and whose rules are very similar to those of other programs.
+
+So that it can read the requests to the website, the firewall decrypts that traffic and hands the sensor a copy already opened.
+
+## The parts of a rule
+
+<Explica concepto="suricata">
+
+**Suricata** is a free software program that can work as an IDS, with a copy of the traffic, or as an IPS, in the middle. It puts together the packets of each connection, recognises the protocol and compares what it sees with its rules.
+
+</Explica>
+
+<Explica concepto="partes-de-una-regla-de-suricata">
+
+A rule has three parts: the **action**, the **header** and, in brackets, the **options**.
+
+```text
+alert http $EXTERNAL_NET any -> 10.0.50.10 any (msg:"WEB admin"; flow:established,to_server; http.uri; content:"/admin"; sid:1000001; rev:1;)
+```
+
+- **Action**: `alert`, raise an alert.
+- **Header**: `http $EXTERNAL_NET any -> 10.0.50.10 any`. From whom to whom.
+- **Options**: what has to be found and what the alert is called. Each one ends in `;`, the last one too.
+
+It raises an alert if someone outside asks the website for an address containing `/admin`.
+
+</Explica>
+
+<Explica concepto="cabecera-de-suricata">
+
+The header says **protocol, source, port, direction, destination and port**.
+
+- The protocol can be one of the lower ones (`tcp`, `udp`, `icmp`, `ip`) or an application one (`http`, `dns`, `tls`, `ssh`). With `http`, the rule is good on **any port**, because Suricata recognises the protocol by what is said, not by the number.
+- `->` goes from left to right. `<>` is good for both directions. There is no `<-`.
+- `any` is anyone, `!` negates and square brackets make lists: `[80,443]`, `[10.0.0.0/16,!10.0.50.10]`.
+
+</Explica>
+
+<Explica concepto="home-net">
+
+`$HOME_NET` and `$EXTERNAL_NET` are **variables** defined in the configuration: your own network and the rest. In the clinic, `$HOME_NET` is 10.0.0.0/16 and `$EXTERNAL_NET`, `!$HOME_NET`. If they are set wrongly, hardly any rule works.
+
+</Explica>
+
+<Explica concepto="identificar-una-regla">
+
+Three options identify the rule:
+
+- `msg`: the text of the alert.
+- `sid`: its number, unique. For your own, those from 1 000 000 to 1 999 999 are used.
+- `rev`: the version. It goes up when the rule is changed.
+
+`classtype` says which class of attack it is, and the priority comes from there.
+
+</Explica>
+
+## Finding a text
+
+<Explica concepto="content">
+
+`content` looks for an exact text. It is case sensitive, unless `nocase` follows it. Bytes that are not letters are written in hexadecimal between bars: `|0d 0a|` is a line break. That is also how `"`, `;`, `:` and `|` are written, since they have another role in a rule.
+
+With `!` in front, the text is required **not** to be there: `content:!"clinicaolmeda"`.
+
+If there are several `content`, **all** of them have to appear, in any order.
+
+</Explica>
+
+<Explica concepto="posicion-de-un-content">
+
+You can say **where** to look:
+
+| Option | Counts from | Says |
+|---|---|---|
+| `offset:4` | The start | Start looking at byte 4 |
+| `depth:8` | The start (or the `offset`) | Look only in 8 bytes |
+| `distance:2` | The end of the previous `content` | Leave at least 2 bytes in between |
+| `within:10` | The end of the previous `content` | It fits whole in the next 10 |
+
+`startswith` and `endswith` require the text to be right at the start or at the end. The more specific the position, the fewer false alarms.
+
+</Explica>
+
+<Explica concepto="buferes-de-suricata">
+
+Suricata separates each message into pieces, the **buffers**. You write the name of the buffer and, **after it**, the `content` to be looked for in it:
+
+| Buffer | Contains |
+|---|---|
+| `http.method` | GET, POST… |
+| `http.uri` | The address requested, with disguises already removed |
+| `http.host` | The name of the site, in lower case |
+| `http.user_agent` | The program making the request |
+| `http.request_body` | What is sent |
+| `dns.query` | The name being asked for |
+| `tls.sni` | The name of the site when a TLS connection starts |
+
+The buffer is good until another one is named.
+
+</Explica>
+
+`http.uri` arrives clean: if someone writes `/%61dmin`, the sensor already sees `/admin`. If what was written exactly is of interest, there is `http.uri.raw`.
+
+<Explica concepto="regla-de-dns-y-tls">
+
+Even if the content is encrypted, the name of the site can often be seen. With this rule, the clinic finds out if an inside computer looks for a command and control site:
+
+```text
+alert dns $HOME_NET any -> any any (msg:"DNS command and control"; dns.query; content:"ordenes.example"; nocase; endswith; sid:1000002; rev:1;)
+```
+
+`endswith` makes it good for `a7.ordenes.example` too.
+
+</Explica>
+
+<Explica concepto="pcre">
+
+For what is not a fixed text there is `pcre`, which uses a **regular expression**: `pcre:"/id=\d{6,}/"`. It is slower, so it is placed next to a `content` that rules out almost everything first.
+
+</Explica>
+
+## Looking at the connection
+
+<Explica concepto="flow">
+
+`flow` says at which moment and in which direction:
+
+- `established`: the connection is already open. A stray, made-up packet does not set off the rule.
+- `to_server` and `to_client`: towards the server or towards the client. They are **the roles in the connection**, not the networks.
+
+</Explica>
+
+<Explica concepto="flags-e-itype">
+
+Other options look at the headers:
+
+- `flags:S`: the TCP packet carries only the SYN flag. It is useful for counting connection attempts.
+- `itype:8`: ICMP type 8, a ping.
+- `dsize:>800`: the packet carries more than 800 bytes of data.
+
+</Explica>
+
+<Explica concepto="flowbits">
+
+Sometimes **two rules** are needed: one notes something down in the connection and another looks it up. That is `flowbits`:
+
+```text
+alert http any any -> 10.0.50.10 any (msg:"Goes into admin"; http.uri; content:"/admin"; flowbits:set,admin; flowbits:noalert; sid:1000003; rev:1;)
+alert http 10.0.50.10 any -> any any (msg:"Admin answers 200"; http.stat_code; content:"200"; flowbits:isset,admin; sid:1000004; rev:1;)
+```
+
+The first raises no alert (`noalert`), it only sets the mark. The second raises one if, in that same connection, the website answers 200: it has let them in.
+
+</Explica>
+
+## Counting before raising the alert
+
+<Explica concepto="threshold">
+
+One password failure is normal; twenty in a minute are not. `threshold` counts the times the rule matches:
+
+```text
+alert tcp any any -> $HOME_NET 22 (msg:"SSH many attempts"; flags:S; threshold: type threshold, track by_src, count 5, seconds 60; sid:1000005; rev:1;)
+```
+
+`track by_src` keeps one count for each source; `by_dst`, for each destination. There are three main types:
+
+| Type | With `count 5, seconds 60` |
+|---|---|
+| `threshold` | Raises an alert the 5th time, and starts counting again: the 10th, the 15th… |
+| `limit` | Raises an alert the first 5 times of the minute, and keeps quiet about the rest |
+| `both` | Raises a single alert per minute, on reaching 5 |
+
+</Explica>
+
+<Explica concepto="detection-filter">
+
+`detection_filter` is similar, but raises an alert **every** time once the count has been passed. With `count 5`, it raises one the 6th time, the 7th, the 8th… It is useful for blocking: it lets a few through and cuts off the following ones.
+
+</Explica>
+
+## From raising alerts to cutting off
+
+<Explica concepto="acciones-de-suricata">
+
+If it is in the middle, as an IPS, it can do more:
+
+- `alert`: raises an alert.
+- `drop`: throws the packet away and raises an alert.
+- `reject`: throws it away and also answers no, with an RST or an ICMP.
+- `pass`: does not look at that packet any further. It is an exception.
+
+With a copy of the traffic, `drop` cannot cut anything off.
+
+</Explica>
+
+<Explica concepto="orden-de-las-acciones">
+
+Here the first rule in the file does **not** decide, as it does in a firewall. They are all looked at, and the actions go in this order: `pass`, `drop`, `reject`, `alert`. A `pass` rule wins even if it is written at the end.
+
+</Explica>
+
+## Working with rules
+
+<Explica concepto="conjuntos-de-reglas">
+
+Nobody writes all the rules by hand. There are **rule sets** updated daily, such as Emerging Threats Open, which is free. They are downloaded with `suricata-update`. Your own go in a separate file, so that the update does not overwrite them.
+
+</Explica>
+
+<Explica concepto="eve-json">
+
+The alerts come out in a file, `eve.json`, with one line per event:
+
+```json
+{"timestamp":"2026-11-03T02:14:07","event_type":"alert","src_ip":"198.51.100.7","dest_ip":"10.0.50.10","dest_port":443,"alert":{"signature_id":1000001,"signature":"WEB admin","severity":3}}
+```
+
+It is meant to be read by another program. In the severity (`severity`), 1 is the **most** serious.
+
+</Explica>
+
+<Explica concepto="probar-una-regla">
+
+A rule is not put in place without testing it:
+
+1. Check that it is well written: `suricata -T`.
+2. Feed it a capture **with** the attack: it has to raise an alert.
+3. Feed it a capture of a **normal** day: it has to keep quiet.
+4. Leave it raising alerts for a few days, and only then change it to `drop`.
+
+</Explica>
+
+<Explica concepto="buena-regla">
+
+A good rule looks for **what the attack cannot change**. The name of the program making the request is changed in a second; the flaw it takes advantage of is not. And it states direction, buffer and position, so as not to go off with just anything.
+
+</Explica>
+
+## To practise
+
+1. Write a rule that raises an alert if someone in the office asks for a name ending in `.onion`.
+2. What changes if `http.uri` is removed from the topic's first rule?
+3. With `type both, count 3, seconds 60`, how many alerts do ten attempts in a minute give?
+4. Why does `$HOME_NET any -> $EXTERNAL_NET any` not see an attack between two office computers?
+5. Write the exception so that your own scanner, 10.0.99.7, sets nothing off. What risk does it have?

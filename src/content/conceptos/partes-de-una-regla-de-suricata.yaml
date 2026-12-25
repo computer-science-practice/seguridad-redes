@@ -1,0 +1,9 @@
+nombre: { es: "Partes de una regla", en: "Parts of a rule" }
+tipo: definicion
+definicion:
+  es: "Acción, cabecera (de quién a quién) y opciones entre paréntesis, cada una acabada en punto y coma."
+  en: "Action, header (from whom to whom) and options in brackets, each ending in a semicolon."
+ejemplo:
+  es: "`alert http any any -> 10.0.50.10 any (msg:\"WEB admin\"; http.uri; content:\"/admin\"; sid:1000001; rev:1;)`"
+  en: "`alert http any any -> 10.0.50.10 any (msg:\"WEB admin\"; http.uri; content:\"/admin\"; sid:1000001; rev:1;)`"
+relacionados: [cabecera-de-suricata, content, identificar-una-regla]

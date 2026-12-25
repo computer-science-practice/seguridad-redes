@@ -1,0 +1,6 @@
+nombre: { es: "Suricata", en: "Suricata" }
+tipo: definicion
+definicion:
+  es: "Programa libre que vigila el tráfico con reglas, como IDS o como IPS."
+  en: "Free software program that watches the traffic with rules, as an IDS or as an IPS."
+relacionados: [ids-de-red, partes-de-una-regla-de-suricata]

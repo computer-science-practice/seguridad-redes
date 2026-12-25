@@ -1,0 +1,7 @@
+nombre: { es: "Opción flow", en: "flow option" }
+tipo: definicion
+definicion:
+  es: "Pide que la conexión esté establecida y que el mensaje vaya hacia el servidor o hacia el cliente."
+  en: "It requires the connection to be established and the message to be going to the server or to the client."
+alias: { es: ["to_server", "established"], en: ["to_server", "established"] }
+relacionados: [cabecera-de-suricata, flowbits]

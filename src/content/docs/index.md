@@ -48,7 +48,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 ### Detectar y responder
 
 8. [Detección de intrusos](temario/tema-8/) · [resumen](resumen/tema-8/) · [ejercicios](ejercicios/tema-8/) · [examen](ejercicios/tema-8/examen/)
-9. Reglas de Suricata
+9. [Reglas de Suricata](temario/tema-9/) · [resumen](resumen/tema-9/) · [ejercicios](ejercicios/tema-9/) · [examen](ejercicios/tema-9/examen/)
 10. Registros, SIEM y respuesta a incidentes
 
 ### Criptografía y autenticación

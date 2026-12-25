@@ -1,0 +1,7 @@
+nombre: { es: "offset, depth, distance y within", en: "offset, depth, distance and within" }
+tipo: regla
+definicion:
+  es: "`offset` y `depth` cuentan desde el principio; `distance` y `within`, desde el final del `content` anterior."
+  en: "`offset` and `depth` count from the start; `distance` and `within`, from the end of the previous `content`."
+alias: { es: ["startswith", "endswith"], en: ["startswith", "endswith"] }
+relacionados: [content]

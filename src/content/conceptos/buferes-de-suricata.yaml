@@ -1,0 +1,10 @@
+nombre: { es: "Búferes", en: "Buffers" }
+tipo: definicion
+definicion:
+  es: "Trozos ya separados de un mensaje, como `http.uri` o `dns.query`. Se nombran antes del `content` que se busca en ellos."
+  en: "Pieces of a message already separated, such as `http.uri` or `dns.query`. They are named before the `content` looked for in them."
+alias: { es: ["sticky buffer", "http.uri"], en: ["sticky buffer", "http.uri"] }
+relacionados: [content, regla-de-dns-y-tls]
+errores:
+  - es: "Nombrar el búfer después del `content`: esa búsqueda se hace en todo el mensaje."
+    en: "Naming the buffer after the `content`: that search is done over the whole message."
