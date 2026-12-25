@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- pulverizar-contrasenas
+enunciado:
+  es: El registro muestra, en una hora, un fallo de entrada en cada una de las 60 cuentas de la clínica,
+    desde tres direcciones. Ninguna se ha bloqueado. ¿Qué es?
+  en: The log shows, within an hour, one login failure on each of the clinic's 60 accounts, from three
+    addresses. None has been locked. What is it?
+opciones:
+- texto:
+    es: Sesenta personas que se han equivocado
+    en: Sixty people who have made a mistake
+  porque:
+    es: Es demasiada casualidad.
+    en: That is too much of a coincidence.
+- texto:
+    es: Una denegación de servicio
+    en: A denial of service
+  porque:
+    es: Sesenta peticiones no cargan nada.
+    en: Sixty requests are no load at all.
+- texto:
+    es: 'Pulverización: una contraseña para todas'
+    en: 'Spraying: one password for all of them'
+  correcta: true
+  porque:
+    es: No llega al límite de ninguna.
+    en: It does not reach any one's limit.
+- texto:
+    es: Fuerza bruta contra una cuenta
+    en: Brute force against one account
+  porque:
+    es: Habría muchos fallos en la misma.
+    en: There would be many failures on the same one.
+pistas:
+- es: Mira cuántos intentos hay por cuenta y cuántas cuentas.
+  en: Look at how many attempts there are per account and how many accounts.
+explicacion:
+  es: La [[pulverizar-contrasenas|pulverización]] se ve juntando los registros, no cuenta a cuenta.
+  en: '[[pulverizar-contrasenas|Spraying]] is seen by putting the logs together, not account by account.'

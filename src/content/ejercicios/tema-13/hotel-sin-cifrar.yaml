@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- portal-cautivo
+enunciado:
+  es: La Wi-Fi de un hotel no tiene contraseña, pero al abrir el navegador pide el número de habitación.
+    ¿Va cifrada la Wi-Fi?
+  en: A hotel's Wi-Fi has no password, but on opening the browser it asks for your room number. Is the
+    Wi-Fi encrypted?
+opciones:
+- texto:
+    es: 'No: el portal controla la salida, no protege el aire'
+    en: 'No: the portal controls the way out, it does not protect the air'
+  correcta: true
+  porque:
+    es: Cualquiera cerca puede escuchar.
+    en: Anyone nearby can listen.
+- texto:
+    es: No, pero nadie puede ver qué webs visitas
+    en: No, but nobody can see which websites you visit
+  porque:
+    es: Pueden ver al menos sus nombres.
+    en: They can at least see their names.
+- texto:
+    es: 'Sí: pide un dato, luego es segura'
+    en: 'Yes: it asks for a detail, so it is secure'
+  porque:
+    es: Pedir un dato no cifra.
+    en: Asking for a detail does not encrypt.
+- texto:
+    es: 'Sí: el número de habitación es la clave'
+    en: 'Yes: the room number is the key'
+  porque:
+    es: Es solo un permiso para salir.
+    en: It is only a permission to go out.
+pistas:
+- es: '¿En qué momento aparece la página: antes o después de conectarte?'
+  en: 'When does the page appear: before or after you connect?'
+explicacion:
+  es: Un [[portal-cautivo|portal cautivo]] es una taquilla, no un candado. Lo que va por HTTPS sigue protegido.
+  en: A [[portal-cautivo|captive portal]] is a ticket office, not a lock. What goes over HTTPS is still
+    protected.

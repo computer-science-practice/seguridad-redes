@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- oauth
+- inicio-de-sesion-unico
+enunciado:
+  es: Una web deja entrar a quien traiga una ficha de OAuth que permite leer un calendario, y da por hecho
+    que es su dueño. ¿Qué problema tiene?
+  en: A website lets in anyone bringing an OAuth token that allows a calendar to be read, and takes for
+    granted that they are its owner. What is the problem?
+opciones:
+- texto:
+    es: Las fichas de OAuth no caducan nunca
+    en: OAuth tokens never expire
+  porque:
+    es: Caducan.
+    en: They do expire.
+- texto:
+    es: La ficha puede haberla conseguido otro programa con permiso de esa persona
+    en: The token may have been obtained by another program with that person's permission
+  correcta: true
+  porque:
+    es: Tener permiso para leer no es ser alguien.
+    en: Having permission to read is not being someone.
+- texto:
+    es: OAuth solo funciona dentro de una empresa
+    en: OAuth only works within a company
+  porque:
+    es: Se usa en toda la web.
+    en: It is used all over the web.
+- texto:
+    es: La ficha lleva dentro la contraseña
+    en: The token carries the password inside
+  porque:
+    es: No la lleva.
+    en: It does not.
+pistas:
+- es: '¿Qué dice la ficha: quién eres o qué se puede hacer?'
+  en: 'What does the token say: who you are or what can be done?'
+explicacion:
+  es: '[[oauth|OAuth]] autoriza. Para saber quién es, [[inicio-de-sesion-unico|OpenID Connect]] da un
+    mensaje firmado y hecho para esa web.'
+  en: '[[oauth|OAuth]] authorises. To know who it is, [[inicio-de-sesion-unico|OpenID Connect]] gives
+    a signed message made for that website.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- codigos-totp
+enunciado:
+  es: Marcos ve un código y lo escribe 25 segundos después, cuando la aplicación ya enseña otro. Aun así,
+    entra. ¿Por qué?
+  en: Marcos sees a code and types it 25 seconds later, when the app is already showing another. Even
+    so, he gets in. Why?
+opciones:
+- texto:
+    es: El servidor acepta también el tramo anterior
+    en: The server also accepts the previous slot
+  correcta: true
+  porque:
+    es: Da margen a relojes y a dedos lentos.
+    en: It allows for clocks and slow fingers.
+- texto:
+    es: Los dos códigos eran iguales
+    en: The two codes were the same
+  porque:
+    es: Es casi imposible.
+    en: That is almost impossible.
+- texto:
+    es: El servidor acepta cualquier número de seis cifras
+    en: The server accepts any six-digit number
+  porque:
+    es: Solo el calculado.
+    en: Only the calculated one.
+- texto:
+    es: Un código vale durante todo el día
+    en: A code is good for the whole day
+  porque:
+    es: Dura 30 segundos, y poco más.
+    en: It lasts 30 seconds, and a little more.
+pistas:
+- es: ¿Qué pasaría si el reloj del móvil fuera 20 segundos atrasado?
+  en: What would happen if the phone's clock were 20 seconds slow?
+explicacion:
+  es: Por eso un código [[codigos-totp|TOTP]] robado sirve algo más de 30 segundos. Un buen servidor no
+    acepta el mismo dos veces.
+  en: That is why a stolen [[codigos-totp|TOTP]] code is useful for a little over 30 seconds. A good server
+    does not accept the same one twice.

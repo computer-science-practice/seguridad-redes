@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- funciones-lentas
+- adivinar-en-linea-o-sin-conexion
+enunciado:
+  es: Un atacante roba resúmenes SHA-256 y prueba 10¹⁰ por segundo. ¿Cuánto tarda en recorrer todas las
+    contraseñas de 8 minúsculas? (26⁸ ≈ 2,1 · 10¹¹)
+  en: An attacker steals SHA-256 hashes and tries 10¹⁰ per second. How long does it take to go through
+    all the passwords of 8 lower-case letters? (26⁸ ≈ 2,1 · 10¹¹)
+opciones:
+- texto:
+    es: Unos 210 segundos
+    en: About 210 seconds
+  porque:
+    es: Has fallado en una potencia de 10.
+    en: You are out by one power of 10.
+- texto:
+    es: Unos 2100 segundos
+    en: About 2100 seconds
+  porque:
+    es: Has dividido entre 10⁸.
+    en: You have divided by 10⁸.
+- texto:
+    es: Unos 21 segundos
+    en: About 21 seconds
+  correcta: true
+  porque:
+    es: 2,1 · 10¹¹ / 10¹⁰.
+    en: 2,1 · 10¹¹ / 10¹⁰.
+- texto:
+    es: Unos 2 segundos
+    en: About 2 seconds
+  porque:
+    es: Has fallado en una potencia de 10, hacia abajo.
+    en: You are out by one power of 10, downwards.
+pistas:
+- es: Divide las contraseñas entre las pruebas por segundo.
+  en: Divide the passwords by the attempts per second.
+explicacion:
+  es: Unos 21 segundos. Con una [[funciones-lentas|función lenta]] que solo permitiera 10 000 por segundo,
+    serían 242 días.
+  en: About 21 seconds. With a [[funciones-lentas|slow function]] that only allowed 10 000 per second,
+    it would be 242 days.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sal
+enunciado:
+  es: Dos empleados tienen la misma contraseña. ¿Qué consigue la sal?
+  en: Two employees have the same password. What does the salt achieve?
+opciones:
+- texto:
+    es: Que la contraseña vaya cifrada
+    en: That the password is encrypted
+  porque:
+    es: Se resume, no se cifra.
+    en: It is hashed, not encrypted.
+- texto:
+    es: Que no puedan tener la misma contraseña
+    en: That they cannot have the same password
+  porque:
+    es: Pueden, y nadie lo nota.
+    en: They can, and nobody notices.
+- texto:
+    es: Que sus resúmenes sean distintos
+    en: That their hashes are different
+  correcta: true
+  porque:
+    es: Cada uno lleva un valor propio.
+    en: Each has a value of their own.
+- texto:
+    es: Que sea más corta
+    en: That it is shorter
+  porque:
+    es: No cambia lo que teclean.
+    en: It does not change what they type.
+pistas:
+- es: Se mezcla algo distinto con cada una.
+  en: Something different is mixed with each one.
+explicacion:
+  es: Sin [[sal|sal]], al adivinar una se adivinan todas las iguales.
+  en: Without [[sal|salt]], guessing one guesses all the equal ones.

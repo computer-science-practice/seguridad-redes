@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tique-de-kerberos
+- hora-sincronizada
+enunciado:
+  es: Un lunes nadie puede abrir los ficheros, aunque las contraseñas son correctas. El servidor de ficheros
+    va 12 minutos atrasado. ¿Por qué falla Kerberos?
+  en: One Monday nobody can open the files, although the passwords are right. The file server is 12 minutes
+    slow. Why does Kerberos fail?
+opciones:
+- texto:
+    es: El centro de claves ha perdido las contraseñas
+    en: The key centre has lost the passwords
+  porque:
+    es: Entonces no se entraría en nada.
+    en: Then nobody would get into anything.
+- texto:
+    es: La hora que manda el cliente se sale del margen de 5 minutos
+    en: The time the client sends falls outside the 5-minute margin
+  correcta: true
+  porque:
+    es: Parece un mensaje repetido o falso.
+    en: It looks like a replayed or false message.
+- texto:
+    es: Los tiques caducan a los 12 minutos
+    en: Tickets expire after 12 minutes
+  porque:
+    es: Duran horas.
+    en: They last for hours.
+- texto:
+    es: El cifrado depende de la zona horaria
+    en: Encryption depends on the time zone
+  porque:
+    es: No depende.
+    en: It does not.
+pistas:
+- es: ¿Para qué sirve la hora cifrada?
+  en: What is the encrypted time for?
+explicacion:
+  es: La hora evita la [[tique-de-kerberos|repetición]] de tiques robados. A cambio, hay que tener los
+    relojes [[hora-sincronizada|en hora]].
+  en: The time prevents stolen [[tique-de-kerberos|tickets]] from being replayed. In exchange, clocks
+    have to be [[hora-sincronizada|synchronised]].

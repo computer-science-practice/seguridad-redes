@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- debilidad-de-los-codigos
+enunciado:
+  es: Una página falsa pide a Marcos la contraseña y el código de su aplicación. Los códigos duran 30
+    segundos. ¿Está a salvo?
+  en: A fake page asks Marcos for his password and the code from his app. Codes last 30 seconds. Is he
+    safe?
+opciones:
+- texto:
+    es: 'No: el código permite calcular el secreto'
+    en: 'No: the code allows the secret to be calculated'
+  porque:
+    es: Con un código no se saca.
+    en: It cannot be obtained from one code.
+- texto:
+    es: 'Sí: el código solo vale en el móvil de Marcos'
+    en: 'Yes: the code is only good on Marcos''s phone'
+  porque:
+    es: 'Son seis cifras: valen donde se escriban.'
+    en: 'They are six digits: they are good wherever they are typed.'
+- texto:
+    es: 'Sí: cuando el atacante los lea, habrán caducado'
+    en: 'Yes: by the time the attacker reads them, they will have expired'
+  porque:
+    es: No los lee una persona.
+    en: A person does not read them.
+- texto:
+    es: 'No: la página los usa al instante en la verdadera'
+    en: 'No: the page uses them instantly on the real one'
+  correcta: true
+  porque:
+    es: Lo hace un programa, en menos de un segundo.
+    en: A program does it, in less than a second.
+pistas:
+- es: ¿Hace falta que haya una persona al otro lado?
+  en: Does there have to be a person at the other end?
+explicacion:
+  es: El [[debilidad-de-los-codigos|código]] para el relleno de credenciales, no el phishing en directo.
+  en: The [[debilidad-de-los-codigos|code]] stops credential stuffing, not live phishing.

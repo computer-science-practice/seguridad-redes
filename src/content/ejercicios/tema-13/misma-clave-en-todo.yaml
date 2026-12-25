@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- relleno-de-credenciales
+- gestor-de-contrasenas
+enunciado:
+  es: Se filtran las contraseñas de una tienda. Al día siguiente, alguien entra en el correo de Marta.
+    ¿Por qué?
+  en: A shop's passwords are leaked. The next day, someone gets into Marta's email. Why?
+opciones:
+- texto:
+    es: La tienda mandó la contraseña a su correo
+    en: The shop sent the password to her email
+  porque:
+    es: No explica que entraran.
+    en: That does not explain how they got in.
+- texto:
+    es: El atacante descifró el correo
+    en: The attacker decrypted the email
+  porque:
+    es: Entró por la puerta.
+    en: They came in through the door.
+- texto:
+    es: Marta usaba la misma contraseña en los dos sitios
+    en: Marta used the same password on both sites
+  correcta: true
+  porque:
+    es: El atacante la probó.
+    en: The attacker tried it.
+- texto:
+    es: La tienda y el correo comparten servidor
+    en: The shop and the email share a server
+  porque:
+    es: No hace falta.
+    en: There is no need.
+pistas:
+- es: ¿Qué se prueba con una lista robada?
+  en: What is tried with a stolen list?
+explicacion:
+  es: Es [[relleno-de-credenciales|relleno de credenciales]]. Con un [[gestor-de-contrasenas|gestor]],
+    cada sitio tiene la suya.
+  en: It is [[relleno-de-credenciales|credential stuffing]]. With a [[gestor-de-contrasenas|manager]],
+    each site has its own.

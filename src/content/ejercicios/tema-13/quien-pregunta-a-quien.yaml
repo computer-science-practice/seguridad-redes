@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- radius
+enunciado:
+  es: Un médico se conecta a la Wi-Fi con su usuario. ¿Quién decide si entra?
+  en: A doctor connects to the Wi-Fi with their username. Who decides whether they get in?
+opciones:
+- texto:
+    es: El punto de acceso, que tiene la lista de usuarios
+    en: The access point, which has the list of users
+  porque:
+    es: Habría que copiarla en todos.
+    en: It would have to be copied to all of them.
+- texto:
+    es: El servidor RADIUS, al que pregunta el punto de acceso
+    en: The RADIUS server, which the access point asks
+  correcta: true
+  porque:
+    es: El punto de acceso solo obedece.
+    en: The access point only obeys.
+- texto:
+    es: El servidor DHCP
+    en: The DHCP server
+  porque:
+    es: Da direcciones, después de entrar.
+    en: It gives addresses, after getting in.
+- texto:
+    es: El portátil del médico
+    en: The doctor's laptop
+  porque:
+    es: No decide quien pide.
+    en: Whoever asks does not decide.
+pistas:
+- es: ¿Dónde están las cuentas?
+  en: Where are the accounts?
+explicacion:
+  es: Con [[radius|RADIUS]], cerrar una cuenta en un sitio cierra todas las puertas.
+  en: With [[radius|RADIUS]], closing an account in one place closes all the doors.

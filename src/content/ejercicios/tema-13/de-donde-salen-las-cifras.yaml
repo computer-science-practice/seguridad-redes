@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- codigos-totp
+enunciado:
+  es: El móvil está en modo avión y la aplicación sigue dando códigos que funcionan. ¿Cómo?
+  en: The phone is in aeroplane mode and the app still gives codes that work. How?
+opciones:
+- texto:
+    es: Los calcula con un secreto guardado y la hora
+    en: It calculates them with a stored secret and the time
+  correcta: true
+  porque:
+    es: El servidor hace la misma cuenta.
+    en: The server does the same sum.
+- texto:
+    es: Los tiene descargados para todo el año
+    en: It has them downloaded for the whole year
+  porque:
+    es: Los calcula al momento.
+    en: It calculates them on the spot.
+- texto:
+    es: Los recibe por SMS
+    en: It receives them by SMS
+  porque:
+    es: En modo avión no llega nada.
+    en: Nothing arrives in aeroplane mode.
+- texto:
+    es: El servidor acepta cualquier código si no hay conexión
+    en: The server accepts any code if there is no connection
+  porque:
+    es: Solo el correcto.
+    en: Only the right one.
+pistas:
+- es: ¿Qué tienen en común el móvil y el servidor?
+  en: What do the phone and the server have in common?
+explicacion:
+  es: Es [[codigos-totp|TOTP]]. Si el reloj del móvil va mal, los códigos fallan.
+  en: It is [[codigos-totp|TOTP]]. If the phone's clock is wrong, the codes fail.

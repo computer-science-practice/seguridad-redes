@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- factores-de-autenticacion
+enunciado:
+  es: ¿Cuál de estas entradas usa dos factores?
+  en: Which of these logins uses two factors?
+opciones:
+- texto:
+    es: Contraseña y una llave USB
+    en: Password and a USB key
+  correcta: true
+  porque:
+    es: Algo que sabes y algo que tienes.
+    en: Something you know and something you have.
+- texto:
+    es: Huella y cara
+    en: Fingerprint and face
+  porque:
+    es: Dos cosas que eres.
+    en: Two things you are.
+- texto:
+    es: Contraseña y PIN
+    en: Password and PIN
+  porque:
+    es: Dos cosas que sabes.
+    en: Two things you know.
+- texto:
+    es: Contraseña y nombre de tu mascota
+    en: Password and your pet's name
+  porque:
+    es: También dos que sabes.
+    en: Also two you know.
+pistas:
+- es: Tienen que ser de clases distintas.
+  en: They have to be of different classes.
+explicacion:
+  es: Un ladrón de contraseñas no tiene la llave, y uno de llaves no sabe la contraseña. Esa es la gracia
+    de los [[factores-de-autenticacion|factores]].
+  en: A password thief does not have the key, and a key thief does not know the password. That is the
+    point of [[factores-de-autenticacion|factors]].

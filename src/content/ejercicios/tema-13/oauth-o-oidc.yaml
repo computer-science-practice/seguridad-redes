@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- oauth
+enunciado:
+  es: Una aplicación de calendario quiere leer las citas de Marta sin saber su contraseña. ¿Qué se usa?
+  en: A calendar application wants to read Marta's appointments without knowing her password. What is
+    used?
+opciones:
+- texto:
+    es: RADIUS, preguntando a cada momento
+    en: RADIUS, asking every moment
+  porque:
+    es: Es para dejar entrar en una red.
+    en: It is for letting people into a network.
+- texto:
+    es: Una copia de la cookie de sesión de Marta
+    en: A copy of Marta's session cookie
+  porque:
+    es: Sería darle toda la cuenta.
+    en: That would be giving it the whole account.
+- texto:
+    es: Kerberos, con un tique general
+    en: Kerberos, with a general ticket
+  porque:
+    es: Es para la red de la clínica, y le daría todo.
+    en: It is for the clinic's network, and would give it everything.
+- texto:
+    es: OAuth 2.0, con un permiso solo para leer citas
+    en: OAuth 2.0, with a permission only to read appointments
+  correcta: true
+  porque:
+    es: Da una ficha limitada.
+    en: It gives a limited token.
+pistas:
+- es: Permiso limitado para un programa.
+  en: Limited permission for a program.
+explicacion:
+  es: '[[oauth|OAuth]] es delegar un permiso. Marta puede retirarlo cuando quiera.'
+  en: '[[oauth|OAuth]] is delegating a permission. Marta can withdraw it whenever she wants.'

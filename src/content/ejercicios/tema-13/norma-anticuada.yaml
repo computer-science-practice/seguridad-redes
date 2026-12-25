@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- buenas-normas-de-contrasenas
+enunciado:
+  es: ¿Cuál de estas normas desaconseja hoy el NIST?
+  en: Which of these rules does NIST advise against today?
+opciones:
+- texto:
+    es: Dejar pegar desde un gestor
+    en: Allowing pasting from a manager
+  porque:
+    es: También.
+    en: So is this.
+- texto:
+    es: Permitir contraseñas muy largas
+    en: Allowing very long passwords
+  porque:
+    es: También.
+    en: So is this.
+- texto:
+    es: Rechazar las que ya se han filtrado
+    en: Rejecting those already leaked
+  porque:
+    es: Es muy recomendable.
+    en: It is highly recommended.
+- texto:
+    es: Obligar a cambiarla cada 90 días
+    en: Forcing it to be changed every 90 days
+  correcta: true
+  porque:
+    es: La gente cambia un número y ya está.
+    en: People change one digit and that is it.
+pistas:
+- es: ¿Qué hace la gente cuando se lo piden cada trimestre?
+  en: What do people do when they are asked to every quarter?
+explicacion:
+  es: Se cambia cuando hay sospecha de robo. Son las [[buenas-normas-de-contrasenas|normas actuales]].
+  en: It is changed when theft is suspected. Those are the [[buenas-normas-de-contrasenas|current rules]].

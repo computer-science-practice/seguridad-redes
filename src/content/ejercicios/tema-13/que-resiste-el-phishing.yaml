@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- passkeys
+enunciado:
+  es: ¿Qué segundo factor resiste mejor una página falsa?
+  en: Which second factor best resists a fake page?
+opciones:
+- texto:
+    es: Un aviso de "Aceptar"
+    en: An "Accept" prompt
+  porque:
+    es: Lo aceptarías creyendo que eres tú.
+    en: You would accept it thinking it is you.
+- texto:
+    es: Un código de una aplicación
+    en: A code from an app
+  porque:
+    es: También lo escribirías.
+    en: You would type it too.
+- texto:
+    es: Una llave FIDO2
+    en: A FIDO2 key
+  correcta: true
+  porque:
+    es: Firma para el nombre del sitio que ve el navegador.
+    en: It signs for the name of the site the browser sees.
+- texto:
+    es: Un código por SMS
+    en: A code by SMS
+  porque:
+    es: Lo escribirías en la falsa.
+    en: You would type it on the fake one.
+pistas:
+- es: ¿Cuál no depende de que te fijes?
+  en: Which one does not depend on you noticing?
+explicacion:
+  es: En las [[passkeys|passkeys]], la comprobación la hace el navegador.
+  en: With [[passkeys|passkeys]], the browser does the checking.

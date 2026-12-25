@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- sal
+enunciado:
+  es: Un ladrón tiene los resúmenes de 60 personas y una lista de 100 000 contraseñas comunes. Sin sal,
+    basta con resumir la lista una vez. Con una sal distinta por persona, ¿cuántos resúmenes tiene que
+    calcular para probarlo todo?
+  en: A thief has the hashes of 60 people and a list of 100 000 common passwords. Without salt, hashing
+    the list once is enough. With a different salt per person, how many hashes do they have to calculate
+    to try everything?
+opciones:
+- texto:
+    es: 6 000 000
+    en: 6 000 000
+  correcta: true
+  porque:
+    es: 60 × 100 000.
+    en: 60 × 100 000.
+- texto:
+    es: 100 000
+    en: 100 000
+  porque:
+    es: 'Eso es sin sal: un resumen vale para todos.'
+    en: 'That is without salt: one hash is good for everyone.'
+- texto:
+    es: '60'
+    en: '60'
+  porque:
+    es: Es una sola prueba por persona.
+    en: That is a single attempt per person.
+- texto:
+    es: 100 060
+    en: 100 060
+  porque:
+    es: 'No se suma: la lista entera se repite con cada sal.'
+    en: 'It is not added: the whole list is repeated with each salt.'
+pistas:
+- es: ¿Cuántas veces hay que repetir la lista?
+  en: How many times does the list have to be repeated?
+explicacion:
+  es: '6 000 000: el trabajo crece con las personas. La [[sal|sal]] no hace más fuerte una contraseña
+    mala, pero impide atacarlas todas a la vez.'
+  en: '6 000 000: the work grows with the people. [[sal|Salt]] does not make a bad password stronger,
+    but prevents them from all being attacked at once.'

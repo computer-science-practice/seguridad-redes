@@ -32,3 +32,4 @@ un caso, unas reglas de cortafuegos, un registro o un intercambio de mensajes.
 
 11. [Criptografía aplicada](tema-11/) · [examen](tema-11/examen/)
 12. [Certificados y PKI](tema-12/) · [examen](tema-12/examen/)
+13. [Autenticación](tema-13/) · [examen](tema-13/examen/)

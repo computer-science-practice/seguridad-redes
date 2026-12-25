@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- kerberos
+enunciado:
+  es: En Kerberos, ¿a quién demuestra Marta su contraseña?
+  en: In Kerberos, to whom does Marta prove her password?
+opciones:
+- texto:
+    es: Al servidor DNS
+    en: To the DNS server
+  porque:
+    es: Solo da direcciones.
+    en: It only gives addresses.
+- texto:
+    es: Solo al centro de claves
+    en: Only to the key centre
+  correcta: true
+  porque:
+    es: Los servicios solo ven tiques.
+    en: The services only see tickets.
+- texto:
+    es: A cada servicio que usa
+    en: To each service she uses
+  porque:
+    es: Es lo que se quiere evitar.
+    en: That is what is to be avoided.
+- texto:
+    es: A la persona de al lado
+    en: To the person next to her
+  porque:
+    es: Nunca.
+    en: Never.
+pistas:
+- es: Hay uno en el que todos confían.
+  en: There is one everyone trusts.
+explicacion:
+  es: Con [[kerberos|Kerberos]] se entra una vez al día.
+  en: With [[kerberos|Kerberos]] you log in once a day.

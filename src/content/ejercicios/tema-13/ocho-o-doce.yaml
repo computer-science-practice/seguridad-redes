@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- combinaciones-de-una-contrasena
+enunciado:
+  es: ¿Cuántas veces más contraseñas al azar hay de 10 minúsculas que de 8? (26 letras)
+  en: How many times more random passwords are there of 10 lower-case letters than of 8? (26 letters)
+opciones:
+- texto:
+    es: '676'
+    en: '676'
+  correcta: true
+  porque:
+    es: 26¹⁰ / 26⁸ = 26².
+    en: 26¹⁰ / 26⁸ = 26².
+- texto:
+    es: '26'
+    en: '26'
+  porque:
+    es: Eso es con una letra más.
+    en: That is with one more letter.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: Es la diferencia de letras.
+    en: That is the difference in letters.
+- texto:
+    es: '52'
+    en: '52'
+  porque:
+    es: Has multiplicado 26 × 2 en vez de elevar al cuadrado.
+    en: You have multiplied 26 × 2 instead of squaring.
+pistas:
+- es: Cada letra más multiplica por 26.
+  en: Each extra letter multiplies by 26.
+explicacion:
+  es: 26 × 26 = 676. Por eso [[combinaciones-de-una-contrasena|alargar]] es lo que más ayuda.
+  en: 26 × 26 = 676. That is why [[combinaciones-de-una-contrasena|lengthening]] helps most.

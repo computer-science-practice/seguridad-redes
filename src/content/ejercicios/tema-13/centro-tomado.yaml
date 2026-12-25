@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- kerberos
+enunciado:
+  es: Un atacante consigue la clave con la que el centro de Kerberos hace los tiques generales. ¿Qué puede
+    hacer?
+  en: An attacker gets the key with which the Kerberos centre makes the general tickets. What can they
+    do?
+opciones:
+- texto:
+    es: Nada, si cada persona tiene passkey
+    en: Nothing, if each person has a passkey
+  porque:
+    es: Los tiques falsos se saltan la entrada.
+    en: The false tickets skip the login.
+- texto:
+    es: Solo entrar como la última persona que entró
+    en: Only get in as the last person who logged in
+  porque:
+    es: Vale para todas.
+    en: It is good for all of them.
+- texto:
+    es: Leer las contraseñas de todos tal cual
+    en: Read everyone's passwords as they are
+  porque:
+    es: No las consigue con esa clave.
+    en: They do not get them with that key.
+- texto:
+    es: Fabricar tiques a nombre de cualquiera
+    en: Make tickets in anyone's name
+  correcta: true
+  porque:
+    es: El centro los daría por suyos.
+    en: The centre would take them for its own.
+pistas:
+- es: ¿Quién comprueba un tique general, y con qué?
+  en: Who checks a general ticket, and with what?
+explicacion:
+  es: 'Es uno de los peores ataques en redes con Windows. El [[kerberos|centro]] se protege como lo que
+    es: la llave de todo.'
+  en: 'It is one of the worst attacks on Windows networks. The [[kerberos|centre]] is protected as what
+    it is: the key to everything.'

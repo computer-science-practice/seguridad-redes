@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- passkeys
+- desafio-y-respuesta
+enunciado:
+  es: Marta usa una passkey en `clinicaolmeda.example`. Una página falsa, `clinica-olmeda.example`, reenvía
+    a la verdadera todo lo que recibe. ¿Por qué falla el engaño?
+  en: Marta uses a passkey on `clinicaolmeda.example`. A fake page, `clinica-olmeda.example`, forwards
+    everything it receives to the real one. Why does the trick fail?
+opciones:
+- texto:
+    es: La página falsa no puede tener un certificado
+    en: The fake page cannot have a certificate
+  porque:
+    es: Sí puede, para su nombre.
+    en: It can, for its own name.
+- texto:
+    es: La huella de Marta se manda a la página verdadera
+    en: Marta's fingerprint is sent to the real page
+  porque:
+    es: La huella no sale de su aparato.
+    en: The fingerprint does not leave her device.
+- texto:
+    es: El navegador no usa la passkey de un sitio en otro
+    en: The browser does not use one site's passkey on another
+  correcta: true
+  porque:
+    es: Y la firma lleva dentro el nombre del sitio.
+    en: And the signature carries the name of the site inside.
+- texto:
+    es: El desafío caduca antes de reenviarlo
+    en: The challenge expires before it is forwarded
+  porque:
+    es: Se reenvía en milisegundos.
+    en: It is forwarded in milliseconds.
+pistas:
+- es: ¿Quién escribe el nombre del sitio en lo que se firma?
+  en: Who writes the name of the site in what is signed?
+explicacion:
+  es: 'El fallo humano ya no cuenta: [[passkeys|lo comprueba la máquina]].'
+  en: 'Human error no longer counts: [[passkeys|the machine checks it]].'

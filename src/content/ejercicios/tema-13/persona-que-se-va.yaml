@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- altas-y-bajas
+- inicio-de-sesion-unico
+- sesion-web
+enunciado:
+  es: Una persona es despedida a las 10:00 y a las 10:05 se cierra su cuenta en el proveedor de identidad.
+    A las 11:00 sigue dentro de la web de citas. ¿Por qué?
+  en: A person is dismissed at 10:00 and at 10:05 their account is closed in the identity provider. At
+    11:00 they are still inside the appointments website. Why?
+opciones:
+- texto:
+    es: El proveedor de identidad tarda una hora en cerrar una cuenta
+    en: The identity provider takes an hour to close an account
+  porque:
+    es: Es inmediato.
+    en: It is immediate.
+- texto:
+    es: Ha adivinado la contraseña de otra persona
+    en: They have guessed someone else's password
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: La web de citas no usa contraseña
+    en: The appointments website does not use a password
+  porque:
+    es: Usa SSO, y solo al entrar.
+    en: It uses SSO, and only on logging in.
+- texto:
+    es: Su sesión ya estaba abierta, y la web no vuelve a preguntar
+    en: Their session was already open, and the website does not ask again
+  correcta: true
+  porque:
+    es: Hay que cerrar también las sesiones.
+    en: The sessions have to be closed too.
+pistas:
+- es: ¿Cuándo consulta la web al proveedor?
+  en: When does the website consult the provider?
+explicacion:
+  es: La [[altas-y-bajas|baja]] incluye cuentas, sesiones, fichas y llaves.
+  en: '[[altas-y-bajas|Leaving]] includes accounts, sessions, tokens and keys.'

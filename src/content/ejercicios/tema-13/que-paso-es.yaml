@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- identificar-autenticar-autorizar
+enunciado:
+  es: Marta ha entrado con su contraseña, pero al abrir las facturas sale "no tienes permiso". ¿Qué paso
+    ha fallado?
+  en: Marta has logged in with her password, but on opening the invoices she gets "you do not have permission".
+    Which step has failed?
+opciones:
+- texto:
+    es: La identificación
+    en: Identification
+  porque:
+    es: Ya ha dicho quién es.
+    en: She has already said who she is.
+- texto:
+    es: 'Ninguno: es un fallo del programa'
+    en: 'None: it is a program failure'
+  porque:
+    es: 'Es lo correcto: recepción no ve facturas.'
+    en: 'It is the right thing: reception does not see invoices.'
+- texto:
+    es: La autorización
+    en: Authorisation
+  correcta: true
+  porque:
+    es: Se sabe quién es, pero no puede ver eso.
+    en: It is known who she is, but she cannot see that.
+- texto:
+    es: La autenticación
+    en: Authentication
+  porque:
+    es: Ya ha demostrado que es Marta.
+    en: She has already proved she is Marta.
+pistas:
+- es: ¿Se duda de quién es o de lo que puede hacer?
+  en: Is the doubt about who she is or about what she can do?
+explicacion:
+  es: '[[identificar-autenticar-autorizar|Autorizar]] viene después de autenticar.'
+  en: '[[identificar-autenticar-autorizar|Authorising]] comes after authenticating.'

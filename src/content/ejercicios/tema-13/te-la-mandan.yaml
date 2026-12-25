@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- guardar-contrasenas
+enunciado:
+  es: Olvidas la contraseña y la web te la manda por correo, tal cual era. ¿Qué significa?
+  en: You forget your password and the website emails it to you, exactly as it was. What does it mean?
+opciones:
+- texto:
+    es: Que tiene un servicio muy bueno
+    en: That it has a very good service
+  porque:
+    es: Es una mala señal.
+    en: It is a bad sign.
+- texto:
+    es: Que la guarda de manera que se puede leer
+    en: That it stores it in a way that can be read
+  correcta: true
+  porque:
+    es: Quien robe la base las tiene todas.
+    en: Whoever steals the database has them all.
+- texto:
+    es: Que la ha sacado de su resumen
+    en: That it obtained it from its hash
+  porque:
+    es: De un resumen no se vuelve.
+    en: There is no way back from a hash.
+- texto:
+    es: Que tu correo es seguro
+    en: That your email is secure
+  porque:
+    es: 'Al revés: ahora también está ahí.'
+    en: 'The opposite: now it is there too.'
+pistas:
+- es: ¿Podría si solo tuviera un resumen?
+  en: Could it if it only had a hash?
+explicacion:
+  es: Lo correcto es darte un enlace para poner otra. Las [[guardar-contrasenas|contraseñas]] se guardan
+    resumidas.
+  en: The right thing is to give you a link to set another. [[guardar-contrasenas|Passwords]] are stored
+    hashed.

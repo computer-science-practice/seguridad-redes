@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sesion-web
+enunciado:
+  es: Marta entra con contraseña y passkey. Después, un malware copia su cookie de sesión. ¿Qué puede
+    hacer el atacante?
+  en: Marta logs in with a password and a passkey. Then malware copies her session cookie. What can the
+    attacker do?
+opciones:
+- texto:
+    es: Nada, porque hay passkey
+    en: Nothing, because there is a passkey
+  porque:
+    es: Ya se usó; no se vuelve a pedir.
+    en: It has already been used; it is not asked for again.
+- texto:
+    es: Averiguar la contraseña de Marta
+    en: Find out Marta's password
+  porque:
+    es: No está en la cookie.
+    en: It is not in the cookie.
+- texto:
+    es: Crear otra passkey a su nombre
+    en: Create another passkey in her name
+  porque:
+    es: Una buena web pediría autenticarse otra vez para eso.
+    en: A good website would ask for authentication again for that.
+- texto:
+    es: Usar la web como Marta hasta que la sesión acabe
+    en: Use the website as Marta until the session ends
+  correcta: true
+  porque:
+    es: La cookie dice que ya se ha entrado.
+    en: The cookie says she has already logged in.
+pistas:
+- es: ¿Qué mira la web en cada petición?
+  en: What does the website look at on each request?
+explicacion:
+  es: Por eso las [[sesion-web|sesiones]] caducan, y lo delicado vuelve a pedir la prueba.
+  en: That is why [[sesion-web|sessions]] expire, and sensitive things ask for the proof again.

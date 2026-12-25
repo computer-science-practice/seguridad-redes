@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- biometria
+- tasas-de-deteccion
+enunciado:
+  es: Un lector de huellas rechaza a uno de cada veinte médicos, y se quejan. Se baja la exigencia. ¿Qué
+    pasa?
+  en: A fingerprint reader rejects one in twenty doctors, and they complain. The strictness is lowered.
+    What happens?
+opciones:
+- texto:
+    es: Rechaza a los mismos, porque las huellas no cambian
+    en: It rejects the same ones, because fingerprints do not change
+  porque:
+    es: Cambia la raya.
+    en: The line changes.
+- texto:
+    es: Deja de cometer errores de los dos tipos
+    en: It stops making both types of error
+  porque:
+    es: Siempre queda alguno.
+    en: Some always remain.
+- texto:
+    es: Rechaza a menos médicos y es más fácil que acepte a otra persona
+    en: It rejects fewer doctors and is more likely to accept someone else
+  correcta: true
+  porque:
+    es: Los dos errores van al revés.
+    en: The two errors go in opposite directions.
+- texto:
+    es: Rechaza a menos médicos y también a más extraños que antes
+    en: It rejects fewer doctors and also more strangers than before
+  porque:
+    es: Con menos exigencia no se rechaza más.
+    en: With less strictness no more are rejected.
+pistas:
+- es: Recuerda lo que pasaba con el IDS más sensible.
+  en: Remember what happened with the more sensitive IDS.
+explicacion:
+  es: Es el mismo equilibrio que en la [[tasas-de-deteccion|detección]]. La [[biometria|biometría]] mide
+    parecidos.
+  en: It is the same balance as in [[tasas-de-deteccion|detection]]. [[biometria|Biometrics]] measures
+    likenesses.

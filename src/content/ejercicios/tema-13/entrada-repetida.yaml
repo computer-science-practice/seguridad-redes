@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- desafio-y-respuesta
+enunciado:
+  es: En vez de la contraseña, un programa manda por la red su SHA-256. ¿Qué puede hacer quien lo grabe?
+  en: Instead of the password, a program sends its SHA-256 over the network. What can whoever records
+    it do?
+opciones:
+- texto:
+    es: Mandar el mismo resumen y entrar
+    en: Send the same hash and get in
+  correcta: true
+  porque:
+    es: El resumen hace ya de contraseña.
+    en: The hash now acts as the password.
+- texto:
+    es: 'Nada: de un resumen no se vuelve'
+    en: 'Nothing: there is no way back from a hash'
+  porque:
+    es: No necesita volver.
+    en: They do not need to go back.
+- texto:
+    es: Cambiar la contraseña de esa persona sin más
+    en: Change that person's password just like that
+  porque:
+    es: Antes tiene que entrar.
+    en: They have to get in first.
+- texto:
+    es: Leer los mensajes que se manden después
+    en: Read the messages sent afterwards
+  porque:
+    es: No es una clave de cifrado.
+    en: It is not an encryption key.
+pistas:
+- es: ¿Qué espera recibir el servidor?
+  en: What does the server expect to receive?
+explicacion:
+  es: 'Hace falta que cambie cada vez: un [[desafio-y-respuesta|desafío nuevo]].'
+  en: 'It has to change every time: a [[desafio-y-respuesta|new challenge]].'

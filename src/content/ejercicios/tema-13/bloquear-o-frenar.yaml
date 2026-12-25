@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- adivinar-en-linea-o-sin-conexion
+- disponibilidad
+enunciado:
+  es: La web bloquea una cuenta para siempre al quinto fallo. ¿Qué ataque facilita?
+  en: The website locks an account for ever on the fifth failure. Which attack does it make easier?
+opciones:
+- texto:
+    es: La pulverización de contraseñas
+    en: Password spraying
+  porque:
+    es: No la facilita; tampoco la para.
+    en: It does not make it easier; nor does it stop it.
+- texto:
+    es: Dejar sin acceso a quien se quiera, fallando a propósito
+    en: Leaving anyone you like without access, by failing on purpose
+  correcta: true
+  porque:
+    es: Solo hay que saber su usuario.
+    en: You only have to know their username.
+- texto:
+    es: Robar la cookie de sesión
+    en: Stealing the session cookie
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Adivinar la contraseña sin conexión
+    en: Guessing the password offline
+  porque:
+    es: Eso no pasa por la web.
+    en: That does not go through the website.
+pistas:
+- es: ¿Quién puede escribir mal tu contraseña cinco veces?
+  en: Who can type your password wrong five times?
+explicacion:
+  es: 'Es mejor [[limitar-el-ritmo|frenar]]: esperas cada vez más largas. Un bloqueo es una [[denegacion-de-servicio|denegación
+    de servicio]] regalada. En línea, [[adivinar-en-linea-o-sin-conexion|con pocos intentos por minuto
+    basta]].'
+  en: 'It is better to [[limitar-el-ritmo|slow down]]: longer and longer waits. A lock is a [[denegacion-de-servicio|denial
+    of service]] given away. Online, [[adivinar-en-linea-o-sin-conexion|a few attempts per minute are
+    enough]].'

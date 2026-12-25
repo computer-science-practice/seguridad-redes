@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tique-de-kerberos
+enunciado:
+  es: ¿Por qué Marta no puede cambiar el nombre que va dentro de un tique para hacerse pasar por la directora?
+  en: Why can Marta not change the name inside a ticket to pass herself off as the director?
+opciones:
+- texto:
+    es: El nombre no va en el tique, sino en su ordenador
+    en: The name is not in the ticket, but on her computer
+  porque:
+    es: Va dentro.
+    en: It is inside.
+- texto:
+    es: El servicio llama a Marta para preguntarle
+    en: The service calls Marta to ask her
+  porque:
+    es: No pregunta a nadie.
+    en: It asks nobody.
+- texto:
+    es: Va cifrado con una clave que solo tienen el centro y el servicio
+    en: It is encrypted with a key only the centre and the service have
+  correcta: true
+  porque:
+    es: Si lo toca, no se descifra bien.
+    en: If she touches it, it does not decrypt properly.
+- texto:
+    es: El tique se borra al leerlo
+    en: The ticket is deleted on being read
+  porque:
+    es: Vale hasta que caduca.
+    en: It is good until it expires.
+pistas:
+- es: ¿Con qué clave se hace el tique?
+  en: Which key is the ticket made with?
+explicacion:
+  es: Marta lleva el [[tique-de-kerberos|tique]] como un sobre cerrado.
+  en: Marta carries the [[tique-de-kerberos|ticket]] like a sealed envelope.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- funciones-lentas
+- agotar-un-recurso
+enunciado:
+  es: Comprobar una contraseña con Argon2id cuesta 0,1 s y 64 MB. Alguien manda miles de entradas falsas
+    por segundo a la web. ¿Qué pasa y qué se hace?
+  en: Checking a password with Argon2id takes 0,1 s and 64 MB. Someone sends thousands of false logins
+    per second to the website. What happens and what is done?
+opciones:
+- texto:
+    es: Se descubren las contraseñas; se vuelve a SHA-256
+    en: The passwords are discovered; it goes back to SHA-256
+  porque:
+    es: Sería mucho peor si roban la lista.
+    en: That would be much worse if the list is stolen.
+- texto:
+    es: Se agota el servidor; se limita el ritmo antes de calcular
+    en: The server is exhausted; the rate is limited before calculating
+  correcta: true
+  porque:
+    es: Lo que frena al ladrón también pesa al servidor.
+    en: What slows down the thief weighs on the server too.
+- texto:
+    es: Nada, porque las contraseñas son falsas
+    en: Nothing, because the passwords are false
+  porque:
+    es: Hay que calcular para saberlo.
+    en: You have to calculate to find out.
+- texto:
+    es: Se bloquean todas las cuentas para siempre
+    en: All the accounts are locked for ever
+  porque:
+    es: Sería ayudar al atacante.
+    en: That would be helping the attacker.
+pistas:
+- es: ¿Quién paga el trabajo de cada intento en línea?
+  en: Who pays for the work of each online attempt?
+explicacion:
+  es: Es un caso de [[agotar-un-recurso|agotar un recurso]]. La [[funciones-lentas|función lenta]] se
+    ajusta a lo que aguanta el servidor.
+  en: It is a case of [[agotar-un-recurso|exhausting a resource]]. The [[funciones-lentas|slow function]]
+    is adjusted to what the server can take.

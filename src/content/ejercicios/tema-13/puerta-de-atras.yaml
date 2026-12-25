@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recuperar-una-cuenta
+enunciado:
+  es: Una web exige passkey, pero si dices que la has perdido te manda un enlace por SMS para crear otra.
+    ¿Cuál es la seguridad real de la cuenta?
+  en: A website demands a passkey, but if you say you have lost it, it sends you a link by SMS to create
+    another. What is the account's real security?
+opciones:
+- texto:
+    es: La de la passkey
+    en: That of the passkey
+  porque:
+    es: Solo si no hubiera otro camino.
+    en: Only if there were no other path.
+- texto:
+    es: La del SMS
+    en: That of the SMS
+  correcta: true
+  porque:
+    es: El atacante elige el camino más fácil.
+    en: The attacker chooses the easiest path.
+- texto:
+    es: La de la contraseña del correo
+    en: That of the email password
+  porque:
+    es: Aquí el enlace va por SMS.
+    en: Here the link goes by SMS.
+- texto:
+    es: La suma de las dos
+    en: The sum of the two
+  porque:
+    es: 'No hacen falta las dos: basta una.'
+    en: 'Both are not needed: one is enough.'
+pistas:
+- es: Hay dos puertas. ¿Por cuál entrarías?
+  en: There are two doors. Which would you go in through?
+explicacion:
+  es: La [[recuperar-una-cuenta|recuperación]] es otra entrada, y necesita la misma fuerza.
+  en: '[[recuperar-una-cuenta|Recovery]] is another way in, and needs the same strength.'
