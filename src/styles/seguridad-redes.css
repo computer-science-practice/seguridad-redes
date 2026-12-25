@@ -1,0 +1,14 @@
+/* Estilos propios de Seguridad en Redes. */
+
+/* Paleta: el rojo carmesí de su logo (tono 351). Más claro en modo oscuro y más oscuro en modo claro, para que el texto de acento tenga contraste. Los grises son los de Starlight. */
+:root {
+	--sl-color-accent-low: hsl(351, 50%, 16%);
+	--sl-color-accent: hsl(351, 85%, 68%);
+	--sl-color-accent-high: hsl(351, 95%, 88%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(351, 80%, 94%);
+	--sl-color-accent: hsl(351, 72%, 40%);
+	--sl-color-accent-high: hsl(351, 75%, 24%);
+}
