@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- malware
+- gusano
+- ransomware
+enunciado:
+  es: En 2017, un programa entró en miles de ordenadores por un fallo de Windows que ya tenía parche.
+    Saltaba de uno a otro sin ayuda, cifraba los ficheros y pedía dinero. ¿Qué era?
+  en: In 2017, a program got into thousands of computers through a flaw in Windows that already had a
+    patch. It jumped from one to another without help, encrypted the files and asked for money. What was
+    it?
+opciones:
+- texto:
+    es: Un gusano que llevaba un ransomware
+    en: A worm carrying ransomware
+  correcta: true
+  porque:
+    es: Se extendía como gusano y hacía de ransomware.
+    en: It spread as a worm and acted as ransomware.
+- texto:
+    es: Un ransomware que se extendía por phishing
+    en: Ransomware spreading through phishing
+  porque:
+    es: Se extendía por la red, por un fallo.
+    en: It spread over the network, through a flaw.
+- texto:
+    es: Un virus que llevaba un programa espía
+    en: A virus carrying spyware
+  porque:
+    es: No hacía falta abrir nada, ni espiaba.
+    en: Nothing had to be opened, and it did not spy.
+- texto:
+    es: Un troyano que llevaba un gusano
+    en: A Trojan carrying a worm
+  porque:
+    es: Nadie lo instalaba engañado.
+    en: Nobody was tricked into installing it.
+pistas:
+- es: Una palabra dice cómo se extiende; la otra, qué hace.
+  en: One word says how it spreads; the other, what it does.
+explicacion:
+  es: El [[malware|malware]] se clasifica por las dos cosas. Se llamó WannaCry, y quien había instalado
+    el [[parche|parche]] no lo sufrió.
+  en: '[[malware|Malware]] is classified by both. It was called WannaCry, and whoever had installed the
+    [[parche|patch]] was not affected.'

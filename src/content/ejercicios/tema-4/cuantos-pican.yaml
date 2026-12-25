@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- phishing
+enunciado:
+  es: Un atacante manda 200 000 correos. El filtro para el 95 %, y de quienes lo reciben pica uno de cada
+    500. ¿Cuántas personas dan su contraseña?
+  en: An attacker sends 200 000 emails. The filter stops 95%, and one in every 500 of those who receive
+    it falls for it. How many people give their password?
+respuestas:
+  es:
+  - '20'
+  en:
+  - '20'
+pistas:
+- es: Primero, cuántos correos llegan.
+  en: First, how many emails arrive.
+explicacion:
+  es: 'Llega el 5 %: 10 000. Entre 500, son 20 personas. Mandarlos no cuesta casi nada, por eso el [[phishing|phishing]]
+    masivo compensa.'
+  en: '5% arrive: 10 000. Divided by 500, that is 20 people. Sending them costs almost nothing, which
+    is why mass [[phishing|phishing]] is worth it.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- otros-canales
+enunciado:
+  es: Un SMS de "Correos" dice que pagues 1,79 € para recibir un paquete. ¿Cómo se llama este engaño?
+  en: An SMS from "the post office" tells you to pay 1,79 € to receive a parcel. What is this trick called?
+opciones:
+- texto:
+    es: '*Smishing*'
+    en: '*Smishing*'
+  correcta: true
+  porque:
+    es: Phishing por SMS.
+    en: Phishing by SMS.
+- texto:
+    es: '*Spoofing* de ARP'
+    en: ARP *spoofing*
+  porque:
+    es: Pasa en la red local.
+    en: It happens on the local network.
+- texto:
+    es: '*Spyware*'
+    en: '*Spyware*'
+  porque:
+    es: Es un programa, no un mensaje.
+    en: It is a program, not a message.
+- texto:
+    es: '*Vishing*'
+    en: '*Vishing*'
+  porque:
+    es: Ese es por voz.
+    en: That one is by voice.
+pistas:
+- es: SMS + phishing.
+  en: SMS + phishing.
+explicacion:
+  es: 'Cambia el [[otros-canales|canal]], no la idea: prisa, algo creíble y un enlace.'
+  en: 'The [[otros-canales|channel]] changes, not the idea: hurry, something believable and a link.'

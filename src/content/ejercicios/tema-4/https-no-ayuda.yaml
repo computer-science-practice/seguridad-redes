@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- xss
+- fallo-de-permisos
+- inyeccion
+enunciado:
+  es: ¿Cuál de estos ataques evita que la web de la clínica use HTTPS?
+  en: Which of these attacks does the clinic's website using HTTPS prevent?
+opciones:
+- texto:
+    es: Que alguien de la misma Wi-Fi lea la contraseña al entrar
+    en: Someone on the same Wi-Fi reading the password at login
+  correcta: true
+  porque:
+    es: 'Es lo que protege: el camino.'
+    en: 'That is what it protects: the path.'
+- texto:
+    es: Que un paciente vea el informe de otro cambiando un número
+    en: One patient seeing another's report by changing a number
+  porque:
+    es: La petición llega cifrada, y el servidor la contesta.
+    en: The request arrives encrypted, and the server answers it.
+- texto:
+    es: Que una comilla convierta un apellido en una orden de SQL
+    en: A quote turning a surname into an SQL command
+  porque:
+    es: El fallo está en cómo el servidor usa el dato.
+    en: The flaw is in how the server uses the data.
+- texto:
+    es: Que un comentario ejecute código en otros navegadores
+    en: A comment running code in other browsers
+  porque:
+    es: El código viaja cifrado y se ejecuta igual.
+    en: The code travels encrypted and runs just the same.
+pistas:
+- es: ¿Cuál ocurre por el camino, y no en un extremo?
+  en: Which one happens on the way, and not at one end?
+explicacion:
+  es: HTTPS protege el camino. La [[inyeccion|inyección]], el [[xss|XSS]] y los [[fallo-de-permisos|permisos]]
+    son fallos del programa.
+  en: HTTPS protects the path. [[inyeccion|Injection]], [[xss|XSS]] and [[fallo-de-permisos|permissions]]
+    are flaws in the program.

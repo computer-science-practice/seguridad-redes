@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ingenieria-social
+- fases-de-un-ataque
+enunciado:
+  es: Marcos abre un adjunto que instala una puerta trasera. Con ella, el atacante llega al servidor de
+    ficheros, los copia fuera y los cifra. ¿Qué habría cortado el ataque **después** de que Marcos abriera
+    el adjunto?
+  en: Marcos opens an attachment that installs a backdoor. With it, the attacker reaches the file server,
+    copies the files outside and encrypts them. What would have cut the attack **after** Marcos opened
+    the attachment?
+opciones:
+- texto:
+    es: Que Marcos hubiera hecho un curso sobre phishing
+    en: Marcos having done a course on phishing
+  porque:
+    es: También actúa antes.
+    en: That acts before too.
+- texto:
+    es: Que el filtro de correo hubiera parado el mensaje
+    en: The email filter having stopped the message
+  porque:
+    es: Eso es antes de que lo abriera.
+    en: That is before he opened it.
+- texto:
+    es: Que su cuenta solo pudiera escribir en la carpeta de facturas
+    en: His account only being able to write to the invoices folder
+  correcta: true
+  porque:
+    es: 'Mínimo privilegio: el atacante tendría lo mismo que Marcos.'
+    en: 'Least privilege: the attacker would have what Marcos has.'
+- texto:
+    es: Que el correo hubiera llegado cifrado con TLS
+    en: The email having arrived encrypted with TLS
+  porque:
+    es: No cambia lo que lleva dentro.
+    en: It does not change what is inside.
+pistas:
+- es: Marcos ya ha abierto el fichero.
+  en: Marcos has already opened the file.
+explicacion:
+  es: El [[minimo-privilegio|mínimo privilegio]] limita lo que consigue la [[ingenieria-social|ingeniería
+    social]] cuando funciona.
+  en: '[[minimo-privilegio|Least privilege]] limits what [[ingenieria-social|social engineering]] achieves
+    when it works.'

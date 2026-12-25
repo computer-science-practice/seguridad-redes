@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- fallo-de-permisos
+enunciado:
+  es: Una paciente cambia el número de la dirección de su informe y ve el de otra persona. ¿Dónde está
+    el fallo?
+  en: A patient changes the number in the address of her report and sees someone else's. Where is the
+    flaw?
+opciones:
+- texto:
+    es: La dirección debería llevar números más largos
+    en: The address should have longer numbers
+  porque:
+    es: Costaría más acertar, pero el fallo seguiría ahí.
+    en: It would be harder to guess, but the flaw would still be there.
+- texto:
+    es: El servidor no comprueba que el informe sea de quien lo pide
+    en: The server does not check that the report belongs to whoever asks for it
+  correcta: true
+  porque:
+    es: Solo comprobó que había entrado.
+    en: It only checked that she had logged in.
+- texto:
+    es: La web no usa HTTPS en esa página
+    en: The website does not use HTTPS on that page
+  porque:
+    es: Nadie ha escuchado la conexión.
+    en: Nobody has listened in on the connection.
+- texto:
+    es: La contraseña de la paciente es demasiado fácil
+    en: The patient's password is too easy
+  porque:
+    es: Ha entrado con su propia cuenta.
+    en: She logged in with her own account.
+pistas:
+- es: Está identificada. ¿Qué más hay que mirar?
+  en: She is logged in. What else has to be looked at?
+explicacion:
+  es: 'Es un [[fallo-de-permisos|fallo de permisos]]: saber quién eres no basta, hay que saber si eso
+    es tuyo.'
+  en: 'It is [[fallo-de-permisos|broken access control]]: knowing who you are is not enough, it has to
+    be known whether that is yours.'

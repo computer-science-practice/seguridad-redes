@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- phishing-dirigido
+enunciado:
+  es: ¿Por qué un filtro de correo deja pasar más fácilmente un phishing dirigido que uno masivo?
+  en: Why does an email filter let a spear phishing message through more easily than a mass one?
+opciones:
+- texto:
+    es: Porque lo manda alguien de dentro de la empresa
+    en: Because someone inside the company sends it
+  porque:
+    es: Suele parecerlo, pero viene de fuera.
+    en: It often seems so, but it comes from outside.
+- texto:
+    es: Porque va siempre cifrado de extremo a extremo
+    en: Because it is always encrypted end to end
+  porque:
+    es: No tiene por qué.
+    en: It does not have to be.
+- texto:
+    es: Porque los filtros solo miran los ficheros adjuntos
+    en: Because filters only look at attachments
+  porque:
+    es: También miran el texto, los enlaces y el origen.
+    en: They also look at the text, the links and the source.
+- texto:
+    es: 'Porque es único: nadie más ha recibido ese texto'
+    en: 'Because it is unique: nobody else has received that text'
+  correcta: true
+  porque:
+    es: No se parece a los que ya se conocen.
+    en: It does not look like the ones already known.
+pistas:
+- es: ¿Con qué compara el filtro?
+  en: What does the filter compare with?
+explicacion:
+  es: El [[phishing-dirigido|phishing dirigido]] se escribe para una persona. Contra él pesan más el segundo
+    factor y los procedimientos.
+  en: '[[phishing-dirigido|Spear phishing]] is written for one person. Against it, the second factor and
+    procedures count for more.'

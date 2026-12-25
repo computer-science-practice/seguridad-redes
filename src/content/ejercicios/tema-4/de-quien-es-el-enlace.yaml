@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-un-enlace
+enunciado:
+  es: La web buena es `clinicaolmeda.example`. ¿Qué dirección es de la clínica?
+  en: The real website is `clinicaolmeda.example`. Which address belongs to the clinic?
+opciones:
+- texto:
+    es: '`https://clinica-olmeda.example/citas/entrar`'
+    en: '`https://clinica-olmeda.example/citas/entrar`'
+  porque:
+    es: El guion lo hace otro dominio.
+    en: The hyphen makes it another domain.
+- texto:
+    es: '`https://clinicaolmeda.example.citas.test/entrar`'
+    en: '`https://clinicaolmeda.example.citas.test/entrar`'
+  porque:
+    es: Es de quien tenga `citas.test`.
+    en: It belongs to whoever has `citas.test`.
+- texto:
+    es: '`https://citas.clinicaolmeda.example/entrar`'
+    en: '`https://citas.clinicaolmeda.example/entrar`'
+  correcta: true
+  porque:
+    es: El dominio, leído desde la derecha, es el suyo.
+    en: The domain, read from the right, is theirs.
+- texto:
+    es: '`https://citas.test/clinicaolmeda.example/entrar`'
+    en: '`https://citas.test/clinicaolmeda.example/entrar`'
+  porque:
+    es: Tras la barra solo hay una página.
+    en: After the slash there is only a page.
+pistas:
+- es: Quédate con lo que hay antes de la primera barra y lee desde la derecha.
+  en: Keep what comes before the first slash and read from the right.
+explicacion:
+  es: 'Al [[leer-un-enlace|leer un enlace]], cuenta el dominio registrado: `clinicaolmeda.example`.'
+  en: 'When [[leer-un-enlace|reading a link]], what counts is the registered domain: `clinicaolmeda.example`.'

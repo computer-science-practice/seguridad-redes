@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ingenieria-social
+enunciado:
+  es: '"Soy del equipo de dirección. Necesito esa lista ya, no puedo esperar". ¿Qué usa este mensaje para
+    convencerte?'
+  en: '"I am from the management team. I need that list now, I cannot wait". What does this message use
+    to convince you?'
+opciones:
+- texto:
+    es: Un fallo del programa de correo
+    en: A flaw in the mail program
+  porque:
+    es: No ataca ningún programa.
+    en: It does not attack any program.
+- texto:
+    es: Autoridad y prisa
+    en: Authority and hurry
+  correcta: true
+  porque:
+    es: Dice que manda y que no hay tiempo.
+    en: They say they are in charge and there is no time.
+- texto:
+    es: Miedo a perder la cuenta
+    en: Fear of losing the account
+  porque:
+    es: No amenaza con eso.
+    en: It does not threaten that.
+- texto:
+    es: Curiosidad por un premio
+    en: Curiosity about a prize
+  porque:
+    es: No ofrece nada.
+    en: It offers nothing.
+pistas:
+- es: ¿Quién dice que es? ¿Cuánto tiempo te da?
+  en: Who do they say they are? How much time do they give you?
+explicacion:
+  es: La [[ingenieria-social|ingeniería social]] usa reacciones normales. Si alguien te mete prisa, para
+    un momento y compruébalo.
+  en: '[[ingenieria-social|Social engineering]] uses normal reactions. If someone hurries you, stop for
+    a moment and check.'

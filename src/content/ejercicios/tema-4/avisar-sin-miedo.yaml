@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- defenderse-del-phishing
+enunciado:
+  es: En la empresa A se sanciona a quien pica en un phishing. En la B se le dan las gracias por avisar.
+    Las dos reciben los mismos correos. ¿Qué es lo más probable?
+  en: In company A, whoever falls for phishing is punished. In B, they are thanked for reporting it. Both
+    receive the same emails. What is most likely?
+opciones:
+- texto:
+    es: B se entera antes de los ataques y limita el daño
+    en: B finds out about attacks sooner and limits the damage
+  correcta: true
+  porque:
+    es: Nadie tiene motivos para callarse.
+    en: Nobody has a reason to keep quiet.
+- texto:
+    es: Las dos tardan lo mismo en enterarse
+    en: Both take the same time to find out
+  porque:
+    es: En A hay motivos para ocultarlo.
+    en: In A there are reasons to hide it.
+- texto:
+    es: En B pica más gente, porque no pasa nada
+    en: In B more people fall for it, because nothing happens
+  porque:
+    es: Nadie pica a propósito.
+    en: Nobody falls for it on purpose.
+- texto:
+    es: En A deja de picar todo el mundo, por miedo
+    en: In A everyone stops falling for it, out of fear
+  porque:
+    es: El miedo no hace reconocer mejor un engaño.
+    en: Fear does not make you better at recognising a trick.
+pistas:
+- es: ¿Qué harías tú si te fueran a sancionar?
+  en: What would you do if you were going to be punished?
+explicacion:
+  es: 'Los primeros minutos valen mucho: se cambia la contraseña y se avisa a los demás. Por eso [[defenderse-del-phishing|avisar
+    pronto]] importa más que no fallar nunca.'
+  en: 'The first few minutes are worth a lot: the password is changed and the others are warned. That
+    is why [[defenderse-del-phishing|reporting early]] matters more than never failing.'

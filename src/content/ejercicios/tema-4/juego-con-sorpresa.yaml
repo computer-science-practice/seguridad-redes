@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- troyano
+enunciado:
+  es: Alguien se baja un juego gratis de una web cualquiera. El juego funciona, pero además deja entrar
+    a un desconocido en el ordenador. ¿Qué es?
+  en: Someone downloads a free game from some website. The game works, but it also lets a stranger into
+    the computer. What is it?
+opciones:
+- texto:
+    es: Un ransomware
+    en: Ransomware
+  porque:
+    es: No ha cifrado nada ni pide dinero.
+    en: It has not encrypted anything or asked for money.
+- texto:
+    es: Un ataque de fuerza bruta
+    en: A brute-force attack
+  porque:
+    es: Nadie ha probado contraseñas.
+    en: Nobody has tried passwords.
+- texto:
+    es: Un gusano
+    en: A worm
+  porque:
+    es: 'No se ha extendido solo: lo han instalado.'
+    en: 'It has not spread by itself: it was installed.'
+- texto:
+    es: Un troyano
+    en: A Trojan
+  correcta: true
+  porque:
+    es: Parece útil y lleva otra cosa dentro.
+    en: It looks useful and carries something else inside.
+pistas:
+- es: Recuerda el caballo de madera.
+  en: Remember the wooden horse.
+explicacion:
+  es: Es un [[troyano|troyano]], y lo que instala es una [[puerta-trasera|puerta trasera]].
+  en: It is a [[troyano|Trojan]], and what it installs is a [[puerta-trasera|backdoor]].

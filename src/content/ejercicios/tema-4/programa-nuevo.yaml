@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- como-encuentra-malware-un-antivirus
+enunciado:
+  es: Un malware escrito ayer empieza a cifrar ficheros a gran velocidad. ¿Qué parte del antivirus puede
+    pararlo?
+  en: Malware written yesterday starts encrypting files at high speed. Which part of the antivirus can
+    stop it?
+opciones:
+- texto:
+    es: La que filtra las páginas web
+    en: The part that filters websites
+  porque:
+    es: El malware ya está dentro.
+    en: The malware is already inside.
+- texto:
+    es: Ninguna, si es de ayer
+    en: None, if it is from yesterday
+  porque:
+    es: Por lo que hace sí se le puede ver.
+    en: It can be seen by what it does.
+- texto:
+    es: La que compara con firmas
+    en: The part that compares with signatures
+  porque:
+    es: 'Es nuevo: no está en la lista.'
+    en: 'It is new: it is not on the list.'
+- texto:
+    es: La que mira el comportamiento
+    en: The part that looks at behaviour
+  correcta: true
+  porque:
+    es: Cifrar cientos de ficheros seguidos es muy raro.
+    en: Encrypting hundreds of files in a row is very odd.
+pistas:
+- es: ¿Con qué se compara algo que nadie ha visto?
+  en: What do you compare something nobody has seen with?
+explicacion:
+  es: La [[como-encuentra-malware-un-antivirus|firma]] solo ve lo conocido; el comportamiento, también
+    lo nuevo, con alguna falsa alarma.
+  en: The [[como-encuentra-malware-un-antivirus|signature]] only sees what is known; behaviour, what is
+    new too, with the odd false alarm.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- validar-la-entrada
+enunciado:
+  es: Para el campo "teléfono", un programador rechaza los textos que contienen `<`, `'` o `;`. Otra programadora
+    admite solo dígitos, espacios y un `+` inicial, 20 caracteres como mucho. ¿Qué es mejor?
+  en: For the "telephone" field, one programmer rejects texts containing `<`, `'` or `;`. Another accepts
+    only digits, spaces and a leading `+`, 20 characters at most. Which is better?
+opciones:
+- texto:
+    es: 'Lo segundo: lo que no se ha pensado queda fuera'
+    en: 'The second: whatever has not been thought of is left out'
+  correcta: true
+  porque:
+    es: Lo raro se rechaza por defecto.
+    en: Anything odd is rejected by default.
+- texto:
+    es: 'Lo primero: esos tres signos son los únicos peligrosos'
+    en: 'The first: those three signs are the only dangerous ones'
+  porque:
+    es: Siempre falta alguno.
+    en: There is always one missing.
+- texto:
+    es: 'Lo primero: deja escribir teléfonos de más maneras'
+    en: 'The first: it lets phone numbers be written in more ways'
+  porque:
+    es: También deja pasar cualquier otra cosa.
+    en: It also lets anything else through.
+- texto:
+    es: 'Da igual: las dos cosas rechazan lo mismo'
+    en: 'It makes no difference: both reject the same things'
+  porque:
+    es: '"Hola" pasa la primera y no la segunda.'
+    en: '"Hello" passes the first and not the second.'
+pistas:
+- es: ¿Qué pasa con un signo del que nadie se acordó?
+  en: What happens with a sign nobody remembered?
+explicacion:
+  es: Al [[validar-la-entrada|validar]], mejor una lista de lo que se admite que una de lo prohibido.
+  en: When [[validar-la-entrada|validating]], a list of what is allowed is better than one of what is
+    forbidden.

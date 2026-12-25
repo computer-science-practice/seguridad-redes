@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copias-3-2-1
+enunciado:
+  es: En la regla 3-2-1, ¿qué significa el 1?
+  en: In the 3-2-1 rule, what does the 1 mean?
+opciones:
+- texto:
+    es: Una copia al año
+    en: One copy a year
+  porque:
+    es: Sería muy poco.
+    en: That would be far too few.
+- texto:
+    es: Un solo soporte para todas
+    en: A single medium for all
+  porque:
+    es: 'Al contrario: el 2 pide dos distintos.'
+    en: 'On the contrary: the 2 asks for two different ones.'
+- texto:
+    es: Una copia fuera del edificio
+    en: One copy outside the building
+  correcta: true
+  porque:
+    es: Por si hay un incendio, un robo o una inundación.
+    en: In case of fire, theft or flood.
+- texto:
+    es: Una persona encargada
+    en: One person in charge
+  porque:
+    es: No habla de personas.
+    en: It is not about people.
+pistas:
+- es: Tres copias, dos soportes, y…
+  en: Three copies, two media, and…
+explicacion:
+  es: '[[copias-3-2-1|Tres copias, dos soportes, una fuera]]. Y, contra el ransomware, una desconectada.'
+  en: '[[copias-3-2-1|Three copies, two media, one outside]]. And, against ransomware, one disconnected.'

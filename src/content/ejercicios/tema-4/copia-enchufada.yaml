@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- copias-3-2-1
+enunciado:
+  es: La clínica copia los ficheros cada noche a un disco conectado siempre al servidor. ¿Qué pasa si
+    entra un ransomware en ese servidor?
+  en: The clinic copies its files every night to a disk that is always connected to the server. What happens
+    if ransomware gets into that server?
+opciones:
+- texto:
+    es: Que cifra también la copia
+    en: It encrypts the backup too
+  correcta: true
+  porque:
+    es: Desde el servidor se puede escribir en ese disco.
+    en: That disk can be written to from the server.
+- texto:
+    es: Que el disco se desconecta solo
+    en: The disk disconnects itself
+  porque:
+    es: Nada lo desconecta.
+    en: Nothing disconnects it.
+- texto:
+    es: Que la copia sirve para recuperar todo
+    en: The backup is good for recovering everything
+  porque:
+    es: Está al alcance del atacante.
+    en: It is within the attacker's reach.
+- texto:
+    es: Que solo se pierde lo del último día
+    en: Only the last day's work is lost
+  porque:
+    es: Sería así con una copia fuera de su alcance.
+    en: That would be so with a backup out of its reach.
+pistas:
+- es: ¿Quién puede escribir en ese disco?
+  en: Who can write to that disk?
+explicacion:
+  es: Hace falta una [[copias-3-2-1|copia desconectada]] o que no se pueda modificar, y otra fuera del
+    edificio.
+  en: You need a [[copias-3-2-1|backup that is disconnected]] or cannot be modified, and another outside
+    the building.

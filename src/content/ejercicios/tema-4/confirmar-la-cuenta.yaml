@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fraude-del-directivo
+enunciado:
+  es: Un proveedor pide por correo cambiar su número de cuenta. ¿Qué haces antes de cambiarlo?
+  en: A supplier asks by email to change their account number. What do you do before changing it?
+opciones:
+- texto:
+    es: Contestar al correo para preguntar si es verdad
+    en: Reply to the email to ask whether it is true
+  porque:
+    es: Te contestará quien lo ha escrito.
+    en: Whoever wrote it will answer you.
+- texto:
+    es: Pasar el correo por el antivirus
+    en: Run the email through the antivirus
+  porque:
+    es: No lleva nada que encontrar.
+    en: There is nothing in it to find.
+- texto:
+    es: Llamar al teléfono que viene en el mismo correo
+    en: Call the phone number given in that same email
+  porque:
+    es: Puede ser el del estafador.
+    en: It may be the fraudster's.
+- texto:
+    es: Llamar al teléfono que ya tenías de ese proveedor
+    en: Call the phone number you already had for that supplier
+  correcta: true
+  porque:
+    es: Es otro medio, y no lo ha puesto quien escribe.
+    en: It is another means, and it was not supplied by whoever is writing.
+pistas:
+- es: ¿Qué dato no ha podido poner el estafador?
+  en: Which piece of information could the fraudster not have supplied?
+explicacion:
+  es: 'El [[fraude-del-directivo|fraude del directivo]] se para con un procedimiento: confirmar por otro
+    medio.'
+  en: '[[fraude-del-directivo|CEO fraud]] is stopped with a procedure: confirming by another means.'

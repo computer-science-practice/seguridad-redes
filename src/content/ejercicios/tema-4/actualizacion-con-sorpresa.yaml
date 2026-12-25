@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- cadena-de-suministro
+enunciado:
+  es: La clínica instala la actualización oficial de su programa de citas, firmada por el fabricante.
+    Dentro hay malware. ¿Cómo se llama este ataque?
+  en: The clinic installs the official update of its appointments program, signed by the manufacturer.
+    There is malware inside. What is this attack called?
+opciones:
+- texto:
+    es: A la cadena de suministro
+    en: On the supply chain
+  correcta: true
+  porque:
+    es: Han entrado en el fabricante para llegar a sus clientes.
+    en: They got into the manufacturer to reach its customers.
+- texto:
+    es: Inyección en la base de datos
+    en: Injection into the database
+  porque:
+    es: No llega por los datos de un usuario.
+    en: It does not arrive through a user's data.
+- texto:
+    es: Phishing dirigido al personal
+    en: Spear phishing against the staff
+  porque:
+    es: Nadie ha engañado al personal con un mensaje.
+    en: Nobody has tricked the staff with a message.
+- texto:
+    es: Día cero en el programa de citas
+    en: Zero-day in the appointments program
+  porque:
+    es: 'No es un fallo del programa: lo han metido dentro.'
+    en: 'It is not a flaw in the program: it was put inside.'
+pistas:
+- es: ¿Quién ha entregado el malware sin saberlo?
+  en: Who delivered the malware without knowing it?
+explicacion:
+  es: En la [[cadena-de-suministro|cadena de suministro]], el atacante usa la confianza que ya tenías
+    en otro.
+  en: In a [[cadena-de-suministro|supply chain]] attack, the attacker uses the trust you already had in
+    someone else.

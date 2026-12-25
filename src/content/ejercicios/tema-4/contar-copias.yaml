@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copias-3-2-1
+enunciado:
+  es: La clínica tiene los datos en el servidor, una copia diaria en un disco de la misma sala y otra
+    copia diaria en un segundo disco igual, también en esa sala. ¿Qué partes de la regla 3-2-1 cumple?
+  en: The clinic has the data on the server, a daily copy on a disk in the same room and another daily
+    copy on a second identical disk, also in that room. Which parts of the 3-2-1 rule does it meet?
+opciones:
+- texto:
+    es: Las tres
+    en: All three
+  porque:
+    es: Un incendio se las lleva todas.
+    en: A fire takes them all.
+- texto:
+    es: Solo el 3
+    en: Only the 3
+  correcta: true
+  porque:
+    es: Hay tres copias, pero todas en discos y en la misma sala.
+    en: There are three copies, but all on disks and in the same room.
+- texto:
+    es: El 3 y el 2
+    en: The 3 and the 2
+  porque:
+    es: Dos discos iguales son el mismo tipo de soporte.
+    en: Two identical disks are the same type of medium.
+- texto:
+    es: El 3 y el 1
+    en: The 3 and the 1
+  porque:
+    es: Ninguna está fuera.
+    en: None is outside.
+pistas:
+- es: Cuenta copias, tipos de soporte y lugares.
+  en: Count copies, types of medium and places.
+explicacion:
+  es: Con una de ellas en otro soporte y en otro sitio, cumpliría las [[copias-3-2-1|tres partes]].
+  en: With one of them on another medium and in another place, it would meet [[copias-3-2-1|all three
+    parts]].

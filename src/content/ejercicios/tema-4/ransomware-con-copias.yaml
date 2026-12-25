@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- ransomware
+- copias-3-2-1
+enunciado:
+  es: Una empresa recupera todo de sus copias en un día, sin pagar. El atacante le escribe otra vez. ¿Con
+    qué puede seguir amenazando?
+  en: A company recovers everything from its backups in a day, without paying. The attacker writes again.
+    What can they still threaten it with?
+opciones:
+- texto:
+    es: 'Con nada: con las copias se acaba el problema'
+    en: 'With nothing: with the backups the problem is over'
+  porque:
+    es: Solo el de la disponibilidad.
+    en: Only the availability one.
+- texto:
+    es: Con borrar las copias que la empresa tiene fuera
+    en: With deleting the backups the company keeps outside
+  porque:
+    es: Si están desconectadas, no llega a ellas.
+    en: If they are disconnected, they cannot reach them.
+- texto:
+    es: Con publicar los ficheros que copió antes de cifrar
+    en: With publishing the files copied before encrypting
+  correcta: true
+  porque:
+    es: Las copias devuelven los datos, no el secreto.
+    en: Backups give back the data, not the secrecy.
+- texto:
+    es: Con no darle la clave para descifrar los ficheros
+    en: With not giving it the key to decrypt the files
+  porque:
+    es: Ya no la necesita.
+    en: It no longer needs it.
+pistas:
+- es: ¿Qué propiedad no arregla una copia?
+  en: Which property does a backup not fix?
+explicacion:
+  es: 'Es la doble extorsión del [[ransomware|ransomware]]: las copias arreglan la [[disponibilidad|disponibilidad]],
+    no la [[confidencialidad|confidencialidad]].'
+  en: 'It is [[ransomware|ransomware]]''s double extortion: backups fix [[disponibilidad|availability]],
+    not [[confidencialidad|confidentiality]].'

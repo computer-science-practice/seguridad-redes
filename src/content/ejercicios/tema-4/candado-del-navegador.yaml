@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-un-enlace
+enunciado:
+  es: ¿Verdadero o falso? Si una web tiene el candado de HTTPS, es de fiar.
+  en: True or false? If a website has the HTTPS padlock, it can be trusted.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué garantiza que la conexión vaya cifrada?
+  en: What does the connection being encrypted guarantee?
+explicacion:
+  es: Garantiza que hablas en privado con ese sitio, no que el sitio sea honrado. Lo que hay que mirar
+    es [[leer-un-enlace|el dominio]].
+  en: It guarantees that you are talking privately to that site, not that the site is honest. What you
+    have to look at is [[leer-un-enlace|the domain]].

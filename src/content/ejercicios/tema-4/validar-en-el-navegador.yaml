@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- validar-la-entrada
+enunciado:
+  es: La web comprueba con JavaScript, en el navegador, que la edad sea un número. En el servidor no se
+    comprueba nada. ¿Es suficiente?
+  en: The website checks with JavaScript, in the browser, that the age is a number. Nothing is checked
+    on the server. Is that enough?
+opciones:
+- texto:
+    es: 'No: habría que comprobarlo dos veces en el navegador'
+    en: 'No: it should be checked twice in the browser'
+  porque:
+    es: Mil veces en el navegador tampoco bastan.
+    en: A thousand times in the browser would not be enough either.
+- texto:
+    es: 'Sí: el navegador no deja mandar nada mal'
+    en: 'Yes: the browser does not let anything wrong be sent'
+  porque:
+    es: Se puede desactivar o usar otro programa.
+    en: It can be turned off or another program used.
+- texto:
+    es: Sí, siempre que la web use HTTPS
+    en: Yes, as long as the website uses HTTPS
+  porque:
+    es: HTTPS no comprueba los datos.
+    en: HTTPS does not check the data.
+- texto:
+    es: 'No: se puede mandar la petición sin pasar por esa página'
+    en: 'No: the request can be sent without going through that page'
+  correcta: true
+  porque:
+    es: El atacante controla su navegador.
+    en: The attacker controls their browser.
+pistas:
+- es: ¿Quién manda en el navegador?
+  en: Who is in charge of the browser?
+explicacion:
+  es: En el navegador es comodidad; la [[validar-la-entrada|validación]] que protege es la del servidor.
+  en: In the browser it is convenience; the [[validar-la-entrada|validation]] that protects is the server's.

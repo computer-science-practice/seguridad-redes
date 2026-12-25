@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- owasp-top-10
+enunciado:
+  es: ¿Qué es el OWASP Top 10?
+  en: What is the OWASP Top 10?
+opciones:
+- texto:
+    es: Una ley que obliga a proteger las webs
+    en: A law that requires websites to be protected
+  porque:
+    es: 'No es obligatoria: es una guía.'
+    en: 'It is not compulsory: it is a guide.'
+- texto:
+    es: La clasificación de los mejores antivirus
+    en: The ranking of the best antivirus programs
+  porque:
+    es: No habla de productos.
+    en: It is not about products.
+- texto:
+    es: Un programa que arregla los fallos de una web
+    en: A program that fixes a website's flaws
+  porque:
+    es: Es un documento.
+    en: It is a document.
+- texto:
+    es: Una lista de los riesgos más importantes de las webs
+    en: A list of the most important risks for websites
+  correcta: true
+  porque:
+    es: Se renueva cada pocos años.
+    en: It is renewed every few years.
+pistas:
+- es: Sirve para repasar un programa propio.
+  en: It is used to go over a program of your own.
+explicacion:
+  es: El [[owasp-top-10|OWASP Top 10]] es un buen punto de partida, no una lista completa.
+  en: The [[owasp-top-10|OWASP Top 10]] is a good starting point, not a complete list.

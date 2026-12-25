@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- desbordamiento-de-buffer
+enunciado:
+  es: ¿Qué causa un desbordamiento de búfer?
+  en: What causes a buffer overflow?
+opciones:
+- texto:
+    es: Escribir en un espacio más de lo que cabe
+    en: Writing more into a space than fits
+  correcta: true
+  porque:
+    es: Lo que sobra cae encima de otros datos.
+    en: What is left over falls on top of other data.
+- texto:
+    es: Abrir más conexiones de las que el servidor admite
+    en: Opening more connections than the server allows
+  porque:
+    es: Eso agota una lista.
+    en: That exhausts a list.
+- texto:
+    es: Mandar más tráfico del que cabe en la línea
+    en: Sending more traffic than fits down the line
+  porque:
+    es: Eso es una denegación de servicio.
+    en: That is a denial of service.
+- texto:
+    es: Guardar más ficheros de los que caben en el disco
+    en: Saving more files than fit on the disk
+  porque:
+    es: El disco se llena, pero nada se pisa.
+    en: The disk fills up, but nothing is overwritten.
+pistas:
+- es: Pasa en la memoria de un programa.
+  en: It happens in a program's memory.
+explicacion:
+  es: El [[desbordamiento-de-buffer|desbordamiento]] es típico de lenguajes que no comprueban el tamaño,
+    como C.
+  en: An [[desbordamiento-de-buffer|overflow]] is typical of languages that do not check the size, such
+    as C.

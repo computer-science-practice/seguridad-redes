@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- programas-espia
+- puerta-trasera
+enunciado:
+  es: Un equipo de la clínica no va lento, no enseña mensajes y no ha perdido ficheros. Cada noche manda
+    unos pocos kilobytes a un servidor desconocido, y varias contraseñas de sus usuarios aparecen a la
+    venta. ¿Qué es lo más probable?
+  en: One of the clinic's computers is not slow, shows no messages and has lost no files. Every night
+    it sends a few kilobytes to an unknown server, and several of its users' passwords turn up for sale.
+    What is most likely?
+opciones:
+- texto:
+    es: Un ataque de denegación de servicio a pequeña escala
+    en: A small-scale denial-of-service attack
+  porque:
+    es: El equipo funciona bien.
+    en: The computer works fine.
+- texto:
+    es: Un gusano que busca otros equipos de la red
+    en: A worm looking for other computers on the network
+  porque:
+    es: Se verían muchas conexiones dentro de la red.
+    en: Many connections within the network would be seen.
+- texto:
+    es: Un programa espía que guarda lo que se teclea
+    en: Spyware that records what is typed
+  correcta: true
+  porque:
+    es: Roba poco a poco y sin que se note.
+    en: It steals bit by bit without being noticed.
+- texto:
+    es: Un ransomware que todavía no ha pedido dinero
+    en: Ransomware that has not asked for money yet
+  porque:
+    es: No ha cifrado nada, y las contraseñas ya se venden.
+    en: It has not encrypted anything, and the passwords are already for sale.
+pistas:
+- es: ¿De dónde salen las contraseñas?
+  en: Where do the passwords come from?
+explicacion:
+  es: Un [[programas-espia|programa espía]] intenta pasar desapercibido. Lo delata el tráfico que sale.
+  en: '[[programas-espia|Spyware]] tries to go unnoticed. The outgoing traffic gives it away.'

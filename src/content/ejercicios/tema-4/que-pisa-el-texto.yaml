@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- desbordamiento-de-buffer
+enunciado:
+  es: En la memoria hay 32 bytes para un nombre y, justo detrás, la dirección de vuelta, de 8. ¿Cuántos
+    caracteres de un texto de 40 caen encima de la dirección?
+  en: In memory there are 32 bytes for a name and, right behind, the return address, of 8. How many characters
+    of a 40-character text fall on top of the address?
+respuestas:
+  es:
+  - '8'
+  en:
+  - '8'
+pistas:
+- es: Cada carácter ocupa un byte. ¿Cuántos caben en su sitio?
+  en: Each character takes up one byte. How many fit in their place?
+explicacion:
+  es: Los 32 primeros caben; los 8 siguientes tapan la dirección entera. Es un [[desbordamiento-de-buffer|desbordamiento]].
+  en: The first 32 fit; the next 8 cover the whole address. It is an [[desbordamiento-de-buffer|overflow]].

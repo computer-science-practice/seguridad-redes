@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ransomware
+enunciado:
+  es: ¿Qué hace el ransomware?
+  en: What does ransomware do?
+opciones:
+- texto:
+    es: Guarda las teclas que pulsas, sin avisar
+    en: It records the keys you press, without warning
+  porque:
+    es: Eso es un programa espía.
+    en: That is spyware.
+- texto:
+    es: Usa tu ordenador para atacar a otros en masa
+    en: It uses your computer to attack others en masse
+  porque:
+    es: Eso es una botnet.
+    en: That is a botnet.
+- texto:
+    es: Manda correos falsos a todos tus contactos
+    en: It sends false emails to all your contacts
+  porque:
+    es: Podría hacerlo otro malware, pero no lo define.
+    en: Other malware might, but that does not define it.
+- texto:
+    es: Cifra los ficheros y pide dinero por la clave
+    en: It encrypts the files and asks for money for the key
+  correcta: true
+  porque:
+    es: 'De ahí el nombre: *ransom* es rescate.'
+    en: Hence the name.
+pistas:
+- es: '*Ransom* significa rescate.'
+  en: Think about what a ransom is.
+explicacion:
+  es: El [[ransomware|ransomware]] actual suele, además, copiar los ficheros antes de cifrarlos.
+  en: Today's [[ransomware|ransomware]] usually also copies the files before encrypting them.

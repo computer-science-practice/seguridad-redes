@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- gusano
+- virus
+enunciado:
+  es: Un programa malicioso pasa de un ordenador a otro por un fallo de la red, sin que nadie abra nada.
+    ¿Qué es?
+  en: A malicious program goes from one computer to another through a network flaw, without anyone opening
+    anything. What is it?
+opciones:
+- texto:
+    es: Un phishing
+    en: Phishing
+  porque:
+    es: Es un mensaje falso, no un programa.
+    en: It is a false message, not a program.
+- texto:
+    es: Un gusano
+    en: A worm
+  correcta: true
+  porque:
+    es: Se extiende solo.
+    en: It spreads by itself.
+- texto:
+    es: Un troyano
+    en: A Trojan
+  porque:
+    es: Necesita que alguien lo instale engañado.
+    en: It needs someone to be tricked into installing it.
+- texto:
+    es: Un virus
+    en: A virus
+  porque:
+    es: Necesita que alguien abra un fichero.
+    en: It needs someone to open a file.
+pistas:
+- es: ¿Ha hecho falta una persona?
+  en: Was a person needed?
+explicacion:
+  es: El [[gusano|gusano]] va solo; el [[virus|virus]] necesita ayuda. Contra el primero, parches.
+  en: The [[gusano|worm]] goes by itself; the [[virus|virus]] needs help. Against the former, patches.

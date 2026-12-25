@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- defensas-de-memoria
+enunciado:
+  es: Un texto demasiado largo llega hasta la dirección de vuelta. Al acabar la función, el programa ve
+    que ha cambiado un valor secreto que había justo antes y se cierra. ¿Qué defensa ha actuado?
+  en: A text that is too long reaches the return address. When the function ends, the program sees that
+    a secret value just before it has changed and closes. Which defence has acted?
+opciones:
+- texto:
+    es: Las direcciones al azar
+    en: Random addresses
+  porque:
+    es: Esconden a dónde saltar, no detectan el cambio.
+    en: They hide where to jump, they do not detect the change.
+- texto:
+    es: El canario
+    en: The canary
+  correcta: true
+  porque:
+    es: Para llegar a la dirección hay que pasar por encima de él.
+    en: To reach the address you have to go over it.
+- texto:
+    es: La validación de la entrada
+    en: Input validation
+  porque:
+    es: Habría rechazado el texto antes de copiarlo.
+    en: It would have rejected the text before copying it.
+- texto:
+    es: La memoria no ejecutable
+    en: Non-executable memory
+  porque:
+    es: Impide ejecutar datos, y aquí no se ha llegado a saltar.
+    en: It stops data being run, and here it never got as far as jumping.
+pistas:
+- es: Es un valor que avisa, como el pájaro de los mineros.
+  en: It is a value that warns, like the miners' bird.
+explicacion:
+  es: 'El [[defensas-de-memoria|canario]] no evita el desbordamiento: evita que se aproveche. El programa
+    se cierra, y eso sigue siendo un fallo.'
+  en: 'The [[defensas-de-memoria|canary]] does not prevent the overflow: it prevents it from being exploited.
+    The program closes, and that is still a failure.'

@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inyeccion
+- validar-la-entrada
+enunciado:
+  es: Este registro es de una paciente de verdad que buscaba su cita. ¿Qué indica?
+  en: This log is from a real patient looking for her appointment. What does it show?
+figura:
+  codigo:
+    es: 'GET /cita?apellido=Ruiz                -> 200, 3 citas
+
+      GET /cita?apellido=O''Brien             -> 500, error de SQL cerca de "Brien"
+
+      '
+    en: 'GET /cita?apellido=Ruiz                -> 200, 3 appointments
+
+      GET /cita?apellido=O''Brien             -> 500, SQL error near "Brien"'
+opciones:
+- texto:
+    es: Que hay que prohibir las comillas en los apellidos
+    en: That quotes have to be forbidden in surnames
+  porque:
+    es: Hay apellidos que las llevan. El fallo es otro.
+    en: Some surnames have them. The flaw is something else.
+- texto:
+    es: Que la paciente es una atacante que prueba la web
+    en: That the patient is an attacker testing the website
+  porque:
+    es: Es su apellido.
+    en: It is her surname.
+- texto:
+    es: Que la consulta se construye pegando el texto del usuario
+    en: That the query is built by joining on the user's text
+  correcta: true
+  porque:
+    es: 'La comilla ha roto la orden: hay sitio para una inyección.'
+    en: 'The quote has broken the command: there is room for an injection.'
+- texto:
+    es: Que la base de datos no admite apellidos extranjeros
+    en: That the database does not accept foreign surnames
+  porque:
+    es: Los admite, si se mandan como dato.
+    en: It accepts them, if they are sent as data.
+pistas:
+- es: ¿Por qué el apellido provoca un error de SQL?
+  en: Why does the surname cause an SQL error?
+explicacion:
+  es: Si la orden y los datos fueran por separado, O'Brien sería solo un texto. Es el fallo de la [[inyeccion|inyección]].
+  en: If the command and the data went separately, O'Brien would just be a text. It is the [[inyeccion|injection]]
+    flaw.

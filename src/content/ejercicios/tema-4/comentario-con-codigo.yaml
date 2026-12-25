@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- xss
+enunciado:
+  es: Un comentario de la web muestra un mensaje emergente en el navegador de todo el que lo lee. ¿Qué
+    fallo tiene la web?
+  en: A comment on the website shows a pop-up message in the browser of everyone who reads it. What flaw
+    does the website have?
+opciones:
+- texto:
+    es: Reserva poco espacio para cada comentario
+    en: It sets aside little space for each comment
+  porque:
+    es: Eso sería un desbordamiento.
+    en: That would be an overflow.
+- texto:
+    es: Muestra el texto de los usuarios sin escaparlo
+    en: It shows users' text without escaping it
+  correcta: true
+  porque:
+    es: El navegador lo toma como código.
+    en: The browser takes it as code.
+- texto:
+    es: No cifra la conexión con los visitantes
+    en: It does not encrypt the connection with visitors
+  porque:
+    es: Pasaría igual con HTTPS.
+    en: It would happen just the same with HTTPS.
+- texto:
+    es: Construye las consultas de SQL pegando texto
+    en: It builds the SQL queries by joining text
+  porque:
+    es: El código se ejecuta en el navegador, no en la base de datos.
+    en: The code runs in the browser, not in the database.
+pistas:
+- es: ¿Dónde se ejecuta el código?
+  en: Where does the code run?
+explicacion:
+  es: Es un [[xss|XSS]]. Si se escapa al mostrarlo, se ve como texto.
+  en: It is [[xss|XSS]]. If it is escaped when shown, it is seen as text.
