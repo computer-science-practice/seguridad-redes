@@ -1,0 +1,6 @@
+nombre: { es: "Filtrar por dirección MAC", en: "Filtering by MAC address" }
+tipo: regla
+definicion:
+  es: "No protege: las direcciones van sin cifrar y se copian."
+  en: "It does not protect: addresses go unencrypted and are copied."
+relacionados: [ocultar-el-nombre]

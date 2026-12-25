@@ -1,0 +1,7 @@
+nombre: { es: "Wi-Fi de empresa y 802.1X", en: "Enterprise Wi-Fi and 802.1X" }
+tipo: definicion
+definicion:
+  es: "El punto de acceso solo abre el paso cuando el servidor RADIUS acepta a la persona, que recibe claves propias."
+  en: "The access point only opens the way when the RADIUS server accepts the person, who receives keys of their own."
+alias: { es: ["802.1X"], en: ["802.1X"] }
+relacionados: [radius, eap, altas-y-bajas]

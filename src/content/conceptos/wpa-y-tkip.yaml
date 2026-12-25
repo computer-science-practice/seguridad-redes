@@ -1,0 +1,6 @@
+nombre: { es: "WPA y TKIP", en: "WPA and TKIP" }
+tipo: definicion
+definicion:
+  es: "Parche de 2003 para aparatos viejos: RC4 con una clave distinta por trama. Retirado."
+  en: "Patch from 2003 for old devices: RC4 with a different key per frame. Withdrawn."
+relacionados: [wep, wpa2]

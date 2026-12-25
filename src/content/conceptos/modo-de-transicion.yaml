@@ -1,0 +1,6 @@
+nombre: { es: "Modo de transición de WPA3", en: "WPA3 transition mode" }
+tipo: regla
+definicion:
+  es: "Acepta también WPA2, y con ello sus ataques. Es un paso, no el final."
+  en: "It also accepts WPA2, and with it its attacks. It is a step, not the end."
+relacionados: [sae]

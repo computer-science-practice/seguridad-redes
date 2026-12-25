@@ -1,0 +1,6 @@
+nombre: { es: "WPS", en: "WPS" }
+tipo: definicion
+definicion:
+  es: "Conexión con un PIN de ocho cifras que se comprueba en dos mitades: unas 11 000 pruebas. Se desactiva."
+  en: "Connection with an eight-digit PIN checked in two halves: some 11 000 attempts. It is disabled."
+relacionados: [wpa2]

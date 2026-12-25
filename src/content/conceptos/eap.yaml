@@ -1,0 +1,6 @@
+nombre: { es: "EAP-TLS y PEAP", en: "EAP-TLS and PEAP" }
+tipo: definicion
+definicion:
+  es: "Formas de entrar con 802.1X: con certificados en los dos lados, o con contraseña dentro de un túnel."
+  en: "Ways of logging in with 802.1X: with certificates on both sides, or with a password inside a tunnel."
+relacionados: [wifi-de-empresa, autenticacion-mutua]

@@ -1,0 +1,209 @@
+---
+title: 'Topic 14. Wi-Fi: from WEP to WPA3'
+description: 'Radio reaches the street: why WEP fell, how WPA2 works, what WPA3 fixes, company Wi-Fi with 802.1X and fake access points.'
+sidebar:
+  label: '14. Wi-Fi: from WEP to WPA3'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The clinic's Wi-Fi can be received on the pavement across the street. Whoever is there can listen and transmit without touching a cable. The whole topic comes from that: with radio there is no door to close, so you have to encrypt.
+
+## What does not protect
+
+<Explica concepto="aire-compartido">
+
+On a cabled network you have to get into the building. On a **Wi-Fi** network, anyone nearby **receives all the frames** and can **transmit** others with whatever address they like. Lowering the power helps little: with a good antenna it can be heard from further away.
+
+</Explica>
+
+<Explica concepto="red-abierta">
+
+An **open** network, without a password, sends its frames **unencrypted**. HTTPS still protects what you read, but it can be seen which servers you talk to, and the router can be impersonated.
+
+</Explica>
+
+<Explica concepto="ocultar-el-nombre">
+
+**Hiding the name** of the network (the SSID) does not protect it. The name appears as soon as someone connects. And it is worse: the laptops that know it go around asking for it out loud wherever they are.
+
+</Explica>
+
+<Explica concepto="filtrar-por-mac">
+
+**Accepting only certain MAC addresses** does not either. Addresses travel unencrypted, even on an encrypted network, and changing your own is simple.
+
+</Explica>
+
+## WEP: how not to do it
+
+WEP was Wi-Fi's first protection, from 1997. It is broken and nobody should use it, but it teaches a lot.
+
+<Explica concepto="wep">
+
+**WEP** encrypts each frame with **RC4**, a stream cipher. The key is the shared password preceded by a 24-bit number, the **initialisation vector** (IV), which changes with each frame and travels in view.
+
+<Diagrama nombre="tema-14/wep" />
+
+</Explica>
+
+<Explica concepto="iv-repetido">
+
+A stream cipher cannot repeat a key, and 24 bits are only 16,7 million IVs: on a network with a lot of traffic **they run out in an hour**. If chosen at random, a repetition is already likely after about 4800 frames, because of the [[paradoja-del-cumpleanos|birthday paradox]].
+
+With two frames having the same IV, XORing the ciphertexts makes the key disappear and leaves the XOR of the two messages. If one is known, the other can be read.
+
+</Explica>
+
+<Explica concepto="clave-de-wep">
+
+And there is something worse. RC4 has a defect: with certain IVs, the beginning of what it generates **gives away bytes of the key**. By gathering some tens of thousands of frames, a program obtains the password in **minutes**, whatever it is. Lengthening it does not fix this.
+
+</Explica>
+
+<Explica concepto="integridad-de-wep">
+
+To notice changes, WEP adds a **CRC-32**. But a CRC detects errors, not cheating: it has no key at all. A bit of the encrypted message can be changed and the CRC, also encrypted, corrected without knowing anything. A code with a key was needed, such as an [[hmac|HMAC]].
+
+</Explica>
+
+## WPA and WPA2
+
+<Explica concepto="wpa-y-tkip">
+
+**WPA** was the emergency patch of 2003. Its encryption, **TKIP**, still used RC4 so that old devices would do, but with a different key per frame and a 48-bit counter. It has been withdrawn too.
+
+</Explica>
+
+<Explica concepto="wpa2">
+
+**WPA2**, from 2004, changes the encryption for **AES** in a mode that encrypts and authenticates at once, **CCMP**. With a good password and up-to-date devices, it is still acceptable.
+
+</Explica>
+
+<Explica concepto="personal-o-empresa">
+
+WPA2 and WPA3 have two modes:
+
+- **Personal**: one password, the same for everyone.
+- **Enterprise**: each person logs in with their own account.
+
+</Explica>
+
+<Explica concepto="apreton-de-cuatro-pasos">
+
+In personal mode, the device and the access point calculate a key from the **password** and the **name of the network**. With it and two random numbers they obtain that connection's keys, in the **four-way handshake**:
+
+<Diagrama nombre="tema-14/apreton" />
+
+The code accompanying the messages proves that the key is known. The password never travels.
+
+</Explica>
+
+<Explica concepto="adivinar-la-clave-de-wpa2">
+
+The weak point: whoever **records that handshake** can try passwords **at home**. For each one they calculate the code and see whether it matches. They no longer need to be nearby, and nobody sees them. That is why the password of a WPA2 network has to be **long and random**; eight digits fall in minutes.
+
+</Explica>
+
+<Explica concepto="todos-comparten-la-clave">
+
+Moreover, in WPA2 personal whoever **knows the password** and records someone else's handshake calculates their keys and **reads their traffic**. In the café, the password on the sign does not protect you from the next table.
+
+</Explica>
+
+<Explica concepto="krack">
+
+**KRACK** (2017) was a flaw in the protocol itself. By replaying the third message of the handshake, the device was made to **install the same key again** and set its counter to zero. [[no-repetir-el-nonce|Nonces]] were repeated, and with them frames could be read. It was fixed by **updating the devices**.
+
+</Explica>
+
+<Explica concepto="wps">
+
+**WPS** allowed connecting with an eight-digit PIN. The protocol checked it **in two halves**, and the last digit came from the others: some 11 000 attempts were enough instead of a hundred million. It has to be **disabled**.
+
+</Explica>
+
+## WPA3
+
+<Explica concepto="sae">
+
+**WPA3** personal changes the beginning for **SAE**. It is a Diffie-Hellman-style key exchange in which the password takes part. Whoever records it **cannot try passwords afterwards**: each attempt requires talking to the access point, which can slow it down.
+
+And it gives [[redes-computadores/secreto-hacia-adelante|forward secrecy]]: even if the password becomes known later, what was recorded stays closed.
+
+</Explica>
+
+<Explica concepto="tramas-de-gestion">
+
+On Wi-Fi there are **management frames**, such as "I am disconnecting you". In WPA2 they were usually unprotected, and anyone could throw the others out by forging them. This is done to annoy or to force them to repeat the handshake and record it. WPA3 makes **protecting them** (PMF) compulsory.
+
+</Explica>
+
+<Explica concepto="wifi-abierta-cifrada">
+
+For networks without a password there is **Enhanced Open** (OWE): each device agrees a key with the access point without typing anything. It protects from whoever is listening, but **does not say whose** the access point is.
+
+</Explica>
+
+<Explica concepto="modo-de-transicion">
+
+An access point in **transition mode** accepts WPA2 and WPA3 with the same password. It is convenient, but an attacker can offer a copy with WPA2 only and try passwords with what they record. When all the devices are ready, **only WPA3** is left. In the 6 GHz band, WPA2 is no longer allowed.
+
+</Explica>
+
+## A company's Wi-Fi
+
+<Explica concepto="wifi-de-empresa">
+
+Enterprise mode uses **802.1X**. The access point only lets through the login conversation, which it takes to a [[radius|RADIUS]] server. If it says yes, each person receives **keys of their own**. When someone leaves, their account is closed and there is no need to change the password on sixty devices.
+
+</Explica>
+
+<Explica concepto="eap">
+
+The login conversation is called **EAP** and has variants:
+
+- **EAP-TLS**: the device and the server show each other [[autenticacion-mutua|certificates]]. There is no password to steal.
+- **PEAP**: the server shows its own and, inside the tunnel, the person enters a username and password.
+
+</Explica>
+
+<Explica concepto="comprobar-el-certificado-de-la-wifi">
+
+In PEAP everything depends on the device **checking the server's certificate**. If it accepts any, a fake access point keeps what it sends. That is why the devices are configured by the clinic, with the name of the server and its authority, and it is not left in the hands of whoever presses "Accept".
+
+</Explica>
+
+<Explica concepto="punto-de-acceso-falso">
+
+An **evil twin** is an access point with the **same name** as a real one. Devices connect by themselves to the one they hear best. Afterwards it can show a portal asking for passwords or place itself [[intermediario|in the middle]]. With WPA2 or WPA3 personal, if it does not know the password, it does not complete the handshake; on an open network, there is nothing to give it away.
+
+</Explica>
+
+<Explica concepto="punto-no-autorizado">
+
+A **rogue access point** is something else: someone at the clinic plugs in a router from home to get better coverage. With no ill intent, they open the internal network to the street. It is prevented with 802.1X on the **network sockets** as well and by looking for unknown access points every so often.
+
+</Explica>
+
+<Explica concepto="una-buena-wifi">
+
+The clinic ends up like this:
+
+- Staff: WPA3 enterprise with EAP-TLS, on their own [[vlan|VLAN]].
+- Simple devices: another network, with a long password and no access to the servers.
+- Guests: separate, only to the Internet and without seeing each other.
+- Up-to-date access points, WPS switched off and protected management frames.
+
+</Explica>
+
+## To practise
+
+1. Why is encrypting with WEP and a random 13-letter password no use?
+2. Explain what an attacker records in WPA2 personal and what use it is to them.
+3. Which two things does SAE improve?
+4. A hotel puts the WPA2 password at reception. Whom does it protect you from and whom not?
+5. How do an evil twin and a rogue access point differ?

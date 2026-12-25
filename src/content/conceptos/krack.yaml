@@ -1,0 +1,6 @@
+nombre: { es: "KRACK", en: "KRACK" }
+tipo: definicion
+definicion:
+  es: "Ataque de 2017: repetir el tercer mensaje del apretón hace reinstalar la clave y repetir nonces. Se arregla actualizando."
+  en: "Attack from 2017: replaying the handshake's third message makes the key be reinstalled and nonces repeated. Fixed by updating."
+relacionados: [apreton-de-cuatro-pasos, no-repetir-el-nonce, parche]

@@ -1,0 +1,6 @@
+nombre: { es: "Red Wi-Fi abierta", en: "Open Wi-Fi network" }
+tipo: definicion
+definicion:
+  es: "Sin contraseña y sin cifrar. HTTPS sigue protegiendo el contenido, pero se ve con quién hablas."
+  en: "No password and no encryption. HTTPS still protects the content, but it can be seen who you talk to."
+relacionados: [wifi-abierta-cifrada, portal-cautivo]

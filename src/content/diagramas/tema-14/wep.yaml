@@ -1,0 +1,9 @@
+tipo: campos
+descripcion: "Una trama de WEP. Primero va el vector de inicialización, de 24 bits, sin cifrar. Después van los datos y una suma de comprobación de 32 bits, cifrados con RC4.|A WEP frame. First comes the initialisation vector, 24 bits long, unencrypted. Then come the data and a 32-bit checksum, encrypted with RC4."
+escala: 10
+filas:
+  - titulo: Trama WEP|WEP frame
+    campos:
+      - { texto: "IV", ancho: 9, tono: 1, debajo: "24 bits, a la vista|24 bits, in view" }
+      - { texto: "Datos|Data", ancho: 27, tono: 2, debajo: "Cifrados con RC4|Encrypted with RC4" }
+      - { texto: "CRC-32", ancho: 11, tono: 2, debajo: "Cifrado también|Also encrypted" }

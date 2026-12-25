@@ -1,0 +1,6 @@
+nombre: { es: "El aire es de todos", en: "The air belongs to everyone" }
+tipo: definicion
+definicion:
+  es: "En una Wi-Fi, quien está cerca recibe todas las tramas y puede emitir otras."
+  en: "On a Wi-Fi network, whoever is nearby receives all the frames and can transmit others."
+relacionados: [red-abierta, analizador-de-trafico]

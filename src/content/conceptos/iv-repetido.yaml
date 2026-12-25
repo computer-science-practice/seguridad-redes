@@ -1,0 +1,9 @@
+nombre: { es: "IV repetido en WEP", en: "Repeated IV in WEP" }
+tipo: regla
+definicion:
+  es: "Dos tramas con el mismo IV usan la misma secuencia de cifrado: el XOR de los cifrados es el XOR de los mensajes."
+  en: "Two frames with the same IV use the same encryption sequence: the XOR of the ciphertexts is the XOR of the messages."
+ejemplo:
+  es: "Hay 2²⁴ = 16 777 216 IV."
+  en: "There are 2²⁴ = 16 777 216 IVs."
+relacionados: [wep, no-repetir-el-nonce, paradoja-del-cumpleanos]

@@ -1,0 +1,7 @@
+nombre: { es: "Enhanced Open (OWE)", en: "Enhanced Open (OWE)" }
+tipo: definicion
+definicion:
+  es: "Red sin contraseña que cifra cada conexión. No demuestra de quién es el punto de acceso."
+  en: "Network without a password that encrypts each connection. It does not prove whose the access point is."
+alias: { es: ["OWE"], en: ["OWE"] }
+relacionados: [red-abierta, punto-de-acceso-falso]

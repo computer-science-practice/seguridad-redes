@@ -1,0 +1,7 @@
+nombre: { es: "Ocultar el nombre de la red", en: "Hiding the network name" }
+tipo: regla
+definicion:
+  es: "No protege: el nombre se ve en cuanto alguien se conecta."
+  en: "It does not protect: the name is seen as soon as someone connects."
+alias: { es: ["SSID oculto"], en: ["hidden SSID"] }
+relacionados: [filtrar-por-mac, seguridad-por-oscuridad]

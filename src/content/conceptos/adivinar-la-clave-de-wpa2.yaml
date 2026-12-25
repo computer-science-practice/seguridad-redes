@@ -1,0 +1,6 @@
+nombre: { es: "Adivinar la contraseña de una WPA2", en: "Guessing the password of a WPA2 network" }
+tipo: regla
+definicion:
+  es: "Con un apretón grabado se prueban contraseñas sin conexión. La defensa es una contraseña larga y al azar, o WPA3."
+  en: "With a recorded handshake, passwords are tried offline. The defence is a long, random password, or WPA3."
+relacionados: [adivinar-en-linea-o-sin-conexion, sae]

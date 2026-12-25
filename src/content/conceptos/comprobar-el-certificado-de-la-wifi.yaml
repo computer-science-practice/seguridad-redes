@@ -1,0 +1,6 @@
+nombre: { es: "Comprobar el certificado de la Wi-Fi", en: "Checking the Wi-Fi certificate" }
+tipo: regla
+definicion:
+  es: "Si el equipo acepta cualquier certificado, un punto de acceso falso recoge las credenciales."
+  en: "If the device accepts any certificate, a fake access point collects the credentials."
+relacionados: [eap, punto-de-acceso-falso, validar-un-certificado]

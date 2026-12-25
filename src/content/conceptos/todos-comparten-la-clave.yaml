@@ -1,0 +1,6 @@
+nombre: { es: "Quien sabe la contraseña puede leer", en: "Whoever knows the password can read" }
+tipo: regla
+definicion:
+  es: "En WPA2 personal, con la contraseña y el apretón grabado se calculan las claves de otro."
+  en: "In WPA2 personal, with the password and the recorded handshake, someone else's keys are calculated."
+relacionados: [apreton-de-cuatro-pasos, sae]

@@ -1,0 +1,6 @@
+nombre: { es: "Sacar la clave de WEP", en: "Obtaining the WEP key" }
+tipo: regla
+definicion:
+  es: "Con ciertos IV, RC4 delata bytes de la clave. Con bastantes tramas, sale en minutos, sea cual sea su longitud."
+  en: "With certain IVs, RC4 gives away bytes of the key. With enough frames, it comes out in minutes, whatever its length."
+relacionados: [wep, iv-repetido]

@@ -1,0 +1,209 @@
+---
+title: 'Tema 14. Wi-Fi: de WEP a WPA3'
+description: 'La radio llega a la calle: por qué cayó WEP, cómo funciona WPA2, qué arregla WPA3, la Wi-Fi de empresa con 802.1X y los puntos de acceso falsos.'
+sidebar:
+  label: '14. Wi-Fi: de WEP a WPA3'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+La Wi-Fi de la clínica se recibe en la acera de enfrente. Quien esté allí puede escuchar y emitir sin tocar un cable. Todo el tema sale de ahí: en la radio no hay puerta que cerrar, así que hay que cifrar.
+
+## Lo que no protege
+
+<Explica concepto="aire-compartido">
+
+En una red de cable hay que entrar en el edificio. En una **Wi-Fi**, cualquiera que esté cerca **recibe todas las tramas** y puede **emitir** otras con la dirección que quiera. Bajar la potencia ayuda poco: con una buena antena se escucha desde más lejos.
+
+</Explica>
+
+<Explica concepto="red-abierta">
+
+Una red **abierta**, sin contraseña, manda las tramas **sin cifrar**. HTTPS sigue protegiendo lo que lees, pero se ve con qué servidores hablas y se puede suplantar al router.
+
+</Explica>
+
+<Explica concepto="ocultar-el-nombre">
+
+**Ocultar el nombre** de la red (el SSID) no la protege. El nombre aparece en cuanto alguien se conecta. Y es peor: los portátiles que la conocen van preguntando por ella en voz alta allá donde estén.
+
+</Explica>
+
+<Explica concepto="filtrar-por-mac">
+
+**Aceptar solo ciertas direcciones MAC** tampoco. Las direcciones viajan sin cifrar, incluso en una red cifrada, y cambiar la propia es sencillo.
+
+</Explica>
+
+## WEP: cómo no se hace
+
+WEP fue la primera protección de la Wi-Fi, de 1997. Está rota y nadie debe usarla, pero enseña mucho.
+
+<Explica concepto="wep">
+
+**WEP** cifra cada trama con **RC4**, un cifrado de flujo. La clave es la contraseña común precedida de un número de 24 bits, el **vector de inicialización** (IV), que cambia en cada trama y viaja a la vista.
+
+<Diagrama nombre="tema-14/wep" />
+
+</Explica>
+
+<Explica concepto="iv-repetido">
+
+Un cifrado de flujo no puede repetir clave, y 24 bits son solo 16,7 millones de IV: en una red con mucho tráfico **se agotan en una hora**. Elegidos al azar, lo normal es ver ya una repetición tras unas 4800 tramas, por la [[paradoja-del-cumpleanos|paradoja del cumpleaños]].
+
+Con dos tramas del mismo IV, al hacer XOR de los cifrados desaparece la clave y queda el XOR de los dos mensajes. Si se conoce uno, se lee el otro.
+
+</Explica>
+
+<Explica concepto="clave-de-wep">
+
+Y hay algo peor. RC4 tiene un defecto: con ciertos IV, el principio de lo que genera **delata bytes de la clave**. Juntando unas decenas de miles de tramas, un programa saca la contraseña en **minutos**, sea la que sea. Alargarla no lo arregla.
+
+</Explica>
+
+<Explica concepto="integridad-de-wep">
+
+Para notar cambios, WEP añade un **CRC-32**. Pero un CRC detecta errores, no trampas: no lleva ninguna clave. Se puede cambiar un bit del mensaje cifrado y corregir el CRC, también cifrado, sin saber nada. Hacía falta un código con clave, como un [[hmac|HMAC]].
+
+</Explica>
+
+## WPA y WPA2
+
+<Explica concepto="wpa-y-tkip">
+
+**WPA** fue el parche de urgencia de 2003. Su cifrado, **TKIP**, seguía usando RC4 para que valieran los aparatos viejos, pero con una clave distinta por trama y un contador de 48 bits. También está retirado.
+
+</Explica>
+
+<Explica concepto="wpa2">
+
+**WPA2**, de 2004, cambia el cifrado por **AES** en un modo que cifra y autentica a la vez, **CCMP**. Con una buena contraseña y los equipos actualizados, sigue siendo aceptable.
+
+</Explica>
+
+<Explica concepto="personal-o-empresa">
+
+WPA2 y WPA3 tienen dos modos:
+
+- **Personal**: una contraseña igual para todos.
+- **Empresa**: cada persona entra con su cuenta.
+
+</Explica>
+
+<Explica concepto="apreton-de-cuatro-pasos">
+
+En el modo personal, el equipo y el punto de acceso calculan una clave a partir de la **contraseña** y del **nombre de la red**. Con ella y dos números al azar sacan las claves de esa conexión, en el **apretón de cuatro pasos**:
+
+<Diagrama nombre="tema-14/apreton" />
+
+El código que acompaña a los mensajes demuestra que se conoce la clave. La contraseña nunca viaja.
+
+</Explica>
+
+<Explica concepto="adivinar-la-clave-de-wpa2">
+
+El punto débil: quien **graba ese apretón** puede probar contraseñas **en su casa**. Para cada una calcula el código y mira si coincide. Ya no necesita estar cerca, y nadie lo ve. Por eso la contraseña de una WPA2 tiene que ser **larga y al azar**; ocho cifras caen en minutos.
+
+</Explica>
+
+<Explica concepto="todos-comparten-la-clave">
+
+Además, en WPA2 personal quien **sabe la contraseña** y graba el apretón de otro calcula sus claves y **lee su tráfico**. En la cafetería, la contraseña del cartel no te protege de la mesa de al lado.
+
+</Explica>
+
+<Explica concepto="krack">
+
+**KRACK** (2017) fue un fallo del propio protocolo. Repitiendo el tercer mensaje del apretón, se conseguía que el equipo **instalara otra vez la misma clave** y pusiera su contador a cero. Se repetían los [[no-repetir-el-nonce|nonces]], y con ellos se podían leer tramas. Se arregló **actualizando los equipos**.
+
+</Explica>
+
+<Explica concepto="wps">
+
+**WPS** permitía conectarse con un PIN de ocho cifras. El protocolo lo comprobaba **en dos mitades**, y la última cifra salía de las otras: bastaban unas 11 000 pruebas en lugar de cien millones. Hay que **desactivarlo**.
+
+</Explica>
+
+## WPA3
+
+<Explica concepto="sae">
+
+**WPA3** personal cambia el principio por **SAE**. Es un intercambio de claves al estilo de Diffie-Hellman en el que interviene la contraseña. Quien lo graba **no puede probar contraseñas después**: cada prueba exige hablar con el punto de acceso, que puede frenar.
+
+Y da [[redes-computadores/secreto-hacia-adelante|secreto hacia adelante]]: aunque se sepa la contraseña más tarde, lo grabado sigue cerrado.
+
+</Explica>
+
+<Explica concepto="tramas-de-gestion">
+
+En la Wi-Fi hay **tramas de gestión**, como "te desconecto". En WPA2 solían ir sin proteger, y cualquiera podía echar a los demás falsificándolas. Se hace para molestar o para obligarles a repetir el apretón y grabarlo. WPA3 obliga a **protegerlas** (PMF).
+
+</Explica>
+
+<Explica concepto="wifi-abierta-cifrada">
+
+Para redes sin contraseña existe **Enhanced Open** (OWE): cada equipo acuerda una clave con el punto de acceso sin escribir nada. Protege de quien escucha, pero **no dice de quién es** el punto de acceso.
+
+</Explica>
+
+<Explica concepto="modo-de-transicion">
+
+Un punto en **modo de transición** acepta WPA2 y WPA3 con la misma contraseña. Es cómodo, pero un atacante puede ofrecer una copia solo con WPA2 y probar contraseñas con lo que grabe. Cuando todos los equipos valgan, se deja **solo WPA3**. En la banda de 6 GHz, WPA2 ya no se admite.
+
+</Explica>
+
+## La Wi-Fi de una empresa
+
+<Explica concepto="wifi-de-empresa">
+
+En el modo empresa se usa **802.1X**. El punto de acceso solo deja pasar la conversación de entrada, que lleva a un servidor [[radius|RADIUS]]. Si dice que sí, cada persona recibe **claves propias**. Cuando alguien se va, se cierra su cuenta y no hay que cambiar la contraseña de sesenta aparatos.
+
+</Explica>
+
+<Explica concepto="eap">
+
+La conversación de entrada se llama **EAP** y tiene variantes:
+
+- **EAP-TLS**: el equipo y el servidor se enseñan [[autenticacion-mutua|certificados]]. No hay contraseña que robar.
+- **PEAP**: el servidor enseña el suyo y, dentro del túnel, la persona pone usuario y contraseña.
+
+</Explica>
+
+<Explica concepto="comprobar-el-certificado-de-la-wifi">
+
+En PEAP todo depende de que el equipo **compruebe el certificado** del servidor. Si acepta cualquiera, un punto de acceso falso se queda con lo que manda. Por eso los equipos se configuran desde la clínica, con el nombre del servidor y su autoridad, y no se deja en manos de quien pulsa "Aceptar".
+
+</Explica>
+
+<Explica concepto="punto-de-acceso-falso">
+
+Un **gemelo malvado** (en inglés, *evil twin*) es un punto de acceso con el **mismo nombre** que uno de verdad. Los equipos se conectan solos al que mejor se oye. Después puede enseñar un portal que pide contraseñas o ponerse [[intermediario|en medio]]. Con WPA2 o WPA3 personal, si no sabe la contraseña, no completa el apretón; en una red abierta, no hay nada que lo delate.
+
+</Explica>
+
+<Explica concepto="punto-no-autorizado">
+
+Un **punto no autorizado** es otra cosa: alguien de la clínica enchufa un router de su casa para tener mejor cobertura. Sin mala idea, abre la red interna a la calle. Se evita con 802.1X también en las **tomas de red** y buscando puntos desconocidos cada cierto tiempo.
+
+</Explica>
+
+<Explica concepto="una-buena-wifi">
+
+La clínica acaba así:
+
+- Personal: WPA3 empresa con EAP-TLS, en su [[vlan|VLAN]].
+- Aparatos sencillos: otra red, con contraseña larga y sin acceso a los servidores.
+- Invitados: aparte, solo a Internet y sin verse entre ellos.
+- Puntos de acceso actualizados, WPS apagado y tramas de gestión protegidas.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Por qué cifrar con WEP y una contraseña de 13 letras al azar no sirve?
+2. Explica qué graba un atacante en WPA2 personal y para qué le sirve.
+3. ¿Qué dos cosas mejora SAE?
+4. Un hotel pone la contraseña de la WPA2 en recepción. ¿De quién te protege y de quién no?
+5. ¿En qué se diferencian un gemelo malvado y un punto no autorizado?

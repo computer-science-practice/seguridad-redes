@@ -1,0 +1,7 @@
+nombre: { es: "WPA2", en: "WPA2" }
+tipo: definicion
+definicion:
+  es: "Protección de 2004 con AES en modo CCMP, que cifra y autentica."
+  en: "Protection from 2004 with AES in CCMP mode, which encrypts and authenticates."
+alias: { es: ["CCMP"], en: ["CCMP"] }
+relacionados: [cifrado-autenticado, apreton-de-cuatro-pasos, sae]

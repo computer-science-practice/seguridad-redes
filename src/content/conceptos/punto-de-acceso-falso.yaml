@@ -1,0 +1,7 @@
+nombre: { es: "Gemelo malvado", en: "Evil twin" }
+tipo: definicion
+definicion:
+  es: "Punto de acceso que copia el nombre de uno de verdad para que se conecten a él."
+  en: "Access point that copies the name of a real one so that people connect to it."
+alias: { es: ["evil twin"], en: ["evil twin"] }
+relacionados: [intermediario, punto-no-autorizado]

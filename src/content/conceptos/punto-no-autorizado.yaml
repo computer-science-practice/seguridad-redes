@@ -1,0 +1,6 @@
+nombre: { es: "Punto de acceso no autorizado", en: "Rogue access point" }
+tipo: definicion
+definicion:
+  es: "Uno conectado a la red interna sin permiso, que la abre a la calle."
+  en: "One connected to the internal network without permission, which opens it to the street."
+relacionados: [punto-de-acceso-falso, wifi-de-empresa]

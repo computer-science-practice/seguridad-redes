@@ -1,0 +1,7 @@
+nombre: { es: "Tramas de gestión protegidas (PMF)", en: "Protected management frames (PMF)" }
+tipo: definicion
+definicion:
+  es: "Evitan que cualquiera desconecte a los demás con tramas falsas. Obligatorias en WPA3."
+  en: "They prevent anyone from disconnecting the others with forged frames. Compulsory in WPA3."
+alias: { es: ["PMF"], en: ["PMF"] }
+relacionados: [sae, denegacion-de-servicio]

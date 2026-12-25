@@ -1,0 +1,7 @@
+nombre: { es: "Modo personal y modo empresa", en: "Personal mode and enterprise mode" }
+tipo: definicion
+definicion:
+  es: "Personal: una contraseña para todos. Empresa: una cuenta por persona."
+  en: "Personal: one password for everyone. Enterprise: one account per person."
+alias: { es: ["PSK"], en: ["PSK"] }
+relacionados: [wifi-de-empresa, todos-comparten-la-clave]

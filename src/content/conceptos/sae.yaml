@@ -1,0 +1,7 @@
+nombre: { es: "WPA3 y SAE", en: "WPA3 and SAE" }
+tipo: definicion
+definicion:
+  es: "Intercambio de claves con contraseña que no deja probar contraseñas con lo grabado y da secreto hacia adelante."
+  en: "Password-based key exchange that does not allow trying passwords with what was recorded and gives forward secrecy."
+alias: { es: ["WPA3"], en: ["WPA3"] }
+relacionados: [intercambio-de-claves, adivinar-la-clave-de-wpa2, modo-de-transicion]

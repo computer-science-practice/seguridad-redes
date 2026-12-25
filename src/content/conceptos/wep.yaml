@@ -1,0 +1,7 @@
+nombre: { es: "WEP", en: "WEP" }
+tipo: definicion
+definicion:
+  es: "Primera protección de la Wi-Fi: RC4 con una clave común y un IV de 24 bits a la vista. Está rota."
+  en: "Wi-Fi's first protection: RC4 with a shared key and a 24-bit IV in view. It is broken."
+alias: { es: ["RC4", "IV"], en: ["RC4", "IV"] }
+relacionados: [iv-repetido, clave-de-wep, integridad-de-wep, bloque-o-flujo]

@@ -1,0 +1,10 @@
+tipo: mensajes
+descripcion: "El apretón de cuatro pasos de WPA2. El punto de acceso manda un número al azar. El portátil manda el suyo con un código de autenticación. El punto de acceso manda la clave de grupo, cifrada, también con su código. El portátil confirma. La contraseña no viaja en ningún mensaje.|The WPA2 four-way handshake. The access point sends a random number. The laptop sends its own with an authentication code. The access point sends the group key, encrypted, also with its code. The laptop confirms. The password does not travel in any message."
+escala: 34
+equipos: { punto: "Punto de acceso|Access point", portatil: "Portátil|Laptop" }
+separacion: 340
+mensajes:
+  - { de: punto, a: portatil, sale: 0, llega: 1, texto: "1. Número al azar A|1. Random number A" }
+  - { de: portatil, a: punto, sale: 1.5, llega: 2.5, texto: "2. Número al azar B + código|2. Random number B + code" }
+  - { de: punto, a: portatil, sale: 3, llega: 4, texto: "3. Clave de grupo cifrada + código|3. Encrypted group key + code" }
+  - { de: portatil, a: punto, sale: 4.5, llega: 5.5, texto: "4. Recibido + código|4. Received + code" }

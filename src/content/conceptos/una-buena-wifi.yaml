@@ -1,0 +1,6 @@
+nombre: { es: "Una Wi-Fi bien montada", en: "A well set up Wi-Fi" }
+tipo: regla
+definicion:
+  es: "Personal con 802.1X, aparatos e invitados en redes aparte, WPA3, WPS apagado y equipos al día."
+  en: "Staff with 802.1X, devices and guests on separate networks, WPA3, WPS off and up-to-date equipment."
+relacionados: [red-de-invitados, vlan]

@@ -59,7 +59,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Secure protocols
 
-14. Wi-Fi: from WEP to WPA3
+14. [Wi-Fi: from WEP to WPA3](temario/tema-14/) · [summary](resumen/tema-14/) · [exercises](ejercicios/tema-14/) · [exam](ejercicios/tema-14/examen/)
 15. IPsec and VPNs
 16. TLS
 17. SSH

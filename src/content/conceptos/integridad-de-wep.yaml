@@ -1,0 +1,6 @@
+nombre: { es: "WEP no detecta cambios", en: "WEP does not detect changes" }
+tipo: regla
+definicion:
+  es: "Su CRC-32 no lleva clave, así que se puede cambiar el mensaje cifrado y corregir el CRC."
+  en: "Its CRC-32 has no key, so the encrypted message can be changed and the CRC corrected."
+relacionados: [cifrar-no-protege-de-cambios, hmac]

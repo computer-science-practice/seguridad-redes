@@ -1,0 +1,6 @@
+nombre: { es: "Apretón de cuatro pasos", en: "Four-way handshake" }
+tipo: definicion
+definicion:
+  es: "Cuatro mensajes con los que el equipo y el punto de acceso sacan claves nuevas a partir de una común y dos números al azar."
+  en: "Four messages with which the device and the access point obtain new keys from a shared one and two random numbers."
+relacionados: [adivinar-la-clave-de-wpa2, krack, derivar-claves]
