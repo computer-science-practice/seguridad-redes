@@ -1,0 +1,13 @@
+tipo: red
+descripcion: Tres equipos unidos al mismo switch. Recepción, 10.0.10.21, y el intruso, 10.0.10.66, están en la red de la oficina, y el router, 10.0.10.1, la une con Internet. La tabla ARP de Recepción asocia por engaño la dirección del router a la MAC del intruso.|Three computers joined to the same switch. Reception, 10.0.10.21, and the intruder, 10.0.10.66, are on the office network, and the router, 10.0.10.1, joins it to the Internet. Reception's ARP table has been tricked into linking the router's address to the intruder's MAC.
+equipos:
+  recepcion: { tipo: ordenador, nombre: Recepción|Reception, en: [0, 0], nota: 10.0.10.21 }
+  intruso: { tipo: portatil, nombre: Intruso|Intruder, en: [0, 1.4], nota: 10.0.10.66 }
+  switch: { tipo: switch, nombre: Switch, en: [1.2, 0.7] }
+  router: { tipo: router, nombre: Router, en: [2.4, 0.7], nota: 10.0.10.1 }
+  internet: { tipo: nube, nombre: Internet, en: [3.6, 0.7] }
+enlaces:
+  - { de: recepcion, a: switch, extremos: ['…:21', ''] }
+  - { de: intruso, a: switch, extremos: ['…:66', ''] }
+  - { de: switch, a: router, extremos: ['', '…:01'] }
+  - { de: router, a: internet }

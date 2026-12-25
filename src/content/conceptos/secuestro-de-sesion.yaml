@@ -1,0 +1,6 @@
+nombre: { es: "Secuestro de una sesión TCP", en: "TCP session hijacking" }
+tipo: definicion
+definicion:
+  es: "Enviar datos propios dentro de la conexión de otro, con sus direcciones, puertos y números de secuencia."
+  en: "Sending one's own data inside someone else's connection, with its addresses, ports and sequence numbers."
+relacionados: [cortar-una-conexion, cifrar-de-extremo-a-extremo]

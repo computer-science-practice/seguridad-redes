@@ -1,0 +1,9 @@
+nombre: { es: "DNSSEC", en: "DNSSEC" }
+tipo: definicion
+definicion:
+  es: "Los registros DNS van firmados por el dueño del dominio, y la firma se comprueba. No cifra."
+  en: "DNS records are signed by the domain's owner, and the signature is checked. It does not encrypt."
+relacionados: [envenenamiento-dns, dns-cifrado]
+errores:
+  - es: "Creer que oculta qué nombres se preguntan: solo garantiza que la respuesta es auténtica."
+    en: "Believing that it hides which names are asked for: it only guarantees that the answer is authentic."

@@ -1,0 +1,6 @@
+nombre: { es: "Reconocimiento activo", en: "Active reconnaissance" }
+tipo: definicion
+definicion:
+  es: "Mandar mensajes a los equipos de la víctima para ver qué responden. Deja huella."
+  en: "Sending messages to the victim's computers to see what they answer. It leaves a trail."
+relacionados: [reconocimiento-pasivo, escaneo-de-puertos, barrido-de-red]

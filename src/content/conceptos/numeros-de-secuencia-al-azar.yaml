@@ -1,0 +1,6 @@
+nombre: { es: "Número de secuencia impredecible", en: "Unpredictable sequence number" }
+tipo: regla
+definicion:
+  es: "El número inicial de TCP se elige de modo que no se pueda adivinar. Así, quien suplanta una IP no puede completar la conexión."
+  en: "TCP's initial number is chosen so that it cannot be guessed. That way, whoever spoofs an IP cannot complete the connection."
+relacionados: [suplantacion-ip, { id: redes-computadores/numero-de-secuencia, nombre: { es: "Número de secuencia", en: "Sequence number" } }]

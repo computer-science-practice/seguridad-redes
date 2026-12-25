@@ -1,0 +1,6 @@
+nombre: { es: "Envenenamiento de caché DNS", en: "DNS cache poisoning" }
+tipo: definicion
+definicion:
+  es: "Conseguir que un servidor DNS guarde una respuesta falsa. Se dificulta con el identificador y el puerto de origen al azar."
+  en: "Getting a DNS server to keep a false answer. It is made harder with a random identifier and source port."
+relacionados: [dnssec, dns-cifrado, { id: redes-computadores/cache-dns, nombre: { es: "Caché DNS", en: "DNS cache" } }]

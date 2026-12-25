@@ -1,0 +1,6 @@
+nombre: { es: "Cifrar de extremo a extremo", en: "Encrypting end to end" }
+tipo: metodo
+definicion:
+  es: "Con TLS o SSH, un intermediario no puede leer, cambiar ni suplantar. Sí puede cortar la comunicación."
+  en: "With TLS or SSH, a man in the middle cannot read, change or impersonate. They can cut the communication."
+relacionados: [intermediario, { id: redes-computadores/tls, nombre: { es: "TLS", en: "TLS" } }]

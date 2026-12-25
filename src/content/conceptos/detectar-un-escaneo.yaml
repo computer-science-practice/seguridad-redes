@@ -1,0 +1,7 @@
+nombre: { es: "Detectar un escaneo", en: "Detecting a scan" }
+tipo: metodo
+definicion:
+  es: "Un mismo origen pide muchos puertos de un equipo (vertical) o el mismo puerto en muchos equipos (horizontal), y casi todo fracasa."
+  en: "One source asks for many ports on one computer (vertical) or the same port on many computers (horizontal), and almost everything fails."
+alias: { es: ["escaneo vertical", "escaneo horizontal"], en: ["vertical scan", "horizontal scan"] }
+relacionados: [escaneo-de-puertos]

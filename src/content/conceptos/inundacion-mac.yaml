@@ -1,0 +1,6 @@
+nombre: { es: "Inundación de MAC", en: "MAC flooding" }
+tipo: definicion
+definicion:
+  es: "Llenar la tabla del switch con direcciones inventadas para que mande las tramas por todas las bocas. Se evita limitando las direcciones por boca."
+  en: "Filling the switch's table with made-up addresses so that it sends the frames through all the ports. It is prevented by limiting the addresses per port."
+relacionados: [escuchar-en-un-switch, { id: redes-computadores/direccion-mac, nombre: { es: "Dirección MAC", en: "MAC address" } }]

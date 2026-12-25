@@ -1,0 +1,7 @@
+nombre: { es: "Filtrado de origen", en: "Source filtering" }
+tipo: metodo
+definicion:
+  es: "Tirar los paquetes cuya dirección de origen no puede ser verdad por el sitio del que vienen."
+  en: "Dropping packets whose source address cannot be true given where they come from."
+alias: { es: ["BCP 38"], en: ["BCP 38"] }
+relacionados: [suplantacion-ip]

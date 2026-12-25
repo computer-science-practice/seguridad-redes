@@ -1,0 +1,225 @@
+---
+title: 'Topic 2. Attacks on TCP/IP networks'
+description: 'Reconnaissance and port scanning, eavesdropping, ARP, DHCP, DNS and IP spoofing, TCP connection hijacking and how each one is prevented.'
+sidebar:
+  label: '2. Attacks on TCP/IP networks'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Someone sits down in the waiting room of Clínica Olmeda, opens their laptop and plugs it into a network socket behind a plant. Within minutes, reception's traffic is passing through their computer. They have not broken any program. They have just lied, and the network has believed them.
+
+## A network that trusts everyone
+
+<Explica concepto="protocolos-sin-autenticacion">
+
+The basic protocols of the Internet, such as ARP, IP, DHCP or DNS, were born in the seventies and eighties, when almost everyone who was connected knew one another. That is why, as they were designed, they **do not check who is speaking**: whoever receives a message believes the address it carries. They do not encrypt it either.
+
+Almost all the attacks in this topic come from there. They do not exploit a bug in the program, but the protocol doing exactly what it has to do with a false piece of data.
+
+</Explica>
+
+We will follow an attacker's steps: first they look, then they listen and finally they impersonate.
+
+## Looking: reconnaissance
+
+<Explica concepto="reconocimiento-pasivo">
+
+**Passive reconnaissance** gathers information without touching the victim's network: its website, the employees' social networks, job offers ("technician wanted with experience in such and such a program"), public domain records. It leaves no trace on the victim, so it cannot be detected. All you can do is publish less.
+
+</Explica>
+
+<Explica concepto="reconocimiento-activo">
+
+**Active reconnaissance** does send messages to its computers to see what they answer. It gives more information, but it leaves a trail, and it can be detected.
+
+</Explica>
+
+<Explica concepto="barrido-de-red">
+
+The first step is usually a **network sweep**: asking all the addresses of a network which ones are in use, for example with a `ping` to each. In a /24 network there are 254 possible addresses.
+
+</Explica>
+
+<Explica concepto="escaneo-de-puertos">
+
+The second, a **port scan**: asking a computer, port by port, where there is a service. With TCP, it is enough to send a SYN and look at the answer:
+
+| Answer | The port is | What it means |
+|---|---|---|
+| SYN-ACK | **Open** | There is a program listening |
+| RST | **Closed** | The computer exists, but nobody is listening there |
+| Nothing, or an ICMP notice | **Filtered** | Something on the way drops the question |
+
+</Explica>
+
+<Diagrama nombre="tema-2/escaneo" />
+
+<Explica concepto="identificar-el-servicio">
+
+With the open ports you already know where to go next. Many services greet you with their name and version, and each operating system answers with small differences that give it away. This is **fingerprinting**, identifying the service. With the version, the attacker looks up which CVEs it has.
+
+</Explica>
+
+<Explica concepto="detectar-un-escaneo">
+
+A scan can be noticed because a normal user does not do that. One source asks for **many ports on one computer** (vertical scan) or **the same port on many computers** (horizontal scan) in a short time, and almost all the requests fail. Someone who goes very slowly may go unnoticed.
+
+</Explica>
+
+Administrators also scan their own network, to find out before anyone else what is open. It is the same tool for a different purpose, and with permission.
+
+## Listening
+
+<Explica concepto="analizador-de-trafico">
+
+A **traffic analyser** (*sniffer*) keeps the packets that pass through the network card and shows them. Normally the card discards what is not addressed to it; in **promiscuous mode** it keeps everything. It is used to find faults. In the wrong hands, to read what others send unencrypted.
+
+</Explica>
+
+<Explica concepto="escuchar-en-un-switch">
+
+Listening depends on what the network is like. On an open Wi-Fi network, the waves reach everyone nearby. On a wired network with a **switch**, each frame goes out only through the port where its destination is: whoever plugs in a laptop sees very little. That is why the attacker needs to trick someone into sending the traffic through them.
+
+</Explica>
+
+<Explica concepto="inundacion-mac">
+
+One way is to attack the switch itself. It notes down in a table which port each MAC address is on, and the table has a maximum size. If someone fills it with thousands of made-up addresses, the switch no longer knows where each one is and sends the frames **through all the ports**. This is **MAC flooding**.
+
+It is prevented by limiting how many addresses each port can use (*port security*).
+
+</Explica>
+
+## Impersonating on the local network
+
+<Explica concepto="arp">
+
+**ARP** answers this question: "what MAC address does the IP 10.0.10.1 have?". The computer shouts it to the whole local network; whoever has that IP replies with its MAC, and the one who asked notes it down in its **ARP table** for a few minutes. It is needed because IP talks about IP addresses, but the frame has to carry a MAC.
+
+</Explica>
+
+<Explica concepto="suplantacion-arp">
+
+Nobody checks the answer. In **ARP spoofing**, the intruder announces "10.0.10.1 is me", with their own MAC. Reception notes it down, and from then on it sends the intruder everything that was meant for the router.
+
+This is what reception's table looks like:
+
+| | Router's IP | MAC noted down |
+|---|---|---|
+| Before | 10.0.10.1 | 02:00:00:00:00:01, the router's |
+| After | 10.0.10.1 | 02:00:00:00:00:66, the intruder's |
+
+The clue is clear: **two IP addresses with the same MAC**, the router's and the intruder's.
+
+</Explica>
+
+<Diagrama nombre="tema-2/intermediario" />
+
+<Explica concepto="intermediario">
+
+If the intruder forwards each packet to its real destination, nobody notices anything: the website loads and the email arrives. They are in the middle of the conversation. It is a **man-in-the-middle** attack, and they can read and also change what passes through them.
+
+</Explica>
+
+<Explica concepto="dhcp-falso">
+
+Another way of getting in the middle is a **rogue DHCP server**. When a computer connects, it shouts asking who will give it an address. If the intruder answers before the good server, they can give it a correct IP and, while they are at it, tell it that the router or the DNS server is them.
+
+</Explica>
+
+<Explica concepto="defensas-en-el-switch">
+
+Both are stopped at the switch, which sees everything that passes through its ports:
+
+- **DHCP snooping**: DHCP answers are only accepted if they come from the port where the good server is. In passing, it notes which IP has been given to each MAC.
+- **Dynamic ARP inspection**: it drops the ARP answers that do not match that list.
+
+And before that: a socket in the waiting room should not lead to the office network.
+
+</Explica>
+
+## Impersonating names
+
+<Explica concepto="envenenamiento-dns">
+
+A DNS server keeps the answers it receives in its cache. In **cache poisoning**, the attacker gets it to keep a false one: "the bank's website is at 198.51.100.66". Everyone who uses that server will go to the wrong place until the answer expires, even if they type the name correctly.
+
+To slip it in without seeing the question, the false answer has to arrive before the good one and match the details of the question. The identifier has 16 bits: 65 536 values. That is not many, and that is why the server now also chooses the **source port** at random: both have to be guessed at once.
+
+</Explica>
+
+<Explica concepto="dnssec">
+
+**DNSSEC** goes to the root of the problem: the domain's owner **signs** its records, and whoever asks checks the signature. A made-up answer does not have it. DNSSEC does not encrypt: anyone can see which name was asked for.
+
+</Explica>
+
+<Explica concepto="dns-cifrado">
+
+That is what **encrypted DNS** is for, over TLS (DoT) or over HTTPS (DoH). It hides the questions from anyone listening between your computer and the DNS server. It does not guarantee that the server tells the truth. They complement each other: one protects the path and the other, the content.
+
+</Explica>
+
+## Impersonating IP addresses
+
+<Explica concepto="suplantacion-ip">
+
+The source field of an IP packet is written by whoever sends it, and they can put any address they like. This is **IP spoofing**. It has a drawback: **the answers go to the false address**, not to the attacker.
+
+That is why it works well with UDP when the answer does not matter, and very badly with TCP: to open a connection you have to reply to the SYN-ACK with its sequence number, and the attacker does not see it.
+
+</Explica>
+
+<Explica concepto="numeros-de-secuencia-al-azar">
+
+Unless they guess it. In the eighties and nineties, many systems chose the initial number in a predictable way, and it could be done. Today it is chosen so that it cannot be predicted. It has 32 bits: more than four billion values.
+
+</Explica>
+
+<Explica concepto="filtrado-de-origen">
+
+The best defence is put in place by the network the packet **comes from**: **source filtering**. If a provider sees a packet leaving a customer's network with an address that does not belong to that customer, it drops it. The rule dates from 2000 (BCP 38), and there are still networks that do not follow it. In the clinic the opposite can be done: dropping what **arrives** from the Internet with an internal address, because it cannot possibly be true.
+
+</Explica>
+
+## Breaking or stealing a TCP connection
+
+<Explica concepto="cortar-una-conexion">
+
+An **RST** packet closes a connection on the spot. If someone who can see the traffic sends one with the right addresses, ports and sequence number, both ends say goodbye without having asked to.
+
+</Explica>
+
+<Explica concepto="secuestro-de-sesion">
+
+With the same details they can go further: sending **bytes of their own** inside the connection, which the server will take as good. This is **hijacking a TCP session**. It is very dangerous if the password is only asked for at the start, as in Telnet, the old, unencrypted remote access: the attacker gets in when it is already open.
+
+</Explica>
+
+## The underlying defence
+
+<Explica concepto="cifrar-de-extremo-a-extremo">
+
+Each attack has its own fix, but there is one defence that takes the value out of almost all of them: **encrypting and authenticating end to end**, with TLS or SSH. The intruder can get in the middle, but they see encrypted data, cannot change it without it showing and cannot pass themselves off as the server.
+
+What it does not prevent is them cutting the communication: that breaks availability. And it does not hide who you are talking to either.
+
+</Explica>
+
+| Attack | It lies about | Its own defence |
+|---|---|---|
+| ARP spoofing | Which MAC an IP has | ARP inspection |
+| Rogue DHCP | Who the router or the DNS server is | DHCP snooping |
+| DNS poisoning | Which IP a name has | Random port, DNSSEC |
+| IP spoofing | Who sends the packet | Source filtering |
+
+## To practise
+
+1. A computer answers with SYN-ACK on 22 and 443, with RST on 80, and does not answer on 3389. What do you know about each port?
+2. Look at your computer's ARP table with `arp -a`. Which IP address is your router's? Are there two IPs with the same MAC?
+3. Why can an attacker who spoofs an IP from another country not read the answers?
+4. A hotel has every room on the same network. Which attacks from this topic could one guest carry out on another?
+5. Which part of each attack in the table still works if the victim uses HTTPS?

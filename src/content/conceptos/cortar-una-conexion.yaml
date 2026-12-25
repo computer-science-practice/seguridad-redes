@@ -1,0 +1,6 @@
+nombre: { es: "Cortar una conexión con RST", en: "Cutting a connection with RST" }
+tipo: definicion
+definicion:
+  es: "Quien ve el tráfico puede mandar un RST con los datos correctos y cerrar la conexión de otros."
+  en: "Whoever sees the traffic can send an RST with the right details and close other people's connection."
+relacionados: [secuestro-de-sesion]

@@ -1,0 +1,10 @@
+nombre: { es: "Suplantación de ARP", en: "ARP spoofing" }
+tipo: definicion
+definicion:
+  es: "Anunciar que la IP de otro, casi siempre el router, tiene la MAC del atacante, para recibir su tráfico."
+  en: "Announcing that someone else's IP, almost always the router's, has the attacker's MAC, to receive its traffic."
+alias: { es: ["ARP spoofing"], en: ["ARP poisoning"] }
+relacionados: [arp, intermediario, defensas-en-el-switch]
+errores:
+  - es: "Pensar que cruza routers: solo funciona dentro de la red local."
+    en: "Thinking that it crosses routers: it only works within the local network."

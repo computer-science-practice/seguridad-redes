@@ -1,0 +1,6 @@
+nombre: { es: "Escuchar con un switch", en: "Listening on a switch" }
+tipo: regla
+definicion:
+  es: "Cada trama sale solo por la boca de su destino, así que quien se enchufa ve muy poco si no engaña a alguien."
+  en: "Each frame goes out only through its destination's port, so whoever plugs in sees very little unless they trick someone."
+relacionados: [inundacion-mac, suplantacion-arp]

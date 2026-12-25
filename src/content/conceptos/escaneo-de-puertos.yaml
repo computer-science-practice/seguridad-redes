@@ -1,0 +1,10 @@
+nombre: { es: "Escaneo de puertos", en: "Port scan" }
+tipo: definicion
+definicion:
+  es: "Preguntar puerto a puerto dónde hay un servicio. SYN-ACK: abierto; RST: cerrado; nada o un aviso ICMP: filtrado."
+  en: "Asking port by port where there is a service. SYN-ACK: open; RST: closed; nothing or an ICMP notice: filtered."
+alias: { es: ["puerto abierto", "puerto cerrado", "puerto filtrado"], en: ["open port", "closed port", "filtered port"] }
+relacionados: [identificar-el-servicio, detectar-un-escaneo, { id: redes-computadores/establecimiento-en-tres-pasos, nombre: { es: "Tres pasos de TCP", en: "TCP three-way handshake" } }]
+errores:
+  - es: "Creer que \"cerrado\" y \"filtrado\" son lo mismo: en cerrado, el equipo contesta."
+    en: "Believing that \"closed\" and \"filtered\" are the same: when closed, the computer answers."

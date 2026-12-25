@@ -1,0 +1,7 @@
+nombre: { es: "Analizador de tráfico", en: "Traffic analyser" }
+tipo: definicion
+definicion:
+  es: "Programa que guarda y muestra los paquetes que pasan por la tarjeta de red. En modo promiscuo, también los que no van dirigidos a ella."
+  en: "Program that keeps and shows the packets that pass through the network card. In promiscuous mode, also those not addressed to it."
+alias: { es: ["sniffer", "modo promiscuo"], en: ["sniffer", "promiscuous mode"] }
+relacionados: [escuchar-en-un-switch, { id: redes-computadores/escuchas, nombre: { es: "Escuchas", en: "Eavesdropping" } }]

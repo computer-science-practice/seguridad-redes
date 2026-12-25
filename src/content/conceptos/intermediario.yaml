@@ -1,0 +1,7 @@
+nombre: { es: "Ataque de intermediario", en: "Man-in-the-middle attack" }
+tipo: definicion
+definicion:
+  es: "El atacante se coloca entre los dos que hablan, reenvía lo que pasa y puede leerlo o cambiarlo."
+  en: "The attacker gets between the two who are talking, forwards what passes and can read it or change it."
+alias: { es: ["man in the middle", "MITM"], en: ["MITM"] }
+relacionados: [suplantacion-arp, dhcp-falso, cifrar-de-extremo-a-extremo, { id: redes-computadores/intermediario, nombre: { es: "Intermediario en Redes", en: "Man in the middle in Networks" } }]

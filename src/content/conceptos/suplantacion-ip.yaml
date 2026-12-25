@@ -1,0 +1,7 @@
+nombre: { es: "Suplantación de IP", en: "IP spoofing" }
+tipo: definicion
+definicion:
+  es: "Poner una dirección de origen falsa en un paquete. Las respuestas van a la dirección falsa."
+  en: "Putting a false source address in a packet. The answers go to the false address."
+alias: { es: ["IP spoofing"], en: ["spoofed address"] }
+relacionados: [filtrado-de-origen, numeros-de-secuencia-al-azar]

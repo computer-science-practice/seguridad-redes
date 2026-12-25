@@ -1,0 +1,225 @@
+---
+title: 'Tema 2. Ataques a las redes TCP/IP'
+description: 'Reconocimiento y escaneo de puertos, escuchas, suplantación de ARP, DHCP, DNS e IP, secuestro de conexiones TCP y cómo se evita cada uno.'
+sidebar:
+  label: '2. Ataques a las redes TCP/IP'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Una persona se sienta en la sala de espera de la Clínica Olmeda, abre su portátil y lo enchufa a una toma de red que hay detrás de una planta. En unos minutos, el tráfico de recepción pasa por su ordenador. No ha roto ningún programa. Solo ha mentido, y la red la ha creído.
+
+## Una red que se fía de todos
+
+<Explica concepto="protocolos-sin-autenticacion">
+
+Los protocolos básicos de Internet, como ARP, IP, DHCP o DNS, nacieron en los años setenta y ochenta, cuando casi todos los que estaban conectados se conocían. Por eso, tal como se diseñaron, **no comprueban quién habla**: quien recibe un mensaje se cree la dirección que trae puesta. Tampoco lo cifran.
+
+De ahí salen casi todos los ataques de este tema. Uno no explota un error del programa, sino que el protocolo haga justo lo que tiene que hacer con un dato falso.
+
+</Explica>
+
+Vamos a seguir los pasos de un atacante: primero mira, después escucha y por último suplanta.
+
+## Mirar: el reconocimiento
+
+<Explica concepto="reconocimiento-pasivo">
+
+El **reconocimiento pasivo** reúne información sin tocar la red de la víctima: su web, las redes sociales de los empleados, las ofertas de trabajo ("se busca técnico con experiencia en tal programa"), los registros públicos de dominios. No deja rastro en la víctima, así que no se puede detectar. Solo se puede publicar menos.
+
+</Explica>
+
+<Explica concepto="reconocimiento-activo">
+
+El **reconocimiento activo** sí manda mensajes a sus equipos para ver qué responden. Da más información, pero deja huella, y se puede detectar.
+
+</Explica>
+
+<Explica concepto="barrido-de-red">
+
+Lo primero suele ser un **barrido de red**: preguntar a todas las direcciones de una red cuáles están en uso, por ejemplo con un `ping` a cada una. En una red /24 hay 254 direcciones posibles.
+
+</Explica>
+
+<Explica concepto="escaneo-de-puertos">
+
+Lo segundo, un **escaneo de puertos**: preguntar a un equipo, puerto a puerto, en cuáles hay un servicio. Con TCP, basta con mandar un SYN y mirar la respuesta:
+
+| Respuesta | El puerto está | Qué significa |
+|---|---|---|
+| SYN-ACK | **Abierto** | Hay un programa escuchando |
+| RST | **Cerrado** | El equipo existe, pero ahí no escucha nadie |
+| Nada, o un aviso ICMP | **Filtrado** | Algo por el camino tira la pregunta |
+
+</Explica>
+
+<Diagrama nombre="tema-2/escaneo" />
+
+<Explica concepto="identificar-el-servicio">
+
+Con los puertos abiertos ya se sabe por dónde seguir. Muchos servicios saludan diciendo su nombre y su versión, y cada sistema operativo responde con pequeñas diferencias que lo delatan. Es **identificar el servicio** (en inglés, *fingerprinting*). Con la versión, el atacante busca qué CVE tiene.
+
+</Explica>
+
+<Explica concepto="detectar-un-escaneo">
+
+Un escaneo se nota porque un usuario normal no hace eso. Un mismo origen pide **muchos puertos de un equipo** (escaneo vertical) o **el mismo puerto en muchos equipos** (escaneo horizontal) en poco tiempo, y casi todas las peticiones fracasan. Quien va muy despacio puede pasar desapercibido.
+
+</Explica>
+
+El administrador también escanea su propia red, para enterarse antes que nadie de qué hay abierto. Es la misma herramienta con otro fin, y con permiso.
+
+## Escuchar
+
+<Explica concepto="analizador-de-trafico">
+
+Un **analizador de tráfico** (en inglés, *sniffer*) guarda los paquetes que pasan por la tarjeta de red y los muestra. Lo normal es que la tarjeta descarte lo que no va dirigido a ella; en **modo promiscuo** se lo queda todo. Sirve para buscar averías. En malas manos, para leer lo que otros mandan sin cifrar.
+
+</Explica>
+
+<Explica concepto="escuchar-en-un-switch">
+
+Escuchar depende de cómo sea la red. En una Wi-Fi abierta, las ondas llegan a todos los que estén cerca. En una red con cable y **switch**, cada trama sale solo por la boca donde está su destino: quien enchufa un portátil ve muy poco. Por eso el atacante necesita engañar a alguien para que el tráfico pase por él.
+
+</Explica>
+
+<Explica concepto="inundacion-mac">
+
+Una manera es atacar al propio switch. Este apunta en una tabla en qué boca está cada dirección MAC, y la tabla tiene un tamaño máximo. Si alguien la llena con miles de direcciones inventadas, el switch deja de saber dónde está cada una y manda las tramas **por todas las bocas**. Es una **inundación de MAC**.
+
+Se evita limitando cuántas direcciones puede usar cada boca (en inglés, *port security*).
+
+</Explica>
+
+## Suplantar en la red local
+
+<Explica concepto="arp">
+
+**ARP** responde a esta pregunta: "¿qué dirección MAC tiene la IP 10.0.10.1?". El equipo la grita a toda la red local; quien tiene esa IP contesta con su MAC, y el que preguntó lo apunta en su **tabla ARP** durante unos minutos. Hace falta porque IP habla de direcciones IP, pero la trama tiene que llevar una MAC.
+
+</Explica>
+
+<Explica concepto="suplantacion-arp">
+
+Nadie comprueba la respuesta. En la **suplantación de ARP** (en inglés, *ARP spoofing*), el intruso anuncia "la 10.0.10.1 soy yo", con su propia MAC. Recepción lo apunta, y desde entonces manda al intruso todo lo que era para el router.
+
+Así queda la tabla de recepción:
+
+| | IP del router | MAC apuntada |
+|---|---|---|
+| Antes | 10.0.10.1 | 02:00:00:00:00:01, la del router |
+| Después | 10.0.10.1 | 02:00:00:00:00:66, la del intruso |
+
+La pista es clara: **dos direcciones IP con la misma MAC**, la del router y la del intruso.
+
+</Explica>
+
+<Diagrama nombre="tema-2/intermediario" />
+
+<Explica concepto="intermediario">
+
+Si el intruso reenvía cada paquete a su verdadero destino, nadie nota nada: la web carga y el correo llega. Está en medio de la conversación. Es un ataque de **intermediario** (en inglés, *man in the middle*), y puede leer y también cambiar lo que pasa por él.
+
+</Explica>
+
+<Explica concepto="dhcp-falso">
+
+Otra manera de ponerse en medio es un **servidor DHCP falso**. Cuando un equipo se conecta, pregunta a gritos quién le da una dirección. Si el intruso contesta antes que el servidor bueno, puede darle una IP correcta y, de paso, decirle que el router o el servidor DNS es él.
+
+</Explica>
+
+<Explica concepto="defensas-en-el-switch">
+
+Las dos se paran en el switch, que ve todo lo que pasa por sus bocas:
+
+- **DHCP snooping**: solo se admiten respuestas de DHCP que vengan de la boca donde está el servidor bueno. De paso, apunta qué IP ha dado a cada MAC.
+- **Inspección de ARP** (en inglés, *dynamic ARP inspection*): tira las respuestas de ARP que no cuadran con esa lista.
+
+Y antes que eso: que una toma de la sala de espera no lleve a la red de la oficina.
+
+</Explica>
+
+## Suplantar nombres
+
+<Explica concepto="envenenamiento-dns">
+
+Un servidor DNS guarda en su caché las respuestas que recibe. En un **envenenamiento de caché**, el atacante consigue que guarde una falsa: "la web del banco está en 198.51.100.66". Todos los que usen ese servidor irán al sitio equivocado hasta que la respuesta caduque, aunque escriban bien el nombre.
+
+Para colarla sin ver la pregunta, la respuesta falsa tiene que llegar antes que la buena y acertar los datos de la pregunta. El identificador tiene 16 bits: 65 536 valores. Son pocos, y por eso ahora el servidor elige también al azar el **puerto de origen**: hay que acertar los dos a la vez.
+
+</Explica>
+
+<Explica concepto="dnssec">
+
+**DNSSEC** va a la raíz: el dueño del dominio **firma** sus registros, y quien pregunta comprueba la firma. Una respuesta inventada no la tiene. DNSSEC no cifra: cualquiera puede ver qué nombre se ha preguntado.
+
+</Explica>
+
+<Explica concepto="dns-cifrado">
+
+Para eso está el **DNS cifrado**, sobre TLS (DoT) o sobre HTTPS (DoH). Oculta las preguntas a quien escucha entre tu equipo y el servidor DNS. No garantiza que ese servidor diga la verdad. Se complementan: uno protege el camino y el otro, el contenido.
+
+</Explica>
+
+## Suplantar direcciones IP
+
+<Explica concepto="suplantacion-ip">
+
+El campo de origen de un paquete IP lo escribe quien lo manda, y puede poner la dirección que quiera. Es la **suplantación de IP** (en inglés, *IP spoofing*). Tiene una pega: **las respuestas van a la dirección falsa**, no al atacante.
+
+Por eso funciona bien con UDP cuando no importa la respuesta, y muy mal con TCP: para abrir una conexión hay que contestar al SYN-ACK con su número de secuencia, y el atacante no lo ve.
+
+</Explica>
+
+<Explica concepto="numeros-de-secuencia-al-azar">
+
+Salvo que lo adivine. En los años ochenta y noventa, muchos sistemas elegían el número inicial de una manera previsible, y se podía. Hoy se elige de modo que no se pueda predecir. Tiene 32 bits: más de cuatro mil millones de valores.
+
+</Explica>
+
+<Explica concepto="filtrado-de-origen">
+
+La mejor defensa la pone la red de **donde sale** el paquete: el **filtrado de origen**. Si un proveedor ve salir de la red de un cliente un paquete con una dirección que no es de ese cliente, lo tira. La norma es de 2000 (BCP 38), y todavía hay redes que no la cumplen. En la clínica se puede hacer lo contrario: tirar lo que **llega** de Internet con una dirección interna, porque es imposible que sea verdad.
+
+</Explica>
+
+## Romper o robar una conexión TCP
+
+<Explica concepto="cortar-una-conexion">
+
+Un paquete **RST** cierra una conexión en el acto. Si alguien que ve el tráfico manda uno con las direcciones, los puertos y el número de secuencia correctos, los dos extremos se despiden sin haberlo pedido.
+
+</Explica>
+
+<Explica concepto="secuestro-de-sesion">
+
+Con los mismos datos se puede ir más lejos: enviar **bytes propios** dentro de la conexión, que el servidor tomará por buenos. Es el **secuestro de una sesión** TCP. Es muy peligroso si la contraseña solo se pide al principio, como en Telnet, el acceso remoto antiguo, sin cifrar: el atacante entra cuando ya está abierta.
+
+</Explica>
+
+## La defensa de fondo
+
+<Explica concepto="cifrar-de-extremo-a-extremo">
+
+Cada ataque tiene su parche, pero hay una defensa que quita valor a casi todos: **cifrar y autenticar de extremo a extremo**, con TLS o SSH. El intruso puede ponerse en medio, pero ve datos cifrados, no puede cambiarlos sin que se note y no puede hacerse pasar por el servidor.
+
+Lo que no evita es que corte la comunicación: eso rompe la disponibilidad. Y tampoco oculta con quién hablas.
+
+</Explica>
+
+| Ataque | Miente sobre | Defensa propia |
+|---|---|---|
+| Suplantación de ARP | Qué MAC tiene una IP | Inspección de ARP |
+| DHCP falso | Quién es el router o el DNS | DHCP snooping |
+| Envenenamiento de DNS | Qué IP tiene un nombre | Puerto al azar, DNSSEC |
+| Suplantación de IP | Quién manda el paquete | Filtrado de origen |
+
+## Para practicar
+
+1. Un equipo contesta con SYN-ACK en el 22 y el 443, con RST en el 80, y no contesta en el 3389. ¿Qué sabes de cada puerto?
+2. Mira la tabla ARP de tu ordenador con `arp -a`. ¿Qué dirección IP es la de tu router? ¿Hay dos IP con la misma MAC?
+3. ¿Por qué un atacante que suplanta una IP desde otro país no puede leer las respuestas?
+4. Un hotel tiene cada habitación en la misma red. ¿Qué ataques de este tema podría hacer un huésped a otro?
+5. ¿Qué parte de cada ataque de la tabla sigue funcionando si la víctima usa HTTPS?

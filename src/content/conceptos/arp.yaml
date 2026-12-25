@@ -1,0 +1,7 @@
+nombre: { es: "ARP", en: "ARP" }
+tipo: definicion
+definicion:
+  es: "Protocolo que pregunta a la red local qué dirección MAC tiene una IP. La respuesta se guarda un rato en la tabla ARP."
+  en: "Protocol that asks the local network which MAC address an IP has. The answer is kept for a while in the ARP table."
+alias: { es: ["tabla ARP"], en: ["ARP table"] }
+relacionados: [suplantacion-arp]

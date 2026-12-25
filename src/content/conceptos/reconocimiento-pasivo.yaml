@@ -1,0 +1,6 @@
+nombre: { es: "Reconocimiento pasivo", en: "Passive reconnaissance" }
+tipo: definicion
+definicion:
+  es: "Reunir información pública sin tocar la red de la víctima. No se puede detectar."
+  en: "Gathering public information without touching the victim's network. It cannot be detected."
+relacionados: [reconocimiento-activo, fases-de-un-ataque]

@@ -1,0 +1,6 @@
+nombre: { es: "Protocolos que se fían", en: "Trusting protocols" }
+tipo: definicion
+definicion:
+  es: "ARP, IP, DHCP y DNS, tal como se diseñaron, no comprueban quién manda el mensaje ni lo cifran."
+  en: "ARP, IP, DHCP and DNS, as they were designed, do not check who sends the message, nor do they encrypt it."
+relacionados: [autenticidad, suplantacion-arp, suplantacion-ip]

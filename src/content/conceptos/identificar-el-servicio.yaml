@@ -1,0 +1,7 @@
+nombre: { es: "Identificar el servicio", en: "Fingerprinting" }
+tipo: definicion
+definicion:
+  es: "Averiguar qué programa, versión y sistema operativo hay detrás de un puerto, para buscar sus fallos conocidos."
+  en: "Finding out which program, version and operating system are behind a port, to look up its known flaws."
+alias: { es: ["fingerprinting"], en: ["service identification"] }
+relacionados: [escaneo-de-puertos, cve]

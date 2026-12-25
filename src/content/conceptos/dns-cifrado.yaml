@@ -1,0 +1,7 @@
+nombre: { es: "DNS cifrado", en: "Encrypted DNS" }
+tipo: definicion
+definicion:
+  es: "Preguntas de DNS sobre TLS (DoT) o HTTPS (DoH). Oculta el camino hasta el servidor, pero no garantiza que este diga la verdad."
+  en: "DNS questions over TLS (DoT) or HTTPS (DoH). It hides the path to the server, but does not guarantee that it tells the truth."
+alias: { es: ["DoH", "DoT"], en: ["DoH", "DoT"] }
+relacionados: [dnssec]

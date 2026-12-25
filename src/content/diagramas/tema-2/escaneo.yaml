@@ -1,0 +1,14 @@
+tipo: mensajes
+descripcion: Un explorador pregunta por tres puertos del servidor. Al 443 el servidor responde SYN-ACK, está abierto. Al 23 responde RST, está cerrado. La pregunta al 3306 se pierde en el camino y no hay respuesta, está filtrado.|A scanner asks about three ports of the server. For 443 the server answers SYN-ACK, it is open. For 23 it answers RST, it is closed. The question to 3306 is lost on the way and there is no answer, it is filtered.
+equipos: { explorador: Explorador|Scanner, servidor: Servidor|Server }
+separacion: 260
+mensajes:
+  - { de: explorador, a: servidor, sale: 0, llega: 0.8, texto: SYN al 443|SYN to 443 }
+  - { de: servidor, a: explorador, sale: 0.8, llega: 1.6, texto: SYN-ACK }
+  - { de: explorador, a: servidor, sale: 2.4, llega: 3.2, texto: SYN al 23|SYN to 23 }
+  - { de: servidor, a: explorador, sale: 3.2, llega: 4, texto: RST }
+  - { de: explorador, a: servidor, sale: 4.8, llega: 5.6, texto: SYN al 3306|SYN to 3306, perdido: true }
+marcas:
+  - { equipo: explorador, en: 1.6, texto: Abierto|Open, lado: izquierda }
+  - { equipo: explorador, en: 4, texto: Cerrado|Closed, lado: izquierda }
+  - { equipo: explorador, en: 6.2, texto: Filtrado|Filtered, lado: izquierda }

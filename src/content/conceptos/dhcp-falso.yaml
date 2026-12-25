@@ -1,0 +1,6 @@
+nombre: { es: "Servidor DHCP falso", en: "Rogue DHCP server" }
+tipo: definicion
+definicion:
+  es: "Contesta antes que el bueno y dice a los equipos que el router o el DNS es él."
+  en: "It answers before the good one and tells the computers that the router or the DNS server is itself."
+relacionados: [defensas-en-el-switch, { id: redes-computadores/dhcp, nombre: { es: "DHCP", en: "DHCP" } }]

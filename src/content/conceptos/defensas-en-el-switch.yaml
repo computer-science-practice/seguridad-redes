@@ -1,0 +1,7 @@
+nombre: { es: "Defensas en el switch", en: "Defences at the switch" }
+tipo: metodo
+definicion:
+  es: "DHCP snooping: respuestas de DHCP solo desde la boca del servidor bueno. Inspección de ARP: tira las que no cuadran con lo que dio DHCP."
+  en: "DHCP snooping: DHCP answers only from the good server's port. ARP inspection: it drops those that do not match what DHCP gave out."
+alias: { es: ["DHCP snooping", "inspección de ARP"], en: ["DHCP snooping", "dynamic ARP inspection"] }
+relacionados: [suplantacion-arp, dhcp-falso, inundacion-mac]

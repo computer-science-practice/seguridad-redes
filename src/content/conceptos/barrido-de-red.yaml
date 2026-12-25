@@ -1,0 +1,7 @@
+nombre: { es: "Barrido de red", en: "Network sweep" }
+tipo: definicion
+definicion:
+  es: "Preguntar a todas las direcciones de una red cuáles están en uso."
+  en: "Asking all the addresses of a network which ones are in use."
+alias: { es: ["ping sweep"], en: ["ping sweep"] }
+relacionados: [escaneo-de-puertos]
