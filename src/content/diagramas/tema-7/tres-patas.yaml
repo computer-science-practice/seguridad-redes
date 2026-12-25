@@ -15,4 +15,4 @@ enlaces:
   - { de: oficina, a: datos }
 zonas:
   - { nombre: DMZ, equipos: [web, correo] }
-  - { nombre: Red interna|Internal network, equipos: [oficina, datos] }
+  - { nombre: Dentro|Inside, equipos: [oficina, datos] }
