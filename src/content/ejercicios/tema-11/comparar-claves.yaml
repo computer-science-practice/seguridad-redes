@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- bits-de-seguridad
+enunciado:
+  es: ¿Cuál de estas claves da **menos** seguridad?
+  en: Which of these keys gives the **least** security?
+opciones:
+- texto:
+    es: RSA de 2048 bits
+    en: 2048-bit RSA
+  correcta: true
+  porque:
+    es: Unos 112 bits de seguridad.
+    en: About 112 bits of security.
+- texto:
+    es: Una curva elíptica de 256 bits
+    en: A 256-bit elliptic curve
+  porque:
+    es: '128.'
+    en: '128.'
+- texto:
+    es: RSA de 3072 bits
+    en: 3072-bit RSA
+  porque:
+    es: '128.'
+    en: '128.'
+- texto:
+    es: AES de 128 bits
+    en: 128-bit AES
+  porque:
+    es: '128.'
+    en: '128.'
+pistas:
+- es: El tamaño no se compara entre tipos distintos.
+  en: Size is not compared between different types.
+explicacion:
+  es: Los ataques a RSA son mucho mejores que probar claves, así que necesita [[bits-de-seguridad|muchos
+    más bits]].
+  en: Attacks on RSA are much better than trying keys, so it needs [[bits-de-seguridad|many more bits]].

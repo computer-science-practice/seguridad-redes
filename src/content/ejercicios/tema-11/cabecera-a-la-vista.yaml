@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cifrado-autenticado
+enunciado:
+  es: Un paquete lleva la dirección a la vista, porque los routers la necesitan, y el contenido cifrado.
+    ¿Se puede evitar que alguien cambie la dirección?
+  en: A packet carries its address in view, because the routers need it, and the content encrypted. Can
+    someone be prevented from changing the address?
+opciones:
+- texto:
+    es: 'Sí: añadiendo su resumen SHA-256 al lado'
+    en: 'Yes: by adding its SHA-256 hash next to it'
+  porque:
+    es: Quien la cambie recalcula el resumen.
+    en: Whoever changes it recalculates the hash.
+- texto:
+    es: 'Sí: cifrándola también, como el contenido'
+    en: 'Yes: by encrypting it too, like the content'
+  porque:
+    es: Los routers no podrían leerla.
+    en: The routers could not read it.
+- texto:
+    es: 'Sí: se mete como dato asociado en la etiqueta'
+    en: 'Yes: it goes into the tag as associated data'
+  correcta: true
+  porque:
+    es: Se lee, pero si cambia, la etiqueta no cuadra.
+    en: It can be read, but if it changes, the tag does not match.
+- texto:
+    es: 'No: lo que no va cifrado no se puede proteger'
+    en: 'No: what is not encrypted cannot be protected'
+  porque:
+    es: Secreto e integridad van por separado.
+    en: Secrecy and integrity go separately.
+pistas:
+- es: Es la AD de AEAD.
+  en: It is the AD in AEAD.
+explicacion:
+  es: Los [[cifrado-autenticado|datos asociados]] van en claro y protegidos. Lo usan IPsec y TLS.
+  en: '[[cifrado-autenticado|Associated data]] goes in the clear and protected. IPsec and TLS use it.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- bits-de-seguridad
+enunciado:
+  es: Un equipo prueba 10¹² claves por segundo. ¿Cuánto tarda, más o menos, en probar todas las de 56
+    bits? (2⁵⁶ ≈ 7,2 · 10¹⁶)
+  en: A computer tries 10¹² keys per second. Roughly how long does it take to try all the 56-bit ones?
+    (2⁵⁶ ≈ 7,2 · 10¹⁶)
+opciones:
+- texto:
+    es: 20 horas
+    en: 20 hours
+  correcta: true
+  porque:
+    es: 72 000 segundos.
+    en: 72 000 seconds.
+- texto:
+    es: 1 horas
+    en: 1 hours
+  porque:
+    es: Has dividido entre los segundos de un día.
+    en: You have divided by the seconds in a day.
+- texto:
+    es: 1201 horas
+    en: 1201 hours
+  porque:
+    es: 'Has dividido entre 60 una sola vez: son minutos.'
+    en: 'You have divided by 60 only once: those are minutes.'
+- texto:
+    es: 200 horas
+    en: 200 hours
+  porque:
+    es: Una hora tiene 3600 segundos.
+    en: An hour has 3600 seconds.
+pistas:
+- es: Divide entre 10¹² y pasa los segundos a horas.
+  en: Divide by 10¹² and convert the seconds to hours.
+explicacion:
+  es: 7,2 · 10¹⁶ / 10¹² = 72 000 s, que son 20 horas. Con 128 [[bits-de-seguridad|bits]] serían trillones
+    de años.
+  en: 7,2 · 10¹⁶ / 10¹² = 72 000 s, which is 20 hours. With 128 [[bits-de-seguridad|bits]] it would be
+    millions of millions of millions of years.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- grabar-ahora-descifrar-despues
+- calendario-poscuantico
+enunciado:
+  es: ¿Qué debería pasar antes a la poscuántica?
+  en: What should move to post-quantum first?
+opciones:
+- texto:
+    es: Los resúmenes SHA-256 de los ficheros del servidor
+    en: The SHA-256 hashes of the server's files
+  porque:
+    es: Tampoco están en peligro.
+    en: They are not in danger either.
+- texto:
+    es: La firma de los avisos de citas, que duran un día
+    en: The signature on appointment reminders, which last a day
+  porque:
+    es: Falsificarla dentro de años no sirve de nada.
+    en: Forging it years from now is of no use.
+- texto:
+    es: El cifrado con AES-256 de las copias de seguridad guardadas
+    en: The AES-256 encryption of the stored backups
+  porque:
+    es: Ya se considera seguro.
+    en: It is already considered secure.
+- texto:
+    es: El intercambio de claves de las conexiones con historias clínicas
+    en: The key exchange of connections carrying medical records
+  correcta: true
+  porque:
+    es: Se pueden grabar hoy y serán delicadas dentro de veinte años.
+    en: They can be recorded today and will be sensitive in twenty years' time.
+pistas:
+- es: ¿Qué se puede guardar hoy para abrirlo después?
+  en: What can be kept today to be opened later?
+explicacion:
+  es: Es el riesgo de [[grabar-ahora-descifrar-despues|grabar ahora y descifrar después]].
+  en: It is the risk of [[grabar-ahora-descifrar-despues|recording now and decrypting later]].

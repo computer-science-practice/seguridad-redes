@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bits-de-seguridad
+enunciado:
+  es: Un ataque rebaja la seguridad de un algoritmo de 128 a 118 bits. ¿Cuántas veces menos trabajo cuesta
+    romperlo?
+  en: An attack lowers an algorithm's security from 128 to 118 bits. How many times less work does it
+    take to break it?
+opciones:
+- texto:
+    es: '20'
+    en: '20'
+  porque:
+    es: Has hecho 10 × 2 en vez de 2 elevado a 10.
+    en: You have done 10 × 2 instead of 2 to the power of 10.
+- texto:
+    es: '100'
+    en: '100'
+  porque:
+    es: Es 10², y aquí la base es 2.
+    en: That is 10², and here the base is 2.
+- texto:
+    es: '10'
+    en: '10'
+  porque:
+    es: Cada bit divide entre 2; no resta uno.
+    en: Each bit divides by 2; it does not subtract one.
+- texto:
+    es: '1024'
+    en: '1024'
+  correcta: true
+  porque:
+    es: 2¹²⁸ / 2¹¹⁸ = 2¹⁰.
+    en: 2¹²⁸ / 2¹¹⁸ = 2¹⁰.
+pistas:
+- es: Divide las dos potencias.
+  en: Divide the two powers.
+explicacion:
+  es: 2¹⁰ = 1024 veces menos. Suena a mucho, pero 118 [[bits-de-seguridad|bits]] siguen fuera del alcance
+    de cualquiera.
+  en: 2¹⁰ = 1024 times less. It sounds like a lot, but 118 [[bits-de-seguridad|bits]] are still beyond
+    anyone's reach.

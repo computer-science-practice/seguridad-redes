@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hsm
+enunciado:
+  es: ¿Qué tiene de especial un HSM?
+  en: What is special about an HSM?
+opciones:
+- texto:
+    es: Descifra sin necesidad de clave
+    en: It decrypts with no need for a key
+  porque:
+    es: La tiene dentro.
+    en: It has it inside.
+- texto:
+    es: Guarda más datos que un disco normal
+    en: It stores more data than an ordinary disk
+  porque:
+    es: No sirve para guardar datos.
+    en: It is not for storing data.
+- texto:
+    es: Rompe claves pequeñas en poco tiempo
+    en: It breaks small keys in a short time
+  porque:
+    es: Protege claves, no las rompe.
+    en: It protects keys, it does not break them.
+- texto:
+    es: Usa la clave dentro y no deja sacarla
+    en: It uses the key inside and does not let it out
+  correcta: true
+  porque:
+    es: Quien tome el servidor no se la lleva.
+    en: Whoever takes the server does not get away with it.
+pistas:
+- es: ¿Dónde se queda la clave?
+  en: Where does the key stay?
+explicacion:
+  es: Con un [[hsm|HSM]] se puede pedir que firme, pero no que enseñe la clave.
+  en: You can ask an [[hsm|HSM]] to sign, but not to show the key.

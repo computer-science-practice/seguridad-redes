@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- cifrar-no-protege-de-cambios
+- cifrado-autenticado
+enunciado:
+  es: Una orden de pago va cifrada en modo contador, sin nada más. ¿Qué puede hacer un intermediario que
+    no sabe la clave?
+  en: A payment order is encrypted in counter mode, with nothing else. What can a man in the middle who
+    does not know the key do?
+opciones:
+- texto:
+    es: Averiguar la clave y mandar otra orden
+    en: Find out the key and send another order
+  porque:
+    es: La clave sigue segura.
+    en: The key is still safe.
+- texto:
+    es: 'Nada: sin la clave, el mensaje está a salvo'
+    en: 'Nothing: without the key, the message is safe'
+  porque:
+    es: Está oculto, no protegido de cambios.
+    en: It is hidden, not protected from changes.
+- texto:
+    es: Cambiar cifras del importe, si sabe dónde están
+    en: Change digits of the amount, if they know where they are
+  correcta: true
+  porque:
+    es: Cambiar un bit del cifrado cambia ese bit del mensaje.
+    en: Changing a bit of the ciphertext changes that bit of the message.
+- texto:
+    es: Leer el importe y cambiarlo por otro
+    en: Read the amount and change it for another
+  porque:
+    es: Leer no puede.
+    en: They cannot read.
+pistas:
+- es: Secreto e integridad son cosas distintas.
+  en: Secrecy and integrity are different things.
+explicacion:
+  es: Con [[cifrado-autenticado|cifrado autenticado]], la etiqueta no cuadraría y se rechazaría.
+  en: With [[cifrado-autenticado|authenticated encryption]], the tag would not match and it would be rejected.

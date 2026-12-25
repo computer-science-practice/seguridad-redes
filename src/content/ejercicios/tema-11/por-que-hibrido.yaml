@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- intercambio-hibrido
+- algoritmos-poscuanticos
+enunciado:
+  es: Mañana se descubre un fallo grave en ML-KEM. ¿Qué pasa con las conexiones que usaban el intercambio
+    híbrido con X25519?
+  en: Tomorrow a serious flaw is discovered in ML-KEM. What happens to the connections that used the hybrid
+    exchange with X25519?
+opciones:
+- texto:
+    es: Quedan todas al descubierto
+    en: They are all left exposed
+  porque:
+    es: La clave sale de los dos.
+    en: The key comes from both.
+- texto:
+    es: Se pueden falsificar, pero no leer
+    en: They can be forged, but not read
+  porque:
+    es: No es una firma.
+    en: It is not a signature.
+- texto:
+    es: Quedan a salvo también de un ordenador cuántico
+    en: They are also safe from a quantum computer
+  porque:
+    es: Ese rompería X25519, y ML-KEM ya no ayuda.
+    en: That would break X25519, and ML-KEM is no longer any help.
+- texto:
+    es: Siguen a salvo de los ordenadores de hoy
+    en: They are still safe from today's computers
+  correcta: true
+  porque:
+    es: Falta romper X25519.
+    en: X25519 still has to be broken.
+pistas:
+- es: ¿Cuántos hay que romper?
+  en: How many have to be broken?
+explicacion:
+  es: 'Es la razón de ser [[intercambio-hibrido|híbrido]]: ni confiar todo a lo nuevo ni quedarse en lo
+    viejo.'
+  en: 'That is the reason for being [[intercambio-hibrido|hybrid]]: neither trusting everything to the
+    new nor staying with the old.'

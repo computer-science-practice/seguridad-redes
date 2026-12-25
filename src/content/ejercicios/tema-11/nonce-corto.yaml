@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- no-repetir-el-nonce
+- paradoja-del-cumpleanos
+enunciado:
+  es: Un protocolo elige al azar un nonce de 24 bits para cada paquete, siempre con la misma clave. ¿Tras
+    cuántos paquetes, más o menos, es fácil que se haya repetido alguno?
+  en: A protocol chooses a random 24-bit nonce for each packet, always with the same key. After roughly
+    how many packets is it likely that one has been repeated?
+opciones:
+- texto:
+    es: Unos 8 388 608
+    en: About 8 388 608
+  porque:
+    es: Es la mitad de los nonces, no la raíz.
+    en: That is half the nonces, not the square root.
+- texto:
+    es: Unos 24
+    en: About 24
+  porque:
+    es: Es el número de bits.
+    en: That is the number of bits.
+- texto:
+    es: Unos 16 777 216
+    en: About 16 777 216
+  porque:
+    es: Es cuando es seguro que se repite; al azar pasa mucho antes.
+    en: That is when repetition is certain; at random it happens much sooner.
+- texto:
+    es: Unos 4096
+    en: About 4096
+  correcta: true
+  porque:
+    es: 2^(24/2).
+    en: 2^(24/2).
+pistas:
+- es: Es la paradoja del cumpleaños otra vez.
+  en: It is the birthday paradox again.
+explicacion:
+  es: 'Con n bits, la repetición llega tras unos 2^(n/2): 2^12 = 4096 paquetes, unos segundos de tráfico.
+    Pasó de verdad en la primera seguridad de la Wi-Fi. Por la [[paradoja-del-cumpleanos|paradoja]], con
+    nonces cortos es mejor un contador que el azar.'
+  en: 'With n bits, repetition comes after about 2^(n/2): 2^12 = 4096 packets, a few seconds of traffic.
+    It really happened in the first Wi-Fi security. Because of the [[paradoja-del-cumpleanos|paradox]],
+    with short nonces a counter is better than randomness.'

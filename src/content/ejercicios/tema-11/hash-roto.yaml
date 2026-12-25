@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-hash-usar
+enunciado:
+  es: ¿Cuál de estas funciones se puede usar hoy para comprobar ficheros?
+  en: Which of these functions can be used today to check files?
+opciones:
+- texto:
+    es: XOR de todos los bytes
+    en: XOR of all the bytes
+  porque:
+    es: Es facilísimo hacer otro fichero igual.
+    en: It is extremely easy to make another file that matches.
+- texto:
+    es: SHA-1
+    en: SHA-1
+  porque:
+    es: También hay colisiones.
+    en: There are collisions too.
+- texto:
+    es: MD5
+    en: MD5
+  porque:
+    es: Se fabrican colisiones en segundos.
+    en: Collisions are made in seconds.
+- texto:
+    es: SHA-256
+    en: SHA-256
+  correcta: true
+  porque:
+    es: Sigue sin romperse.
+    en: It is still unbroken.
+pistas:
+- es: Dos de ellas están rotas y una no es ni un hash seguro.
+  en: Two of them are broken and one is not even a secure hash.
+explicacion:
+  es: Hoy, [[que-hash-usar|SHA-256 o SHA-3]].
+  en: Today, [[que-hash-usar|SHA-256 or SHA-3]].

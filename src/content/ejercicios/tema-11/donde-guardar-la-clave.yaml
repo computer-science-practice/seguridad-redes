@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ciclo-de-vida-de-una-clave
+enunciado:
+  es: La clínica cifra las copias y guarda la clave en el mismo disco que las copias. ¿Qué consigue?
+  en: The clinic encrypts its backups and keeps the key on the same disk as the backups. What does it
+    achieve?
+opciones:
+- texto:
+    es: Que no haga falta otra copia
+    en: That no other backup is needed
+  porque:
+    es: Si se rompe el disco, se pierde todo.
+    en: If the disk breaks, everything is lost.
+- texto:
+    es: Que AES sea más rápido
+    en: That AES is faster
+  porque:
+    es: No cambia nada.
+    en: It changes nothing.
+- texto:
+    es: 'Casi nada: quien se lleve el disco se lleva la clave'
+    en: 'Almost nothing: whoever takes the disk takes the key'
+  correcta: true
+  porque:
+    es: Van juntas.
+    en: They go together.
+- texto:
+    es: Protegerlas de cualquier ladrón
+    en: Protecting them from any thief
+  porque:
+    es: El ladrón tiene las dos cosas.
+    en: The thief has both.
+pistas:
+- es: Es como dejar la llave puesta.
+  en: It is like leaving the key in the door.
+explicacion:
+  es: La clave va [[ciclo-de-vida-de-una-clave|en otro sitio]], y con una copia propia para no perderla.
+  en: The key goes [[ciclo-de-vida-de-una-clave|somewhere else]], and with its own backup so as not to
+    lose it.

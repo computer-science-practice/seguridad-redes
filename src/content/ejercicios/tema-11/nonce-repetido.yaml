@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-repetir-el-nonce
+enunciado:
+  es: 'Dos mensajes de un byte se han cifrado en flujo con la misma clave y el mismo nonce: C1 = `82`
+    y C2 = `fd` (en hexadecimal). El atacante sabe que M1 = `4a`. ¿Cuánto vale M2?'
+  en: 'Two one-byte messages have been stream-encrypted with the same key and the same nonce: C1 = `82`
+    and C2 = `fd` (in hexadecimal). The attacker knows that M1 = `4a`. What is M2?'
+opciones:
+- texto:
+    es: '`7f`'
+    en: '`7f`'
+  porque:
+    es: 'Es C1 ⊕ C2, que es M1 ⊕ M2: falta quitar M1.'
+    en: 'That is C1 ⊕ C2, which is M1 ⊕ M2: M1 still has to be removed.'
+- texto:
+    es: '`c8`'
+    en: '`c8`'
+  porque:
+    es: Es la tira, C1 ⊕ M1. Con ella ya puedes sacar M2.
+    en: That is the strip, C1 ⊕ M1. With it you can now get M2.
+- texto:
+    es: '`b7`'
+    en: '`b7`'
+  porque:
+    es: 'Has mezclado C2 con M1: falta C1.'
+    en: 'You have mixed C2 with M1: C1 is missing.'
+- texto:
+    es: '`35`'
+    en: '`35`'
+  correcta: true
+  porque:
+    es: M2 = C1 ⊕ C2 ⊕ M1.
+    en: M2 = C1 ⊕ C2 ⊕ M1.
+pistas:
+- es: La tira es la misma en los dos.
+  en: The strip is the same in both.
+- es: C1 ⊕ C2 = M1 ⊕ M2.
+  en: C1 ⊕ C2 = M1 ⊕ M2.
+explicacion:
+  es: 'La tira es C1 ⊕ M1 = `c8`, y M2 = C2 ⊕ `c8` = `35`. Sin saber la clave: por eso [[no-repetir-el-nonce|el
+    nonce no se repite]].'
+  en: 'The strip is C1 ⊕ M1 = `c8`, and M2 = C2 ⊕ `c8` = `35`. Without knowing the key: that is why [[no-repetir-el-nonce|the
+    nonce is not repeated]].'

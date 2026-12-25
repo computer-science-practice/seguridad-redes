@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- agilidad-criptografica
+- calendario-poscuantico
+enunciado:
+  es: Tres programas de la clínica tienen RSA escrito en su código, y nadie recuerda dónde se usa cada
+    clave. ¿Qué es lo primero?
+  en: Three of the clinic's programs have RSA written into their code, and nobody remembers where each
+    key is used. What comes first?
+opciones:
+- texto:
+    es: Subir las claves RSA a 15 360 bits
+    en: Raising the RSA keys to 15 360 bits
+  porque:
+    es: Un ordenador cuántico las rompería igual.
+    en: A quantum computer would break them all the same.
+- texto:
+    es: Hacer una lista de qué algoritmos y claves se usan y dónde
+    en: Making a list of which algorithms and keys are used and where
+  correcta: true
+  porque:
+    es: Sin ella no se puede planear el cambio.
+    en: Without it the change cannot be planned.
+- texto:
+    es: Cambiar RSA por un algoritmo propio en los tres
+    en: Changing RSA for an algorithm of its own in all three
+  porque:
+    es: Nunca.
+    en: Never.
+- texto:
+    es: Esperar a 2035, porque hasta entonces vale
+    en: Waiting until 2035, because until then it is valid
+  porque:
+    es: Se desaconseja desde 2030, y cambiar lleva años.
+    en: It is advised against from 2030, and changing takes years.
+pistas:
+- es: No se puede cambiar lo que no se sabe que se tiene.
+  en: You cannot change what you do not know you have.
+explicacion:
+  es: Es el primer paso de la [[agilidad-criptografica|agilidad criptográfica]].
+  en: It is the first step in [[agilidad-criptografica|cryptographic agility]].

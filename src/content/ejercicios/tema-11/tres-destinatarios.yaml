@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cifrado-hibrido
+enunciado:
+  es: Se manda un informe de 5 MB cifrado a tres médicos, cada uno con su par de claves. ¿Qué se envía?
+  en: A 5 MB report is sent encrypted to three doctors, each with their own key pair. What is sent?
+opciones:
+- texto:
+    es: El informe cifrado una vez y la clave cifrada tres veces
+    en: The report encrypted once and the key encrypted three times
+  correcta: true
+  porque:
+    es: La clave es pequeña.
+    en: The key is small.
+- texto:
+    es: El informe cifrado tres veces con RSA
+    en: The report encrypted three times with RSA
+  porque:
+    es: Lentísimo, y RSA solo cifra trozos pequeños.
+    en: Extremely slow, and RSA only encrypts small pieces.
+- texto:
+    es: El informe y la clave, sin cifrar la clave
+    en: The report and the key, without encrypting the key
+  porque:
+    es: La leería cualquiera.
+    en: Anyone would read it.
+- texto:
+    es: El informe cifrado con la clave privada de quien lo envía
+    en: The report encrypted with the sender's private key
+  porque:
+    es: Lo abriría cualquiera con la pública.
+    en: Anyone could open it with the public one.
+pistas:
+- es: Lo grande, una vez; lo pequeño, una por persona.
+  en: What is large, once; what is small, once per person.
+explicacion:
+  es: Es [[cifrado-hibrido|cifrado híbrido]], y así funciona el correo cifrado.
+  en: It is [[cifrado-hibrido|hybrid encryption]], and that is how encrypted email works.

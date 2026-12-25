@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algoritmos-poscuanticos
+enunciado:
+  es: ¿Para qué sirve ML-KEM?
+  en: What is ML-KEM for?
+opciones:
+- texto:
+    es: Para cifrar discos enteros
+    en: For encrypting whole disks
+  porque:
+    es: Eso lo hace AES.
+    en: AES does that.
+- texto:
+    es: Para firmar
+    en: For signing
+  porque:
+    es: Eso es ML-DSA o SLH-DSA.
+    en: That is ML-DSA or SLH-DSA.
+- texto:
+    es: Para acordar una clave
+    en: For agreeing on a key
+  correcta: true
+  porque:
+    es: Hace el papel de Diffie-Hellman.
+    en: It plays the role of Diffie-Hellman.
+- texto:
+    es: Para resumir ficheros
+    en: For hashing files
+  porque:
+    es: Eso es SHA-256.
+    en: That is SHA-256.
+pistas:
+- es: La K es de *key*.
+  en: The K stands for *key*.
+explicacion:
+  es: Es una de las tres primeras [[algoritmos-poscuanticos|normas poscuánticas]] del NIST.
+  en: It is one of NIST's first three [[algoritmos-poscuanticos|post-quantum standards]].

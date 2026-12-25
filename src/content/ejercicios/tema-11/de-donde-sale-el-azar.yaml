@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- numeros-aleatorios
+enunciado:
+  es: Un programa crea sus claves con la hora en segundos a la que arrancó. ¿Qué problema tiene?
+  en: A program creates its keys from the time in seconds at which it started. What is the problem?
+opciones:
+- texto:
+    es: Que dos ordenadores nunca tendrán la misma clave
+    en: That two computers will never have the same key
+  porque:
+    es: Eso sería bueno.
+    en: That would be good.
+- texto:
+    es: Que la clave caduca al cambiar de año
+    en: That the key expires when the year changes
+  porque:
+    es: No caduca.
+    en: It does not expire.
+- texto:
+    es: Que un atacante puede probar todas las horas del último año
+    en: That an attacker can try all the times in the last year
+  correcta: true
+  porque:
+    es: 'Son unos 31 millones: nada para un ordenador.'
+    en: 'That is about 31 million: nothing for a computer.'
+- texto:
+    es: Que la clave sale demasiado larga y es más lenta
+    en: That the key comes out too long and is slower
+  porque:
+    es: El problema es que hay pocas posibles.
+    en: The problem is that there are few possible ones.
+pistas:
+- es: ¿Cuántas claves distintas puede sacar en un año?
+  en: How many different keys can it produce in a year?
+explicacion:
+  es: Las claves se piden al [[numeros-aleatorios|generador del sistema]].
+  en: Keys are requested from the [[numeros-aleatorios|system's generator]].

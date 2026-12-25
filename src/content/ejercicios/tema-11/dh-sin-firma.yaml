@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- intercambio-de-claves
+enunciado:
+  es: Dos equipos acuerdan una clave con X25519, sin firmar nada. ¿Qué ataque es posible?
+  en: Two computers agree on a key with X25519, without signing anything. Which attack is possible?
+opciones:
+- texto:
+    es: Que quien escucha calcule la clave
+    en: That whoever is listening calculates the key
+  porque:
+    es: No puede con lo que ve pasar.
+    en: They cannot with what they see going past.
+- texto:
+    es: 'Ninguno: X25519 es seguro'
+    en: 'None: X25519 is secure'
+  porque:
+    es: Contra quien solo escucha.
+    en: Against someone who only listens.
+- texto:
+    es: Un intermediario que acuerda una clave con cada uno
+    en: A man in the middle who agrees on a key with each one
+  correcta: true
+  porque:
+    es: Nadie sabe con quién ha acordado.
+    en: Neither knows whom they have agreed with.
+- texto:
+    es: Que la clave salga distinta en cada lado
+    en: That the key comes out different on each side
+  porque:
+    es: Sale igual.
+    en: It comes out the same.
+pistas:
+- es: Escuchar y ponerse en medio son dos cosas.
+  en: Listening and getting in the middle are two things.
+explicacion:
+  es: El [[intercambio-de-claves|intercambio]] se firma, y para saber de quién es la firma hacen falta
+    los certificados del próximo tema.
+  en: The [[intercambio-de-claves|exchange]] is signed, and to know whose signature it is, the certificates
+    in the next topic are needed.

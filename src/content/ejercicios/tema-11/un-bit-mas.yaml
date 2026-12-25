@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- bits-de-seguridad
+enunciado:
+  es: Una clave pasa de 40 a 41 bits. ¿Cuántas veces más claves hay que probar?
+  en: A key goes from 40 to 41 bits. How many times more keys are there to try?
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Cada bit puede ser 0 o 1.
+  en: Each bit can be 0 or 1.
+explicacion:
+  es: 'De 2⁴⁰ a 2⁴¹: el doble. Así se mide la [[bits-de-seguridad|fuerza]].'
+  en: 'From 2⁴⁰ to 2⁴¹: double. That is how [[bits-de-seguridad|strength]] is measured.'

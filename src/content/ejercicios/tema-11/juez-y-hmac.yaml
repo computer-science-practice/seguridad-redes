@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- hmac
+- que-herramienta-para-que
+enunciado:
+  es: La clínica y un laboratorio se mandan resultados con un HMAC de clave común. El laboratorio niega
+    haber enviado uno. ¿Puede la clínica demostrarlo con el HMAC?
+  en: The clinic and a laboratory send each other results with an HMAC using a common key. The laboratory
+    denies having sent one. Can the clinic prove it with the HMAC?
+opciones:
+- texto:
+    es: 'Sí: el HMAC lleva dentro el nombre de quien lo hizo'
+    en: 'Yes: the HMAC carries the name of whoever made it inside'
+  porque:
+    es: No lleva ningún nombre.
+    en: It carries no name.
+- texto:
+    es: 'No: la clínica también pudo calcularlo'
+    en: 'No: the clinic could have calculated it too'
+  correcta: true
+  porque:
+    es: Tiene la misma clave.
+    en: It has the same key.
+- texto:
+    es: 'Sí: solo el laboratorio tiene esa clave'
+    en: 'Yes: only the laboratory has that key'
+  porque:
+    es: La tienen los dos.
+    en: Both have it.
+- texto:
+    es: 'No: el HMAC no detecta los cambios del resultado'
+    en: 'No: the HMAC does not detect changes in the result'
+  porque:
+    es: Sí los detecta.
+    en: It does detect them.
+pistas:
+- es: ¿Quién puede hacer un HMAC con esa clave?
+  en: Who can make an HMAC with that key?
+explicacion:
+  es: 'Para que lo crea un tercero hace falta una firma: con clave privada, solo pudo ser uno. Es cuestión
+    de [[que-herramienta-para-que|elegir la herramienta]].'
+  en: 'For a third party to believe it a signature is needed: with a private key, it can only have been
+    one. It is a matter of [[que-herramienta-para-que|choosing the tool]].'

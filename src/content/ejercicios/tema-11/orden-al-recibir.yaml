@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cifrado-autenticado
+enunciado:
+  es: Llega un mensaje con cifrado autenticado y la etiqueta no cuadra. ¿Qué hace un buen programa?
+  en: A message with authenticated encryption arrives and the tag does not match. What does a good program
+    do?
+opciones:
+- texto:
+    es: Lo enseña y avisa de que puede tener errores
+    en: It shows it and warns that it may have errors
+  porque:
+    es: El contenido puede estar manipulado.
+    en: The content may have been manipulated.
+- texto:
+    es: Prueba a descifrarlo con otras claves
+    en: It tries to decrypt it with other keys
+  porque:
+    es: La clave es la que es.
+    en: The key is what it is.
+- texto:
+    es: Lo rechaza sin enseñar nada de lo descifrado
+    en: It rejects it without showing any of what was decrypted
+  correcta: true
+  porque:
+    es: Alguien lo ha tocado.
+    en: Someone has tampered with it.
+- texto:
+    es: Calcula otra etiqueta y la cambia
+    en: It calculates another tag and changes it
+  porque:
+    es: Daría por bueno un mensaje falso.
+    en: It would accept a false message as good.
+pistas:
+- es: ¿Para qué se comprueba la etiqueta **antes**?
+  en: Why is the tag checked **first**?
+explicacion:
+  es: En el [[cifrado-autenticado|cifrado autenticado]], o todo está bien o no hay mensaje.
+  en: In [[cifrado-autenticado|authenticated encryption]], either everything is right or there is no message.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- hmac
+- propiedades-de-un-hash
+enunciado:
+  es: Una web publica un programa y, en la misma página, su SHA-256. Un atacante toma la web y cambia
+    el programa. ¿Lo notará quien compruebe el resumen?
+  en: A website publishes a program and, on the same page, its SHA-256. An attacker takes the website
+    and changes the program. Will whoever checks the hash notice?
+opciones:
+- texto:
+    es: 'No: SHA-256 no detecta cambios'
+    en: 'No: SHA-256 does not detect changes'
+  porque:
+    es: Los detecta si el resumen es el bueno.
+    en: It detects them if the hash is the good one.
+- texto:
+    es: 'Sí: los dos programas tendrían el mismo resumen'
+    en: 'Yes: the two programs would have the same hash'
+  porque:
+    es: Serían distintos, pero se publica el nuevo.
+    en: They would be different, but the new one is published.
+- texto:
+    es: 'Sí: SHA-256 no se puede volver a calcular'
+    en: 'Yes: SHA-256 cannot be calculated again'
+  porque:
+    es: Lo calcula cualquiera.
+    en: Anyone can calculate it.
+- texto:
+    es: 'No: el atacante cambia también el resumen'
+    en: 'No: the attacker changes the hash as well'
+  correcta: true
+  porque:
+    es: Calcularlo no necesita ninguna clave.
+    en: Calculating it needs no key.
+pistas:
+- es: ¿Quién controla la página?
+  en: Who controls the page?
+explicacion:
+  es: Hace falta una [[que-firma-usar|firma]], que el atacante no puede hacer. El resumen solo sirve contra
+    errores o si llega por otro camino.
+  en: A [[que-firma-usar|signature]] is needed, which the attacker cannot make. The hash is only useful
+    against errors or if it arrives by another route.

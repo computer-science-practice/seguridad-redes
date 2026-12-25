@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hmac
+- que-firma-usar
+enunciado:
+  es: ¿Qué diferencia hay entre un HMAC y una firma?
+  en: What is the difference between an HMAC and a signature?
+opciones:
+- texto:
+    es: 'Ninguna: son dos nombres de la misma operación'
+    en: 'None: they are two names for the same operation'
+  porque:
+    es: Usan claves distintas.
+    en: They use different keys.
+- texto:
+    es: El HMAC solo lo comprueba quien tiene la clave; la firma, cualquiera
+    en: An HMAC can only be checked by whoever has the key; a signature, by anyone
+  correcta: true
+  porque:
+    es: La firma se comprueba con la clave pública.
+    en: The signature is checked with the public key.
+- texto:
+    es: El HMAC cifra el mensaje y la firma no lo cifra
+    en: An HMAC encrypts the message and a signature does not encrypt it
+  porque:
+    es: Ninguno cifra.
+    en: Neither encrypts.
+- texto:
+    es: El HMAC necesita un par de claves, pública y privada
+    en: An HMAC needs a pair of keys, public and private
+  porque:
+    es: Usa una sola, compartida.
+    en: It uses a single, shared one.
+pistas:
+- es: ¿Qué clave necesita quien comprueba?
+  en: Which key does whoever is checking need?
+explicacion:
+  es: 'Por eso el [[hmac|HMAC]] no demuestra nada ante otros: lo pudo hacer cualquiera de los dos.'
+  en: 'That is why an [[hmac|HMAC]] proves nothing to others: either of the two could have made it.'

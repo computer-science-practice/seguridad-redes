@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- que-firma-usar
+- numeros-aleatorios
+enunciado:
+  es: Un aparato firma con ECDSA y, por un fallo, usa siempre el mismo número "al azar". ¿Qué consecuencia
+    tiene?
+  en: A device signs with ECDSA and, because of a flaw, always uses the same "random" number. What is
+    the consequence?
+opciones:
+- texto:
+    es: Con dos firmas se calcula su clave privada
+    en: With two signatures its private key can be calculated
+  correcta: true
+  porque:
+    es: Ha pasado con aparatos reales.
+    en: It has happened with real devices.
+- texto:
+    es: Las firmas dejan de poder comprobarse
+    en: The signatures can no longer be checked
+  porque:
+    es: Se comprueban sin problema.
+    en: They are checked without trouble.
+- texto:
+    es: Las firmas salen iguales para cualquier mensaje
+    en: The signatures come out the same for any message
+  porque:
+    es: Dependen también del mensaje.
+    en: They also depend on the message.
+- texto:
+    es: Solo va más lento al firmar
+    en: It is only slower at signing
+  porque:
+    es: El daño es total.
+    en: The damage is total.
+pistas:
+- es: En ECDSA, ese número es casi tan secreto como la clave.
+  en: In ECDSA, that number is almost as secret as the key.
+explicacion:
+  es: '[[que-firma-usar|Ed25519]] lo saca del mensaje y de la clave, y evita el problema.'
+  en: '[[que-firma-usar|Ed25519]] obtains it from the message and the key, and avoids the problem.'

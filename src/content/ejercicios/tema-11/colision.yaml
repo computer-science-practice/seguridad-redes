@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- paradoja-del-cumpleanos
+enunciado:
+  es: Un resumen tiene 160 bits. ¿Cuántos intentos hacen falta, más o menos, para encontrar dos mensajes
+    cualesquiera con el mismo resumen?
+  en: A hash has 160 bits. Roughly how many attempts are needed to find any two messages with the same
+    hash?
+opciones:
+- texto:
+    es: 2^40
+    en: 2^40
+  porque:
+    es: Has dividido dos veces.
+    en: You have divided twice.
+- texto:
+    es: 2^160
+    en: 2^160
+  porque:
+    es: Eso es para un resumen concreto (preimagen).
+    en: That is for a particular hash (preimage).
+- texto:
+    es: 2^80
+    en: 2^80
+  correcta: true
+  porque:
+    es: La mitad de los bits.
+    en: Half the bits.
+- texto:
+    es: 2^320
+    en: 2^320
+  porque:
+    es: Has multiplicado en vez de dividir.
+    en: You have multiplied instead of dividing.
+pistas:
+- es: Es como buscar dos cumpleaños iguales.
+  en: It is like looking for two equal birthdays.
+explicacion:
+  es: Por la [[paradoja-del-cumpleanos|paradoja del cumpleaños]], 2^(160/2) = 2^80. SHA-1 tiene 160 bits,
+    y además se rompió con menos.
+  en: By the [[paradoja-del-cumpleanos|birthday paradox]], 2^(160/2) = 2^80. SHA-1 has 160 bits, and on
+    top of that it was broken with fewer.

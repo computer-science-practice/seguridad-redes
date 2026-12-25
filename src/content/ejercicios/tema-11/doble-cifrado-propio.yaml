@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- no-inventar-criptografia
+- principio-de-kerckhoffs
+enunciado:
+  es: Una empresa ofrece "cifrado de nivel militar con un algoritmo secreto propio". ¿Qué te dice eso?
+  en: A company offers "military-grade encryption with its own secret algorithm". What does that tell
+    you?
+opciones:
+- texto:
+    es: Que es igual de seguro que AES, pero más rápido
+    en: That it is as secure as AES, but faster
+  porque:
+    es: No hay manera de saberlo.
+    en: There is no way of knowing.
+- texto:
+    es: Que cumple la norma del NIST
+    en: That it meets the NIST standard
+  porque:
+    es: Una norma es pública.
+    en: A standard is public.
+- texto:
+    es: Que es más seguro que AES, porque nadie lo conoce
+    en: That it is more secure than AES, because nobody knows it
+  porque:
+    es: AES resiste con todo el mundo mirándolo.
+    en: AES holds out with everyone looking at it.
+- texto:
+    es: Que nadie de fuera ha comprobado que sea seguro
+    en: That nobody outside has checked that it is secure
+  correcta: true
+  porque:
+    es: Y que depende de un secreto que acabará sabiéndose.
+    en: And that it depends on a secret that will end up being known.
+pistas:
+- es: ¿Quién ha intentado romperlo?
+  en: Who has tried to break it?
+explicacion:
+  es: '[[principio-de-kerckhoffs|Kerckhoffs]], otra vez. Y la regla de [[no-inventar-criptografia|no inventar]].'
+  en: '[[principio-de-kerckhoffs|Kerckhoffs]], again. And the rule of [[no-inventar-criptografia|not inventing]].'

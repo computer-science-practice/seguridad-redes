@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- amenaza-cuantica
+enunciado:
+  es: ¿Qué seguiría siendo seguro si hubiera un ordenador cuántico grande?
+  en: What would still be secure if there were a large quantum computer?
+opciones:
+- texto:
+    es: AES-256
+    en: AES-256
+  correcta: true
+  porque:
+    es: Le afecta poco.
+    en: It is hardly affected.
+- texto:
+    es: X25519
+    en: X25519
+  porque:
+    es: 'Usa curvas elípticas: caería.'
+    en: 'It uses elliptic curves: it would fall.'
+- texto:
+    es: RSA de 3072 bits
+    en: 3072-bit RSA
+  porque:
+    es: Caería.
+    en: It would fall.
+- texto:
+    es: Diffie-Hellman clásico
+    en: Classical Diffie-Hellman
+  porque:
+    es: También caería.
+    en: It would fall too.
+pistas:
+- es: ¿Cuál es de clave simétrica?
+  en: Which one is symmetric-key?
+explicacion:
+  es: El peligro está en la criptografía [[amenaza-cuantica|de clave pública]] que usamos hoy.
+  en: The danger is in the [[amenaza-cuantica|public-key]] cryptography we use today.

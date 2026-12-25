@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cifrar-no-protege-de-cambios
+enunciado:
+  es: Un importe va cifrado en flujo, sin autenticar. El atacante sabe que en un sitio pone el carácter
+    "1" (`31`) y quiere que al descifrar salga "9" (`39`). El byte cifrado es `96`. ¿Por cuál lo cambia?
+  en: An amount is stream-encrypted, without authentication. The attacker knows that in one place there
+    is the character "1" (`31`) and wants a "9" (`39`) to come out on decrypting. The encrypted byte is
+    `96`. What do they change it to?
+opciones:
+- texto:
+    es: '`9e`'
+    en: '`9e`'
+  correcta: true
+  porque:
+    es: C ⊕ M ⊕ M nuevo.
+    en: C ⊕ M ⊕ new M.
+- texto:
+    es: '`08`'
+    en: '`08`'
+  porque:
+    es: 'Es la diferencia entre "1" y "9": falta aplicarla al cifrado.'
+    en: 'That is the difference between "1" and "9": it still has to be applied to the ciphertext.'
+- texto:
+    es: '`39`'
+    en: '`39`'
+  porque:
+    es: Al descifrar saldría "9" mezclado con la tira, no "9".
+    en: On decrypting, "9" mixed with the strip would come out, not "9".
+- texto:
+    es: '`a7`'
+    en: '`a7`'
+  porque:
+    es: Es la tira. Hay que mezclarla con "9".
+    en: That is the strip. It has to be mixed with "9".
+pistas:
+- es: ¿Qué hay que cambiar en "1" para que sea "9"? Calcula su XOR.
+  en: What has to change in "1" for it to be "9"? Work out their XOR.
+- es: Aplica esa diferencia al byte cifrado.
+  en: Apply that difference to the encrypted byte.
+explicacion:
+  es: '`31` ⊕ `39` = `08`, y `96` ⊕ `08` = `9e`. No ha sabido la clave en ningún momento: [[cifrar-no-protege-de-cambios|cifrar
+    no protege de cambios]].'
+  en: '`31` ⊕ `39` = `08`, and `96` ⊕ `08` = `9e`. At no point did they know the key: [[cifrar-no-protege-de-cambios|encrypting
+    does not protect from changes]].'

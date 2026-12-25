@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cifrado-autenticado
+enunciado:
+  es: La clínica quiere cifrar sus copias y notar si alguien las cambia. Solo usa una clave común. ¿Qué
+    elige?
+  en: The clinic wants to encrypt its backups and notice if someone changes them. It only uses a common
+    key. What does it choose?
+opciones:
+- texto:
+    es: SHA-256
+    en: SHA-256
+  porque:
+    es: Resume; no cifra.
+    en: It hashes; it does not encrypt.
+- texto:
+    es: AES en modo contador
+    en: AES in counter mode
+  porque:
+    es: Cifra, pero no nota los cambios.
+    en: It encrypts, but does not notice the changes.
+- texto:
+    es: AES-GCM
+    en: AES-GCM
+  correcta: true
+  porque:
+    es: Cifra y comprueba a la vez.
+    en: It encrypts and checks at the same time.
+- texto:
+    es: Un algoritmo propio
+    en: An algorithm of its own
+  porque:
+    es: Nadie lo ha revisado.
+    en: Nobody has reviewed it.
+pistas:
+- es: Dos cosas con una herramienta.
+  en: Two things with one tool.
+explicacion:
+  es: Es [[cifrado-autenticado|cifrado autenticado]].
+  en: It is [[cifrado-autenticado|authenticated encryption]].

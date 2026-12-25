@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- derivar-claves
+enunciado:
+  es: Un programa usa la misma clave para cifrar y para los HMAC, en los dos sentidos. ¿Qué es lo correcto?
+  en: A program uses the same key for encrypting and for the HMACs, in both directions. What is the right
+    thing?
+opciones:
+- texto:
+    es: Dejarlo así, porque la clave es buena
+    en: Leaving it as it is, because the key is good
+  porque:
+    es: Mezclar usos abre la puerta a ataques.
+    en: Mixing uses opens the door to attacks.
+- texto:
+    es: Usarla al revés en el otro sentido
+    en: Using it backwards in the other direction
+  porque:
+    es: Es inventar criptografía.
+    en: That is inventing cryptography.
+- texto:
+    es: Sacar cuatro claves de ella con HKDF
+    en: Obtaining four keys from it with HKDF
+  correcta: true
+  porque:
+    es: Una para cada uso y sentido.
+    en: One for each use and direction.
+- texto:
+    es: Pedir a la persona cuatro contraseñas
+    en: Asking the person for four passwords
+  porque:
+    es: No hace falta, y saldrían peores.
+    en: There is no need, and they would be worse.
+pistas:
+- es: ¿Cuántos usos distintos hay?
+  en: How many different uses are there?
+explicacion:
+  es: Con una [[derivar-claves|función de derivación]], perder una no descubre las otras.
+  en: With a [[derivar-claves|derivation function]], losing one does not give away the others.
