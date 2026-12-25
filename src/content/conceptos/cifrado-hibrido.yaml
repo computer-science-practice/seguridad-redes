@@ -1,0 +1,9 @@
+nombre: { es: "Cifrado híbrido", en: "Hybrid encryption" }
+tipo: definicion
+definicion:
+  es: "El mensaje se cifra con una clave simétrica nueva, y esa clave, con la pública de cada destinatario."
+  en: "The message is encrypted with a new symmetric key, and that key, with each recipient's public one."
+relacionados: [intercambio-de-claves, cifrado-autenticado, { id: redes-computadores/clave-de-sesion, nombre: { es: "Clave de sesión", en: "Session key" } }]
+errores:
+  - es: "Confundirlo con el intercambio híbrido, que junta un algoritmo clásico y uno poscuántico."
+    en: "Confusing it with the hybrid exchange, which joins a classical algorithm and a post-quantum one."

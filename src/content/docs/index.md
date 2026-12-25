@@ -53,7 +53,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Criptografía y autenticación
 
-11. Criptografía aplicada
+11. [Criptografía aplicada](temario/tema-11/) · [resumen](resumen/tema-11/) · [ejercicios](ejercicios/tema-11/) · [examen](ejercicios/tema-11/examen/)
 12. Certificados y PKI
 13. Autenticación
 

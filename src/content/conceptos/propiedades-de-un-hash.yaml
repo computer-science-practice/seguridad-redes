@@ -1,0 +1,7 @@
+nombre: { es: "Propiedades de una función hash segura", en: "Properties of a secure hash function" }
+tipo: definicion
+definicion:
+  es: "Resistencia a preimagen, a segunda preimagen y a colisiones."
+  en: "Resistance to preimages, second preimages and collisions."
+alias: { es: ["preimagen", "colisión"], en: ["preimage", "collision"] }
+relacionados: [paradoja-del-cumpleanos, que-hash-usar, { id: redes-computadores/funcion-hash, nombre: { es: "Función hash", en: "Hash function" } }]

@@ -1,0 +1,6 @@
+nombre: { es: "No inventar criptografía", en: "Do not invent cryptography" }
+tipo: regla
+definicion:
+  es: "Usar una biblioteca conocida con sus valores por defecto, sin algoritmos ni combinaciones propias."
+  en: "Use a well-known library with its default values, with no algorithms or combinations of your own."
+relacionados: [principio-de-kerckhoffs, que-herramienta-para-que]

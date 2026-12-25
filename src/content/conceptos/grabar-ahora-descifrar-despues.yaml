@@ -1,0 +1,6 @@
+nombre: { es: "Grabar ahora, descifrar después", en: "Record now, decrypt later" }
+tipo: definicion
+definicion:
+  es: "Guardar hoy tráfico cifrado para abrirlo cuando haya un ordenador cuántico. Afecta a lo que debe seguir secreto muchos años."
+  en: "Keeping encrypted traffic today to open it when there is a quantum computer. It affects what must stay secret for many years."
+relacionados: [amenaza-cuantica, calendario-poscuantico]

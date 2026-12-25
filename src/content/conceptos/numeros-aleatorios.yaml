@@ -1,0 +1,6 @@
+nombre: { es: "Números al azar para claves", en: "Random numbers for keys" }
+tipo: regla
+definicion:
+  es: "Se piden al generador criptográfico del sistema operativo. Con un azar malo, las claves se adivinan."
+  en: "They are requested from the operating system's cryptographic generator. With bad randomness, keys can be guessed."
+relacionados: [ciclo-de-vida-de-una-clave, numeros-de-secuencia-al-azar]

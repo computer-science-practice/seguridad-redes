@@ -1,0 +1,6 @@
+nombre: { es: "Cifrar no protege de cambios", en: "Encrypting does not protect from changes" }
+tipo: regla
+definicion:
+  es: "En un cifrado en flujo, cambiar un bit del cifrado cambia ese bit del mensaje. Hace falta comprobar la integridad."
+  en: "In a stream cipher, changing a bit of the ciphertext changes that bit of the message. Integrity has to be checked."
+relacionados: [cifrado-autenticado, integridad]

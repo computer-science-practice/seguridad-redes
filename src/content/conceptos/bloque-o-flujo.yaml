@@ -1,0 +1,7 @@
+nombre: { es: "Cifrado por bloques y en flujo", en: "Block and stream encryption" }
+tipo: definicion
+definicion:
+  es: "Por bloques: trozos fijos y un modo, como AES. En flujo: XOR con una tira que sale de la clave y el nonce, como ChaCha20."
+  en: "In blocks: fixed pieces and a mode, such as AES. In a stream: XOR with a strip obtained from the key and the nonce, such as ChaCha20."
+alias: { es: ["ChaCha20", "AES"], en: ["ChaCha20", "AES"] }
+relacionados: [modo-ctr, no-repetir-el-nonce, { id: redes-computadores/cifrado-por-bloques, nombre: { es: "Cifrado por bloques", en: "Block cipher" } }]

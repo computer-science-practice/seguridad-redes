@@ -1,0 +1,7 @@
+nombre: { es: "Cifrado autenticado (AEAD)", en: "Authenticated encryption (AEAD)" }
+tipo: definicion
+definicion:
+  es: "Cifra y calcula una etiqueta a la vez. Si la etiqueta no cuadra, no se descifra. Son AES-GCM y ChaCha20-Poly1305."
+  en: "It encrypts and calculates a tag at the same time. If the tag does not match, nothing is decrypted. They are AES-GCM and ChaCha20-Poly1305."
+alias: { es: ["AES-GCM", "ChaCha20-Poly1305"], en: ["AES-GCM", "ChaCha20-Poly1305"] }
+relacionados: [cifrar-no-protege-de-cambios, hmac, no-repetir-el-nonce]

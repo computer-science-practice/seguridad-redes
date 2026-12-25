@@ -1,0 +1,9 @@
+nombre: { es: "HMAC", en: "HMAC" }
+tipo: definicion
+definicion:
+  es: "Resumen que mezcla una clave en dos pasadas. Solo quien la tiene puede calcularlo o comprobarlo."
+  en: "Hash that mixes in a key in two passes. Only whoever has it can calculate or check it."
+relacionados: [cifrado-autenticado, que-firma-usar, { id: redes-computadores/mac, nombre: { es: "MAC", en: "MAC" } }]
+errores:
+  - es: "Usarlo para demostrar a otros quién lo hizo: las dos partes tienen la misma clave."
+    en: "Using it to prove to others who made it: both parties have the same key."

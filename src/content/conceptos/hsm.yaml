@@ -1,0 +1,7 @@
+nombre: { es: "Módulo de seguridad (HSM)", en: "Hardware security module (HSM)" }
+tipo: definicion
+definicion:
+  es: "Aparato que cifra y firma dentro y no deja sacar la clave."
+  en: "Device that encrypts and signs inside and does not let the key out."
+alias: { es: ["HSM"], en: ["HSM"] }
+relacionados: [ciclo-de-vida-de-una-clave]

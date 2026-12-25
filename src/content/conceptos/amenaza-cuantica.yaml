@@ -1,0 +1,6 @@
+nombre: { es: "Qué rompería un ordenador cuántico", en: "What a quantum computer would break" }
+tipo: regla
+definicion:
+  es: "RSA, Diffie-Hellman y curvas elípticas. AES-256 y SHA-256 se consideran seguros."
+  en: "RSA, Diffie-Hellman and elliptic curves. AES-256 and SHA-256 are considered secure."
+relacionados: [algoritmos-poscuanticos, grabar-ahora-descifrar-despues]

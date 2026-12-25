@@ -1,0 +1,12 @@
+nombre: { es: "Bits de seguridad", en: "Bits of security" }
+tipo: definicion
+definicion:
+  es: "Con n bits hacen falta unos 2ⁿ intentos. Cada bit más dobla el trabajo."
+  en: "With n bits about 2ⁿ attempts are needed. Each extra bit doubles the work."
+ejemplo:
+  es: "128 bits: AES-128, RSA de 3072 o una curva de 256."
+  en: "128 bits: AES-128, 3072-bit RSA or a 256-bit curve."
+relacionados: [paradoja-del-cumpleanos, { id: redes-computadores/cifrado-simetrico, nombre: { es: "Cifrado simétrico", en: "Symmetric encryption" } }]
+errores:
+  - es: "Creer que RSA de 2048 es más fuerte que AES de 128 por tener más bits."
+    en: "Believing that 2048-bit RSA is stronger than 128-bit AES for having more bits."

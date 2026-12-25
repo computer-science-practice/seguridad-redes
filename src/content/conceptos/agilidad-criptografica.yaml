@@ -1,0 +1,6 @@
+nombre: { es: "Agilidad criptográfica", en: "Cryptographic agility" }
+tipo: definicion
+definicion:
+  es: "Poder cambiar de algoritmo sin rehacer los programas, sabiendo dónde se usa cada uno."
+  en: "Being able to change algorithm without redoing the programs, knowing where each one is used."
+relacionados: [calendario-poscuantico]

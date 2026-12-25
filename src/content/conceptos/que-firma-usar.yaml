@@ -1,0 +1,7 @@
+nombre: { es: "RSA, ECDSA y Ed25519", en: "RSA, ECDSA and Ed25519" }
+tipo: regla
+definicion:
+  es: "RSA: claves grandes. ECDSA: pequeña, pero un número repetido descubre la clave. Ed25519: pequeña y sin ese riesgo."
+  en: "RSA: large keys. ECDSA: small, but a repeated number gives the key away. Ed25519: small and without that risk."
+alias: { es: ["Ed25519", "ECDSA"], en: ["Ed25519", "ECDSA"] }
+relacionados: [numeros-aleatorios, hmac, { id: redes-computadores/firma-digital, nombre: { es: "Firma digital", en: "Digital signature" } }]

@@ -1,0 +1,7 @@
+nombre: { es: "Qué función hash usar", en: "Which hash function to use" }
+tipo: regla
+definicion:
+  es: "SHA-256 o SHA-3. MD5 y SHA-1 están rotos: se fabrican colisiones."
+  en: "SHA-256 or SHA-3. MD5 and SHA-1 are broken: collisions can be made."
+alias: { es: ["SHA-256", "SHA-3"], en: ["SHA-256", "SHA-3"] }
+relacionados: [propiedades-de-un-hash]

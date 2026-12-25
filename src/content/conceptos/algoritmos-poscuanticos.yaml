@@ -1,0 +1,7 @@
+nombre: { es: "ML-KEM, ML-DSA y SLH-DSA", en: "ML-KEM, ML-DSA and SLH-DSA" }
+tipo: definicion
+definicion:
+  es: "Normas poscuánticas del NIST de 2024: la primera acuerda claves y las otras dos firman."
+  en: "NIST's 2024 post-quantum standards: the first agrees on keys and the other two sign."
+alias: { es: ["ML-KEM", "ML-DSA", "SLH-DSA"], en: ["ML-KEM", "ML-DSA", "SLH-DSA"] }
+relacionados: [amenaza-cuantica, intercambio-hibrido]

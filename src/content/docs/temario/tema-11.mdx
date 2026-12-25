@@ -1,0 +1,237 @@
+---
+title: 'Tema 11. Criptografía aplicada'
+description: 'Elegir y usar bien la criptografía: tamaños de clave, modos, cifrado autenticado, resúmenes, HMAC, intercambio de claves, firmas y el paso a la poscuántica.'
+sidebar:
+  label: '11. Criptografía aplicada'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En Redes de Computadores viste cómo funcionan AES, RSA o Diffie-Hellman por dentro. Aquí la pregunta es otra: la Clínica Olmeda va a cifrar sus copias de seguridad. ¿Qué elige, con qué clave y qué puede salir mal?
+
+Casi nunca se rompe el algoritmo. Se rompe la manera de usarlo.
+
+## Reglas de partida
+
+<Explica concepto="principio-de-kerckhoffs">
+
+El **principio de Kerckhoffs** dice que un sistema tiene que ser seguro aunque el atacante lo sepa todo de él, **menos la clave**. Un algoritmo secreto acaba sabiéndose, y además nadie ha podido revisarlo.
+
+</Explica>
+
+<Explica concepto="no-inventar-criptografia">
+
+De ahí sale la regla más importante: **no inventar criptografía**. Ni un algoritmo propio, ni una combinación propia de los buenos. Se usa una biblioteca conocida, con sus valores por defecto.
+
+</Explica>
+
+<Explica concepto="bits-de-seguridad">
+
+La fuerza se mide en **bits de seguridad**: con 128 bits, hacen falta unos 2¹²⁸ intentos. Cada bit más **dobla** el trabajo. Un equipo que probara un billón (10¹²) de claves por segundo tardaría unos diez trillones de años en recorrer 2¹²⁸.
+
+Los tamaños no se comparan entre tipos distintos:
+
+| Seguridad | Simétrico | RSA | Curvas elípticas |
+|---|---|---|---|
+| 112 bits | – | 2048 | 224 |
+| 128 bits | AES-128 | 3072 | 256 |
+| 256 bits | AES-256 | 15 360 | 512 |
+
+</Explica>
+
+<Explica concepto="numeros-aleatorios">
+
+Una clave vale lo que vale el **azar** con que se hizo. Si sale de la hora del reloj, hay pocas que probar. Se piden al sistema operativo, con su generador para criptografía, no con el `random` normal de un lenguaje.
+
+</Explica>
+
+## Cifrar con una clave compartida
+
+<Explica concepto="bloque-o-flujo">
+
+Hay dos maneras de cifrar con una clave simétrica:
+
+- **Por bloques**: AES cifra trozos de 16 bytes. Hace falta un **modo** que diga cómo encadenarlos.
+- **En flujo**: a partir de la clave se genera una tira de bytes que parece azar, y se mezcla con el mensaje con XOR. Así trabaja **ChaCha20**. Para descifrar se genera la misma tira.
+
+</Explica>
+
+<Explica concepto="no-repetir-el-nonce">
+
+Con la misma clave, la tira tiene que cambiar en cada mensaje. Por eso se añade un **nonce**, que no es secreto, pero **no se puede repetir**. Si se repite, las dos tiras son iguales, y al hacer XOR de los dos cifrados la tira desaparece:
+
+C1 ⊕ C2 = (M1 ⊕ T) ⊕ (M2 ⊕ T) = M1 ⊕ M2
+
+Quien conozca un mensaje saca el otro, sin saber la clave.
+
+</Explica>
+
+<Explica concepto="modo-ctr">
+
+El **modo contador** (CTR) convierte AES en un cifrado en flujo: cifra 0, 1, 2… junto al nonce, y esa es la tira. Es rápido y se puede hacer en paralelo.
+
+</Explica>
+
+<Explica concepto="cifrar-no-protege-de-cambios">
+
+Cifrar **no impide cambiar** el mensaje. En un cifrado en flujo, si el atacante cambia un bit del cifrado, cambia ese mismo bit al descifrar. Sin saber la clave, puede convertir "Pagar 0100" en "Pagar 9100" si sabe dónde está el número.
+
+</Explica>
+
+<Explica concepto="cifrado-autenticado">
+
+Por eso hoy se usa **cifrado autenticado** (AEAD): cifra y a la vez calcula una **etiqueta** que solo puede hacer quien tiene la clave. Al recibir, primero se comprueba la etiqueta; si no cuadra, no se descifra nada.
+
+Además puede proteger datos que van sin cifrar, como una cabecera: se ven, pero no se pueden cambiar. Los dos más usados son **AES-GCM** y **ChaCha20-Poly1305**.
+
+</Explica>
+
+En GCM el nonce es aún más delicado: si se repite, además de lo anterior se pueden falsificar mensajes.
+
+## Resúmenes
+
+<Explica concepto="propiedades-de-un-hash">
+
+Una función hash segura cumple tres cosas:
+
+- **Preimagen**: del resumen no se saca el mensaje.
+- **Segunda preimagen**: dado un mensaje, no se encuentra otro con el mismo resumen.
+- **Colisión**: no se encuentran dos mensajes cualesquiera con el mismo resumen.
+
+La última es la más difícil de cumplir, porque el atacante elige los dos.
+
+</Explica>
+
+<Explica concepto="paradoja-del-cumpleanos">
+
+En un grupo de 23 personas es más fácil que haya dos con el mismo cumpleaños que no. Con los resúmenes pasa igual: con n bits, una colisión aparece tras unos **2^(n/2)** intentos. Por eso SHA-256 da 128 bits de seguridad contra colisiones, no 256.
+
+</Explica>
+
+<Explica concepto="que-hash-usar">
+
+Se usan **SHA-256** (de la familia SHA-2) o **SHA-3**. **MD5** y **SHA-1** están rotos: se saben fabricar dos ficheros distintos con el mismo resumen.
+
+</Explica>
+
+<Explica concepto="hmac">
+
+Un resumen detecta un cambio, pero no dice quién lo hizo: quien cambia el fichero recalcula el resumen. **HMAC** mezcla una clave con el resumen, en dos pasadas, y solo quien la tiene puede calcularlo. No vale con poner la clave delante del mensaje y resumirlo: con SHA-256 se podría alargar el mensaje sin saberla.
+
+</Explica>
+
+<Explica concepto="derivar-claves">
+
+De una clave se sacan otras con una **función de derivación**, como HKDF: una para cifrar, otra para los HMAC, otra para cada sentido. **Una clave, un uso**: si una se pierde, no arrastra a las demás.
+
+</Explica>
+
+## Con dos claves
+
+<Explica concepto="intercambio-de-claves">
+
+Para acordar una clave por una red vigilada se usa Diffie-Hellman, hoy casi siempre sobre **curvas elípticas** (ECDH). La más usada es **X25519**, con claves de 32 bytes. Si los números son nuevos en cada conexión y se borran, da secreto hacia adelante. Sola no dice con quién hablas: por eso se firma.
+
+</Explica>
+
+<Explica concepto="que-firma-usar">
+
+Para firmar hay tres opciones habituales:
+
+- **RSA**, con 3072 bits o más. Claves y firmas grandes; comprobar es rápido.
+- **ECDSA**. Pequeña, pero necesita un número al azar en cada firma: si se repite, se descubre la clave privada.
+- **Ed25519**. Pequeña y rápida, y saca ese número del propio mensaje, así que no depende del azar.
+
+</Explica>
+
+<Explica concepto="cifrado-hibrido">
+
+Lo asimétrico es lento y solo cifra trozos pequeños. El **cifrado híbrido** reparte el trabajo: se inventa una clave simétrica, se cifra con ella el mensaje, y se cifra esa clave con la pública del destinatario. Con varios destinatarios, el mensaje se cifra una vez, y la clave, una por cada uno.
+
+</Explica>
+
+<Explica concepto="que-herramienta-para-que">
+
+Resumiendo, cada necesidad tiene su herramienta:
+
+| Quiero | Uso |
+|---|---|
+| Que nadie lo lea ni lo cambie, con clave común | AES-GCM o ChaCha20-Poly1305 |
+| Que no se cambie, con clave común | HMAC |
+| Que cualquiera compruebe quién lo hizo | Firma: Ed25519 |
+| Acordar una clave con alguien | X25519, firmado |
+| Saber si un fichero ha cambiado | SHA-256, guardado aparte |
+| Guardar contraseñas | Nada de esto: lo vemos en el tema 13 |
+
+</Explica>
+
+## Cuidar las claves
+
+<Explica concepto="ciclo-de-vida-de-una-clave">
+
+Una clave se crea, se reparte, se usa, se **cambia** cada cierto tiempo y se **destruye**. Hay que saber dónde está en cada momento. Cifrar las copias y guardar la clave en el mismo disco es cerrar con llave y dejarla puesta.
+
+Y también hay que poder recuperarla: si se pierde la clave, se han perdido los datos.
+
+</Explica>
+
+<Explica concepto="hsm">
+
+Las claves más valiosas viven en un **módulo de seguridad** (HSM), un aparato que cifra y firma dentro y **no deja sacar la clave**. Tu móvil y tu portátil suelen llevar un chip parecido.
+
+</Explica>
+
+## Lo que viene: la poscuántica
+
+<Explica concepto="amenaza-cuantica">
+
+Un **ordenador cuántico** lo bastante grande resolvería deprisa los problemas en los que se apoyan RSA, Diffie-Hellman y las curvas elípticas: caerían los tres. Hoy no existe ninguno así, y no se sabe cuándo lo habrá.
+
+Al cifrado simétrico y a los resúmenes les afecta mucho menos. AES-256 y SHA-256 se consideran seguros.
+
+</Explica>
+
+<Explica concepto="grabar-ahora-descifrar-despues">
+
+Entonces, ¿por qué correr? Porque alguien puede **grabar hoy** el tráfico cifrado y **descifrarlo** dentro de quince años. Una historia clínica seguirá siendo delicada. Con las firmas no pasa: falsificar mañana una firma de hoy no abre ninguna conversación pasada.
+
+</Explica>
+
+<Explica concepto="algoritmos-poscuanticos">
+
+La **criptografía poscuántica** se basa en otros problemas y funciona en los ordenadores de siempre. El NIST publicó en 2024 las tres primeras normas:
+
+- **ML-KEM** (FIPS 203): acordar una clave.
+- **ML-DSA** (FIPS 204): firmar.
+- **SLH-DSA** (FIPS 205): firmar, basado solo en resúmenes. Más lento, de reserva.
+
+Sus claves y firmas son bastante más grandes.
+
+</Explica>
+
+<Explica concepto="intercambio-hibrido">
+
+Como son nuevos, por ahora se combinan: en un **intercambio híbrido** se hace X25519 **y** ML-KEM, y la clave sale de los dos. Para romperlo hay que romper ambos. Los navegadores más usados y OpenSSH ya lo hacen por defecto.
+
+</Explica>
+
+<Explica concepto="calendario-poscuantico">
+
+El plan del NIST es desaconsejar RSA, Diffie-Hellman y las curvas **después de 2030** y prohibirlos en sus normas **después de 2035**. Primero, el intercambio de claves, que es lo que se puede grabar hoy.
+
+</Explica>
+
+<Explica concepto="agilidad-criptografica">
+
+Cambiar de algoritmo costará menos a quien esté preparado: una lista de dónde se usa cada uno, y programas en los que se cambia en la configuración, no en el código. Se llama **agilidad criptográfica**.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Qué usarías para cifrar las copias de seguridad de la clínica? ¿Dónde guardarías la clave?
+2. ¿Cuántas veces más trabajo es probar todas las claves de 64 bits que todas las de 56?
+3. Un compañero propone cifrar dos veces con su propio algoritmo "para más seguridad". ¿Qué le dices?
+4. ¿Por qué un HMAC no sirve para demostrar ante un juez quién escribió un documento?
+5. ¿Qué datos de la clínica deberían pasar antes a un intercambio poscuántico?

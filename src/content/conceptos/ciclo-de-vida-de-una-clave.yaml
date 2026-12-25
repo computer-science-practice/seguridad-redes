@@ -1,0 +1,6 @@
+nombre: { es: "Ciclo de vida de una clave", en: "Life cycle of a key" }
+tipo: definicion
+definicion:
+  es: "Crear, repartir, usar, cambiar y destruir. No se guarda junto a lo que cifra, y tiene que poder recuperarse."
+  en: "Create, hand out, use, change and destroy. It is not kept next to what it encrypts, and it has to be recoverable."
+relacionados: [hsm, numeros-aleatorios]

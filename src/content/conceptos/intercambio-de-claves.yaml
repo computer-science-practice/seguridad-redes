@@ -1,0 +1,7 @@
+nombre: { es: "ECDH y X25519", en: "ECDH and X25519" }
+tipo: definicion
+definicion:
+  es: "Diffie-Hellman sobre curvas elípticas. Con números nuevos en cada conexión da secreto hacia adelante. Hay que firmarlo para saber con quién se habla."
+  en: "Diffie-Hellman over elliptic curves. With new numbers for each connection it gives forward secrecy. It has to be signed to know who you are talking to."
+alias: { es: ["X25519", "ECDH"], en: ["X25519", "ECDH"] }
+relacionados: [intercambio-hibrido, { id: redes-computadores/diffie-hellman, nombre: { es: "Diffie-Hellman", en: "Diffie-Hellman" } }, { id: redes-computadores/secreto-hacia-adelante, nombre: { es: "Secreto hacia adelante", en: "Forward secrecy" } }]

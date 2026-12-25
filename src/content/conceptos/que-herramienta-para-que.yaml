@@ -1,0 +1,6 @@
+nombre: { es: "Elegir la herramienta", en: "Choosing the tool" }
+tipo: metodo
+definicion:
+  es: "Cifrado autenticado para secreto e integridad, HMAC para integridad con clave común, firma para que lo compruebe cualquiera, X25519 para acordar una clave."
+  en: "Authenticated encryption for secrecy and integrity, HMAC for integrity with a common key, a signature for anyone to check, X25519 to agree on a key."
+relacionados: [cifrado-autenticado, hmac, que-firma-usar, intercambio-de-claves]

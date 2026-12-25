@@ -1,0 +1,6 @@
+nombre: { es: "Calendario poscuántico", en: "Post-quantum timetable" }
+tipo: regla
+definicion:
+  es: "Plan del NIST: RSA, DH y curvas, desaconsejados después de 2030 y prohibidos después de 2035."
+  en: "NIST's plan: RSA, DH and curves, advised against after 2030 and forbidden after 2035."
+relacionados: [algoritmos-poscuanticos, agilidad-criptografica]

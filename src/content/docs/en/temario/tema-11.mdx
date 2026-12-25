@@ -1,0 +1,237 @@
+---
+title: 'Topic 11. Applied cryptography'
+description: 'Choosing and using cryptography well: key sizes, modes, authenticated encryption, hashes, HMAC, key exchange, signatures and the move to post-quantum.'
+sidebar:
+  label: '11. Applied cryptography'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In Computer Networks you saw how AES, RSA or Diffie-Hellman work inside. Here the question is a different one: Clínica Olmeda is going to encrypt its backups. What does it choose, with which key and what can go wrong?
+
+The algorithm is almost never what gets broken. What gets broken is the way it is used.
+
+## Starting rules
+
+<Explica concepto="principio-de-kerckhoffs">
+
+**Kerckhoffs's principle** says that a system has to be secure even if the attacker knows everything about it **except the key**. A secret algorithm ends up being known, and besides, nobody has been able to review it.
+
+</Explica>
+
+<Explica concepto="no-inventar-criptografia">
+
+The most important rule comes from there: **do not invent cryptography**. Neither an algorithm of your own, nor a combination of your own of the good ones. A well-known library is used, with its default values.
+
+</Explica>
+
+<Explica concepto="bits-de-seguridad">
+
+Strength is measured in **bits of security**: with 128 bits, about 2¹²⁸ attempts are needed. Each extra bit **doubles** the work. A computer trying a million million (10¹²) keys per second would take about ten million million million years to go through 2¹²⁸.
+
+Sizes are not comparable between different types:
+
+| Security | Symmetric | RSA | Elliptic curves |
+|---|---|---|---|
+| 112 bits | – | 2048 | 224 |
+| 128 bits | AES-128 | 3072 | 256 |
+| 256 bits | AES-256 | 15 360 | 512 |
+
+</Explica>
+
+<Explica concepto="numeros-aleatorios">
+
+A key is worth as much as the **randomness** it was made with. If it comes from the time on the clock, there are few to try. They are requested from the operating system, with its generator for cryptography, not with a language's ordinary `random`.
+
+</Explica>
+
+## Encrypting with a shared key
+
+<Explica concepto="bloque-o-flujo">
+
+There are two ways of encrypting with a symmetric key:
+
+- **In blocks**: AES encrypts 16-byte pieces. A **mode** is needed to say how to chain them.
+- **In a stream**: from the key a strip of bytes that looks random is generated, and it is mixed with the message using XOR. That is how **ChaCha20** works. To decrypt, the same strip is generated.
+
+</Explica>
+
+<Explica concepto="no-repetir-el-nonce">
+
+With the same key, the strip has to change for each message. That is why a **nonce** is added, which is not secret, but **cannot be repeated**. If it is repeated, the two strips are the same, and on XORing the two ciphertexts the strip disappears:
+
+C1 ⊕ C2 = (M1 ⊕ T) ⊕ (M2 ⊕ T) = M1 ⊕ M2
+
+Whoever knows one message gets the other, without knowing the key.
+
+</Explica>
+
+<Explica concepto="modo-ctr">
+
+**Counter mode** (CTR) turns AES into a stream cipher: it encrypts 0, 1, 2… together with the nonce, and that is the strip. It is fast and can be done in parallel.
+
+</Explica>
+
+<Explica concepto="cifrar-no-protege-de-cambios">
+
+Encrypting **does not prevent the message from being changed**. In a stream cipher, if the attacker changes one bit of the ciphertext, that same bit changes on decrypting. Without knowing the key, they can turn "Pay 0100" into "Pay 9100" if they know where the number is.
+
+</Explica>
+
+<Explica concepto="cifrado-autenticado">
+
+That is why **authenticated encryption** (AEAD) is used today: it encrypts and at the same time calculates a **tag** that only whoever has the key can make. On receiving, the tag is checked first; if it does not match, nothing is decrypted.
+
+It can also protect data that goes unencrypted, such as a header: it can be seen, but not changed. The two most used are **AES-GCM** and **ChaCha20-Poly1305**.
+
+</Explica>
+
+In GCM the nonce is even more delicate: if it is repeated, on top of the above, messages can be forged.
+
+## Hashes
+
+<Explica concepto="propiedades-de-un-hash">
+
+A secure hash function meets three things:
+
+- **Preimage**: the message cannot be obtained from the hash.
+- **Second preimage**: given a message, no other with the same hash can be found.
+- **Collision**: no two messages whatsoever with the same hash can be found.
+
+The last is the hardest to meet, because the attacker chooses both.
+
+</Explica>
+
+<Explica concepto="paradoja-del-cumpleanos">
+
+In a group of 23 people it is more likely than not that two share a birthday. The same happens with hashes: with n bits, a collision turns up after about **2^(n/2)** attempts. That is why SHA-256 gives 128 bits of security against collisions, not 256.
+
+</Explica>
+
+<Explica concepto="que-hash-usar">
+
+**SHA-256** (from the SHA-2 family) or **SHA-3** are used. **MD5** and **SHA-1** are broken: people know how to make two different files with the same hash.
+
+</Explica>
+
+<Explica concepto="hmac">
+
+A hash detects a change, but does not say who made it: whoever changes the file recalculates the hash. **HMAC** mixes a key with the hash, in two passes, and only whoever has it can calculate it. Putting the key in front of the message and hashing it is not enough: with SHA-256 the message could be lengthened without knowing it.
+
+</Explica>
+
+<Explica concepto="derivar-claves">
+
+From one key others are obtained with a **derivation function**, such as HKDF: one for encrypting, another for the HMACs, another for each direction. **One key, one use**: if one is lost, it does not drag the others down.
+
+</Explica>
+
+## With two keys
+
+<Explica concepto="intercambio-de-claves">
+
+To agree on a key over a watched network Diffie-Hellman is used, today almost always over **elliptic curves** (ECDH). The most used is **X25519**, with 32-byte keys. If the numbers are new for each connection and are deleted, it gives forward secrecy. On its own it does not say who you are talking to: that is why it is signed.
+
+</Explica>
+
+<Explica concepto="que-firma-usar">
+
+There are three usual options for signing:
+
+- **RSA**, with 3072 bits or more. Large keys and signatures; checking is fast.
+- **ECDSA**. Small, but it needs a random number for each signature: if it is repeated, the private key is discovered.
+- **Ed25519**. Small and fast, and it obtains that number from the message itself, so it does not depend on randomness.
+
+</Explica>
+
+<Explica concepto="cifrado-hibrido">
+
+Asymmetric encryption is slow and only encrypts small pieces. **Hybrid encryption** shares out the work: a symmetric key is made up, the message is encrypted with it, and that key is encrypted with the recipient's public one. With several recipients, the message is encrypted once, and the key, once for each of them.
+
+</Explica>
+
+<Explica concepto="que-herramienta-para-que">
+
+To sum up, each need has its tool:
+
+| I want | I use |
+|---|---|
+| Nobody to read it or change it, with a common key | AES-GCM or ChaCha20-Poly1305 |
+| It not to be changed, with a common key | HMAC |
+| Anyone to be able to check who made it | Signature: Ed25519 |
+| To agree on a key with someone | X25519, signed |
+| To know whether a file has changed | SHA-256, kept separately |
+| To store passwords | None of these: we will see it in topic 13 |
+
+</Explica>
+
+## Looking after the keys
+
+<Explica concepto="ciclo-de-vida-de-una-clave">
+
+A key is created, handed out, used, **changed** every so often and **destroyed**. You have to know where it is at every moment. Encrypting the backups and keeping the key on the same disk is locking up and leaving the key in the door.
+
+And it also has to be recoverable: if the key is lost, the data has been lost.
+
+</Explica>
+
+<Explica concepto="hsm">
+
+The most valuable keys live in a **security module** (HSM), a device that encrypts and signs inside and **does not let the key out**. Your phone and your laptop usually carry a similar chip.
+
+</Explica>
+
+## What is coming: post-quantum
+
+<Explica concepto="amenaza-cuantica">
+
+A large enough **quantum computer** would quickly solve the problems RSA, Diffie-Hellman and elliptic curves rest on: all three would fall. Today there is none like that, and nobody knows when there will be.
+
+Symmetric encryption and hashes are affected much less. AES-256 and SHA-256 are considered secure.
+
+</Explica>
+
+<Explica concepto="grabar-ahora-descifrar-despues">
+
+So why hurry? Because someone can **record today** the encrypted traffic and **decrypt it** in fifteen years' time. A medical record will still be sensitive. That does not happen with signatures: forging tomorrow a signature of today opens no past conversation.
+
+</Explica>
+
+<Explica concepto="algoritmos-poscuanticos">
+
+**Post-quantum cryptography** is based on other problems and works on ordinary computers. NIST published the first three standards in 2024:
+
+- **ML-KEM** (FIPS 203): agreeing on a key.
+- **ML-DSA** (FIPS 204): signing.
+- **SLH-DSA** (FIPS 205): signing, based only on hashes. Slower, as a reserve.
+
+Their keys and signatures are quite a lot larger.
+
+</Explica>
+
+<Explica concepto="intercambio-hibrido">
+
+As they are new, for now they are combined: in a **hybrid exchange** X25519 **and** ML-KEM are done, and the key comes from both. To break it both have to be broken. The most used browsers and OpenSSH already do it by default.
+
+</Explica>
+
+<Explica concepto="calendario-poscuantico">
+
+NIST's plan is to advise against RSA, Diffie-Hellman and the curves **after 2030** and to forbid them in its standards **after 2035**. First, the key exchange, which is what can be recorded today.
+
+</Explica>
+
+<Explica concepto="agilidad-criptografica">
+
+Changing algorithm will cost less for whoever is prepared: a list of where each one is used, and programs in which it is changed in the configuration, not in the code. It is called **cryptographic agility**.
+
+</Explica>
+
+## To practise
+
+1. What would you use to encrypt the clinic's backups? Where would you keep the key?
+2. How many times more work is it to try all the 64-bit keys than all the 56-bit ones?
+3. A colleague suggests encrypting twice with their own algorithm "for more security". What do you tell them?
+4. Why is an HMAC no use for proving to a judge who wrote a document?
+5. Which of the clinic's data should move to a post-quantum exchange first?

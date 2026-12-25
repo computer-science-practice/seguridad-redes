@@ -29,7 +29,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Criptografía y autenticación
 
-11. Criptografía aplicada
+11. [Criptografía aplicada](tema-11/)
 12. Certificados y PKI
 13. Autenticación
 

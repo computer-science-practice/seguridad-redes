@@ -1,0 +1,6 @@
+nombre: { es: "Principio de Kerckhoffs", en: "Kerckhoffs's principle" }
+tipo: regla
+definicion:
+  es: "Un sistema tiene que ser seguro aunque se sepa todo de él, menos la clave."
+  en: "A system has to be secure even if everything about it is known except the key."
+relacionados: [seguridad-por-oscuridad, no-inventar-criptografia]

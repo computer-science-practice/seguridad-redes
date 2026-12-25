@@ -1,0 +1,6 @@
+nombre: { es: "No repetir el nonce", en: "Do not repeat the nonce" }
+tipo: regla
+definicion:
+  es: "Con la misma clave, repetir el nonce da la misma tira, y el XOR de los dos cifrados es el XOR de los dos mensajes."
+  en: "With the same key, repeating the nonce gives the same strip, and the XOR of the two ciphertexts is the XOR of the two messages."
+relacionados: [bloque-o-flujo, cifrado-autenticado, { id: redes-computadores/nonce, nombre: { es: "Nonce", en: "Nonce" } }]

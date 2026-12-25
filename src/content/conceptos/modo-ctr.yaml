@@ -1,0 +1,6 @@
+nombre: { es: "Modo contador (CTR)", en: "Counter mode (CTR)" }
+tipo: definicion
+definicion:
+  es: "Cifra un contador junto al nonce y usa el resultado como tira. Convierte un cifrado por bloques en uno en flujo."
+  en: "It encrypts a counter together with the nonce and uses the result as a strip. It turns a block cipher into a stream one."
+relacionados: [bloque-o-flujo, cifrado-autenticado]

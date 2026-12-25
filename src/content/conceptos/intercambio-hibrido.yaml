@@ -1,0 +1,6 @@
+nombre: { es: "Intercambio híbrido", en: "Hybrid exchange" }
+tipo: definicion
+definicion:
+  es: "La clave sale de uno clásico, X25519, y uno poscuántico, ML-KEM. Para romperlo hay que romper los dos."
+  en: "The key comes from a classical one, X25519, and a post-quantum one, ML-KEM. To break it both have to be broken."
+relacionados: [algoritmos-poscuanticos, intercambio-de-claves]

@@ -1,0 +1,7 @@
+nombre: { es: "Derivar claves", en: "Deriving keys" }
+tipo: metodo
+definicion:
+  es: "Sacar de una clave otras, una para cada uso, con una función como HKDF."
+  en: "Obtaining others from one key, one for each use, with a function such as HKDF."
+alias: { es: ["HKDF"], en: ["HKDF"] }
+relacionados: [ciclo-de-vida-de-una-clave]

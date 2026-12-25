@@ -1,0 +1,9 @@
+nombre: { es: "Paradoja del cumpleaños", en: "Birthday paradox" }
+tipo: regla
+definicion:
+  es: "Con un resumen de n bits, una colisión aparece tras unos 2^(n/2) intentos."
+  en: "With an n-bit hash, a collision turns up after about 2^(n/2) attempts."
+ejemplo:
+  es: "SHA-256: 128 bits contra colisiones."
+  en: "SHA-256: 128 bits against collisions."
+relacionados: [propiedades-de-un-hash, bits-de-seguridad]
