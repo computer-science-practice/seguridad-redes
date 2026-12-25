@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- certificado-digital
+enunciado:
+  es: ¿Qué une un certificado?
+  en: What does a certificate join?
+opciones:
+- texto:
+    es: Un nombre con una clave pública
+    en: A name with a public key
+  correcta: true
+  porque:
+    es: Y lo firma una autoridad.
+    en: And an authority signs it.
+- texto:
+    es: Un servidor con su proveedor de Internet
+    en: A server with its Internet provider
+  porque:
+    es: Eso no hace falta firmarlo.
+    en: That does not need signing.
+- texto:
+    es: Una contraseña con una dirección IP
+    en: A password with an IP address
+  porque:
+    es: No lleva contraseñas.
+    en: It carries no passwords.
+- texto:
+    es: Un nombre con una clave privada
+    en: A name with a private key
+  porque:
+    es: La privada nunca se enseña.
+    en: The private one is never shown.
+pistas:
+- es: Responde a "¿de quién es esta clave?".
+  en: It answers "whose key is this?".
+explicacion:
+  es: Por eso el [[certificado-digital|certificado]] se puede enseñar a cualquiera.
+  en: That is why a [[certificado-digital|certificate]] can be shown to anyone.

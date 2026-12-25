@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cadena-de-certificados
+enunciado:
+  es: ¿Por qué la raíz no firma directamente los certificados de los servidores?
+  en: Why does the root not sign the servers' certificates directly?
+opciones:
+- texto:
+    es: Porque los navegadores no conocen las raíces
+    en: Because browsers do not know the roots
+  porque:
+    es: Justo son las que conocen.
+    en: They are precisely the ones they know.
+- texto:
+    es: Porque así el certificado del servidor va cifrado
+    en: Because that way the server's certificate is encrypted
+  porque:
+    es: Los certificados son públicos.
+    en: Certificates are public.
+- texto:
+    es: Para que su clave esté desconectada, y una caída se arregle cambiando una intermedia
+    en: So that its key is offline, and a fall is fixed by changing an intermediate
+  correcta: true
+  porque:
+    es: Cambiar una raíz obliga a actualizar todos los equipos del mundo.
+    en: Changing a root means updating every computer in the world.
+- texto:
+    es: Porque una raíz solo puede firmar una vez en toda su vida
+    en: Because a root can only sign once in its whole life
+  porque:
+    es: Puede firmar más.
+    en: It can sign more.
+pistas:
+- es: ¿Qué cuesta más de sustituir?
+  en: What is harder to replace?
+explicacion:
+  es: 'Lo que más daño haría se usa lo menos posible: es una buena [[cadena-de-certificados|cadena]].'
+  en: 'What would do most harm is used as little as possible: that is a good [[cadena-de-certificados|chain]].'

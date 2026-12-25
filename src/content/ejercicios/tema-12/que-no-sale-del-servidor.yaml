@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- solicitar-un-certificado
+enunciado:
+  es: Al pedir un certificado, ¿qué **no** se envía nunca a la autoridad?
+  en: When requesting a certificate, what is **never** sent to the authority?
+opciones:
+- texto:
+    es: El nombre del sitio
+    en: The name of the site
+  porque:
+    es: Va en la solicitud.
+    en: It goes in the request.
+- texto:
+    es: La clave pública
+    en: The public key
+  porque:
+    es: Va en la solicitud.
+    en: It goes in the request.
+- texto:
+    es: La clave privada
+    en: The private key
+  correcta: true
+  porque:
+    es: No la necesita para nada.
+    en: It has no need of it.
+- texto:
+    es: Una firma de la solicitud
+    en: A signature of the request
+  porque:
+    es: Demuestra que tienes la clave.
+    en: It proves you have the key.
+pistas:
+- es: ¿Qué daría a otro el poder de hacerse pasar por ti?
+  en: What would give someone else the power to pass themselves off as you?
+explicacion:
+  es: Si alguien te pide la clave privada para darte un [[solicitar-un-certificado|certificado]], desconfía.
+  en: If someone asks for your private key to give you a [[solicitar-un-certificado|certificate]], be
+    suspicious.

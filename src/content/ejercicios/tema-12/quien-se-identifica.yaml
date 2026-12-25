@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- autenticacion-mutua
+enunciado:
+  es: ¿Qué cambia en la autenticación mutua?
+  en: What changes in mutual authentication?
+opciones:
+- texto:
+    es: Nadie enseña ninguno
+    en: Nobody shows any
+  porque:
+    es: Al contrario.
+    en: On the contrary.
+- texto:
+    es: El servidor enseña dos certificados
+    en: The server shows two certificates
+  porque:
+    es: Con uno basta.
+    en: One is enough.
+- texto:
+    es: También el cliente enseña un certificado
+    en: The client shows a certificate too
+  correcta: true
+  porque:
+    es: Y demuestra que tiene su clave.
+    en: And proves it has its key.
+- texto:
+    es: El cliente y el servidor usan la misma clave
+    en: The client and the server use the same key
+  porque:
+    es: Cada uno tiene la suya.
+    en: Each has its own.
+pistas:
+- es: '*Mutua*: de los dos lados.'
+  en: '*Mutual*: from both sides.'
+explicacion:
+  es: Con [[autenticacion-mutua|mTLS]], un equipo sin certificado de la clínica no pasa de la puerta.
+  en: With [[autenticacion-mutua|mTLS]], a computer without a clinic certificate does not get past the
+    door.

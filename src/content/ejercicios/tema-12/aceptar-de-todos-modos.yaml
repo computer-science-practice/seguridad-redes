@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- certificado-autofirmado
+enunciado:
+  es: Una web interna usa un certificado autofirmado, y a todo el mundo se le dice que pulse "aceptar
+    de todos modos". ¿Qué peligro tiene?
+  en: An internal website uses a self-signed certificate, and everyone is told to click "accept anyway".
+    What is the danger?
+opciones:
+- texto:
+    es: Aceptarán igual el de un atacante
+    en: They will accept an attacker's just the same
+  correcta: true
+  porque:
+    es: El aviso es el mismo.
+    en: The warning is the same.
+- texto:
+    es: La web deja de funcionar en Internet
+    en: The website stops working on the Internet
+  porque:
+    es: Es interna.
+    en: It is internal.
+- texto:
+    es: La conexión va sin cifrar
+    en: The connection is unencrypted
+  porque:
+    es: Va cifrada, pero no se sabe con quién.
+    en: It is encrypted, but nobody knows with whom.
+- texto:
+    es: El certificado caduca cada día
+    en: The certificate expires every day
+  porque:
+    es: Puede durar años.
+    en: It can last for years.
+pistas:
+- es: ¿En qué se distingue el aviso bueno del malo?
+  en: How does the good warning differ from the bad one?
+explicacion:
+  es: 'Es mejor una [[autoridad-privada|autoridad privada]] instalada en los equipos: entonces un aviso
+    vuelve a significar algo.'
+  en: 'A [[autoridad-privada|private authority]] installed on the computers is better: then a warning
+    means something again.'

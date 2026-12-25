@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- acme
+- tipos-de-validacion
+enunciado:
+  es: ACME pide poner un fichero con un código en la web. ¿Qué demuestra que lo pongas?
+  en: ACME asks you to place a file with a code on the website. What does your placing it prove?
+opciones:
+- texto:
+    es: Que tu web no es peligrosa
+    en: That your website is not dangerous
+  porque:
+    es: No se mira.
+    en: That is not looked at.
+- texto:
+    es: Que tu empresa existe
+    en: That your company exists
+  porque:
+    es: Eso es OV o EV.
+    en: That is OV or EV.
+- texto:
+    es: Que tu clave es de 256 bits
+    en: That your key is 256 bits
+  porque:
+    es: Va en la solicitud.
+    en: That is in the request.
+- texto:
+    es: Que controlas ese dominio
+    en: That you control that domain
+  correcta: true
+  porque:
+    es: Es la validación DV.
+    en: That is DV validation.
+pistas:
+- es: ¿Quién puede poner ficheros en una web?
+  en: Who can place files on a website?
+explicacion:
+  es: Por eso quien toma tu servidor o tu DNS puede sacar certificados con tu nombre. Es lo que da la
+    [[tipos-de-validacion|validación de dominio]].
+  en: That is why whoever takes your server or your DNS can obtain certificates in your name. That is
+    what [[tipos-de-validacion|domain validation]] gives.

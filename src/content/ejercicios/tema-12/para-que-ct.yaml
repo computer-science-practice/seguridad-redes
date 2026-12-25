@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- transparencia-de-certificados
+enunciado:
+  es: ¿Para qué le sirven a la clínica los registros de transparencia?
+  en: What use are the transparency logs to the clinic?
+opciones:
+- texto:
+    es: Para guardar allí su clave privada, por si la pierde
+    en: To keep its private key there, in case it loses it
+  porque:
+    es: Son públicos.
+    en: They are public.
+- texto:
+    es: Para enterarse si alguien saca un certificado con su nombre
+    en: To find out if someone obtains a certificate with its name
+  correcta: true
+  porque:
+    es: Todos quedan apuntados.
+    en: They are all noted down.
+- texto:
+    es: Para que su web cargue antes
+    en: To make its website load sooner
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Para borrar los certificados que ya no usa
+    en: To delete the certificates it no longer uses
+  porque:
+    es: Solo se puede añadir.
+    en: You can only add.
+pistas:
+- es: Lo público se puede vigilar.
+  en: What is public can be watched.
+explicacion:
+  es: La [[transparencia-de-certificados|transparencia]] no impide un certificado falso, pero lo descubre.
+  en: '[[transparencia-de-certificados|Transparency]] does not prevent a false certificate, but it discovers
+    it.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cadena-de-certificados
+enunciado:
+  es: En una cadena de certificados, ¿quién se firma a sí misma?
+  en: In a certificate chain, who signs itself?
+opciones:
+- texto:
+    es: El navegador
+    en: The browser
+  porque:
+    es: Comprueba, no firma.
+    en: It checks, it does not sign.
+- texto:
+    es: La autoridad intermedia
+    en: The intermediate authority
+  porque:
+    es: La firma la raíz.
+    en: The root signs it.
+- texto:
+    es: El servidor
+    en: The server
+  porque:
+    es: Lo firma una intermedia.
+    en: An intermediate signs it.
+- texto:
+    es: La autoridad raíz
+    en: The root authority
+  correcta: true
+  porque:
+    es: Por encima no hay nadie.
+    en: There is nobody above it.
+pistas:
+- es: Es la que está arriba del todo.
+  en: It is the one at the very top.
+explicacion:
+  es: Se confía en la [[cadena-de-certificados|raíz]] porque está en el almacén, no por su firma.
+  en: The [[cadena-de-certificados|root]] is trusted because it is in the store, not because of its signature.

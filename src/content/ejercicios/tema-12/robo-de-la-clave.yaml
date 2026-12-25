@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- revocar-un-certificado
+enunciado:
+  es: Han robado la clave privada de la web y al certificado le quedan dos meses. ¿Qué hay que pedir a
+    la autoridad?
+  en: The website's private key has been stolen and the certificate has two months left. What has to be
+    requested from the authority?
+opciones:
+- texto:
+    es: Que lo renueve con la misma clave
+    en: That it renew it with the same key
+  porque:
+    es: El ladrón la tiene.
+    en: The thief has it.
+- texto:
+    es: Que cambie la firma
+    en: That it change the signature
+  porque:
+    es: El problema es la clave.
+    en: The problem is the key.
+- texto:
+    es: Que lo revoque
+    en: That it revoke it
+  correcta: true
+  porque:
+    es: Y emitir otro con una clave nueva.
+    en: And issue another with a new key.
+- texto:
+    es: Que espere a que caduque
+    en: That it wait until it expires
+  porque:
+    es: Serían dos meses de suplantación.
+    en: That would be two months of impersonation.
+pistas:
+- es: Ya no debe valer, aunque no haya caducado.
+  en: It must no longer be valid, even if it has not expired.
+explicacion:
+  es: '[[revocar-un-certificado|Revocar]] es anunciar que ya no vale.'
+  en: '[[revocar-un-certificado|Revoking]] is announcing that it is no longer valid.'

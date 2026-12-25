@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- caducidad-de-un-certificado
+enunciado:
+  es: El certificado de la web de citas caducó ayer. ¿Qué verán los pacientes?
+  en: The appointments website's certificate expired yesterday. What will the patients see?
+opciones:
+- texto:
+    es: La web, un poco más lenta
+    en: The website, a little slower
+  porque:
+    es: No llegan a verla.
+    en: They do not get to see it.
+- texto:
+    es: La web, pero sin cifrar
+    en: The website, but unencrypted
+  porque:
+    es: El navegador no baja a eso.
+    en: The browser does not go down to that.
+- texto:
+    es: Un aviso del navegador que les impide entrar sin más
+    en: A browser warning that stops them from simply going in
+  correcta: true
+  porque:
+    es: Hoy está fuera de su validez.
+    en: Today is outside its validity.
+- texto:
+    es: 'Nada: hay unos días de margen'
+    en: 'Nothing: there are a few days'' grace'
+  porque:
+    es: No hay margen.
+    en: There is no grace.
+pistas:
+- es: ¿Qué comprueba el navegador con la fecha de hoy?
+  en: What does the browser check with today's date?
+explicacion:
+  es: 'Pasa mucho, y se evita renovando [[acme|automáticamente]]: la [[caducidad-de-un-certificado|duración]]
+    es cada vez más corta.'
+  en: 'It happens a lot, and it is avoided by renewing [[acme|automatically]]: the [[caducidad-de-un-certificado|life]]
+    is shorter and shorter.'

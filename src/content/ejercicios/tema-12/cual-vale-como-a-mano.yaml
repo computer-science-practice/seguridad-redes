@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- firma-electronica-legal
+enunciado:
+  es: La clínica quiere que un contrato firmado por Internet valga siempre igual que uno firmado a mano
+    en toda la Unión Europea. ¿Qué firma pide?
+  en: The clinic wants a contract signed over the Internet to always be worth the same as one signed by
+    hand throughout the European Union. Which signature does it ask for?
+opciones:
+- texto:
+    es: Un HMAC
+    en: An HMAC
+  porque:
+    es: No demuestra quién lo hizo ante otros.
+    en: It does not prove to others who made it.
+- texto:
+    es: Simple
+    en: Simple
+  porque:
+    es: Puede ser marcar una casilla.
+    en: It can be ticking a box.
+- texto:
+    es: Avanzada
+    en: Advanced
+  porque:
+    es: Identifica y protege, pero un juez puede valorarla.
+    en: It identifies and protects, but a judge may weigh it up.
+- texto:
+    es: Cualificada
+    en: Qualified
+  correcta: true
+  porque:
+    es: Es la única con esa equivalencia.
+    en: It is the only one with that equivalence.
+pistas:
+- es: Es la que necesita certificado y dispositivo especiales.
+  en: It is the one that needs a special certificate and device.
+explicacion:
+  es: Los otros tipos de [[firma-electronica-legal|firma electrónica]] también tienen valor, pero hay
+    que probarlo.
+  en: The other types of [[firma-electronica-legal|electronic signature]] have value too, but it has to
+    be proved.

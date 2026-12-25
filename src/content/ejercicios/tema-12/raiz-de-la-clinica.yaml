@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- autoridad-privada
+enunciado:
+  es: Una intranet de la clínica usa un certificado de su autoridad privada. ¿Por qué da un aviso en el
+    portátil de una visita?
+  en: A clinic intranet uses a certificate from its private authority. Why does it give a warning on a
+    visitor's laptop?
+opciones:
+- texto:
+    es: Porque el certificado está revocado
+    en: Because the certificate is revoked
+  porque:
+    es: A los equipos de la clínica les vale.
+    en: It is valid for the clinic's computers.
+- texto:
+    es: Porque su almacén no tiene la raíz de la clínica
+    en: Because its store does not have the clinic's root
+  correcta: true
+  porque:
+    es: Y está bien que no la tenga.
+    en: And it is right that it does not.
+- texto:
+    es: Porque la visita no ha pagado la licencia
+    en: Because the visitor has not paid for the licence
+  porque:
+    es: No hay licencias.
+    en: There are no licences.
+- texto:
+    es: Porque los certificados privados no cifran
+    en: Because private certificates do not encrypt
+  porque:
+    es: Cifran igual.
+    en: They encrypt just the same.
+pistas:
+- es: ¿En quién confía ese portátil?
+  en: Whom does that laptop trust?
+explicacion:
+  es: Instalar una [[autoridad-privada|raíz]] ajena es dejar que su dueño se haga pasar por cualquier
+    web ante ti.
+  en: Installing someone else's [[autoridad-privada|root]] is letting its owner pass themselves off as
+    any website to you.

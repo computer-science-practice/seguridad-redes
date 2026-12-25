@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- validar-un-certificado
+- caducidad-de-un-certificado
+enunciado:
+  es: Hoy es 20 de diciembre de 2026. ¿Qué certificado acepta el navegador, si todo lo demás está bien?
+  en: Today is 20 December 2026. Which certificate does the browser accept, if everything else is right?
+opciones:
+- texto:
+    es: Del 1 oct. 2026 al 30 dic. 2026
+    en: From 1 Oct 2026 to 30 Dec 2026
+  correcta: true
+  porque:
+    es: Hoy está dentro.
+    en: Today is inside.
+- texto:
+    es: Del 1 sep. 2026 al 30 nov. 2026
+    en: From 1 Sep 2026 to 30 Nov 2026
+  porque:
+    es: Ya ha caducado.
+    en: It has already expired.
+- texto:
+    es: Ninguno de los tres
+    en: None of the three
+  porque:
+    es: Uno sí.
+    en: One is.
+- texto:
+    es: Del 1 ene. 2027 al 31 mar. 2027
+    en: From 1 Jan 2027 to 31 Mar 2027
+  porque:
+    es: Aún no vale.
+    en: It is not valid yet.
+pistas:
+- es: Hay fecha de principio y de fin.
+  en: There is a start date and an end date.
+explicacion:
+  es: Si el reloj del ordenador está mal, un certificado bueno parece caducado. Es una de las primeras
+    cosas que mirar al [[validar-un-certificado|validar]].
+  en: If the computer's clock is wrong, a good certificate looks expired. It is one of the first things
+    to look at when [[validar-un-certificado|validating]].

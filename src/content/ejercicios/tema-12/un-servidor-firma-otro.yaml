@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- validar-un-certificado
+- contenido-de-un-certificado
+enunciado:
+  es: El dueño de una web usa la clave de su certificado para firmar otro a nombre de un banco. La cadena
+    de firmas cuadra. ¿Por qué lo rechaza el navegador?
+  en: The owner of a website uses their certificate's key to sign another in a bank's name. The chain
+    of signatures matches. Why does the browser reject it?
+opciones:
+- texto:
+    es: Porque una clave solo puede firmar una vez
+    en: Because a key can only sign once
+  porque:
+    es: Puede firmar muchas veces.
+    en: It can sign many times.
+- texto:
+    es: Porque el certificado que firma no es de una CA
+    en: Because the signing certificate does not belong to a CA
+  correcta: true
+  porque:
+    es: Lo dice uno de sus campos.
+    en: One of its fields says so.
+- texto:
+    es: Porque la firma saldrá mal
+    en: Because the signature will come out wrong
+  porque:
+    es: La firma cuadra.
+    en: The signature matches.
+- texto:
+    es: Porque los bancos no usan certificados
+    en: Because banks do not use certificates
+  porque:
+    es: Claro que sí.
+    en: Of course they do.
+pistas:
+- es: No basta con que las firmas cuadren.
+  en: It is not enough for the signatures to match.
+explicacion:
+  es: El campo "¿es CA?" se [[validar-un-certificado|comprueba]]. Hace años, algunos programas lo olvidaban,
+    y cualquiera podía hacer de autoridad.
+  en: The "is it a CA?" field is [[validar-un-certificado|checked]]. Years ago, some programs forgot it,
+    and anyone could act as an authority.

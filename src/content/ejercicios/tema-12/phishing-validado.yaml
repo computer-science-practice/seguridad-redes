@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipos-de-validacion
+- lo-que-no-dice-un-certificado
+enunciado:
+  es: Alguien registra `clinica-olmeda-citas.example` y pide un certificado DV. ¿Se lo dan?
+  en: Someone registers `clinica-olmeda-citas.example` and requests a DV certificate. Do they get it?
+opciones:
+- texto:
+    es: 'No: hay que demostrar que se es una clínica'
+    en: 'No: you have to prove you are a clinic'
+  porque:
+    es: Sería OV o EV.
+    en: That would be OV or EV.
+- texto:
+    es: 'No: el nombre se parece al de la clínica'
+    en: 'No: the name is similar to the clinic''s'
+  porque:
+    es: DV no compara nombres.
+    en: DV does not compare names.
+- texto:
+    es: 'Sí: controla ese dominio, y es lo único que se mira'
+    en: 'Yes: they control that domain, and that is all that is looked at'
+  correcta: true
+  porque:
+    es: No se juzga si el nombre imita a otro.
+    en: Whether the name imitates another is not judged.
+- texto:
+    es: Sí, pero el candado saldrá en rojo
+    en: Yes, but the padlock will come out red
+  porque:
+    es: Sale igual que los demás.
+    en: It comes out like all the others.
+pistas:
+- es: ¿Qué comprueba DV?
+  en: What does DV check?
+explicacion:
+  es: Sigue haciendo falta [[leer-un-enlace|leer el nombre]]. Y la clínica puede enterarse por la [[transparencia-de-certificados|transparencia]].
+  en: You still have to [[leer-un-enlace|read the name]]. And the clinic can find out through [[transparencia-de-certificados|transparency]].

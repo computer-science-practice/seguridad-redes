@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- grapado-ocsp
+- fallo-blando
+enunciado:
+  es: ¿Qué gana la privacidad de un paciente con el grapado OCSP?
+  en: What does a patient's privacy gain with OCSP stapling?
+opciones:
+- texto:
+    es: El proveedor de Internet no ve la dirección IP
+    en: The Internet provider does not see the IP address
+  porque:
+    es: La ve igual.
+    en: It sees it all the same.
+- texto:
+    es: La clínica no se entera de quién la visita
+    en: The clinic does not find out who visits it
+  porque:
+    es: Sigue viendo sus conexiones.
+    en: It still sees their connections.
+- texto:
+    es: La autoridad no se entera de que visita la web de la clínica
+    en: The authority does not find out that they visit the clinic's website
+  correcta: true
+  porque:
+    es: Pregunta el servidor, no el paciente.
+    en: The server asks, not the patient.
+- texto:
+    es: El certificado deja de ser público
+    en: The certificate is no longer public
+  porque:
+    es: Sigue siéndolo.
+    en: It still is.
+pistas:
+- es: ¿Quién hace la pregunta en cada caso?
+  en: Who asks the question in each case?
+explicacion:
+  es: 'Y además es más rápido: la respuesta llega con el certificado. Es el [[grapado-ocsp|grapado]].'
+  en: 'And it is also faster: the answer arrives with the certificate. That is [[grapado-ocsp|stapling]].'

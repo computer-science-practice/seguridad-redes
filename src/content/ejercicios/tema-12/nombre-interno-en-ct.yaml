@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- transparencia-de-certificados
+enunciado:
+  es: La clínica saca un certificado público para `historias-pruebas.clinicaolmeda.example`, un servidor
+    interno. ¿Qué efecto tiene?
+  en: The clinic obtains a public certificate for `historias-pruebas.clinicaolmeda.example`, an internal
+    server. What effect does it have?
+opciones:
+- texto:
+    es: El certificado deja de valer dentro
+    en: The certificate stops being valid inside
+  porque:
+    es: Vale igual.
+    en: It is just as valid.
+- texto:
+    es: Cualquiera puede enterarse de que ese servidor existe
+    en: Anyone can find out that that server exists
+  correcta: true
+  porque:
+    es: El nombre queda en un registro público.
+    en: The name is left in a public log.
+- texto:
+    es: Cualquiera puede entrar en ese servidor
+    en: Anyone can get into that server
+  porque:
+    es: Saber el nombre no abre la puerta.
+    en: Knowing the name does not open the door.
+- texto:
+    es: Nadie puede saberlo, porque es interno
+    en: Nobody can know, because it is internal
+  porque:
+    es: El certificado se ha publicado.
+    en: The certificate has been published.
+pistas:
+- es: ¿Dónde se apuntan todos los certificados públicos?
+  en: Where are all public certificates noted down?
+explicacion:
+  es: Es una fuente de [[reconocimiento-pasivo|reconocimiento pasivo]]. Con un comodín o una [[autoridad-privada|autoridad
+    privada]], el nombre no sale. Es el otro lado de la [[transparencia-de-certificados|transparencia]].
+  en: It is a source of [[reconocimiento-pasivo|passive reconnaissance]]. With a wildcard or a [[autoridad-privada|private
+    authority]], the name does not come out. It is the other side of [[transparencia-de-certificados|transparency]].

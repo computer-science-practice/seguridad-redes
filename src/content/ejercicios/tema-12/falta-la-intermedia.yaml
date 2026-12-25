@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- cadena-de-certificados
+enunciado:
+  es: El servidor manda solo su certificado, sin el de la autoridad intermedia. ¿Qué les pasa a algunos
+    visitantes?
+  en: The server sends only its certificate, without the intermediate authority's. What happens to some
+    visitors?
+opciones:
+- texto:
+    es: Entran, pero con la conexión sin cifrar
+    en: They go in, but with an unencrypted connection
+  porque:
+    es: Ven un aviso.
+    en: They see a warning.
+- texto:
+    es: Su equipo firma la parte que falta
+    en: Their computer signs the missing part
+  porque:
+    es: No tiene la clave de la autoridad.
+    en: It does not have the authority's key.
+- texto:
+    es: Entran sin problema, porque la raíz está en su almacén
+    en: They go in without trouble, because the root is in their store
+  porque:
+    es: La raíz no firmó ese certificado, sino la intermedia.
+    en: The root did not sign that certificate, the intermediate did.
+- texto:
+    es: Su equipo no puede unirlo con una raíz conocida
+    en: Their computer cannot link it to a known root
+  correcta: true
+  porque:
+    es: Falta un eslabón.
+    en: A link is missing.
+pistas:
+- es: ¿Quién firmó el certificado del servidor?
+  en: Who signed the server's certificate?
+explicacion:
+  es: El servidor envía el suyo y los [[cadena-de-certificados|intermedios]]. Algunos navegadores los
+    buscan solos, y por eso el fallo se nota solo a veces.
+  en: The server sends its own and the [[cadena-de-certificados|intermediate ones]]. Some browsers look
+    for them themselves, and that is why the failure only shows sometimes.

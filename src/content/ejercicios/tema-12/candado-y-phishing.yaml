@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lo-que-no-dice-un-certificado
+enunciado:
+  es: Una web tiene candado y un certificado correcto. ¿Qué sabes seguro?
+  en: A website has a padlock and a correct certificate. What do you know for sure?
+opciones:
+- texto:
+    es: Que hablas en privado con el dueño de ese nombre
+    en: That you are talking in private with the owner of that name
+  correcta: true
+  porque:
+    es: Nada más.
+    en: Nothing else.
+- texto:
+    es: Que es la web de tu banco
+    en: That it is your bank's website
+  porque:
+    es: Mira el nombre, letra a letra.
+    en: Look at the name, letter by letter.
+- texto:
+    es: Que la web no tiene virus
+    en: That the website has no viruses
+  porque:
+    es: No lo mira nadie al emitirlo.
+    en: Nobody looks at that when issuing it.
+- texto:
+    es: Que la empresa es honrada
+    en: That the company is honest
+  porque:
+    es: Eso no se comprueba.
+    en: That is not checked.
+pistas:
+- es: ¿Puede tener certificado un sitio de phishing?
+  en: Can a phishing site have a certificate?
+explicacion:
+  es: El [[lo-que-no-dice-un-certificado|certificado]] confirma el nombre; tú tienes que ver si es el
+    que querías.
+  en: The [[lo-que-no-dice-un-certificado|certificate]] confirms the name; you have to see whether it
+    is the one you wanted.

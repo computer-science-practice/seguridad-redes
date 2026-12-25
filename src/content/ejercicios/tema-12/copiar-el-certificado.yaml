@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- validar-un-certificado
+- certificado-digital
+enunciado:
+  es: Un atacante descarga el certificado de la clínica y lo pone en su servidor. ¿Consigue hacerse pasar
+    por ella?
+  en: An attacker downloads the clinic's certificate and puts it on their server. Do they manage to pass
+    themselves off as it?
+opciones:
+- texto:
+    es: 'No: no puede firmar con la clave privada'
+    en: 'No: they cannot sign with the private key'
+  correcta: true
+  porque:
+    es: El servidor tiene que demostrar que la tiene.
+    en: The server has to prove it has it.
+- texto:
+    es: Sí, si usa la misma dirección IP
+    en: Yes, if they use the same IP address
+  porque:
+    es: Seguiría sin la clave.
+    en: They would still lack the key.
+- texto:
+    es: 'No: un certificado no se puede copiar'
+    en: 'No: a certificate cannot be copied'
+  porque:
+    es: 'Es público: lo envía a todos.'
+    en: 'It is public: it is sent to everyone.'
+- texto:
+    es: 'Sí: el certificado es correcto y no ha caducado'
+    en: 'Yes: the certificate is correct and has not expired'
+  porque:
+    es: Falta la última prueba.
+    en: The last proof is missing.
+pistas:
+- es: ¿Qué es público y qué es secreto?
+  en: What is public and what is secret?
+explicacion:
+  es: Lo que [[validar-un-certificado|prueba]] la identidad es usar la clave, no enseñar el papel.
+  en: What [[validar-un-certificado|proves]] identity is using the key, not showing the paper.

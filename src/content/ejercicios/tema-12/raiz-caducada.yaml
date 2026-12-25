@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- validar-un-certificado
+- almacen-de-confianza
+enunciado:
+  es: El certificado de una web está en fecha, pero un aparato viejo, sin actualizar desde hace diez años,
+    lo rechaza. Los demás equipos lo aceptan. ¿Cuál es la causa más probable?
+  en: A website's certificate is in date, but an old device, not updated for ten years, rejects it. The
+    other computers accept it. What is the most likely cause?
+opciones:
+- texto:
+    es: La web ha bloqueado a los aparatos viejos
+    en: The website has blocked old devices
+  porque:
+    es: Quien rechaza es el aparato.
+    en: It is the device that rejects.
+- texto:
+    es: Su almacén no tiene la raíz nueva, o la que tiene ha caducado
+    en: Its store does not have the new root, or the one it has has expired
+  correcta: true
+  porque:
+    es: El almacén llega con las actualizaciones.
+    en: The store comes with the updates.
+- texto:
+    es: La clave privada de la web se ha cambiado
+    en: The website's private key has been changed
+  porque:
+    es: Los demás lo notarían.
+    en: The others would notice.
+- texto:
+    es: El certificado se ha revocado solo para ese aparato
+    en: The certificate has been revoked only for that device
+  porque:
+    es: La revocación es para todos.
+    en: Revocation is for everyone.
+pistas:
+- es: Las autoridades también cambian con los años.
+  en: Authorities change over the years too.
+explicacion:
+  es: Pasó de verdad en 2021, cuando caducó una raíz muy usada. El [[almacen-de-confianza|almacén]] también
+    envejece.
+  en: It really happened in 2021, when a widely used root expired. The [[almacen-de-confianza|store]]
+    grows old too.

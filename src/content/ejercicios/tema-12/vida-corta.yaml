@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- caducidad-de-un-certificado
+- revocar-un-certificado
+enunciado:
+  es: ¿Por qué un certificado de 6 días casi no necesita revocación?
+  en: Why does a 6-day certificate hardly need revocation?
+opciones:
+- texto:
+    es: Porque no lleva clave pública
+    en: Because it carries no public key
+  porque:
+    es: Todos la llevan.
+    en: They all do.
+- texto:
+    es: Porque en 6 días no da tiempo a robarlo
+    en: Because 6 days is not long enough to steal it
+  porque:
+    es: Se roba en un segundo.
+    en: It is stolen in a second.
+- texto:
+    es: Porque uno robado deja de valer antes de que la revocación llegue a todos
+    en: Because a stolen one stops being valid before the revocation reaches everyone
+  correcta: true
+  porque:
+    es: El límite lo pone la fecha.
+    en: The date sets the limit.
+- texto:
+    es: Porque los navegadores no miran su fecha
+    en: Because browsers do not look at its date
+  porque:
+    es: Es lo que lo hace útil.
+    en: That is what makes it useful.
+pistas:
+- es: ¿Cuánto tiempo puede usarlo el ladrón en cada caso?
+  en: How long can the thief use it in each case?
+explicacion:
+  es: '[[caducidad-de-un-certificado|Durar poco]] es una revocación que no puede fallar.'
+  en: '[[caducidad-de-un-certificado|Being short-lived]] is a revocation that cannot fail.'

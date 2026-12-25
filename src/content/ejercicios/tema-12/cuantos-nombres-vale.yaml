@@ -1,0 +1,42 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- nombres-del-certificado
+enunciado:
+  es: Un certificado tiene en el SAN `clinicaolmeda.example` y `*.clinicaolmeda.example`. ¿Para cuántos
+    de estos sitios vale?
+  en: A certificate has `clinicaolmeda.example` and `*.clinicaolmeda.example` in its SAN. How many of
+    these sites is it good for?
+figura:
+  codigo:
+    es: 'clinicaolmeda.example
+
+      www.clinicaolmeda.example
+
+      api.citas.clinicaolmeda.example
+
+      clinicaolmeda-citas.example
+
+      correo.clinicaolmeda.example'
+    en: 'clinicaolmeda.example
+
+      www.clinicaolmeda.example
+
+      api.citas.clinicaolmeda.example
+
+      clinicaolmeda-citas.example
+
+      correo.clinicaolmeda.example'
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: El asterisco es un nivel, ni más ni menos.
+  en: The asterisk is one level, no more and no less.
+explicacion:
+  es: Los dos primeros y el de correo. `api.citas…` tiene dos niveles, y `clinicaolmeda-citas.example`
+    es otro dominio, que podría ser de cualquiera. Así se leen los [[nombres-del-certificado|nombres]].
+  en: The first two and the mail one. `api.citas…` has two levels, and `clinicaolmeda-citas.example` is
+    another domain, which could be anyone's. That is how the [[nombres-del-certificado|names]] are read.

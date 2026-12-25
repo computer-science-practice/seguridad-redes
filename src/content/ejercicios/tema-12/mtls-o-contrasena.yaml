@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- autenticacion-mutua
+- confianza-cero
+enunciado:
+  es: La base de datos solo debe hablar con la web. ¿Qué da más seguridad que mirar la dirección IP de
+    quien se conecta?
+  en: The database should only talk to the website. What gives more security than looking at the IP address
+    of whoever connects?
+opciones:
+- texto:
+    es: Cambiar el puerto de la base de datos
+    en: Changing the database's port
+  porque:
+    es: Se descubre con un escaneo.
+    en: It is discovered with a scan.
+- texto:
+    es: Pedir un certificado de cliente de la autoridad privada
+    en: Asking for a client certificate from the private authority
+  correcta: true
+  porque:
+    es: Hay que tener la clave, no solo la dirección.
+    en: The key is needed, not just the address.
+- texto:
+    es: Pedir un certificado al servidor de la base de datos
+    en: Asking the database server for a certificate
+  porque:
+    es: Identifica a la base, no a quien llama.
+    en: It identifies the database, not the caller.
+- texto:
+    es: Mirar también la dirección MAC
+    en: Looking at the MAC address as well
+  porque:
+    es: Se falsea fácilmente.
+    en: It is easily faked.
+pistas:
+- es: ¿Qué puede falsificar un atacante de la misma red?
+  en: What can an attacker on the same network fake?
+explicacion:
+  es: 'La [[autenticacion-mutua|autenticación mutua]] encaja con la [[confianza-cero|confianza cero]]:
+    cada conexión demuestra quién es.'
+  en: '[[autenticacion-mutua|Mutual authentication]] fits [[confianza-cero|zero trust]]: each connection
+    proves who it is.'

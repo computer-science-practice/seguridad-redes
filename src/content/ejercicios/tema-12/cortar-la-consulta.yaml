@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- fallo-blando
+enunciado:
+  es: Un atacante usa un certificado robado y ya revocado, y bloquea las consultas OCSP de la víctima.
+    Con fallo blando, ¿qué pasa?
+  en: An attacker uses a stolen, already revoked certificate, and blocks the victim's OCSP queries. With
+    soft fail, what happens?
+opciones:
+- texto:
+    es: El navegador lo rechaza
+    en: The browser rejects it
+  porque:
+    es: Sería fallo duro.
+    en: That would be hard fail.
+- texto:
+    es: El navegador lo acepta
+    en: The browser accepts it
+  correcta: true
+  porque:
+    es: No recibe respuesta y sigue.
+    en: It gets no answer and carries on.
+- texto:
+    es: El certificado caduca antes
+    en: The certificate expires sooner
+  porque:
+    es: La fecha no cambia.
+    en: The date does not change.
+- texto:
+    es: La autoridad avisa a la víctima
+    en: The authority warns the victim
+  porque:
+    es: No llega nada.
+    en: Nothing arrives.
+pistas:
+- es: ¿Qué hace el navegador si nadie contesta?
+  en: What does the browser do if nobody answers?
+explicacion:
+  es: El [[fallo-blando|fallo blando]] protege de averías, no de atacantes. Con el [[grapado-ocsp|grapado]]
+    o las listas descargadas se arregla en parte.
+  en: '[[fallo-blando|Soft fail]] protects from breakdowns, not from attackers. [[grapado-ocsp|Stapling]]
+    or downloaded lists partly fix it.'

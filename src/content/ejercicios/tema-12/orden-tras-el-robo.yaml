@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- revocar-un-certificado
+- solicitar-un-certificado
+enunciado:
+  es: La clave privada de la web ha quedado publicada por error. ¿Cuál es el mejor orden?
+  en: The website's private key has been published by mistake. What is the best order?
+opciones:
+- texto:
+    es: Clave nueva, certificado nuevo, instalarlo y revocar el viejo
+    en: New key, new certificate, install it and revoke the old one
+  correcta: true
+  porque:
+    es: La web no se corta y el viejo deja de valer.
+    en: The website is not cut off and the old one stops being valid.
+- texto:
+    es: Revocar el viejo y pedir otro con la misma clave
+    en: Revoke the old one and request another with the same key
+  porque:
+    es: La clave la tiene todo el mundo.
+    en: Everybody has the key.
+- texto:
+    es: Pedir un certificado nuevo y esperar a que caduque el viejo
+    en: Request a new certificate and wait for the old one to expire
+  porque:
+    es: Hasta entonces sirve para suplantar.
+    en: Until then it can be used to impersonate.
+- texto:
+    es: Borrar la publicación y seguir con el mismo certificado
+    en: Delete the publication and carry on with the same certificate
+  porque:
+    es: Alguien pudo copiarla.
+    en: Someone may have copied it.
+pistas:
+- es: '¿Qué está comprometido: la clave o el certificado?'
+  en: 'What is compromised: the key or the certificate?'
+explicacion:
+  es: 'Todo esto se hace en minutos con [[acme|ACME]]. Y se investiga cómo se publicó: es un [[incidente|incidente]].
+    Primero la clave, luego [[revocar-un-certificado|revocar]].'
+  en: 'All this is done in minutes with [[acme|ACME]]. And how it was published is investigated: it is
+    an [[incidente|incident]]. First the key, then [[revocar-un-certificado|revoke]].'

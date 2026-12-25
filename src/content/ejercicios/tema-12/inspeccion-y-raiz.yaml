@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- autoridad-privada
+- inspeccion-de-tls
+enunciado:
+  es: En un ordenador de la clínica, el certificado del banco aparece firmado por "Clínica Olmeda CA".
+    ¿Qué está pasando?
+  en: On a clinic computer, the bank's certificate appears signed by "Clínica Olmeda CA". What is happening?
+opciones:
+- texto:
+    es: El certificado está revocado
+    en: The certificate is revoked
+  porque:
+    es: Eso daría un aviso.
+    en: That would give a warning.
+- texto:
+    es: El navegador no comprueba los certificados
+    en: The browser does not check certificates
+  porque:
+    es: 'Lo ha comprobado: la raíz está en su almacén.'
+    en: 'It has checked it: the root is in its store.'
+- texto:
+    es: El cortafuegos hace inspección de TLS
+    en: The firewall is doing TLS inspection
+  correcta: true
+  porque:
+    es: Emite al momento un certificado para cada web.
+    en: It issues a certificate for each website on the spot.
+- texto:
+    es: El banco ha contratado a la clínica como autoridad
+    en: The bank has hired the clinic as its authority
+  porque:
+    es: Un banco usa una autoridad pública.
+    en: A bank uses a public authority.
+pistas:
+- es: ¿Quién puso esa raíz en el ordenador?
+  en: Who put that root on the computer?
+explicacion:
+  es: Es el [[inspeccion-de-tls|intermediario a propósito]] del tema 5. Los bancos deberían estar fuera
+    de esa inspección.
+  en: It is the [[inspeccion-de-tls|man in the middle on purpose]] from topic 5. Banks should be outside
+    that inspection.

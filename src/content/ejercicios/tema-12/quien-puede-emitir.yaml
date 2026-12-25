@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registro-caa
+enunciado:
+  es: ¿Dónde dice el dueño de un dominio qué autoridades pueden emitir certificados para él?
+  en: Where does the owner of a domain say which authorities can issue certificates for it?
+opciones:
+- texto:
+    es: En el almacén de confianza de cada visitante
+    en: In each visitor's trust store
+  porque:
+    es: No lo controla.
+    en: They do not control it.
+- texto:
+    es: En el campo SAN del certificado
+    en: In the certificate's SAN field
+  porque:
+    es: Ahí van los nombres.
+    en: That is where the names go.
+- texto:
+    es: En un registro CAA del DNS
+    en: In a CAA record in DNS
+  correcta: true
+  porque:
+    es: La autoridad lo mira antes de emitir.
+    en: The authority looks at it before issuing.
+- texto:
+    es: En la lista CRL
+    en: In the CRL
+  porque:
+    es: Ahí van los revocados.
+    en: That is where the revoked ones go.
+pistas:
+- es: El dueño del dominio manda en su DNS.
+  en: The owner of the domain is in charge of its DNS.
+explicacion:
+  es: '[[registro-caa|CAA]] reduce de cien a una o dos las autoridades que pueden equivocarse contigo.'
+  en: '[[registro-caa|CAA]] reduces from a hundred to one or two the authorities that can make a mistake
+    with you.'

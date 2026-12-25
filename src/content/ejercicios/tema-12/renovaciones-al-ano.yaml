@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- caducidad-de-un-certificado
+enunciado:
+  es: Cuando los certificados duren 47 días como mucho, ¿cuántos hacen falta para cubrir un año de 365
+    días, uno tras otro?
+  en: When certificates last 47 days at most, how many are needed to cover a 365-day year, one after another?
+opciones:
+- texto:
+    es: '8'
+    en: '8'
+  correcta: true
+  porque:
+    es: 365 / 47 = 7,8, y se redondea hacia arriba.
+    en: 365 / 47 = 7,8, and it is rounded up.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: Es lo que hace falta con 100 días.
+    en: That is what is needed with 100 days.
+- texto:
+    es: '7'
+    en: '7'
+  porque:
+    es: '7 × 47 = 329 días: faltan 36.'
+    en: '7 × 47 = 329 days: 36 are missing.'
+- texto:
+    es: '12'
+    en: '12'
+  porque:
+    es: Serían de un mes.
+    en: Those would be one-month ones.
+pistas:
+- es: 365 entre 47, y no puede quedar ningún día sin cubrir.
+  en: 365 divided by 47, and no day can be left uncovered.
+explicacion:
+  es: '7 no llegan: hacen falta 8. En la práctica son más, porque se renueva antes del último día. Por
+    eso hay que [[acme|automatizar]] con esta [[caducidad-de-un-certificado|duración]].'
+  en: '7 are not enough: 8 are needed. In practice there are more, because renewal happens before the
+    last day. That is why it has to be [[acme|automated]] with this [[caducidad-de-un-certificado|life]].'

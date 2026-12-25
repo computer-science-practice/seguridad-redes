@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- autoridad-comprometida
+- almacen-de-confianza
+- registro-caa
+enunciado:
+  es: La clínica usa la autoridad A y tiene un registro CAA que solo la permite a ella. Unos atacantes
+    toman la autoridad B, que está en todos los navegadores. ¿Pueden sacar un certificado para la clínica?
+  en: The clinic uses authority A and has a CAA record that only allows that one. Some attackers take
+    authority B, which is in all browsers. Can they obtain a certificate for the clinic?
+opciones:
+- texto:
+    es: 'No: CAA hace que el navegador rechace los de B'
+    en: 'No: CAA makes the browser reject those from B'
+  porque:
+    es: El navegador no mira CAA.
+    en: The browser does not look at CAA.
+- texto:
+    es: 'Sí: quien controla B puede saltarse la comprobación'
+    en: 'Yes: whoever controls B can skip the check'
+  correcta: true
+  porque:
+    es: CAA lo respeta la autoridad, no el navegador.
+    en: CAA is respected by the authority, not by the browser.
+- texto:
+    es: Sí, pero no engañaría a ningún navegador
+    en: Yes, but it would not fool any browser
+  porque:
+    es: B está en los almacenes.
+    en: B is in the stores.
+- texto:
+    es: 'No: solo A puede firmar para la clínica'
+    en: 'No: only A can sign for the clinic'
+  porque:
+    es: Cualquiera del almacén puede firmar para cualquier nombre.
+    en: Any in the store can sign for any name.
+pistas:
+- es: ¿Quién lee el registro CAA, y cuándo?
+  en: Who reads the CAA record, and when?
+explicacion:
+  es: '[[registro-caa|CAA]] evita errores de autoridades honradas. Contra una [[autoridad-comprometida|tomada]]
+    está la [[transparencia-de-certificados|transparencia]].'
+  en: '[[registro-caa|CAA]] avoids mistakes by honest authorities. Against a [[autoridad-comprometida|taken]]
+    one there is [[transparencia-de-certificados|transparency]].'
