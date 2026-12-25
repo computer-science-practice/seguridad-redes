@@ -1,0 +1,6 @@
+nombre: { es: "Tabla de estados", en: "State table" }
+tipo: definicion
+definicion:
+  es: "Lista de las conexiones que el cortafuegos recuerda, con su estado y cuándo caducan. En UDP las imita durante unos segundos."
+  en: "List of the connections the firewall remembers, with their state and when they expire. In UDP it imitates them for a few seconds."
+relacionados: [filtrado-con-estado, inundacion-syn]

@@ -1,0 +1,196 @@
+---
+title: 'Tema 5. Cortafuegos'
+description: 'Qué hace un cortafuegos y qué no, reglas y su orden, filtrado con y sin estado, proxies, cortafuegos de nueva generación y filtrado de salida.'
+sidebar:
+  label: '5. Cortafuegos'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Hasta ahora, cualquiera en Internet podía llamar a cualquier puerto de cualquier equipo de la Clínica Olmeda. Las impresoras contestaban a desconocidos. Lo primero que hace la clínica es lo que haría con el edificio: una sola puerta y alguien que mire quién pasa.
+
+## Una sola puerta
+
+<Explica concepto="cortafuegos">
+
+Un **cortafuegos** (en inglés, *firewall*) es un equipo o un programa que está en el paso entre dos redes, mira todo el tráfico y decide, con unas reglas, qué pasa y qué no.
+
+Solo sirve si se cumplen dos cosas: que **todo** el tráfico pase por él, y que él mismo sea difícil de atacar.
+
+</Explica>
+
+<Diagrama nombre="tema-5/un-solo-paso" />
+
+En los ejemplos, los servidores de la clínica tienen direcciones internas. El router traduce antes la dirección pública, con NAT, así que en las reglas ya aparece la de dentro.
+
+<Explica concepto="politica-por-defecto">
+
+¿Qué se hace con lo que ninguna regla menciona? Es la **política por defecto**, y hay dos:
+
+- **Denegar por defecto**: solo pasa lo que se ha permitido. Si olvidas algo, alguien se queja y lo añades.
+- **Permitir por defecto**: pasa todo menos lo prohibido. Si olvidas algo, entra, y nadie te avisa.
+
+Se usa la primera. Es el mínimo privilegio aplicado a la red.
+
+</Explica>
+
+## Mirar cada paquete
+
+<Explica concepto="filtrado-de-paquetes">
+
+El **filtrado de paquetes** es el cortafuegos más sencillo. Mira las cabeceras de cada paquete, por separado: direcciones de origen y destino, protocolo, puertos y por qué lado llega. No mira el contenido.
+
+</Explica>
+
+<Explica concepto="tabla-de-reglas">
+
+Las reglas forman una lista. Con cada paquete se recorre **de arriba abajo**, y decide **la primera que cuadra**. Las demás ya no se miran.
+
+| | Acción | Origen | Destino | Protocolo | Puerto |
+|---|---|---|---|---|---|
+| 1 | Permitir | Cualquiera | 10.0.50.10 | TCP | 443 |
+| 2 | Permitir | Cualquiera | 10.0.50.25 | TCP | 25 |
+| 3 | Permitir | 10.0.10.0/24 | Cualquiera | TCP | 443 |
+| 4 | Denegar | Cualquiera | Cualquiera | Cualquiera | Cualquiera |
+
+El puerto es el de destino. Un paciente que abre la web cuadra con la 1. Alguien que prueba el puerto 22 de la web no cuadra con ninguna de las tres primeras, y la 4 lo para.
+
+</Explica>
+
+<Explica concepto="regla-tapada">
+
+Como gana la primera, **el orden importa**. Si una regla general va antes que una particular, la particular no se usa nunca: está **tapada**.
+
+| | Acción | Origen | Destino | Protocolo | Puerto |
+|---|---|---|---|---|---|
+| 1 | Permitir | 10.0.10.0/24 | Cualquiera | TCP | 443 |
+| 2 | Denegar | 10.0.10.66 | Cualquiera | TCP | 443 |
+
+Se quería dejar sin web al equipo 66, pero la regla 1 ya lo ha dejado pasar. Las particulares van antes.
+
+</Explica>
+
+<Explica concepto="descartar-o-rechazar">
+
+Al denegar hay dos maneras:
+
+- **Descartar** (*drop*): el paquete se tira en silencio. Quien pregunta espera y no sabe por qué.
+- **Rechazar** (*reject*): se contesta que no. Quien pregunta lo sabe al momento.
+
+Hacia Internet se suele descartar, para no dar información. Dentro, rechazar ahorra tiempo: el programa de un empleado falla enseguida, en vez de quedarse esperando.
+
+</Explica>
+
+## Recordar las conexiones
+
+<Explica concepto="el-problema-de-la-vuelta">
+
+El filtrado de paquetes tiene un problema con las **respuestas**. Recepción abre una web: sale un paquete de su puerto 50122 al 443, y lo permite la regla 3. La respuesta viene del 443 **al 50122**. ¿Qué regla la deja entrar?
+
+Sin memoria, hay que abrir la entrada a todos los puertos altos si el origen es el 443. Pero el puerto de origen lo elige quien envía: cualquiera puede poner 443. Se puede exigir además la marca ACK, que el primer paquete de una conexión no lleva. Es mejor, y aun así pasan paquetes sueltos que no responden a nada.
+
+</Explica>
+
+<Explica concepto="filtrado-con-estado">
+
+El **filtrado con estado** (en inglés, *stateful*) lo resuelve recordando. Cuando una regla permite una conexión nueva, la apunta. Los paquetes siguientes, en los dos sentidos, pasan por estar en la lista. Lo que llega de fuera sin que nadie lo haya pedido no está en ella, y se mira como nuevo.
+
+Así, las reglas solo dicen **quién puede empezar**. La vuelta va sola.
+
+</Explica>
+
+<Explica concepto="tabla-de-estados">
+
+La lista es la **tabla de estados**:
+
+| Origen | Destino | Protocolo | Estado | Caduca en |
+|---|---|---|---|---|
+| 10.0.10.21:50122 | 198.51.100.80:443 | TCP | Establecida | 3500 s |
+| 10.0.10.40:61007 | 192.0.2.53:53 | UDP | Esperando respuesta | 20 s |
+
+En UDP no hay conexiones, pero el cortafuegos hace como si las hubiera: tras una pregunta, admite la respuesta durante unos segundos. La tabla ocupa memoria y tiene un máximo, así que una inundación SYN también puede llenarla.
+
+</Explica>
+
+## Hablar en nombre de otro
+
+<Explica concepto="proxy-de-aplicacion">
+
+Un **proxy de aplicación** (o pasarela de aplicación) no deja pasar paquetes. El equipo de dentro habla con el proxy, y el proxy abre **otra conexión** hacia fuera y repite la petición. Como entiende el protocolo, por ejemplo HTTP, puede mirar qué página se pide, buscar malware en lo que se descarga o exigir una contraseña.
+
+A cambio, hace falta uno por cada protocolo, y es más lento.
+
+</Explica>
+
+<Explica concepto="pasarela-de-circuito">
+
+Una **pasarela de circuito** también parte la conexión en dos, pero no entiende lo que pasa por ella: comprueba quién puede conectarse a dónde y después copia bytes. Vale para casi cualquier protocolo sobre TCP. El ejemplo más conocido es **SOCKS**.
+
+</Explica>
+
+<Explica concepto="proxy-inverso">
+
+Un **proxy inverso** es lo mismo al revés: está delante de los servidores propios y recibe a los visitantes por ellos. Si además busca ataques en las peticiones web, como una inyección o un XSS, se llama **WAF** (en inglés, *web application firewall*). Da tiempo mientras se arregla el programa, pero no sustituye arreglarlo.
+
+</Explica>
+
+## Más allá del puerto
+
+Hoy casi todo va por el puerto 443: la web, las videollamadas, el malware que pide órdenes. Mirar el puerto dice cada vez menos.
+
+<Explica concepto="cortafuegos-de-nueva-generacion">
+
+Un **cortafuegos de nueva generación** (en inglés, *NGFW*) añade al filtrado con estado reconocer la **aplicación** y el **usuario**, y buscar ataques en el contenido. Las reglas pasan de "TCP 443 a cualquier sitio" a "administración puede usar la banca en línea".
+
+</Explica>
+
+<Explica concepto="inspeccion-de-tls">
+
+Si el tráfico va cifrado, el contenido no se ve. La **inspección de TLS** lo abre: el cortafuegos se hace pasar por cada web ante los equipos de la empresa, que confían en él porque se ha instalado su certificado. Descifra, mira y vuelve a cifrar.
+
+Es un intermediario, pero puesto a propósito. Tiene un precio: quien controle ese equipo lo ve todo, incluido lo privado de los empleados. Hay que avisarles, y dejar fuera bancos y médicos.
+
+</Explica>
+
+<Explica concepto="cortafuegos-del-equipo">
+
+Cada ordenador lleva además su propio **cortafuegos del equipo**, que filtra lo que le llega a él. Protege también de los que están **dentro**: el portátil de recepción no tiene por qué aceptar conexiones del de al lado. Y sigue ahí cuando el portátil se va a una cafetería.
+
+</Explica>
+
+## Lo que sale también importa
+
+<Explica concepto="filtrar-la-salida">
+
+Casi todos filtran lo que entra y dejan salir cualquier cosa. **Filtrar la salida** corta varios ataques a mitad: el malware no puede hablar con su mando y control, los ficheros robados no salen y ningún equipo puede mandar correo basura. El servidor web solo tiene que contestar; no necesita navegar.
+
+</Explica>
+
+<Explica concepto="lo-que-no-para-un-cortafuegos">
+
+Un cortafuegos **no para**:
+
+- Lo que no pasa por él: un USB, un móvil que comparte su conexión, un equipo infectado que ataca a su vecino.
+- Lo que está permitido: una inyección entra por el 443, con todas las reglas a su favor.
+- El engaño a una persona.
+- Un ataque que llena la línea antes de llegar.
+
+Es una barrera de las varias que hacen falta.
+
+</Explica>
+
+<Explica concepto="revisar-las-reglas">
+
+Las reglas envejecen: la que se puso para una prueba, la del servidor que ya no existe. Hay que **revisarlas** cada cierto tiempo, y cada una debe llevar apuntado para qué está, quién la pidió y hasta cuándo.
+
+</Explica>
+
+## Para practicar
+
+1. Con la tabla de cuatro reglas de este tema, ¿qué pasa si recepción intenta abrir una web por el puerto 80?
+2. Escribe las reglas para que administración pueda usar el correo por el 993, y nadie más de la oficina.
+3. ¿Qué apunta la tabla de estados cuando recepción pregunta un nombre por DNS?
+4. ¿Por qué no sirve un proxy de HTTP para proteger el DNS?
+5. Busca el cortafuegos de tu ordenador. ¿Cuál es su política por defecto para lo que entra?

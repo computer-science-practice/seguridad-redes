@@ -1,0 +1,6 @@
+nombre: { es: "Regla tapada", en: "Shadowed rule" }
+tipo: definicion
+definicion:
+  es: "Regla que nunca se usa porque otra más general, puesta antes, ya decide por ella."
+  en: "Rule that is never used because a more general one, placed before it, already decides for it."
+relacionados: [tabla-de-reglas, revisar-las-reglas]

@@ -1,0 +1,7 @@
+nombre: { es: "Cortafuegos de nueva generación", en: "Next-generation firewall" }
+tipo: definicion
+definicion:
+  es: "Filtra con estado y además reconoce la aplicación y el usuario y busca ataques en el contenido."
+  en: "It filters statefully and also recognises the application and the user and looks for attacks in the content."
+alias: { es: ["NGFW"], en: ["NGFW"] }
+relacionados: [inspeccion-de-tls, filtrado-con-estado]

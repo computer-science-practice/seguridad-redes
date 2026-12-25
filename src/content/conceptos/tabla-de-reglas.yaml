@@ -1,0 +1,9 @@
+nombre: { es: "Orden de las reglas", en: "Order of the rules" }
+tipo: regla
+definicion:
+  es: "Se recorren de arriba abajo y decide la primera que cuadra."
+  en: "They are gone through from top to bottom and the first one that matches decides."
+relacionados: [regla-tapada, politica-por-defecto]
+errores:
+  - es: "Creer que gana la regla más concreta: gana la que está antes."
+    en: "Believing that the most specific rule wins: the one that comes first wins."

@@ -1,0 +1,6 @@
+nombre: { es: "Filtrado de paquetes", en: "Packet filtering" }
+tipo: definicion
+definicion:
+  es: "Decide paquete a paquete, mirando solo las cabeceras: direcciones, protocolo, puertos y lado por el que llega."
+  en: "It decides packet by packet, looking only at the headers: addresses, protocol, ports and side it arrives from."
+relacionados: [filtrado-con-estado, tabla-de-reglas]

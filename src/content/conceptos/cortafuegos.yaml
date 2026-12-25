@@ -1,0 +1,7 @@
+nombre: { es: "Cortafuegos", en: "Firewall" }
+tipo: definicion
+definicion:
+  es: "Equipo o programa en el paso entre dos redes que decide, con unas reglas, qué tráfico pasa."
+  en: "Computer or program in the passage between two networks that decides, with some rules, which traffic gets through."
+alias: { es: ["firewall"], en: ["network firewall"] }
+relacionados: [politica-por-defecto, filtrado-de-paquetes, filtrado-con-estado]

@@ -1,0 +1,6 @@
+nombre: { es: "Revisar las reglas", en: "Reviewing the rules" }
+tipo: metodo
+definicion:
+  es: "Cada regla lleva apuntado para qué está, quién la pidió y hasta cuándo, y se quitan las que sobran."
+  en: "Each rule has a note of what it is for, who asked for it and until when, and those no longer needed are removed."
+relacionados: [regla-tapada, superficie-de-ataque]

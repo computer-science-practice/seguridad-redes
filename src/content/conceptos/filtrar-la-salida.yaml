@@ -1,0 +1,6 @@
+nombre: { es: "Filtrar la salida", en: "Filtering outbound traffic" }
+tipo: metodo
+definicion:
+  es: "Permitir hacia fuera solo lo necesario. Corta el mando y control, el robo de datos y el correo basura."
+  en: "Allowing out only what is needed. It cuts command and control, data theft and spam."
+relacionados: [mando-y-control, politica-por-defecto]

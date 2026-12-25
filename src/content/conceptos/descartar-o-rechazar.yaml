@@ -1,0 +1,7 @@
+nombre: { es: "Descartar o rechazar", en: "Drop or reject" }
+tipo: definicion
+definicion:
+  es: "Descartar tira el paquete en silencio; rechazar contesta que no."
+  en: "Dropping throws the packet away in silence; rejecting answers no."
+alias: { es: ["drop", "reject"], en: ["drop", "reject"] }
+relacionados: [cortafuegos, escaneo-de-puertos]

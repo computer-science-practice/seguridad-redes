@@ -1,0 +1,18 @@
+tipo: red
+descripcion: El cortafuegos está entre Internet y la clínica. A un lado, Internet. Al otro, la red de servidores, con la web y el correo, y la red de la oficina, con recepción y administración. Todo lo que entra o sale pasa por él.|The firewall is between the Internet and the clinic. On one side, the Internet. On the other, the server network, with the website and the mail, and the office network, with reception and administration. Everything that comes in or goes out passes through it.
+equipos:
+  internet: { tipo: nube, nombre: Internet, en: [0, 1] }
+  cortafuegos: { tipo: router, nombre: Cortafuegos|Firewall, en: [1.3, 1] }
+  web: { tipo: servidor, nombre: Web|Website, en: [2.7, 0], nota: 10.0.50.10 }
+  correo: { tipo: servidor, nombre: Correo|Mail, en: [3.8, 0], nota: 10.0.50.25 }
+  recepcion: { tipo: ordenador, nombre: Recepción|Reception, en: [2.7, 2], nota: 10.0.10.21 }
+  admin: { tipo: ordenador, nombre: Administración|Office, en: [3.8, 2], nota: 10.0.10.40 }
+enlaces:
+  - { de: internet, a: cortafuegos }
+  - { de: cortafuegos, a: web }
+  - { de: web, a: correo }
+  - { de: cortafuegos, a: recepcion }
+  - { de: recepcion, a: admin }
+zonas:
+  - { nombre: Servidores|Servers, equipos: [web, correo] }
+  - { nombre: Oficina|Office, equipos: [recepcion, admin] }

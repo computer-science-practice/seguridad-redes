@@ -1,0 +1,6 @@
+nombre: { es: "Lo que no para un cortafuegos", en: "What a firewall does not stop" }
+tipo: regla
+definicion:
+  es: "Lo que no pasa por él, lo que va por un puerto permitido, el engaño a personas y lo que llena la línea antes."
+  en: "What does not pass through it, what goes through an allowed port, tricking people and what fills the line before it."
+relacionados: [defensa-en-profundidad, inyeccion]

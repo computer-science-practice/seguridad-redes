@@ -1,0 +1,7 @@
+nombre: { es: "Proxy de aplicación", en: "Application proxy" }
+tipo: definicion
+definicion:
+  es: "Recibe la petición, la entiende y abre otra conexión para repetirla fuera. Hace falta uno por protocolo."
+  en: "It receives the request, understands it and opens another connection to repeat it outside. One is needed per protocol."
+alias: { es: ["pasarela de aplicación"], en: ["application gateway"] }
+relacionados: [pasarela-de-circuito, proxy-inverso]

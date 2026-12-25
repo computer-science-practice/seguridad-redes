@@ -1,0 +1,6 @@
+nombre: { es: "Inspección de TLS", en: "TLS inspection" }
+tipo: definicion
+definicion:
+  es: "El cortafuegos descifra el tráfico haciéndose pasar por cada web, lo mira y lo vuelve a cifrar. Afecta a la intimidad."
+  en: "The firewall decrypts the traffic by passing itself off as each website, looks at it and encrypts it again. It affects privacy."
+relacionados: [intermediario, cortafuegos-de-nueva-generacion]

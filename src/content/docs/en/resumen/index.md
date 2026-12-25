@@ -17,7 +17,7 @@ A condensed version of each topic, for revision.
 
 ## Protecting the network
 
-5. Firewalls
+5. [Firewalls](tema-5/)
 6. Filtering rules with iptables
 7. Demilitarised zones, bastions and zero trust
 

@@ -1,0 +1,7 @@
+nombre: { es: "Pasarela de circuito", en: "Circuit gateway" }
+tipo: definicion
+definicion:
+  es: "Parte la conexión en dos y copia bytes sin entender el protocolo."
+  en: "It splits the connection in two and copies bytes without understanding the protocol."
+alias: { es: ["SOCKS"], en: ["SOCKS"] }
+relacionados: [proxy-de-aplicacion]

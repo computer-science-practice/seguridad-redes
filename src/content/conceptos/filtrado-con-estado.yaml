@@ -1,0 +1,7 @@
+nombre: { es: "Filtrado con estado", en: "Stateful filtering" }
+tipo: definicion
+definicion:
+  es: "El cortafuegos recuerda las conexiones permitidas y deja pasar los paquetes que les pertenecen, en los dos sentidos."
+  en: "The firewall remembers the allowed connections and lets the packets that belong to them through, in both directions."
+alias: { es: ["stateful"], en: ["connection tracking"] }
+relacionados: [tabla-de-estados, el-problema-de-la-vuelta]

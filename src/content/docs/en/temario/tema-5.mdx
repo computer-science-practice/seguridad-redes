@@ -1,0 +1,196 @@
+---
+title: 'Topic 5. Firewalls'
+description: 'What a firewall does and does not do, rules and their order, stateless and stateful filtering, proxies, next-generation firewalls and outbound filtering.'
+sidebar:
+  label: '5. Firewalls'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Until now, anyone on the Internet could call any port of any computer in Clínica Olmeda. The printers answered strangers. The first thing the clinic does is what it would do with the building: a single door and someone looking at who comes through.
+
+## A single door
+
+<Explica concepto="cortafuegos">
+
+A **firewall** is a computer or a program that stands in the passage between two networks, looks at all the traffic and decides, with some rules, what gets through and what does not.
+
+It is only useful if two things hold: **all** the traffic passes through it, and it is itself hard to attack.
+
+</Explica>
+
+<Diagrama nombre="tema-5/un-solo-paso" />
+
+In the examples, the clinic's servers have internal addresses. The router translates the public address first, with NAT, so the rules already show the inside one.
+
+<Explica concepto="politica-por-defecto">
+
+What is done with whatever no rule mentions? That is the **default policy**, and there are two:
+
+- **Deny by default**: only what has been allowed gets through. If you forget something, someone complains and you add it.
+- **Allow by default**: everything gets through except what is forbidden. If you forget something, it gets in, and nobody tells you.
+
+The first one is used. It is least privilege applied to the network.
+
+</Explica>
+
+## Looking at each packet
+
+<Explica concepto="filtrado-de-paquetes">
+
+**Packet filtering** is the simplest firewall. It looks at the headers of each packet, separately: source and destination addresses, protocol, ports and which side it arrives from. It does not look at the content.
+
+</Explica>
+
+<Explica concepto="tabla-de-reglas">
+
+The rules form a list. For each packet it is gone through **from top to bottom**, and **the first one that matches** decides. The rest are no longer looked at.
+
+| | Action | Source | Destination | Protocol | Port |
+|---|---|---|---|---|---|
+| 1 | Allow | Any | 10.0.50.10 | TCP | 443 |
+| 2 | Allow | Any | 10.0.50.25 | TCP | 25 |
+| 3 | Allow | 10.0.10.0/24 | Any | TCP | 443 |
+| 4 | Deny | Any | Any | Any | Any |
+
+The port is the destination one. A patient opening the website matches 1. Someone trying port 22 of the website matches none of the first three, and 4 stops them.
+
+</Explica>
+
+<Explica concepto="regla-tapada">
+
+Since the first one wins, **the order matters**. If a general rule comes before a particular one, the particular one is never used: it is **shadowed**.
+
+| | Action | Source | Destination | Protocol | Port |
+|---|---|---|---|---|---|
+| 1 | Allow | 10.0.10.0/24 | Any | TCP | 443 |
+| 2 | Deny | 10.0.10.66 | Any | TCP | 443 |
+
+The aim was to leave computer 66 without the web, but rule 1 has already let it through. The particular ones go first.
+
+</Explica>
+
+<Explica concepto="descartar-o-rechazar">
+
+There are two ways of denying:
+
+- **Drop**: the packet is thrown away in silence. Whoever asks waits and does not know why.
+- **Reject**: the answer is no. Whoever asks knows at once.
+
+Towards the Internet it is usual to drop, so as not to give information away. Inside, rejecting saves time: an employee's program fails straight away, instead of being left waiting.
+
+</Explica>
+
+## Remembering connections
+
+<Explica concepto="el-problema-de-la-vuelta">
+
+Packet filtering has a problem with the **answers**. Reception opens a website: a packet leaves its port 50122 for 443, and rule 3 allows it. The answer comes from 443 **to 50122**. Which rule lets it in?
+
+With no memory, the way in has to be opened to all the high ports if the source is 443. But the source port is chosen by whoever sends: anyone can put 443. The ACK flag can also be required, which the first packet of a connection does not carry. It is better, and even so stray packets that answer nothing get through.
+
+</Explica>
+
+<Explica concepto="filtrado-con-estado">
+
+**Stateful filtering** solves it by remembering. When a rule allows a new connection, it notes it down. The following packets, in both directions, get through because they are on the list. What arrives from outside without anyone having asked for it is not on it, and is looked at as new.
+
+That way, the rules only say **who may start**. The way back takes care of itself.
+
+</Explica>
+
+<Explica concepto="tabla-de-estados">
+
+The list is the **state table**:
+
+| Source | Destination | Protocol | State | Expires in |
+|---|---|---|---|---|
+| 10.0.10.21:50122 | 198.51.100.80:443 | TCP | Established | 3500 s |
+| 10.0.10.40:61007 | 192.0.2.53:53 | UDP | Waiting for an answer | 20 s |
+
+In UDP there are no connections, but the firewall acts as if there were: after a question, it accepts the answer for a few seconds. The table takes up memory and has a maximum, so a SYN flood can fill it too.
+
+</Explica>
+
+## Speaking on someone else's behalf
+
+<Explica concepto="proxy-de-aplicacion">
+
+An **application proxy** (or application gateway) does not let packets through. The computer inside talks to the proxy, and the proxy opens **another connection** to the outside and repeats the request. As it understands the protocol, for example HTTP, it can look at which page is requested, look for malware in what is downloaded or require a password.
+
+In exchange, one is needed for each protocol, and it is slower.
+
+</Explica>
+
+<Explica concepto="pasarela-de-circuito">
+
+A **circuit gateway** also splits the connection in two, but it does not understand what passes through it: it checks who can connect to where and then copies bytes. It works for almost any protocol over TCP. The best-known example is **SOCKS**.
+
+</Explica>
+
+<Explica concepto="proxy-inverso">
+
+A **reverse proxy** is the same thing the other way round: it stands in front of one's own servers and receives the visitors for them. If it also looks for attacks in web requests, such as an injection or an XSS, it is called a **WAF** (*web application firewall*). It buys time while the program is being fixed, but does not replace fixing it.
+
+</Explica>
+
+## Beyond the port
+
+Today almost everything goes through port 443: the web, video calls, malware asking for orders. Looking at the port says less and less.
+
+<Explica concepto="cortafuegos-de-nueva-generacion">
+
+A **next-generation firewall** (*NGFW*) adds to stateful filtering recognising the **application** and the **user**, and looking for attacks in the content. The rules go from "TCP 443 to anywhere" to "administration can use online banking".
+
+</Explica>
+
+<Explica concepto="inspeccion-de-tls">
+
+If the traffic is encrypted, the content cannot be seen. **TLS inspection** opens it: the firewall passes itself off as each website to the company's computers, which trust it because its certificate has been installed. It decrypts, looks and encrypts again.
+
+It is a man in the middle, but one put there on purpose. It has a price: whoever controls that computer sees everything, including the employees' private matters. They have to be told, and banks and doctors left out.
+
+</Explica>
+
+<Explica concepto="cortafuegos-del-equipo">
+
+Each computer also has its own **host firewall**, which filters what reaches it. It also protects from those **inside**: reception's laptop has no reason to accept connections from the one next to it. And it is still there when the laptop goes to a café.
+
+</Explica>
+
+## What goes out matters too
+
+<Explica concepto="filtrar-la-salida">
+
+Almost everyone filters what comes in and lets anything out. **Filtering outbound traffic** cuts several attacks half-way: malware cannot talk to its command and control, stolen files do not get out and no computer can send spam. The web server only has to answer; it does not need to browse.
+
+</Explica>
+
+<Explica concepto="lo-que-no-para-un-cortafuegos">
+
+A firewall **does not stop**:
+
+- What does not pass through it: a USB stick, a phone sharing its connection, an infected computer attacking its neighbour.
+- What is allowed: an injection comes in through 443, with all the rules on its side.
+- Tricking a person.
+- An attack that fills the line before getting there.
+
+It is one barrier out of the several that are needed.
+
+</Explica>
+
+<Explica concepto="revisar-las-reglas">
+
+Rules grow old: the one put in for a test, the one for the server that no longer exists. They have to be **reviewed** every so often, and each should have a note of what it is for, who asked for it and until when.
+
+</Explica>
+
+## To practise
+
+1. With this topic's four-rule table, what happens if reception tries to open a website on port 80?
+2. Write the rules so that administration can use email through 993, and nobody else in the office.
+3. What does the state table note down when reception asks for a name over DNS?
+4. Why is an HTTP proxy no use for protecting DNS?
+5. Look for your computer's firewall. What is its default policy for what comes in?

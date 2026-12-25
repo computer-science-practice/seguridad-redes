@@ -15,3 +15,7 @@ case, some firewall rules, a log or an exchange of messages.
 2. [Attacks on TCP/IP networks](tema-2/) · [exam](tema-2/examen/)
 3. [Denial of service](tema-3/) · [exam](tema-3/examen/)
 4. [Attacks on people and programs](tema-4/) · [exam](tema-4/examen/)
+
+## Protecting the network
+
+5. [Firewalls](tema-5/) · [exam](tema-5/examen/)

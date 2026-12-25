@@ -1,0 +1,7 @@
+nombre: { es: "Proxy inverso y WAF", en: "Reverse proxy and WAF" }
+tipo: definicion
+definicion:
+  es: "Proxy delante de los servidores propios. Si busca ataques en las peticiones web, es un WAF."
+  en: "Proxy in front of one's own servers. If it looks for attacks in web requests, it is a WAF."
+alias: { es: ["WAF", "proxy inverso"], en: ["WAF", "reverse proxy"] }
+relacionados: [proxy-de-aplicacion, inyeccion, xss]

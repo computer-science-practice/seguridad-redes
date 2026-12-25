@@ -1,0 +1,7 @@
+nombre: { es: "Política por defecto", en: "Default policy" }
+tipo: regla
+definicion:
+  es: "Qué se hace con lo que ninguna regla menciona. Lo seguro es denegar."
+  en: "What is done with whatever no rule mentions. The safe choice is to deny."
+alias: { es: ["denegar por defecto"], en: ["deny by default"] }
+relacionados: [minimo-privilegio, tabla-de-reglas]

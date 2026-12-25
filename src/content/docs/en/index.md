@@ -41,7 +41,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Protecting the network
 
-5. Firewalls
+5. [Firewalls](temario/tema-5/) · [summary](resumen/tema-5/) · [exercises](ejercicios/tema-5/) · [exam](ejercicios/tema-5/examen/)
 6. Filtering rules with iptables
 7. Demilitarised zones, bastions and zero trust
 

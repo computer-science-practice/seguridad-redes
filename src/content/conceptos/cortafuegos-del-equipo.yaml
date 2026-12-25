@@ -1,0 +1,7 @@
+nombre: { es: "Cortafuegos del equipo", en: "Host firewall" }
+tipo: definicion
+definicion:
+  es: "Programa que filtra en el propio ordenador. Protege también de los vecinos y fuera de la oficina."
+  en: "Program that filters on the computer itself. It also protects from neighbours and outside the office."
+alias: { es: ["cortafuegos personal"], en: ["personal firewall"] }
+relacionados: [cortafuegos, defensa-en-profundidad]

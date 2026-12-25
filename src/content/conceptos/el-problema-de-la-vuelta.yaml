@@ -1,0 +1,6 @@
+nombre: { es: "El problema de la vuelta", en: "The problem of the way back" }
+tipo: definicion
+definicion:
+  es: "Sin memoria, para dejar entrar las respuestas hay que abrir todos los puertos altos, y el origen se puede falsear."
+  en: "With no memory, letting the answers in means opening all the high ports, and the source can be faked."
+relacionados: [filtrado-con-estado, filtrado-de-paquetes]
