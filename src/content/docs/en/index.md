@@ -27,6 +27,15 @@ Redes y Sistemas" in Spanish. The content may also vary: compare it with the syl
 - **Concepts**: one card per definition, rule or method. Linked terms in the text open a small window
   with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
+- **[Exercises](ejercicios/)**: questions about cases, rules and logs, with hints and an explanation of each
+  answer, and an exam for each topic.
+- **[Quick practice](practica-rapida/)**: random exercises one at a time, for when you have a
+  moment. You choose the topics and the level, and stop whenever you want.
+- **[Final exam](examen-final/)**: ten intermediate and hard questions from the topics you
+  choose, without knowing which topic each one comes from.
+- **[Resources](recursos/)**: documentation, official guides, courses and free tools.
+- **[References](referencias/)**: where the material comes from, with the subject's bibliography.
+
 
 Each topic builds on the previous ones, so it is best to follow the order.
 

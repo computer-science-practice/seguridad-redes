@@ -27,6 +27,15 @@ Sistemas". El contenido también puede variar: compáralo con la guía docente d
 - **Conceptos**: una ficha por definición, regla o método. Los términos enlazados del texto abren
   una ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
+- **[Ejercicios](ejercicios/)**: preguntas sobre casos, reglas y registros, con pistas y la explicación de cada
+  respuesta, y un examen por tema.
+- **[Práctica rápida](practica-rapida/)**: ejercicios al azar de uno en uno, para un rato suelto.
+  Eliges los temas y el nivel, y lo dejas cuando quieras.
+- **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
+  elijas, sin saber de cuál es cada una.
+- **[Recursos](recursos/)**: documentación, guías oficiales, cursos y herramientas gratuitas.
+- **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
+
 
 Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
