@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inspeccion-de-tls
+enunciado:
+  es: Tras activar la inspección de TLS, una aplicación que solo admite el certificado exacto de su servidor
+    deja de funcionar. ¿Por qué?
+  en: After turning on TLS inspection, an application that only accepts its server's exact certificate
+    stops working. Why?
+opciones:
+- texto:
+    es: Porque la aplicación manda sus datos sin cifrar
+    en: Because the application sends its data unencrypted
+  porque:
+    es: Usa TLS, y por eso comprueba el certificado.
+    en: It uses TLS, and that is why it checks the certificate.
+- texto:
+    es: Porque la tabla de estados está llena
+    en: Because the state table is full
+  porque:
+    es: Fallarían todas.
+    en: They would all fail.
+- texto:
+    es: Porque recibe el certificado del cortafuegos y no el del servidor
+    en: Because it receives the firewall's certificate and not the server's
+  correcta: true
+  porque:
+    es: 'Hace bien: hay alguien en medio.'
+    en: 'It is right: there is someone in the middle.'
+- texto:
+    es: Porque el cortafuegos ha cerrado el puerto 443
+    en: Because the firewall has closed port 443
+  porque:
+    es: Las demás aplicaciones funcionan.
+    en: The other applications work.
+pistas:
+- es: ¿Con quién habla de verdad la aplicación?
+  en: Who is the application really talking to?
+explicacion:
+  es: El cortafuegos [[inspeccion-de-tls|se hace pasar]] por el servidor. Una aplicación tan estricta
+    lo nota, así que hay que dejarla fuera de la inspección.
+  en: The firewall [[inspeccion-de-tls|passes itself off]] as the server. An application that strict notices,
+    so it has to be left out of the inspection.

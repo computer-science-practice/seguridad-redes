@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- tabla-de-reglas
+enunciado:
+  es: Un paquete cuadra con las reglas 2, 5 y 8 de un cortafuegos. ¿Cuál se aplica?
+  en: A packet matches rules 2, 5 and 8 of a firewall. Which one is applied?
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Se recorren de arriba abajo.
+  en: They are gone through from top to bottom.
+explicacion:
+  es: Decide [[tabla-de-reglas|la primera que cuadra]], aunque otra sea más concreta.
+  en: '[[tabla-de-reglas|The first one that matches]] decides, even if another is more specific.'

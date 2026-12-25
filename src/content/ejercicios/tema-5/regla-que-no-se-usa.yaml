@@ -1,0 +1,67 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-tapada
+enunciado:
+  es: 'Se quería que recepción, 10.0.10.21, no llegara a la base de datos, 10.0.20.5. No funciona. ¿Por
+    qué?
+
+
+    | | Acción | Origen | Destino | Protocolo | Puerto |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Permitir | 10.0.10.0/24 | 10.0.20.5 | TCP | 5432 |
+
+    | 2 | Denegar | 10.0.10.21 | 10.0.20.5 | TCP | 5432 |
+
+    | 3 | Permitir | 10.0.10.0/24 | Cualquiera | TCP | 443 |
+
+    | 4 | Denegar | Cualquiera | Cualquiera | Cualquiera | Cualquiera |'
+  en: 'The aim was for reception, 10.0.10.21, not to reach the database, 10.0.20.5. It does not work.
+    Why?
+
+
+    | | Action | Source | Destination | Protocol | Port |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Allow | 10.0.10.0/24 | 10.0.20.5 | TCP | 5432 |
+
+    | 2 | Deny | 10.0.10.21 | 10.0.20.5 | TCP | 5432 |
+
+    | 3 | Allow | 10.0.10.0/24 | Any | TCP | 443 |
+
+    | 4 | Deny | Any | Any | Any | Any |'
+opciones:
+- texto:
+    es: La regla 1 ya la deja pasar, y la 2 no se mira
+    en: Rule 1 already lets it through, and 2 is not looked at
+  correcta: true
+  porque:
+    es: La general está antes que la particular.
+    en: The general one comes before the particular one.
+- texto:
+    es: La regla 4 no cuadra con ese tráfico
+    en: Rule 4 does not match that traffic
+  porque:
+    es: Cuadra con todo, pero no se llega a ella.
+    en: It matches everything, but is never reached.
+- texto:
+    es: La regla 2 tiene mal puesta la dirección
+    en: Rule 2 has the wrong address
+  porque:
+    es: Está bien; el fallo es el sitio.
+    en: It is right; the problem is its position.
+- texto:
+    es: La regla 3 la deja pasar, por estar después
+    en: Rule 3 lets it through, because it comes later
+  porque:
+    es: La 3 es para el puerto 443.
+    en: 3 is for port 443.
+pistas:
+- es: Sigue el paquete desde la primera línea.
+  en: Follow the packet from the first line.
+explicacion:
+  es: La 2 está [[regla-tapada|tapada]] por la 1. Basta con cambiarlas de orden.
+  en: 2 is [[regla-tapada|shadowed]] by 1. Swapping them round is enough.

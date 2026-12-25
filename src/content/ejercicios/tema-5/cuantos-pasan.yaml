@@ -1,0 +1,69 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- tabla-de-reglas
+- politica-por-defecto
+enunciado:
+  es: 'Con estas reglas, ¿cuántos de los cinco paquetes pasan?
+
+
+    | | Acción | Origen | Destino | Protocolo | Puerto |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Permitir | Cualquiera | 10.0.50.10 | TCP | 443 |
+
+    | 2 | Permitir | Cualquiera | 10.0.50.25 | TCP | 25 |
+
+    | 3 | Permitir | 10.0.10.0/24 | Cualquiera | TCP | 443 |
+
+    | 4 | Denegar | Cualquiera | Cualquiera | Cualquiera | Cualquiera |'
+  en: 'With these rules, how many of the five packets get through?
+
+
+    | | Action | Source | Destination | Protocol | Port |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Allow | Any | 10.0.50.10 | TCP | 443 |
+
+    | 2 | Allow | Any | 10.0.50.25 | TCP | 25 |
+
+    | 3 | Allow | 10.0.10.0/24 | Any | TCP | 443 |
+
+    | 4 | Deny | Any | Any | Any | Any |'
+figura:
+  codigo:
+    es: '198.51.100.7 > 10.0.50.10 TCP 443
+
+      198.51.100.7 > 10.0.50.10 TCP 80
+
+      10.0.10.21 > 192.0.2.80 TCP 443
+
+      10.0.10.21 > 192.0.2.53 UDP 53
+
+      198.51.100.7 > 10.0.10.21 TCP 443
+
+      '
+    en: '198.51.100.7 > 10.0.50.10 TCP 443
+
+      198.51.100.7 > 10.0.50.10 TCP 80
+
+      10.0.10.21 > 192.0.2.80 TCP 443
+
+      10.0.10.21 > 192.0.2.53 UDP 53
+
+      198.51.100.7 > 10.0.10.21 TCP 443'
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Para cada uno, busca la primera regla que cuadra.
+  en: For each one, look for the first rule that matches.
+explicacion:
+  es: 'Pasan el primero (regla 1) y el tercero (regla 3). Ni el 80 de la web, ni el DNS de recepción,
+    ni las conexiones hacia recepción están permitidos: los para la [[politica-por-defecto|regla final]].'
+  en: 'The first (rule 1) and the third (rule 3) get through. Neither the website''s port 80, nor reception''s
+    DNS, nor connections to reception are allowed: the [[politica-por-defecto|final rule]] stops them.'

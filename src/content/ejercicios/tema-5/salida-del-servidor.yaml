@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- filtrar-la-salida
+- filtrado-con-estado
+enunciado:
+  es: El cortafuegos con estado permite entrar al 443 de la web y prohíbe al servidor web **empezar**
+    conexiones hacia fuera. ¿Puede contestar a los pacientes?
+  en: The stateful firewall allows access to the website's 443 and forbids the web server to **start**
+    connections to the outside. Can it answer the patients?
+opciones:
+- texto:
+    es: Solo si se añade una regla para los puertos altos
+    en: Only if a rule is added for the high ports
+  porque:
+    es: Eso hace falta sin estado.
+    en: That is needed without state.
+- texto:
+    es: Solo la primera vez que entra cada paciente
+    en: Only the first time each patient comes in
+  porque:
+    es: Cada conexión se apunta.
+    en: Every connection is noted down.
+- texto:
+    es: 'Sí: sus respuestas son de conexiones que empezaron ellos'
+    en: 'Yes: its answers belong to connections they started'
+  correcta: true
+  porque:
+    es: Están en la tabla de estados.
+    en: They are in the state table.
+- texto:
+    es: 'No: tiene prohibido mandar paquetes hacia fuera'
+    en: 'No: it is forbidden to send packets to the outside'
+  porque:
+    es: Solo tiene prohibido empezar.
+    en: It is only forbidden to start.
+pistas:
+- es: ¿Quién mandó el primer SYN?
+  en: Who sent the first SYN?
+explicacion:
+  es: Con [[filtrado-con-estado|estado]] se puede [[filtrar-la-salida|cortar la salida]] de un servidor
+    sin estropear su trabajo.
+  en: With [[filtrado-con-estado|state]] you can [[filtrar-la-salida|cut a server's way out]] without
+    spoiling its work.

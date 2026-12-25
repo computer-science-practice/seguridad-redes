@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- revisar-las-reglas
+enunciado:
+  es: En el cortafuegos hay una regla que abre un puerto a un servidor que se retiró hace un año. ¿Qué
+    hay que hacer?
+  en: On the firewall there is a rule opening a port to a server that was retired a year ago. What should
+    be done?
+opciones:
+- texto:
+    es: Quitarla
+    en: Remove it
+  correcta: true
+  porque:
+    es: No sirve para nada y puede acabar abriendo otra cosa.
+    en: It is no use and may end up opening something else.
+- texto:
+    es: Ponerla la primera de la lista
+    en: Put it first on the list
+  porque:
+    es: Tendría aún más peso.
+    en: It would carry even more weight.
+- texto:
+    es: Cambiarla para que permita todos los puertos
+    en: Change it so that it allows all ports
+  porque:
+    es: Sería mucho peor.
+    en: That would be much worse.
+- texto:
+    es: Dejarla, porque ya no afecta a nadie
+    en: Leave it, because it no longer affects anyone
+  porque:
+    es: Si otro equipo recibe esa dirección, quedará abierto.
+    en: If another computer gets that address, it will be left open.
+pistas:
+- es: ¿Y si mañana otro equipo usa esa dirección?
+  en: What if another computer uses that address tomorrow?
+explicacion:
+  es: Por eso conviene [[revisar-las-reglas|revisar las reglas]] y apuntar para qué está cada una.
+  en: That is why it is best to [[revisar-las-reglas|review the rules]] and note down what each one is
+    for.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- proxy-de-aplicacion
+enunciado:
+  es: Recepción abre una web a través de un proxy de aplicación. ¿Con quién tiene la conexión el servidor
+    de esa web?
+  en: Reception opens a website through an application proxy. Who does that website's server have the
+    connection with?
+opciones:
+- texto:
+    es: Con las dos cosas a la vez
+    en: With both at once
+  porque:
+    es: Hay dos conexiones, pero el servidor solo ve una.
+    en: There are two connections, but the server only sees one.
+- texto:
+    es: Con el proxy
+    en: With the proxy
+  correcta: true
+  porque:
+    es: El proxy ha abierto otra en su nombre.
+    en: The proxy has opened another on its behalf.
+- texto:
+    es: Con recepción
+    en: With reception
+  porque:
+    es: Recepción solo habla con el proxy.
+    en: Reception only talks to the proxy.
+- texto:
+    es: 'Con nadie: el proxy guarda una copia'
+    en: 'With nobody: the proxy keeps a copy'
+  porque:
+    es: Algunos guardan copias, pero la petición la hace el proxy.
+    en: Some keep copies, but the proxy makes the request.
+pistas:
+- es: El proxy no deja pasar paquetes.
+  en: The proxy does not let packets through.
+explicacion:
+  es: Un [[proxy-de-aplicacion|proxy de aplicación]] parte la conversación en dos conexiones.
+  en: An [[proxy-de-aplicacion|application proxy]] splits the conversation into two connections.

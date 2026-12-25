@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cortafuegos-del-equipo
+enunciado:
+  es: ¿Qué protege el portátil de la doctora cuando se conecta a la Wi-Fi de una cafetería?
+  en: What protects the doctor's laptop when it connects to a café's Wi-Fi?
+opciones:
+- texto:
+    es: El cortafuegos de la red de la clínica
+    en: The clinic's network firewall
+  porque:
+    es: El tráfico ya no pasa por él.
+    en: The traffic no longer passes through it.
+- texto:
+    es: El cortafuegos del propio portátil
+    en: The laptop's own firewall
+  correcta: true
+  porque:
+    es: Va con él a todas partes.
+    en: It goes everywhere with it.
+- texto:
+    es: El proxy inverso de la web de la clínica
+    en: The clinic website's reverse proxy
+  porque:
+    es: Protege los servidores.
+    en: It protects the servers.
+- texto:
+    es: La política por defecto de la cafetería
+    en: The café's default policy
+  porque:
+    es: No sabemos ni si tiene.
+    en: We do not even know whether it has one.
+pistas:
+- es: ¿Qué se lleva puesto el portátil?
+  en: What does the laptop take with it?
+explicacion:
+  es: El [[cortafuegos-del-equipo|cortafuegos del equipo]] sirve fuera y también contra los vecinos de
+    dentro.
+  en: The [[cortafuegos-del-equipo|host firewall]] is useful outside and also against neighbours inside.

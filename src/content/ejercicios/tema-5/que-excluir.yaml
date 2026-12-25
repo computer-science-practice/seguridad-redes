@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inspeccion-de-tls
+enunciado:
+  es: La clínica activa la inspección de TLS para sus empleados. ¿Qué conviene hacer además?
+  en: The clinic turns on TLS inspection for its employees. What else is it best to do?
+opciones:
+- texto:
+    es: Pedir a cada web que acepte el certificado de la clínica
+    en: Ask each website to accept the clinic's certificate
+  porque:
+    es: Quien tiene que confiar en él son los equipos de dentro.
+    en: It is the computers inside that have to trust it.
+- texto:
+    es: Quitar el antivirus, porque ya no hace falta
+    en: Remove the antivirus, because it is no longer needed
+  porque:
+    es: 'Sigue haciendo falta: hay USB, por ejemplo.'
+    en: 'It is still needed: there are USB sticks, for example.'
+- texto:
+    es: Avisarles y no abrir el tráfico de bancos y médicos
+    en: Tell them and not open bank and medical traffic
+  correcta: true
+  porque:
+    es: El equipo que descifra ve también lo privado.
+    en: The computer that decrypts sees private matters too.
+- texto:
+    es: Permitir que los empleados se salten el cortafuegos
+    en: Let the employees bypass the firewall
+  porque:
+    es: Perdería el sentido.
+    en: It would lose its point.
+pistas:
+- es: ¿Qué verá quien controle ese equipo?
+  en: What will whoever controls that computer see?
+explicacion:
+  es: 'La [[inspeccion-de-tls|inspección de TLS]] es un [[intermediario|intermediario]] a propósito: hay
+    que usarla con medida.'
+  en: '[[inspeccion-de-tls|TLS inspection]] is a [[intermediario|man in the middle]] on purpose: it has
+    to be used with restraint.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- filtrado-con-estado
+enunciado:
+  es: ¿Qué añade el filtrado con estado al filtrado de paquetes?
+  en: What does stateful filtering add to packet filtering?
+opciones:
+- texto:
+    es: Recuerda las conexiones que ya ha permitido
+    en: It remembers the connections it has already allowed
+  correcta: true
+  porque:
+    es: Así reconoce las respuestas.
+    en: That way it recognises the answers.
+- texto:
+    es: Descifra el contenido de las conexiones
+    en: It decrypts the content of the connections
+  porque:
+    es: Eso es la inspección de TLS.
+    en: That is TLS inspection.
+- texto:
+    es: Repite las peticiones en nombre del cliente
+    en: It repeats the requests on the client's behalf
+  porque:
+    es: Eso lo hace un proxy.
+    en: A proxy does that.
+- texto:
+    es: Averigua qué persona usa cada ordenador
+    en: It finds out which person uses each computer
+  porque:
+    es: Eso lo hacen los de nueva generación.
+    en: Next-generation ones do that.
+pistas:
+- es: '*Estado* de una conexión.'
+  en: '*State* of a connection.'
+explicacion:
+  es: Con [[filtrado-con-estado|estado]], las reglas solo dicen quién puede empezar.
+  en: With [[filtrado-con-estado|state]], the rules only say who may start.

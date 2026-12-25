@@ -1,0 +1,65 @@
+tipo: test
+dificultad: alta
+conceptos:
+- el-problema-de-la-vuelta
+enunciado:
+  es: 'Este cortafuegos no guarda estado. La regla 2 se puso para que entraran las respuestas de las webs.
+    ¿Qué puede hacer con ella un atacante?
+
+
+    | | Acción | Origen | Destino | Protocolo | Puerto |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Permitir | 10.0.10.0/24 | Cualquiera | TCP | 443 |
+
+    | 2 | Permitir | Cualquiera | 10.0.10.0/24 | TCP | Cualquiera |
+
+    | 3 | Denegar | Cualquiera | Cualquiera | Cualquiera | Cualquiera |'
+  en: 'This firewall keeps no state. Rule 2 was put in so that websites'' answers could get in. What can
+    an attacker do with it?
+
+
+    | | Action | Source | Destination | Protocol | Port |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Allow | 10.0.10.0/24 | Any | TCP | 443 |
+
+    | 2 | Allow | Any | 10.0.10.0/24 | TCP | Any |
+
+    | 3 | Deny | Any | Any | Any | Any |'
+opciones:
+- texto:
+    es: Entrar solo por el puerto 443 de la oficina
+    en: Get in only through the office's port 443
+  porque:
+    es: La regla 2 vale para todos los puertos.
+    en: Rule 2 is good for all ports.
+- texto:
+    es: Nada, porque las respuestas las pide siempre la oficina
+    en: Nothing, because the answers are always requested by the office
+  porque:
+    es: La regla no mira quién empezó.
+    en: The rule does not look at who started.
+- texto:
+    es: Solo leer las respuestas que reciba la oficina
+    en: Only read the answers the office receives
+  porque:
+    es: Para eso tendría que ver el tráfico.
+    en: For that they would have to see the traffic.
+- texto:
+    es: Empezar conexiones a cualquier puerto TCP de la oficina
+    en: Start connections to any TCP port in the office
+  correcta: true
+  porque:
+    es: La regla no distingue una respuesta de una pregunta.
+    en: The rule does not tell an answer from a question.
+pistas:
+- es: Sigue un paquete de 198.51.100.7 al 3389 de recepción.
+  en: Follow a packet from 198.51.100.7 to 3389 on reception.
+explicacion:
+  es: Es [[el-problema-de-la-vuelta|el problema de la vuelta]]. Con [[filtrado-con-estado|estado]], la
+    regla 2 sobra.
+  en: It is [[el-problema-de-la-vuelta|the problem of the way back]]. With [[filtrado-con-estado|state]],
+    rule 2 is not needed.

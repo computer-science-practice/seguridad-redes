@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- descartar-o-rechazar
+enunciado:
+  es: Un programa intenta conectarse, no recibe ninguna respuesta y se queda esperando. ¿Qué ha hecho
+    el cortafuegos con sus paquetes?
+  en: A program tries to connect, receives no answer and is left waiting. What has the firewall done with
+    its packets?
+opciones:
+- texto:
+    es: Los ha rechazado
+    en: It has rejected them
+  porque:
+    es: Habría recibido una respuesta al momento.
+    en: It would have received an answer at once.
+- texto:
+    es: Los ha descartado
+    en: It has dropped them
+  correcta: true
+  porque:
+    es: Se tiran sin avisar.
+    en: They are thrown away without notice.
+- texto:
+    es: Los ha dejado pasar
+    en: It has let them through
+  porque:
+    es: El servidor habría contestado algo.
+    en: The server would have answered something.
+- texto:
+    es: Los ha apuntado en la tabla de estados
+    en: It has noted them in the state table
+  porque:
+    es: Eso se hace con lo que se permite.
+    en: That is done with what is allowed.
+pistas:
+- es: ¿Le han dicho que no, o no le han dicho nada?
+  en: Was it told no, or was it told nothing?
+explicacion:
+  es: '[[descartar-o-rechazar|Descartar]] no da pistas a quien explora; rechazar ahorra la espera.'
+  en: '[[descartar-o-rechazar|Dropping]] gives no clues to whoever is exploring; rejecting saves the wait.'

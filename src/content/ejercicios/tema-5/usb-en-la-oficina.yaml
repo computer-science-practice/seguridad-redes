@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lo-que-no-para-un-cortafuegos
+enunciado:
+  es: Alguien enchufa un USB con malware en recepción. ¿Qué hace el cortafuegos de la red para impedirlo?
+  en: Someone plugs a USB stick with malware into reception. What does the network firewall do to prevent
+    it?
+opciones:
+- texto:
+    es: Nada, porque no pasa por él
+    en: Nothing, because it does not pass through it
+  correcta: true
+  porque:
+    es: Solo ve lo que cruza de una red a otra.
+    en: It only sees what crosses from one network to another.
+- texto:
+    es: Apaga el ordenador de recepción
+    en: It switches off reception's computer
+  porque:
+    es: No controla los ordenadores.
+    en: It does not control the computers.
+- texto:
+    es: Lo deja entrar solo si hay una regla
+    en: It only lets it in if there is a rule
+  porque:
+    es: No hay reglas para lo que no cruza.
+    en: There are no rules for what does not cross.
+- texto:
+    es: Lo analiza y lo borra
+    en: It analyses it and deletes it
+  porque:
+    es: No ve el USB.
+    en: It does not see the USB stick.
+pistas:
+- es: ¿Por dónde ha entrado?
+  en: How did it get in?
+explicacion:
+  es: Hay cosas que [[lo-que-no-para-un-cortafuegos|un cortafuegos no para]]. Después, si el malware intenta
+    salir, sí puede cortarlo.
+  en: There are things [[lo-que-no-para-un-cortafuegos|a firewall does not stop]]. Later, if the malware
+    tries to get out, it can cut it off.

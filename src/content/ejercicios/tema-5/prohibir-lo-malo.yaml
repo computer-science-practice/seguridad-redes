@@ -1,0 +1,62 @@
+tipo: test
+dificultad: media
+conceptos:
+- politica-por-defecto
+enunciado:
+  es: 'Alguien ha escrito estas reglas para proteger la web. ¿Qué problema tienen?
+
+
+    | | Acción | Origen | Destino | Protocolo | Puerto |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Denegar | Cualquiera | 10.0.50.10 | TCP | 22 |
+
+    | 2 | Denegar | Cualquiera | 10.0.50.10 | TCP | 23 |
+
+    | 3 | Permitir | Cualquiera | Cualquiera | Cualquiera | Cualquiera |'
+  en: 'Someone has written these rules to protect the website. What is the problem with them?
+
+
+    | | Action | Source | Destination | Protocol | Port |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Deny | Any | 10.0.50.10 | TCP | 22 |
+
+    | 2 | Deny | Any | 10.0.50.10 | TCP | 23 |
+
+    | 3 | Allow | Any | Any | Any | Any |'
+opciones:
+- texto:
+    es: Nadie podrá entrar en la web por el 443
+    en: Nobody will be able to get into the website through 443
+  porque:
+    es: Lo permite la 3.
+    en: 3 allows it.
+- texto:
+    es: Las reglas 1 y 2 se contradicen entre sí
+    en: Rules 1 and 2 contradict each other
+  porque:
+    es: Hablan de puertos distintos.
+    en: They are about different ports.
+- texto:
+    es: Dejan pasar todo lo que no se les ha ocurrido prohibir
+    en: They let through everything they did not think of forbidding
+  correcta: true
+  porque:
+    es: Por ejemplo, la base de datos del 3306.
+    en: For example, the database on 3306.
+- texto:
+    es: La última regla tapa a las dos primeras
+    en: The last rule shadows the first two
+  porque:
+    es: 'Va después: no tapa a nadie.'
+    en: 'It comes later: it shadows nobody.'
+pistas:
+- es: ¿Qué pasa con un paquete al puerto 3306?
+  en: What happens to a packet for port 3306?
+explicacion:
+  es: Es [[politica-por-defecto|permitir por defecto]]. Lo seguro es permitir el 443 y denegar el resto.
+  en: It is [[politica-por-defecto|allowing by default]]. The safe thing is to allow 443 and deny the
+    rest.

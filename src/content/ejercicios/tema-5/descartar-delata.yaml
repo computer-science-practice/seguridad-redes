@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- descartar-o-rechazar
+- escaneo-de-puertos
+enunciado:
+  es: Un equipo tiene el 443 abierto, y su cortafuegos descarta todo lo demás. Un explorador prueba el
+    22. ¿Qué aprende?
+  en: A computer has 443 open, and its firewall drops everything else. A scanner tries 22. What does it
+    learn?
+opciones:
+- texto:
+    es: Que el equipo está apagado
+    en: That the computer is off
+  porque:
+    es: El 443 contesta.
+    en: 443 answers.
+- texto:
+    es: Que el puerto está abierto
+    en: That the port is open
+  porque:
+    es: Habría llegado un SYN-ACK.
+    en: A SYN-ACK would have arrived.
+- texto:
+    es: 'Que el puerto está filtrado: hay un cortafuegos'
+    en: 'That the port is filtered: there is a firewall'
+  correcta: true
+  porque:
+    es: Un puerto cerrado habría contestado con un RST.
+    en: A closed port would have answered with an RST.
+- texto:
+    es: Que el puerto está cerrado
+    en: That the port is closed
+  porque:
+    es: Un puerto cerrado contesta.
+    en: A closed port answers.
+pistas:
+- es: Recuerda las tres respuestas a un SYN.
+  en: Remember the three answers to a SYN.
+explicacion:
+  es: '[[descartar-o-rechazar|Descartar]] da menos información, pero el silencio también dice algo: [[escaneo-de-puertos|filtrado]].'
+  en: '[[descartar-o-rechazar|Dropping]] gives less information, but silence says something too: [[escaneo-de-puertos|filtered]].'

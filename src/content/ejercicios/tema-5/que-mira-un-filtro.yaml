@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- filtrado-de-paquetes
+enunciado:
+  es: ¿Qué **no** puede mirar un filtrado de paquetes?
+  en: What can packet filtering **not** look at?
+opciones:
+- texto:
+    es: Por qué lado llega el paquete
+    en: Which side the packet arrives from
+  porque:
+    es: 'Lo sabe: es por donde lo recibe.'
+    en: 'It knows: it is where it receives it.'
+- texto:
+    es: El puerto de destino
+    en: The destination port
+  porque:
+    es: Está en la cabecera TCP o UDP.
+    en: It is in the TCP or UDP header.
+- texto:
+    es: Si la petición web lleva una inyección de SQL
+    en: Whether the web request carries an SQL injection
+  correcta: true
+  porque:
+    es: Va en el contenido, y solo mira cabeceras.
+    en: That is in the content, and it only looks at headers.
+- texto:
+    es: La dirección IP de origen
+    en: The source IP address
+  porque:
+    es: Está en la cabecera IP.
+    en: It is in the IP header.
+pistas:
+- es: Solo ve las cabeceras.
+  en: It only sees the headers.
+explicacion:
+  es: El [[filtrado-de-paquetes|filtrado de paquetes]] es rápido porque mira poco.
+  en: '[[filtrado-de-paquetes|Packet filtering]] is fast because it looks at little.'

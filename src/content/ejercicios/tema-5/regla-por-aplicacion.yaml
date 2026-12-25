@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cortafuegos-de-nueva-generacion
+enunciado:
+  es: ¿Qué regla necesita un cortafuegos de nueva generación?
+  en: Which rule needs a next-generation firewall?
+opciones:
+- texto:
+    es: Nadie de Internet puede conectarse a la red de la oficina
+    en: Nobody on the Internet can connect to the office network
+  porque:
+    es: Basta con mirar direcciones.
+    en: Looking at addresses is enough.
+- texto:
+    es: Administración puede usar videollamadas, pero no compartir ficheros con ellas
+    en: Administration can use video calls, but not share files with them
+  correcta: true
+  porque:
+    es: Hay que reconocer la aplicación y quién la usa.
+    en: The application and who uses it have to be recognised.
+- texto:
+    es: El servidor de correo solo acepta conexiones al puerto 25
+    en: The mail server only accepts connections to port 25
+  porque:
+    es: Basta con un filtro de paquetes.
+    en: A packet filter is enough.
+- texto:
+    es: La oficina puede conectarse al puerto 443 de cualquier servidor de Internet
+    en: The office can connect to port 443 of any server on the Internet
+  porque:
+    es: Basta con mirar puertos.
+    en: Looking at ports is enough.
+pistas:
+- es: ¿Cuál no se puede escribir con direcciones y puertos?
+  en: Which one cannot be written with addresses and ports?
+explicacion:
+  es: El de [[cortafuegos-de-nueva-generacion|nueva generación]] habla de aplicaciones y usuarios, porque
+    hoy casi todo va por el 443.
+  en: A [[cortafuegos-de-nueva-generacion|next-generation]] one talks about applications and users, because
+    today almost everything goes through 443.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- proxy-inverso
+enunciado:
+  es: ¿Qué hace un WAF?
+  en: What does a WAF do?
+opciones:
+- texto:
+    es: Cifra los ficheros que guarda el servidor web
+    en: It encrypts the files the web server keeps
+  porque:
+    es: No toca los ficheros.
+    en: It does not touch the files.
+- texto:
+    es: Reparte direcciones IP a los visitantes
+    en: It hands out IP addresses to the visitors
+  porque:
+    es: Eso es DHCP, y no para visitantes.
+    en: That is DHCP, and not for visitors.
+- texto:
+    es: Busca ataques en las peticiones a una web
+    en: It looks for attacks in the requests to a website
+  correcta: true
+  porque:
+    es: Está delante del servidor y lee las peticiones.
+    en: It stands in front of the server and reads the requests.
+- texto:
+    es: Filtra las páginas que visitan los empleados
+    en: It filters the pages employees visit
+  porque:
+    es: Eso lo hace un proxy hacia fuera.
+    en: An outward proxy does that.
+pistas:
+- es: La W es de web.
+  en: The W stands for web.
+explicacion:
+  es: Un [[proxy-inverso|WAF]] es un proxy inverso que conoce los ataques a webs. Da tiempo; no arregla
+    el programa.
+  en: A [[proxy-inverso|WAF]] is a reverse proxy that knows about attacks on websites. It buys time; it
+    does not fix the program.

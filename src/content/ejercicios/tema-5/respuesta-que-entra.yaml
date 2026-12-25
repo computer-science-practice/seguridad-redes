@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- filtrado-con-estado
+- tabla-de-estados
+enunciado:
+  es: 'Un cortafuegos con estado solo tiene una regla: la oficina puede empezar conexiones al 443. Recepción
+    abre una web. ¿Por qué entra la respuesta?'
+  en: 'A stateful firewall has only one rule: the office may start connections to 443. Reception opens
+    a website. Why does the answer get in?'
+opciones:
+- texto:
+    es: Porque pertenece a una conexión apuntada en la tabla
+    en: Because it belongs to a connection noted down in the table
+  correcta: true
+  porque:
+    es: La apuntó al dejar salir el primer paquete.
+    en: It noted it down when letting the first packet out.
+- texto:
+    es: Porque lo que viene de Internet se permite siempre
+    en: Because what comes from the Internet is always allowed
+  porque:
+    es: Lo que nadie ha pedido se deniega.
+    en: What nobody has asked for is denied.
+- texto:
+    es: Porque las respuestas no pasan por el cortafuegos
+    en: Because answers do not pass through the firewall
+  porque:
+    es: Pasa todo por él.
+    en: Everything passes through it.
+- texto:
+    es: Porque su puerto de origen es el 443, que está permitido
+    en: Because its source port is 443, which is allowed
+  porque:
+    es: La regla habla del destino, y el origen se puede falsear.
+    en: The rule is about the destination, and the source can be faked.
+pistas:
+- es: ¿Qué hizo el cortafuegos con el primer paquete?
+  en: What did the firewall do with the first packet?
+explicacion:
+  es: 'Es la ventaja del [[filtrado-con-estado|filtrado con estado]]: una regla para empezar, y la vuelta
+    sale de la [[tabla-de-estados|tabla]].'
+  en: 'It is the advantage of [[filtrado-con-estado|stateful filtering]]: one rule for starting, and the
+    way back comes from the [[tabla-de-estados|table]].'

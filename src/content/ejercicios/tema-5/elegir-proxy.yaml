@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- pasarela-de-circuito
+- proxy-de-aplicacion
+enunciado:
+  es: La clínica quiere que ciertos equipos salgan a Internet con varios protocolos distintos, comprobando
+    solo **quién** se conecta y a **dónde**, sin mirar el contenido. ¿Qué le basta?
+  en: The clinic wants certain computers to go out to the Internet with several different protocols, checking
+    only **who** connects and **where** to, without looking at the content. What is enough?
+opciones:
+- texto:
+    es: Un proxy de aplicación de HTTP
+    en: An HTTP application proxy
+  porque:
+    es: Solo entiende HTTP.
+    en: It only understands HTTP.
+- texto:
+    es: Una pasarela de circuito, como SOCKS
+    en: A circuit gateway, such as SOCKS
+  correcta: true
+  porque:
+    es: Copia bytes de cualquier protocolo sobre TCP.
+    en: It copies bytes of any protocol over TCP.
+- texto:
+    es: Un WAF delante de su web
+    en: A WAF in front of its website
+  porque:
+    es: Protege los servidores propios de los de fuera.
+    en: It protects its own servers from those outside.
+- texto:
+    es: Un cortafuegos en cada equipo
+    en: A firewall on each computer
+  porque:
+    es: No pone un punto común de paso.
+    en: It does not provide a common crossing point.
+pistas:
+- es: No hace falta entender lo que pasa.
+  en: There is no need to understand what passes.
+explicacion:
+  es: La [[pasarela-de-circuito|pasarela de circuito]] vale para muchos protocolos justo porque no los
+    entiende.
+  en: The [[pasarela-de-circuito|circuit gateway]] works for many protocols precisely because it does
+    not understand them.

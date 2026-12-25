@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lo-que-no-para-un-cortafuegos
+- proxy-inverso
+enunciado:
+  es: Un atacante roba datos de la web con una inyección de SQL por el 443. El cortafuegos con estado
+    funcionaba bien. ¿Qué habría tenido más posibilidades de verlo?
+  en: An attacker steals data from the website with an SQL injection through 443. The stateful firewall
+    was working well. What would have had more chance of seeing it?
+opciones:
+- texto:
+    es: Un cortafuegos en el equipo de cada empleado
+    en: A firewall on each employee's computer
+  porque:
+    es: El ataque no pasa por ellos.
+    en: The attack does not pass through them.
+- texto:
+    es: Una regla que descarte en vez de rechazar
+    en: A rule that drops instead of rejecting
+  porque:
+    es: La petición está permitida.
+    en: The request is allowed.
+- texto:
+    es: Una tabla de estados más grande
+    en: A bigger state table
+  porque:
+    es: La conexión es correcta.
+    en: The connection is correct.
+- texto:
+    es: Un WAF delante de la web
+    en: A WAF in front of the website
+  correcta: true
+  porque:
+    es: Lee las peticiones y conoce esos ataques.
+    en: It reads the requests and knows those attacks.
+pistas:
+- es: '¿Dónde va la inyección: en las cabeceras o en el contenido?'
+  en: 'Where does the injection go: in the headers or in the content?'
+explicacion:
+  es: Para lo que va por un puerto permitido, un [[lo-que-no-para-un-cortafuegos|cortafuegos sencillo]]
+    es ciego. Y lo que lo arregla de verdad es [[inyeccion|cambiar el programa]].
+  en: For what goes through an allowed port, a [[lo-que-no-para-un-cortafuegos|simple firewall]] is blind.
+    And what really fixes it is [[inyeccion|changing the program]].

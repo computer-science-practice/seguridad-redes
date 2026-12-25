@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-de-estados
+- inundacion-syn
+enunciado:
+  es: La web no se cae, pero nadie puede abrir conexiones nuevas a través del cortafuegos. Llegan miles
+    de SYN por segundo de direcciones distintas. ¿Qué se ha agotado?
+  en: The website has not gone down, but nobody can open new connections through the firewall. Thousands
+    of SYNs per second arrive from different addresses. What has been exhausted?
+opciones:
+- texto:
+    es: Las direcciones IP de la clínica
+    en: The clinic's IP addresses
+  porque:
+    es: No se gastan.
+    en: They are not used up.
+- texto:
+    es: El disco del servidor web
+    en: The web server's disk
+  porque:
+    es: No se escribe nada.
+    en: Nothing is written.
+- texto:
+    es: La lista de reglas del cortafuegos
+    en: The firewall's list of rules
+  porque:
+    es: No crece con el tráfico.
+    en: It does not grow with the traffic.
+- texto:
+    es: La tabla de estados del cortafuegos
+    en: The firewall's state table
+  correcta: true
+  porque:
+    es: Cada SYN permitido ocupa un sitio.
+    en: Each allowed SYN takes up a place.
+pistas:
+- es: ¿Qué apunta el cortafuegos con cada conexión nueva?
+  en: What does the firewall note down with each new connection?
+explicacion:
+  es: 'Recordar tiene un coste: la [[tabla-de-estados|tabla]] es otro recurso que una [[inundacion-syn|inundación
+    SYN]] puede llenar.'
+  en: 'Remembering has a cost: the [[tabla-de-estados|table]] is another resource a [[inundacion-syn|SYN
+    flood]] can fill.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tabla-de-estados
+enunciado:
+  es: UDP no tiene conexiones. ¿Cómo sabe un cortafuegos con estado que un paquete UDP es una respuesta?
+  en: UDP has no connections. How does a stateful firewall know that a UDP packet is an answer?
+opciones:
+- texto:
+    es: Pregunta al ordenador de dentro si lo estaba esperando
+    en: It asks the inside computer whether it was expecting it
+  porque:
+    es: No le pregunta nada.
+    en: It asks it nothing.
+- texto:
+    es: El paquete lleva una marca ACK que lo dice, igual que las respuestas de TCP
+    en: The packet carries an ACK flag saying so, just like TCP's answers
+  porque:
+    es: ACK es de TCP.
+    en: ACK belongs to TCP.
+- texto:
+    es: Vio salir hace unos segundos la pregunta, con las mismas direcciones y puertos
+    en: It saw the question go out a few seconds ago, with the same addresses and ports
+  correcta: true
+  porque:
+    es: La apuntó y espera la vuelta un rato.
+    en: It noted it down and waits a while for the way back.
+- texto:
+    es: No lo sabe, y por eso deja entrar todo el tráfico UDP
+    en: It does not know, and that is why it lets in all UDP traffic
+  porque:
+    es: Solo entra lo que cuadra con una pregunta.
+    en: Only what matches a question gets in.
+pistas:
+- es: ¿Qué se puede apuntar al ver salir la pregunta?
+  en: What can be noted down when the question is seen going out?
+explicacion:
+  es: La [[tabla-de-estados|tabla de estados]] imita una conexión, con una caducidad corta.
+  en: The [[tabla-de-estados|state table]] imitates a connection, with a short expiry.

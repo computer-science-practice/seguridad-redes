@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- politica-por-defecto
+enunciado:
+  es: Un paquete no cuadra con ninguna regla. ¿Qué hace un cortafuegos bien configurado?
+  en: A packet matches no rule. What does a well-configured firewall do?
+opciones:
+- texto:
+    es: Lo guarda hasta que haya una regla
+    en: It keeps it until there is a rule
+  porque:
+    es: No se guardan paquetes.
+    en: Packets are not kept.
+- texto:
+    es: No lo deja pasar
+    en: It does not let it through
+  correcta: true
+  porque:
+    es: Es denegar por defecto.
+    en: That is denying by default.
+- texto:
+    es: Lo devuelve cambiado al origen
+    en: It returns it modified to the source
+  porque:
+    es: Como mucho, contesta que no.
+    en: At most, it answers no.
+- texto:
+    es: Lo deja pasar
+    en: It lets it through
+  porque:
+    es: Así entraría todo lo que se ha olvidado.
+    en: That way everything forgotten would get in.
+pistas:
+- es: Mínimo privilegio, pero en la red.
+  en: Least privilege, but on the network.
+explicacion:
+  es: 'La [[politica-por-defecto|política por defecto]] segura es denegar: solo pasa lo permitido.'
+  en: 'The safe [[politica-por-defecto|default policy]] is to deny: only what is allowed gets through.'

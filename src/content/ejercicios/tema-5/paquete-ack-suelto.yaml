@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- filtrado-con-estado
+- el-problema-de-la-vuelta
+enunciado:
+  es: Llega de Internet un paquete TCP con la marca ACK, del puerto 443 al 50122 de recepción. Recepción
+    no ha abierto ninguna conexión. ¿Qué hace cada cortafuegos?
+  en: A TCP packet with the ACK flag arrives from the Internet, from port 443 to 50122 on reception. Reception
+    has not opened any connection. What does each firewall do?
+opciones:
+- texto:
+    es: Uno con estado lo deja pasar; uno sin estado, no
+    en: A stateful one lets it through; a stateless one does not
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Ninguno lo deja pasar, porque viene de Internet
+    en: Neither lets it through, because it comes from the Internet
+  porque:
+    es: El que no recuerda no puede saber que es falso.
+    en: The one that does not remember cannot know it is false.
+- texto:
+    es: Los dos lo dejan pasar, porque lleva la marca ACK
+    en: Both let it through, because it carries the ACK flag
+  porque:
+    es: Al que recuerda no le basta con la marca.
+    en: For the one that remembers, the flag is not enough.
+- texto:
+    es: Uno sin estado que admite ACK lo deja pasar; uno con estado, no
+    en: A stateless one that accepts ACK lets it through; a stateful one does not
+  correcta: true
+  porque:
+    es: El segundo busca la conexión y no la encuentra.
+    en: The second looks for the connection and does not find it.
+pistas:
+- es: ¿Quién puede saber si alguien lo había pedido?
+  en: Which one can know whether someone had asked for it?
+explicacion:
+  es: La marca ACK la pone quien envía. El [[filtrado-con-estado|filtrado con estado]] lo comprueba con
+    su propia lista.
+  en: The ACK flag is set by whoever sends. [[filtrado-con-estado|Stateful filtering]] checks it against
+    its own list.

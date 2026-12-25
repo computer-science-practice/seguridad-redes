@@ -1,0 +1,48 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- tabla-de-reglas
+enunciado:
+  es: 'Desde Internet, 198.51.100.7 intenta conectarse al 443 de 10.0.50.25, el servidor de correo. ¿Qué
+    número de regla decide?
+
+
+    | | Acción | Origen | Destino | Protocolo | Puerto |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Permitir | Cualquiera | 10.0.50.10 | TCP | 443 |
+
+    | 2 | Permitir | Cualquiera | 10.0.50.25 | TCP | 25 |
+
+    | 3 | Permitir | 10.0.10.0/24 | Cualquiera | TCP | 443 |
+
+    | 4 | Denegar | Cualquiera | Cualquiera | Cualquiera | Cualquiera |'
+  en: 'From the Internet, 198.51.100.7 tries to connect to 443 of 10.0.50.25, the mail server. Which rule
+    number decides?
+
+
+    | | Action | Source | Destination | Protocol | Port |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Allow | Any | 10.0.50.10 | TCP | 443 |
+
+    | 2 | Allow | Any | 10.0.50.25 | TCP | 25 |
+
+    | 3 | Allow | 10.0.10.0/24 | Any | TCP | 443 |
+
+    | 4 | Deny | Any | Any | Any | Any |'
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: Mira el destino y el puerto de cada regla.
+  en: Look at the destination and the port of each rule.
+explicacion:
+  es: 'La 1 es para otro equipo; la 2, para otro puerto; la 3, para otro origen. Llega a la 4, y se deniega:
+    [[tabla-de-reglas|de arriba abajo]].'
+  en: '1 is for another computer; 2, for another port; 3, for another source. It reaches 4, and is denied:
+    [[tabla-de-reglas|from top to bottom]].'

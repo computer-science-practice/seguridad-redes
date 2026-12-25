@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cortafuegos
+- lo-que-no-para-un-cortafuegos
+- cortafuegos-del-equipo
+enunciado:
+  es: Un gusano infecta un ordenador de la oficina y ataca a los otros veinte de la misma red. ¿Por qué
+    no lo para el cortafuegos que hay entre la clínica e Internet?
+  en: A worm infects a computer in the office and attacks the other twenty on the same network. Why does
+    the firewall between the clinic and the Internet not stop it?
+opciones:
+- texto:
+    es: Porque los gusanos usan siempre el puerto 443
+    en: Because worms always use port 443
+  porque:
+    es: Usan el del servicio que atacan.
+    en: They use that of the service they attack.
+- texto:
+    es: Porque no guarda el estado de las conexiones
+    en: Because it does not keep the state of the connections
+  porque:
+    es: Aunque lo guardara, no las ve.
+    en: Even if it did, it does not see them.
+- texto:
+    es: Porque ese tráfico no pasa por él
+    en: Because that traffic does not pass through it
+  correcta: true
+  porque:
+    es: Va de un equipo a otro por el switch.
+    en: It goes from one computer to another through the switch.
+- texto:
+    es: Porque la política por defecto es denegar
+    en: Because the default policy is to deny
+  porque:
+    es: Eso ayudaría, si pasara por él.
+    en: That would help, if it passed through it.
+pistas:
+- es: ¿Qué camino sigue un paquete entre dos equipos vecinos?
+  en: What path does a packet follow between two neighbouring computers?
+explicacion:
+  es: Un [[cortafuegos|cortafuegos]] solo decide sobre lo que lo cruza. Contra los vecinos, el [[cortafuegos-del-equipo|del
+    equipo]] o separar redes.
+  en: A [[cortafuegos|firewall]] only decides on what crosses it. Against neighbours, the [[cortafuegos-del-equipo|host
+    one]] or separating networks.

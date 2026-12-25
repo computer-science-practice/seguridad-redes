@@ -1,0 +1,68 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regla-tapada
+- tabla-de-reglas
+enunciado:
+  es: 'El proveedor que mantiene la web se conecta desde 198.51.100.20 al puerto 22 y no puede. ¿Qué cambio
+    lo arregla sin abrir nada más?
+
+
+    | | Acción | Origen | Destino | Protocolo | Puerto |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Denegar | 198.51.100.0/24 | Cualquiera | Cualquiera | Cualquiera |
+
+    | 2 | Permitir | Cualquiera | 10.0.50.10 | TCP | 443 |
+
+    | 3 | Permitir | 198.51.100.20 | 10.0.50.10 | TCP | 22 |
+
+    | 4 | Denegar | Cualquiera | Cualquiera | Cualquiera | Cualquiera |'
+  en: 'The supplier that maintains the website connects from 198.51.100.20 to port 22 and cannot. Which
+    change fixes it without opening anything else?
+
+
+    | | Action | Source | Destination | Protocol | Port |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Deny | 198.51.100.0/24 | Any | Any | Any |
+
+    | 2 | Allow | Any | 10.0.50.10 | TCP | 443 |
+
+    | 3 | Allow | 198.51.100.20 | 10.0.50.10 | TCP | 22 |
+
+    | 4 | Deny | Any | Any | Any | Any |'
+opciones:
+- texto:
+    es: Poner la regla 3 la primera
+    en: Putting rule 3 first
+  correcta: true
+  porque:
+    es: Así se mira antes que la que bloquea toda su red.
+    en: That way it is looked at before the one that blocks their whole network.
+- texto:
+    es: Poner la regla 3 después de la 4
+    en: Putting rule 3 after 4
+  porque:
+    es: Seguiría tapada, ahora por dos.
+    en: It would still be shadowed, now by two.
+- texto:
+    es: Cambiar la regla 2 para que valga cualquier puerto
+    en: Changing rule 2 so that any port is valid
+  porque:
+    es: No le sirve, y abriría la web a todos.
+    en: It is no use to them, and would open the website to everyone.
+- texto:
+    es: Quitar la regla 1
+    en: Removing rule 1
+  porque:
+    es: Abriría la web al resto de esa red.
+    en: It would open the website to the rest of that network.
+pistas:
+- es: ¿Qué regla lo está parando?
+  en: Which rule is stopping them?
+explicacion:
+  es: '198.51.100.20 está en 198.51.100.0/24: la 1 [[regla-tapada|tapa]] a la 3. La excepción va delante.'
+  en: '198.51.100.20 is in 198.51.100.0/24: 1 [[regla-tapada|shadows]] 3. The exception goes first.'

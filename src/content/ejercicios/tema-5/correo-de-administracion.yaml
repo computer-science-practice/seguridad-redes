@@ -1,0 +1,61 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-tapada
+enunciado:
+  es: 'Con estas reglas, ¿puede administración, 10.0.10.40, mandar correo por el puerto 25?
+
+
+    | | Acción | Origen | Destino | Protocolo | Puerto |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Denegar | 10.0.10.0/24 | Cualquiera | TCP | 25 |
+
+    | 2 | Permitir | 10.0.10.40 | Cualquiera | TCP | 25 |
+
+    | 3 | Permitir | 10.0.10.0/24 | Cualquiera | TCP | 443 |'
+  en: 'With these rules, can administration, 10.0.10.40, send email through port 25?
+
+
+    | | Action | Source | Destination | Protocol | Port |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Deny | 10.0.10.0/24 | Any | TCP | 25 |
+
+    | 2 | Allow | 10.0.10.40 | Any | TCP | 25 |
+
+    | 3 | Allow | 10.0.10.0/24 | Any | TCP | 443 |'
+opciones:
+- texto:
+    es: 'Sí: la regla 2 está hecha para ella'
+    en: 'Yes: rule 2 is made for it'
+  porque:
+    es: Lo está, pero no se llega a mirar.
+    en: It is, but it is never looked at.
+- texto:
+    es: 'Sí: gana siempre la regla más concreta'
+    en: 'Yes: the most specific rule always wins'
+  porque:
+    es: Gana la primera que cuadra.
+    en: The first one that matches wins.
+- texto:
+    es: 'No: ninguna regla habla de su dirección'
+    en: 'No: no rule mentions its address'
+  porque:
+    es: Hablan de ella la 1 y la 2.
+    en: 1 and 2 mention it.
+- texto:
+    es: 'No: la regla 1 la para antes de llegar a la 2'
+    en: 'No: rule 1 stops it before it reaches 2'
+  correcta: true
+  porque:
+    es: 10.0.10.40 está en 10.0.10.0/24.
+    en: 10.0.10.40 is in 10.0.10.0/24.
+pistas:
+- es: ¿Está esa dirección en la red de la primera regla?
+  en: Is that address in the first rule's network?
+explicacion:
+  es: 'La excepción tiene que ir antes que la norma: si no, queda [[regla-tapada|tapada]].'
+  en: 'The exception has to go before the rule: otherwise it is [[regla-tapada|shadowed]].'
