@@ -1,0 +1,6 @@
+nombre: { es: "Cookie de sesión", en: "Session cookie" }
+tipo: definicion
+definicion:
+  es: "Número al azar que identifica una sesión ya abierta. Quien la roba entra sin contraseña ni segundo factor."
+  en: "Random number that identifies an already open session. Whoever steals it gets in without a password or second factor."
+relacionados: [secuestro-de-sesion, xss]

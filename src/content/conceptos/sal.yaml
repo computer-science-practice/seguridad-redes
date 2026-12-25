@@ -1,0 +1,7 @@
+nombre: { es: "Sal", en: "Salt" }
+tipo: definicion
+definicion:
+  es: "Valor al azar, distinto por persona, que se mezcla con la contraseña antes de resumir. No es secreto."
+  en: "Random value, different for each person, mixed with the password before hashing. It is not secret."
+alias: { es: ["salt"], en: ["salting"] }
+relacionados: [guardar-contrasenas, funciones-lentas]

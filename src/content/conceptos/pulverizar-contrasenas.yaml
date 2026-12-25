@@ -1,0 +1,7 @@
+nombre: { es: "Pulverización de contraseñas", en: "Password spraying" }
+tipo: definicion
+definicion:
+  es: "Probar una contraseña muy común en todas las cuentas, sin llegar al límite de intentos de ninguna."
+  en: "Trying one very common password on all the accounts, without reaching any account's limit of attempts."
+alias: { es: ["password spraying"], en: ["spraying"] }
+relacionados: [relleno-de-credenciales, correlacion]

@@ -1,0 +1,10 @@
+nombre: { es: "OAuth 2.0", en: "OAuth 2.0" }
+tipo: definicion
+definicion:
+  es: "Da a un programa un permiso limitado, con una ficha que caduca, sin darle la contraseña."
+  en: "It gives a program a limited permission, with a token that expires, without giving it the password."
+alias: { es: ["token"], en: ["token"] }
+relacionados: [inicio-de-sesion-unico, minimo-privilegio]
+errores:
+  - es: "Usarlo para saber quién es alguien: para eso está OpenID Connect."
+    en: "Using it to know who someone is: that is what OpenID Connect is for."

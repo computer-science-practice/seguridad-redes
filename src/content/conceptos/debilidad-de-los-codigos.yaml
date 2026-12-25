@@ -1,0 +1,6 @@
+nombre: { es: "Límites de los códigos", en: "Limits of codes" }
+tipo: regla
+definicion:
+  es: "Un código se puede pedir en una página falsa y usar al momento. Por SMS, además, se puede robar el número."
+  en: "A code can be asked for on a fake page and used at once. With SMS, the number can be stolen as well."
+relacionados: [codigos-totp, passkeys, phishing]

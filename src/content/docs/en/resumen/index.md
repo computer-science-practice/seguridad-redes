@@ -31,7 +31,7 @@ A condensed version of each topic, for revision.
 
 11. [Applied cryptography](tema-11/)
 12. [Certificates and PKI](tema-12/)
-13. Authentication
+13. [Authentication](tema-13/)
 
 ## Secure protocols
 

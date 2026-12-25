@@ -1,0 +1,6 @@
+nombre: { es: "Desafío y respuesta", en: "Challenge and response" }
+tipo: definicion
+definicion:
+  es: "El servidor manda un número nuevo y el cliente responde con algo calculado con él y el secreto. El secreto no viaja."
+  en: "The server sends a new number and the client answers with something calculated with it and the secret. The secret does not travel."
+relacionados: [passkeys, { id: redes-computadores/ataque-de-repeticion, nombre: { es: "Ataque de repetición", en: "Replay attack" } }, { id: redes-computadores/nonce, nombre: { es: "Nonce", en: "Nonce" } }]

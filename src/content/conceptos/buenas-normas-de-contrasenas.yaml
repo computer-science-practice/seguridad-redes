@@ -1,0 +1,6 @@
+nombre: { es: "Buenas normas de contraseñas", en: "Good password rules" }
+tipo: regla
+definicion:
+  es: "Largas, sin exigir símbolos ni cambios periódicos, y rechazando las comunes y las filtradas."
+  en: "Long, without requiring symbols or periodic changes, and rejecting the common and leaked ones."
+relacionados: [gestor-de-contrasenas, combinaciones-de-una-contrasena]

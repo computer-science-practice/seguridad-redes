@@ -1,0 +1,10 @@
+nombre: { es: "Factores y MFA", en: "Factors and MFA" }
+tipo: definicion
+definicion:
+  es: "Algo que sabes, algo que tienes y algo que eres. La autenticación multifactor junta dos de clases distintas."
+  en: "Something you know, something you have and something you are. Multi-factor authentication joins two of different classes."
+alias: { es: ["MFA", "segundo factor"], en: ["MFA", "second factor"] }
+relacionados: [codigos-totp, passkeys, biometria]
+errores:
+  - es: "Contar dos contraseñas como dos factores."
+    en: "Counting two passwords as two factors."

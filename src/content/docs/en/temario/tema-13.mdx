@@ -1,0 +1,221 @@
+---
+title: 'Topic 13. Authentication'
+description: 'Proving who you are: passwords and how they are stored, second factor, passkeys, challenges, Kerberos, RADIUS, single sign-on and sessions.'
+sidebar:
+  label: '13. Authentication'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Marta arrives at reception and switches on the computer. She has to prove she is Marta. It seems easy: a password. But passwords are guessed, stolen and repeated, and a huge number of attacks start there.
+
+## Three different questions
+
+<Explica concepto="identificar-autenticar-autorizar">
+
+They are often confused, and they are three steps:
+
+- **Identifying yourself**: saying who you are. "I am marta".
+- **Authenticating yourself**: proving it. The password, for example.
+- **Authorising**: deciding what you can do. Marta sees appointments, not invoices.
+
+</Explica>
+
+<Explica concepto="factores-de-autenticacion">
+
+There are three classes of proof, the **factors**:
+
+- Something you **know**: a password, a PIN.
+- Something you **have**: a phone, a USB key.
+- Something you **are**: your fingerprint, your face.
+
+**Multi-factor authentication** (MFA) asks for proofs of **different classes**. Two passwords are still a single factor.
+
+</Explica>
+
+## Passwords
+
+<Explica concepto="adivinar-en-linea-o-sin-conexion">
+
+There are two ways of guessing a password:
+
+- **Online**: trying on the login page. The server can slow it down: a few attempts per minute.
+- **Offline**: the attacker has stolen the password database and tries at home, at millions per second, with nobody slowing them down.
+
+</Explica>
+
+<Explica concepto="guardar-contrasenas">
+
+That is why a password is **never stored as it is**. A hash is stored, and on logging in what was typed is hashed and compared. But a plain SHA-256 is no good: it is too **fast**, and whoever steals the list tries thousands of millions per second.
+
+</Explica>
+
+<Explica concepto="sal">
+
+The **salt** is a random value, different for each person, which is mixed with their password before hashing and stored next to it. It is not secret. It achieves two things: two people with the same password have different hashes, and tables calculated beforehand are no use. **Each person has to be attacked separately**.
+
+</Explica>
+
+<Explica concepto="funciones-lentas">
+
+In addition, a function made to be **slow** and to use up memory is employed: **Argon2id** is the recommended one; scrypt and bcrypt are also good. If checking one takes a tenth of a second, Marta does not mind, and the thief is slowed down from thousands of millions to a few per second and core.
+
+</Explica>
+
+<Explica concepto="relleno-de-credenciales">
+
+The most common thing is not guessing, but **reusing**. In **credential stuffing**, pairs of email and password stolen from **another** website are tried on one. It works because people repeat passwords.
+
+</Explica>
+
+<Explica concepto="pulverizar-contrasenas">
+
+In **password spraying**, **one** very common password, such as `Clinica2026`, is tried on **all** the accounts. Nobody reaches the limit of attempts, so locking accounts does not stop it. It can be seen by looking at the whole.
+
+</Explica>
+
+<Explica concepto="buenas-normas-de-contrasenas">
+
+What the NIST guide (SP 800-63B) recommends today surprises many people:
+
+- **Long**: at least 15 characters if it is the only thing asked for; 8 if there is another factor.
+- **Without requiring** capitals, digits and symbols: people end up with `Verano2026!`.
+- **Without changing them every three months**, only when they are suspected of having been stolen.
+- **Rejecting** the common ones and those that have already been leaked.
+- Allowing **pasting**, so that a manager can be used.
+
+</Explica>
+
+<Explica concepto="gestor-de-contrasenas">
+
+A **password manager** makes up a different, long one for each site and stores them encrypted. You only have to remember its own. And it protects from phishing: it fills in nothing if the name of the site is not the one it knows.
+
+</Explica>
+
+<Explica concepto="combinaciones-de-una-contrasena">
+
+If it is chosen **at random**, the number of possible passwords is (symbols)^(length). Eight lower-case letters: 26⁸, about 209 000 million. Twelve: 26¹², almost 460 000 times more. **Lengthening beats complicating**. If a person chooses it, this sum does not hold: `fernando` is eight lower-case letters and is on every list.
+
+</Explica>
+
+## The second factor
+
+<Explica concepto="codigos-totp">
+
+Code apps use **TOTP**. On activating it, the server and the phone share a secret, the one in the QR code. Afterwards, both calculate an HMAC of that secret with the **time**, in 30-second slots, and obtain six digits. No connection is needed, but the clocks do have to be right.
+
+</Explica>
+
+<Explica concepto="debilidad-de-los-codigos">
+
+A six-digit code can be **asked for by deceit**. The fake page asks for it and uses it at once on the real one. Those arriving by **SMS** are even weaker: someone can convince the phone company to transfer your number to them.
+
+With "is it you? Accept" prompts, the trick is to send dozens at three in the morning, until one is accepted out of tiredness. That is why many now ask you to type the number shown on the screen.
+
+Even so, any second factor is much better than none.
+
+</Explica>
+
+<Explica concepto="passkeys">
+
+What does resist phishing are **FIDO2 keys** and **passkeys**. Your device creates a key pair **for each site** and keeps the private one. To log in, the site sends a challenge and the device signs it, after asking for your fingerprint or a PIN.
+
+The signature includes the **name of the site**, and the browser puts it there, not you. On a fake page, the signature would be for the fake page and would be no use on the real one. Besides, the site only stores a public key: stealing it is no use at all.
+
+</Explica>
+
+<Explica concepto="biometria">
+
+A **fingerprint or face** system gives a likeness, not a yes or a no, and you have to choose where the line is drawn. If it is strict, it rejects its owner; if it is lax, it accepts someone else. And a fingerprint cannot be changed if it is copied. That is why it is normally only used to **unlock your device**, without leaving it.
+
+</Explica>
+
+<Explica concepto="recuperar-una-cuenta">
+
+An account is as secure as its weakest path. If there is a passkey, but "I have forgotten my password" only asks for your dog's name, that is the door. **Recovery** has to demand the same: codes saved at the start, a second key or going in person.
+
+</Explica>
+
+## Proving it over the network
+
+<Explica concepto="desafio-y-respuesta">
+
+Sending the password over the network is risky, and sending its hash fixes nothing: whoever records it can replay it. In **challenge and response**, the server sends a new number and the client answers with something calculated from it and the secret. The secret does not travel, and the recorded answer is no good for the next number.
+
+</Explica>
+
+<Explica concepto="servidor-de-autenticacion">
+
+The clinic has fifteen programs and sixty people. If each program keeps its own accounts, when someone leaves they have to be deleted in fifteen places. A central **directory** with the people and their groups is better. The protocol most used to query it is **LDAP**.
+
+</Explica>
+
+<Explica concepto="kerberos">
+
+**Kerberos** lets you log in once and use all the network's services, without sending the password to any of them. There is a **key centre** (KDC) that everyone trusts:
+
+<Diagrama nombre="tema-13/kerberos" />
+
+1. Marta proves who she is to the centre and receives a **general ticket** (TGT), which is good for a few hours.
+2. When she wants to open the files, she shows the TGT and receives a **ticket** for that service.
+3. She shows that ticket to the file server, which checks that the centre made it.
+
+</Explica>
+
+<Explica concepto="tique-de-kerberos">
+
+A **ticket** is encrypted with the key of the service it is for: Marta carries it, but cannot read or change it. Inside are her name, a key for talking to the service and the time it expires. So that a stolen one is not replayed, Marta adds the time encrypted with that key: the clocks have to be almost equal, with five minutes' margin.
+
+Everything depends on the centre: if it goes down, nobody gets in, and if someone takes it, they can pass themselves off as anyone. It is what **Active Directory** uses, on networks with Windows.
+
+</Explica>
+
+<Explica concepto="radius">
+
+When the one asking is a network device, such as a Wi-Fi access point or a VPN concentrator, **RADIUS** is used. The device has no accounts: it passes the request to the RADIUS server, which answers yes or no, and which network that person goes to.
+
+</Explica>
+
+<Explica concepto="portal-cautivo">
+
+The **captive portal** is the page that appears when you connect to a hotel's Wi-Fi. The network cuts everything off until you accept the conditions or enter a code. It controls who goes out to the Internet, but **does not encrypt** the Wi-Fi, and as it usually recognises you by your MAC address, someone else can copy it.
+
+</Explica>
+
+## Logging in on the web
+
+<Explica concepto="inicio-de-sesion-unico">
+
+With **single sign-on** (SSO), a website does not ask you for a password: it sends you to an **identity provider**, which authenticates you and returns a **signed** message saying who you are. The most used standards are **SAML**, in companies, and **OpenID Connect**.
+
+A single account to protect well, and a single one to close when someone leaves. Also a single one to steal: that is why it always has a second factor.
+
+</Explica>
+
+<Explica concepto="oauth">
+
+**OAuth 2.0** solves something else: giving a program **permission** without giving it your password. "This application will be able to see your calendar". The program receives a **token** limited to that and with an expiry. OAuth authorises; **OpenID Connect** is the layer added to it to authenticate.
+
+</Explica>
+
+<Explica concepto="sesion-web">
+
+After you log in, the website gives you a **session cookie**: a long random number that your browser sends with each request. Whoever steals it gets in **without a password and without a second factor**. That is why it is marked as `Secure` (only over HTTPS) and `HttpOnly` (programs on the page cannot read it), expires, and is changed for another on logging in.
+
+</Explica>
+
+<Explica concepto="altas-y-bajas">
+
+Half of the work is administrative: creating accounts with just the right permissions, changing them if the person changes job and **closing the account the day they leave**. Permissions are given to **roles** ("reception"), not to people, and are gone over every so often.
+
+</Explica>
+
+## To practise
+
+1. How many factors are there in "password and the name of your first school"?
+2. Why can the salt be stored unencrypted?
+3. A website emails you your password when you forget it. What have you found out?
+4. What happens in Kerberos if Marta's clock is an hour slow?
+5. Write the steps for closing the account of a person who is leaving the clinic today.

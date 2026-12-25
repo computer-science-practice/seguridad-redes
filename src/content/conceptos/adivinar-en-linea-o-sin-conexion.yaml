@@ -1,0 +1,6 @@
+nombre: { es: "Adivinar en línea y sin conexión", en: "Online and offline guessing" }
+tipo: definicion
+definicion:
+  es: "En línea, el servidor limita los intentos. Sin conexión, el atacante tiene la lista robada y prueba sin límite."
+  en: "Online, the server limits the attempts. Offline, the attacker has the stolen list and tries without limit."
+relacionados: [guardar-contrasenas, funciones-lentas, limitar-el-ritmo]

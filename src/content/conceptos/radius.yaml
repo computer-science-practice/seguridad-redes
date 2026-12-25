@@ -1,0 +1,6 @@
+nombre: { es: "RADIUS", en: "RADIUS" }
+tipo: definicion
+definicion:
+  es: "Protocolo con el que un punto de acceso o una VPN pregunta a un servidor central si alguien puede entrar."
+  en: "Protocol with which an access point or a VPN asks a central server whether someone can come in."
+relacionados: [servidor-de-autenticacion, portal-cautivo]

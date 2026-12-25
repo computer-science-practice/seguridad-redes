@@ -1,0 +1,6 @@
+nombre: { es: "Gestor de contraseñas", en: "Password manager" }
+tipo: definicion
+definicion:
+  es: "Programa que inventa una contraseña distinta por sitio y las guarda cifradas. No rellena en un sitio que no conoce."
+  en: "Program that makes up a different password per site and stores them encrypted. It does not fill in on a site it does not know."
+relacionados: [relleno-de-credenciales, buenas-normas-de-contrasenas, phishing]

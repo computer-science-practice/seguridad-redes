@@ -1,0 +1,221 @@
+---
+title: 'Tema 13. Autenticación'
+description: 'Demostrar quién eres: contraseñas y cómo se guardan, segundo factor, passkeys, desafíos, Kerberos, RADIUS, inicio de sesión único y sesiones.'
+sidebar:
+  label: '13. Autenticación'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Marta llega a recepción y enciende el ordenador. Tiene que demostrar que es Marta. Parece fácil: una contraseña. Pero las contraseñas se adivinan, se roban y se repiten, y por ahí empiezan muchísimos ataques.
+
+## Tres preguntas distintas
+
+<Explica concepto="identificar-autenticar-autorizar">
+
+Se confunden mucho, y son tres pasos:
+
+- **Identificarse**: decir quién eres. "Soy marta".
+- **Autenticarse**: demostrarlo. La contraseña, por ejemplo.
+- **Autorizar**: decidir qué puedes hacer. Marta ve citas, no facturas.
+
+</Explica>
+
+<Explica concepto="factores-de-autenticacion">
+
+Hay tres clases de pruebas, los **factores**:
+
+- Algo que **sabes**: una contraseña, un PIN.
+- Algo que **tienes**: un móvil, una llave USB.
+- Algo que **eres**: la huella, la cara.
+
+La **autenticación multifactor** (MFA) pide pruebas de **clases distintas**. Dos contraseñas siguen siendo un solo factor.
+
+</Explica>
+
+## Contraseñas
+
+<Explica concepto="adivinar-en-linea-o-sin-conexion">
+
+Hay dos maneras de adivinar una contraseña:
+
+- **En línea**: probando en la página de entrada. El servidor puede frenar: unos pocos intentos por minuto.
+- **Sin conexión**: el atacante ha robado la base de datos de contraseñas y prueba en su casa, a millones por segundo, sin que nadie lo frene.
+
+</Explica>
+
+<Explica concepto="guardar-contrasenas">
+
+Por eso una contraseña **nunca se guarda tal cual**. Se guarda un resumen, y al entrar se resume lo tecleado y se compara. Pero un SHA-256 a secas no vale: es demasiado **rápido**, y quien roba la lista prueba miles de millones por segundo.
+
+</Explica>
+
+<Explica concepto="sal">
+
+La **sal** es un valor al azar, distinto para cada persona, que se mezcla con su contraseña antes de resumir y se guarda al lado. No es secreta. Consigue dos cosas: dos personas con la misma contraseña tienen resúmenes distintos, y no sirven las tablas calculadas de antemano. Hay que atacar **a cada persona por separado**.
+
+</Explica>
+
+<Explica concepto="funciones-lentas">
+
+Además se usa una función hecha para ser **lenta** y gastar memoria: **Argon2id** es la recomendada; también valen scrypt y bcrypt. Si comprobar una cuesta una décima de segundo, a Marta le da igual, y al ladrón le frena de miles de millones a unas pocas por segundo y núcleo.
+
+</Explica>
+
+<Explica concepto="relleno-de-credenciales">
+
+Lo más común no es adivinar, sino **reutilizar**. En el **relleno de credenciales** (en inglés, *credential stuffing*) se prueban en una web las parejas de correo y contraseña robadas en **otra**. Funciona porque la gente repite contraseña.
+
+</Explica>
+
+<Explica concepto="pulverizar-contrasenas">
+
+En la **pulverización** (en inglés, *password spraying*) se prueba **una** contraseña muy común, como `Clinica2026`, en **todas** las cuentas. Nadie llega al límite de intentos, así que bloquear cuentas no la para. Se ve mirando el conjunto.
+
+</Explica>
+
+<Explica concepto="buenas-normas-de-contrasenas">
+
+Lo que recomienda hoy la guía del NIST (SP 800-63B) sorprende a mucha gente:
+
+- **Largas**: 15 caracteres como mínimo si es lo único que se pide; 8 si hay otro factor.
+- **Sin obligar** a poner mayúsculas, cifras y símbolos: la gente acaba en `Verano2026!`.
+- **Sin cambiarlas cada tres meses**, solo cuando se sospecha que se han robado.
+- **Rechazar** las comunes y las que ya se han filtrado.
+- Dejar **pegar**, para que se pueda usar un gestor.
+
+</Explica>
+
+<Explica concepto="gestor-de-contrasenas">
+
+Un **gestor de contraseñas** inventa una distinta y larga para cada sitio y las guarda cifradas. Solo hay que recordar la suya. Y protege del phishing: no rellena nada si el nombre del sitio no es el que conoce.
+
+</Explica>
+
+<Explica concepto="combinaciones-de-una-contrasena">
+
+Si se elige **al azar**, el número de contraseñas posibles es (símbolos)^(longitud). Ocho minúsculas: 26⁸, unos 209 000 millones. Doce: 26¹², casi 460 000 veces más. **Alargar gana a complicar**. Si la elige una persona, esta cuenta no vale: `fernando` son ocho minúsculas y está en todas las listas.
+
+</Explica>
+
+## El segundo factor
+
+<Explica concepto="codigos-totp">
+
+Las aplicaciones de códigos usan **TOTP**. Al activarla, el servidor y el móvil comparten un secreto, el del código QR. Después, los dos calculan un HMAC de ese secreto con la **hora**, en tramos de 30 segundos, y sacan seis cifras. No hace falta conexión, pero sí tener los relojes en hora.
+
+</Explica>
+
+<Explica concepto="debilidad-de-los-codigos">
+
+Un código de seis cifras se puede **pedir por engaño**. La página falsa lo pregunta y lo usa al momento en la verdadera. Los que llegan por **SMS** son aún más débiles: alguien puede convencer a la compañía de teléfono de que le pase tu número.
+
+Con los avisos de "¿eres tú? Aceptar", el truco es mandar decenas a las tres de la noche, hasta que se acepta uno por cansancio. Por eso muchos piden ahora escribir el número que sale en la pantalla.
+
+Aun así, cualquier segundo factor es mucho mejor que ninguno.
+
+</Explica>
+
+<Explica concepto="passkeys">
+
+Lo que sí resiste el phishing son las **llaves FIDO2** y las **passkeys**. Tu aparato crea un par de claves **para cada sitio** y guarda la privada. Para entrar, el sitio manda un desafío y el aparato lo firma, tras pedirte la huella o un PIN.
+
+La firma incluye el **nombre del sitio**, y lo pone el navegador, no tú. En una página falsa, la firma sería para la página falsa y no serviría en la verdadera. Además, el sitio solo guarda una clave pública: robarla no sirve de nada.
+
+</Explica>
+
+<Explica concepto="biometria">
+
+Un sistema de **huella o cara** da un parecido, no un sí o un no, y hay que elegir dónde se pone la raya. Si es exigente, rechaza a su dueño; si es blando, acepta a otro. Y una huella no se puede cambiar si se la copian. Por eso lo normal es que solo sirva para **desbloquear tu aparato**, sin salir de él.
+
+</Explica>
+
+<Explica concepto="recuperar-una-cuenta">
+
+Una cuenta es tan segura como su camino más débil. Si hay passkey, pero "he olvidado mi clave" solo pregunta el nombre de tu perro, esa es la puerta. La **recuperación** tiene que exigir lo mismo: códigos guardados al principio, una segunda llave o ir en persona.
+
+</Explica>
+
+## Demostrarlo por la red
+
+<Explica concepto="desafio-y-respuesta">
+
+Mandar la contraseña por la red es arriesgado, y mandar su resumen no arregla nada: quien lo grabe puede repetirlo. En el **desafío y respuesta**, el servidor manda un número nuevo y el cliente contesta con algo calculado a partir de él y del secreto. El secreto no viaja, y la respuesta grabada no vale para el número siguiente.
+
+</Explica>
+
+<Explica concepto="servidor-de-autenticacion">
+
+La clínica tiene quince programas y sesenta personas. Si cada programa guarda sus cuentas, cuando alguien se va hay que borrarlo en quince sitios. Es mejor un **directorio** central con las personas y sus grupos. El protocolo más usado para consultarlo es **LDAP**.
+
+</Explica>
+
+<Explica concepto="kerberos">
+
+**Kerberos** permite entrar una vez y usar todos los servicios de la red, sin mandar la contraseña a ninguno. Hay un **centro de claves** (KDC) en el que todos confían:
+
+<Diagrama nombre="tema-13/kerberos" />
+
+1. Marta demuestra quién es al centro y recibe un **tique general** (TGT), que vale unas horas.
+2. Cuando quiere abrir los ficheros, enseña el TGT y recibe un **tique** para ese servicio.
+3. Enseña ese tique al servidor de ficheros, que comprueba que lo hizo el centro.
+
+</Explica>
+
+<Explica concepto="tique-de-kerberos">
+
+Un **tique** va cifrado con la clave del servicio al que va: Marta lo lleva, pero no puede leerlo ni cambiarlo. Dentro va su nombre, una clave para hablar con el servicio y la hora a la que caduca. Para que no se repita uno robado, Marta añade la hora cifrada con esa clave: los relojes tienen que ir casi iguales, con cinco minutos de margen.
+
+Todo depende del centro: si cae, nadie entra, y si alguien lo toma, puede hacerse pasar por cualquiera. Es lo que usa **Active Directory**, en las redes con Windows.
+
+</Explica>
+
+<Explica concepto="radius">
+
+Cuando quien pregunta es un aparato de la red, como un punto de acceso Wi-Fi o un concentrador de VPN, se usa **RADIUS**. El aparato no tiene cuentas: pasa la petición al servidor RADIUS, que contesta sí o no, y a qué red va esa persona.
+
+</Explica>
+
+<Explica concepto="portal-cautivo">
+
+El **portal cautivo** es la página que aparece al conectarte a la Wi-Fi de un hotel. La red corta todo hasta que aceptas las condiciones o pones un código. Controla quién sale a Internet, pero **no cifra** la Wi-Fi, y como suele reconocerte por la dirección MAC, otro puede copiarla.
+
+</Explica>
+
+## Entrar en la web
+
+<Explica concepto="inicio-de-sesion-unico">
+
+Con el **inicio de sesión único** (SSO), una web no te pide contraseña: te manda a un **proveedor de identidad**, que te autentica y le devuelve un mensaje **firmado** diciendo quién eres. Las normas más usadas son **SAML**, en empresas, y **OpenID Connect**.
+
+Una sola cuenta que proteger bien, y una sola que cerrar cuando alguien se va. También una sola que robar: por eso lleva siempre segundo factor.
+
+</Explica>
+
+<Explica concepto="oauth">
+
+**OAuth 2.0** resuelve otra cosa: dar **permiso** a un programa sin darle tu contraseña. "Esta aplicación podrá ver tu calendario". El programa recibe una **ficha** (en inglés, *token*) limitada a eso y con caducidad. OAuth autoriza; **OpenID Connect** es la capa que se le añade para autenticar.
+
+</Explica>
+
+<Explica concepto="sesion-web">
+
+Después de entrar, la web te da una **cookie de sesión**: un número largo al azar que tu navegador manda en cada petición. Quien la robe entra **sin contraseña y sin segundo factor**. Por eso se marca como `Secure` (solo por HTTPS) y `HttpOnly` (los programas de la página no pueden leerla), caduca, y se cambia por otra al entrar.
+
+</Explica>
+
+<Explica concepto="altas-y-bajas">
+
+La mitad del trabajo es administrativo: dar de alta con los permisos justos, cambiarlos si la persona cambia de puesto y **cerrar la cuenta el día que se va**. Los permisos se dan a **papeles** ("recepción"), no a personas, y se repasan cada cierto tiempo.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Cuántos factores hay en "contraseña y el nombre de tu primer colegio"?
+2. ¿Por qué la sal puede guardarse sin cifrar?
+3. Una web te manda por correo tu contraseña cuando la olvidas. ¿Qué has averiguado?
+4. ¿Qué pasa en Kerberos si el reloj de Marta va una hora atrasado?
+5. Escribe los pasos para dar de baja a una persona que deja la clínica hoy.

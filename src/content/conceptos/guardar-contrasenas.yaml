@@ -1,0 +1,6 @@
+nombre: { es: "Cómo se guarda una contraseña", en: "How a password is stored" }
+tipo: regla
+definicion:
+  es: "Nunca tal cual: un resumen con sal hecho con una función lenta."
+  en: "Never as it is: a salted hash made with a slow function."
+relacionados: [sal, funciones-lentas]

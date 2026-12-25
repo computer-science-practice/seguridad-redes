@@ -1,0 +1,6 @@
+nombre: { es: "Identificar, autenticar y autorizar", en: "Identifying, authenticating and authorising" }
+tipo: definicion
+definicion:
+  es: "Decir quién eres, demostrarlo, y decidir qué puedes hacer."
+  en: "Saying who you are, proving it, and deciding what you can do."
+relacionados: [factores-de-autenticacion, minimo-privilegio]

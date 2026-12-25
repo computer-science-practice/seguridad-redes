@@ -1,0 +1,7 @@
+nombre: { es: "Códigos TOTP", en: "TOTP codes" }
+tipo: definicion
+definicion:
+  es: "Seis cifras que salen de un HMAC del secreto compartido y la hora, en tramos de 30 segundos."
+  en: "Six digits obtained from an HMAC of the shared secret and the time, in 30-second slots."
+alias: { es: ["TOTP"], en: ["TOTP"] }
+relacionados: [hmac, debilidad-de-los-codigos, hora-sincronizada]

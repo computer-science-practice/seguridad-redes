@@ -1,0 +1,9 @@
+nombre: { es: "Contar contraseñas posibles", en: "Counting possible passwords" }
+tipo: metodo
+definicion:
+  es: "Al azar, hay símbolos elevado a longitud. Alargar gana a complicar."
+  en: "At random, there are symbols to the power of length. Lengthening beats complicating."
+ejemplo:
+  es: "26⁸ ≈ 2,1 · 10¹¹; 26¹² ≈ 9,5 · 10¹⁶."
+  en: "26⁸ ≈ 2,1 · 10¹¹; 26¹² ≈ 9,5 · 10¹⁶."
+relacionados: [bits-de-seguridad, buenas-normas-de-contrasenas]

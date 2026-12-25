@@ -1,0 +1,7 @@
+nombre: { es: "Relleno de credenciales", en: "Credential stuffing" }
+tipo: definicion
+definicion:
+  es: "Probar en una web las contraseñas robadas en otra."
+  en: "Trying on one website the passwords stolen from another."
+alias: { es: ["credential stuffing"], en: ["stuffing"] }
+relacionados: [pulverizar-contrasenas, gestor-de-contrasenas]

@@ -1,0 +1,6 @@
+nombre: { es: "Recuperación de una cuenta", en: "Account recovery" }
+tipo: regla
+definicion:
+  es: "Tiene que ser tan fuerte como la entrada normal, porque es otra puerta."
+  en: "It has to be as strong as the normal login, because it is another door."
+relacionados: [passkeys]

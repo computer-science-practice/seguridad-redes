@@ -1,0 +1,6 @@
+nombre: { es: "Portal cautivo", en: "Captive portal" }
+tipo: definicion
+definicion:
+  es: "Página que hay que pasar para salir a Internet en una red de invitados. No cifra la Wi-Fi."
+  en: "Page that has to be passed to get out to the Internet on a guest network. It does not encrypt the Wi-Fi."
+relacionados: [red-de-invitados, radius]

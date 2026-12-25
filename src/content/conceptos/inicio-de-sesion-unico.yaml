@@ -1,0 +1,7 @@
+nombre: { es: "Inicio de sesión único (SSO)", en: "Single sign-on (SSO)" }
+tipo: definicion
+definicion:
+  es: "Un proveedor de identidad autentica a la persona y se lo dice a las webs con un mensaje firmado."
+  en: "An identity provider authenticates the person and tells the websites with a signed message."
+alias: { es: ["SSO", "SAML", "OpenID Connect"], en: ["SSO", "SAML", "OpenID Connect"] }
+relacionados: [oauth, kerberos]

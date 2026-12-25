@@ -1,0 +1,6 @@
+nombre: { es: "Tique de Kerberos", en: "Kerberos ticket" }
+tipo: definicion
+definicion:
+  es: "Mensaje cifrado con la clave del servicio, con el nombre de la persona, una clave de sesión y su caducidad."
+  en: "Message encrypted with the service's key, with the person's name, a session key and its expiry."
+relacionados: [kerberos, hora-sincronizada]

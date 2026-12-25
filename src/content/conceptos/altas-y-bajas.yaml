@@ -1,0 +1,6 @@
+nombre: { es: "Altas, cambios y bajas", en: "Joining, changing and leaving" }
+tipo: metodo
+definicion:
+  es: "Permisos por papeles, revisados cada cierto tiempo, y cuenta cerrada el día que la persona se va."
+  en: "Permissions by role, reviewed every so often, and the account closed the day the person leaves."
+relacionados: [minimo-privilegio, servidor-de-autenticacion]

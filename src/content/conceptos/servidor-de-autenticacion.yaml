@@ -1,0 +1,7 @@
+nombre: { es: "Directorio y LDAP", en: "Directory and LDAP" }
+tipo: definicion
+definicion:
+  es: "Sitio central con las personas y sus grupos, que los programas consultan. LDAP es el protocolo más usado."
+  en: "Central place with the people and their groups, which programs query. LDAP is the most used protocol."
+alias: { es: ["LDAP", "directorio"], en: ["LDAP", "directory"] }
+relacionados: [kerberos, altas-y-bajas]

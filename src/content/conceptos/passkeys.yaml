@@ -1,0 +1,7 @@
+nombre: { es: "Passkeys y FIDO2", en: "Passkeys and FIDO2" }
+tipo: definicion
+definicion:
+  es: "Un par de claves por sitio. El aparato firma un desafío junto con el nombre del sitio, y por eso resisten el phishing."
+  en: "One key pair per site. The device signs a challenge together with the name of the site, and that is why they resist phishing."
+alias: { es: ["FIDO2", "WebAuthn"], en: ["FIDO2", "WebAuthn"] }
+relacionados: [desafio-y-respuesta, debilidad-de-los-codigos]

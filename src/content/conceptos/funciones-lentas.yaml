@@ -1,0 +1,7 @@
+nombre: { es: "Funciones lentas para contraseñas", en: "Slow password functions" }
+tipo: definicion
+definicion:
+  es: "Hechas para gastar tiempo y memoria en cada intento: Argon2id, scrypt, bcrypt."
+  en: "Made to use up time and memory on each attempt: Argon2id, scrypt, bcrypt."
+alias: { es: ["Argon2id", "bcrypt"], en: ["Argon2id", "bcrypt"] }
+relacionados: [guardar-contrasenas, adivinar-en-linea-o-sin-conexion]

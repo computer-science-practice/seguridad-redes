@@ -1,0 +1,7 @@
+nombre: { es: "Kerberos", en: "Kerberos" }
+tipo: definicion
+definicion:
+  es: "Protocolo con un centro de claves que da tiques. Se entra una vez y se usan todos los servicios sin mandar la contraseña."
+  en: "Protocol with a key centre that hands out tickets. You log in once and use all the services without sending the password."
+alias: { es: ["KDC", "TGT"], en: ["KDC", "TGT"] }
+relacionados: [tique-de-kerberos, inicio-de-sesion-unico]

@@ -1,0 +1,12 @@
+tipo: mensajes
+descripcion: "El intercambio de Kerberos en tres pasos. Primero, el ordenador de Marta demuestra al centro de claves quién es y recibe un tique general. Después, enseña ese tique y pide uno para el servidor de ficheros. Por último, presenta el segundo tique al servidor de ficheros, que responde.|The Kerberos exchange in three steps. First, Marta's computer proves to the key centre who she is and receives a general ticket. Then, it shows that ticket and asks for one for the file server. Finally, it presents the second ticket to the file server, which answers."
+escala: 34
+equipos: { cliente: "Marta", kdc: "Centro de claves|Key centre", servidor: "Ficheros|Files" }
+separacion: 230
+mensajes:
+  - { de: cliente, a: kdc, sale: 0, llega: 1, texto: "Soy Marta (hora cifrada)|I am Marta (encrypted time)" }
+  - { de: kdc, a: cliente, sale: 1.3, llega: 2.3, texto: "Tique general (TGT)|General ticket (TGT)" }
+  - { de: cliente, a: kdc, sale: 3.2, llega: 4.2, texto: "TGT, quiero Ficheros|TGT, I want Files" }
+  - { de: kdc, a: cliente, sale: 4.5, llega: 5.5, texto: "Tique para Ficheros|Ticket for Files" }
+  - { de: cliente, a: servidor, sale: 6.4, llega: 7.6, texto: "Tique para Ficheros|Ticket for Files" }
+  - { de: servidor, a: cliente, sale: 7.9, llega: 9.1, texto: "Adelante|Go ahead" }

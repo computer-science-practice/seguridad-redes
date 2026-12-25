@@ -1,0 +1,6 @@
+nombre: { es: "Biometría", en: "Biometrics" }
+tipo: regla
+definicion:
+  es: "Mide un parecido, con dos errores: rechazar al dueño y aceptar a otro. No se puede cambiar si se copia."
+  en: "It measures a likeness, with two errors: rejecting the owner and accepting someone else. It cannot be changed if copied."
+relacionados: [factores-de-autenticacion, tasas-de-deteccion]
