@@ -6,5 +6,5 @@ separacion: 380
 mensajes:
   - { de: navegador, a: servidor, sale: 0, llega: 1, texto: "Saludo: versiones, algoritmos, mi parte|Hello: versions, algorithms, my share" }
   - { de: servidor, a: navegador, sale: 1.5, llega: 2.5, texto: "Saludo: elegidos, mi parte|Hello: chosen, my share" }
-  - { de: servidor, a: navegador, sale: 2.3, llega: 3.3, texto: "Cifrado: certificado, firma, fin|Encrypted: certificate, signature, finished" }
-  - { de: navegador, a: servidor, sale: 4, llega: 5, texto: "Cifrado: fin, primera petición|Encrypted: finished, first request" }
+  - { de: servidor, a: navegador, sale: 3, llega: 4, texto: "Cifrado: certificado, firma, fin|Encrypted: certificate, signature, finished" }
+  - { de: navegador, a: servidor, sale: 4.7, llega: 5.7, texto: "Cifrado: fin, primera petición|Encrypted: finished, first request" }
