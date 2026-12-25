@@ -1,0 +1,189 @@
+---
+title: 'Topic 15. IPsec and VPNs'
+description: 'Joining networks and people across the Internet: AH and ESP, transport and tunnel, security associations, IKEv2, the NAT problem, WireGuard and what a VPN does not do.'
+sidebar:
+  label: '15. IPsec and VPNs'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The Olmeda Clinic opens a second surgery in another neighbourhood, with the network 10.1.10.0/24. From there they need the files at the main site. A cable of their own would cost a fortune. A VPN makes the Internet behave like that cable.
+
+## What a VPN is for
+
+<Explica concepto="que-da-una-vpn">
+
+A **VPN** puts traffic into an encrypted and authenticated [[redes-computadores/tunel|tunnel]] that crosses an untrusted network. Whoever looks from outside only sees that two addresses are talking, how much and when.
+
+</Explica>
+
+<Explica concepto="de-sitio-a-sitio">
+
+In a **site-to-site** VPN, the tunnel goes from gateway to gateway. The computers on the two networks do not notice and have nothing installed. That is the case of the second surgery.
+
+</Explica>
+
+<Explica concepto="de-acceso-remoto">
+
+In a **remote access** one, the tunnel goes from a person's laptop to the gateway. A program is needed on the laptop, and the person has to be authenticated, always with two factors.
+
+</Explica>
+
+<Explica concepto="malla-o-estrella">
+
+With several sites there are two ways of joining them:
+
+- **Star**: all to the central one. With n sites, n − 1 tunnels. If the central one goes down, everything does.
+- **Mesh**: all to all. n(n − 1)/2 tunnels are needed.
+
+</Explica>
+
+## IPsec
+
+<Explica concepto="partes-de-ipsec">
+
+**IPsec** protects IP packets, so it works for any program without touching it. It has three pieces: two protocols that protect packets, **AH** and **ESP**, and one that agrees the keys, **IKE**.
+
+</Explica>
+
+<Explica concepto="ah">
+
+**AH** authenticates the packet, including the parts of the IP header that do not change on the way, such as the addresses. It **encrypts nothing**. Today it is hardly used.
+
+</Explica>
+
+<Explica concepto="esp">
+
+**ESP** encrypts and authenticates. It adds a header, a trailer with padding and a code at the end. It does not protect the IP header in front of it. It is what is almost always used, with [[cifrado-autenticado|authenticated encryption]] such as AES-GCM.
+
+</Explica>
+
+<Explica concepto="modo-transporte">
+
+In **transport mode** what is inside the packet is protected and its IP header is left. It works between **two computers** talking directly.
+
+</Explica>
+
+<Explica concepto="modo-tunel">
+
+In **tunnel mode** the **whole packet** is protected and a new header is put in front of it, with the gateways' addresses. It is the normal thing between networks: from outside it cannot be seen which computer talks to which.
+
+<Diagrama nombre="tema-15/modos" />
+
+</Explica>
+
+<Explica concepto="asociacion-de-seguridad">
+
+A **security association** (SA) is what has been agreed to protect the traffic: algorithm, keys and duration. It is good for **one direction only**, so each tunnel needs **two**. Each packet carries a number, the **SPI**, which tells the receiver which association to use.
+
+</Explica>
+
+<Explica concepto="politica-de-ipsec">
+
+The **policy** says what is done with each kind of traffic: protect it, let it through unprotected or drop it. For example: "from 10.0.20.0/24 to 10.1.10.0/24, ESP in tunnel mode". It is a list of rules, and a mistake here sends traffic **unencrypted** without anyone noticing.
+
+</Explica>
+
+<Explica concepto="ventana-antirrepeticion">
+
+So that nobody replays a recorded packet, each carries a **sequence number**. The receiver keeps a **window**, of 64 for example. If the highest received is 100, it accepts from 37 to 100 those it has not seen yet, and all the higher ones. It rejects repeated ones and those further back. This way it allows some disorder.
+
+</Explica>
+
+## IKEv2: agreeing the keys
+
+<Explica concepto="ikev2">
+
+**IKEv2** agrees the keys in **four messages**, over UDP port 500:
+
+<Diagrama nombre="tema-15/ike" />
+
+First, a [[intercambio-de-claves|Diffie-Hellman exchange]]. Then, already encrypted, each side proves who it is. Version 1 has been withdrawn since 2023.
+
+</Explica>
+
+<Explica concepto="autenticar-una-vpn">
+
+Gateways authenticate with a **pre-shared key** or with **certificates**. The pre-shared one is simple, but has to be long and random, and different for each tunnel. With many sites or people, certificates: one is revoked without touching the others.
+
+</Explica>
+
+<Explica concepto="renovar-las-claves">
+
+Keys are **renewed** after a certain time or amount of data. If each renewal does a new Diffie-Hellman, there is [[redes-computadores/secreto-hacia-adelante|forward secrecy]]: whoever steals one key only reads its stretch.
+
+</Explica>
+
+<Explica concepto="ipsec-y-nat">
+
+**NAT** changes addresses and ports, and that clashes with IPsec. AH always fails, because it authenticates the addresses. ESP has no ports for the NAT to use. The solution, **NAT-T**, puts ESP into UDP over port **4500**. IKE detects the NAT and turns it on by itself.
+
+</Explica>
+
+<Explica concepto="tamano-con-ipsec">
+
+All this takes up room. In tunnel mode with AES-GCM at least 54 bytes are added: 20 for the new header, 8 for ESP, 8 for each packet's unique value, 2 for the trailer and 16 for the code. A 1500 packet no longer fits. If the size is not adjusted, something very typical happens: **ping works and websites load halfway**.
+
+</Explica>
+
+## Other VPNs
+
+<Explica concepto="wireguard">
+
+**WireGuard** is a modern and very small VPN. It does not negotiate algorithms: there is **a single set**, and if one fails the version is changed. Each side has a key pair, and the configuration joins a **public key** to the **addresses it may use**. It goes over UDP, renews keys every two minutes and **does not answer** those it does not know, so a scan does not see it.
+
+</Explica>
+
+<Explica concepto="vpn-sobre-tls">
+
+VPNs **over TLS**, such as OpenVPN and those of many manufacturers, can go over port 443. They get through almost any network, because they look like a website. Putting TCP inside TCP goes badly when packets are lost: better over UDP if possible.
+
+</Explica>
+
+<Explica concepto="vpn-anticuadas">
+
+**PPTP** is broken and must not be used. **L2TP** only makes the tunnel, without encrypting: it needs IPsec underneath.
+
+</Explica>
+
+## Setting it up well
+
+<Explica concepto="tunel-dividido">
+
+With a **split tunnel**, only the clinic's traffic goes over the VPN; the rest goes out straight to the Internet. It saves bandwidth. In exchange, the clinic does not see that traffic, and the laptop is on both networks at once. With a **full tunnel** everything goes through the clinic.
+
+</Explica>
+
+<Explica concepto="donde-acaba-la-vpn">
+
+The VPN protects **up to the gateway**, not up to the server. And whoever comes in must not reach everything: the gateway leads to a zone of its own, and the [[cortafuegos|firewall]] decides which servers each group reaches.
+
+</Explica>
+
+<Explica concepto="la-pasarela-es-un-objetivo">
+
+The **gateway** is in view of the Internet and leads inside. Many ransomware attacks start with one that has not been updated or with an account without a second factor. It is one of the first things to be patched.
+
+</Explica>
+
+<Explica concepto="lo-que-no-hace-una-vpn">
+
+A VPN **does not clean** an infected laptop: it opens the door to it. And **commercial** VPNs do not make you anonymous. They hide your traffic from the hotel Wi-Fi, but whoever provides the service sees it: you change whom you trust.
+
+</Explica>
+
+<Explica concepto="acceso-sin-vpn">
+
+An alternative is publishing **each application** behind a point that checks the person and their device, as [[confianza-cero|zero trust]] asks. Whoever comes in sees an application, not a network.
+
+</Explica>
+
+## To practise
+
+1. There are five sites in a star. How many tunnels and how many ESP associations are there?
+2. Why can AH not get through a NAT?
+3. Write the policy to join 10.0.20.0/24 and 10.1.10.0/24.
+4. The VPN connects and ping works, but large files do not open. What do you look at?
+5. What does the owner of a café see if you use the clinic's VPN with a full tunnel?

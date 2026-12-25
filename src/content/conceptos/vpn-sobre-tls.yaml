@@ -1,0 +1,7 @@
+nombre: { es: "VPN sobre TLS", en: "VPN over TLS" }
+tipo: definicion
+definicion:
+  es: "Puede ir por el puerto 443 y atraviesa casi cualquier red."
+  en: "It can go over port 443 and gets through almost any network."
+alias: { es: ["OpenVPN"], en: ["OpenVPN"] }
+relacionados: [wireguard, la-pasarela-es-un-objetivo]

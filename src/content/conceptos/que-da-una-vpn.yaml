@@ -1,0 +1,6 @@
+nombre: { es: "Lo que da una VPN", en: "What a VPN gives" }
+tipo: definicion
+definicion:
+  es: "Un túnel cifrado y autenticado a través de una red en la que no se confía. Desde fuera solo se ven los extremos, la cantidad y el momento."
+  en: "An encrypted and authenticated tunnel across an untrusted network. From outside only the ends, the amount and the time are seen."
+relacionados: [de-sitio-a-sitio, de-acceso-remoto, lo-que-no-hace-una-vpn, { id: redes-computadores/vpn, nombre: { es: "Red privada virtual", en: "Virtual private network" } }]

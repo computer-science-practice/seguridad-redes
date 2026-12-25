@@ -1,0 +1,6 @@
+nombre: { es: "Renovar las claves de una VPN", en: "Renewing a VPN's keys" }
+tipo: regla
+definicion:
+  es: "Con un Diffie-Hellman nuevo en cada renovación, una clave robada solo abre su tramo."
+  en: "With a new Diffie-Hellman at each renewal, a stolen key only opens its stretch."
+relacionados: [ikev2, ciclo-de-vida-de-una-clave]

@@ -1,0 +1,9 @@
+nombre: { es: "Ventana contra repeticiones", en: "Anti-replay window" }
+tipo: definicion
+definicion:
+  es: "Con ventana W y mayor número N, se aceptan los no vistos desde N − W + 1, y los mayores que N."
+  en: "With window W and highest number N, those not seen from N − W + 1 on are accepted, and those higher than N."
+ejemplo:
+  es: "W = 64 y N = 100: del 37 en adelante."
+  en: "W = 64 and N = 100: from 37 on."
+relacionados: [esp, desafio-y-respuesta]

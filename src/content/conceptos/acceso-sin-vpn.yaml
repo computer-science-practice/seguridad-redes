@@ -1,0 +1,7 @@
+nombre: { es: "Acceso por aplicación", en: "Per-application access" }
+tipo: definicion
+definicion:
+  es: "Un punto comprueba persona y equipo y da paso a una aplicación, no a la red."
+  en: "A point checks person and device and gives access to an application, not to the network."
+alias: { es: ["ZTNA"], en: ["ZTNA"] }
+relacionados: [confianza-cero, decidir-cada-acceso]

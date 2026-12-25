@@ -1,0 +1,7 @@
+nombre: { es: "Túnel dividido", en: "Split tunnel" }
+tipo: definicion
+definicion:
+  es: "Por la VPN solo va el tráfico de la organización. En el túnel completo, va todo."
+  en: "Only the organisation's traffic goes over the VPN. In a full tunnel, everything does."
+alias: { es: ["split tunnel", "túnel completo"], en: ["full tunnel"] }
+relacionados: [de-acceso-remoto]

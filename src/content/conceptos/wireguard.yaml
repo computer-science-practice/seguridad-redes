@@ -1,0 +1,6 @@
+nombre: { es: "WireGuard", en: "WireGuard" }
+tipo: definicion
+definicion:
+  es: "VPN pequeña sobre UDP, con un solo juego de algoritmos. Une cada clave pública a las direcciones que puede usar."
+  en: "Small VPN over UDP, with a single set of algorithms. It joins each public key to the addresses it may use."
+relacionados: [partes-de-ipsec, vpn-sobre-tls]

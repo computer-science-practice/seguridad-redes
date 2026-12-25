@@ -1,0 +1,9 @@
+nombre: { es: "Malla y estrella", en: "Mesh and star" }
+tipo: regla
+definicion:
+  es: "Con n sedes, una estrella necesita n − 1 túneles y una malla n(n − 1)/2."
+  en: "With n sites, a star needs n − 1 tunnels and a mesh n(n − 1)/2."
+ejemplo:
+  es: "Con 6 sedes: 5 túneles o 15."
+  en: "With 6 sites: 5 tunnels or 15."
+relacionados: [de-sitio-a-sitio]

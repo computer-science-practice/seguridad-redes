@@ -1,0 +1,7 @@
+nombre: { es: "AH", en: "AH" }
+tipo: definicion
+definicion:
+  es: "Protocolo de IPsec que autentica el paquete y las partes fijas de su cabecera IP. No cifra."
+  en: "IPsec protocol that authenticates the packet and the fixed parts of its IP header. It does not encrypt."
+alias: { es: ["cabecera de autenticación"], en: ["authentication header"] }
+relacionados: [esp, ipsec-y-nat]

@@ -1,0 +1,6 @@
+nombre: { es: "Lo que ocupa IPsec", en: "The room IPsec takes up" }
+tipo: regla
+definicion:
+  es: "En modo túnel con AES-GCM y IPv4, al menos 54 bytes más por paquete. Hay que bajar el tamaño máximo."
+  en: "In tunnel mode with AES-GCM and IPv4, at least 54 more bytes per packet. The maximum size has to be lowered."
+relacionados: [modo-tunel, esp]

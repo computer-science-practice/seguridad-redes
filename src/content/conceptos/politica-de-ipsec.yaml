@@ -1,0 +1,6 @@
+nombre: { es: "Política de IPsec", en: "IPsec policy" }
+tipo: definicion
+definicion:
+  es: "Reglas que dicen qué tráfico se protege, cuál pasa sin proteger y cuál se descarta."
+  en: "Rules that say which traffic is protected, which goes through unprotected and which is dropped."
+relacionados: [asociacion-de-seguridad, tabla-de-reglas]

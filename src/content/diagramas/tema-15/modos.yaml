@@ -1,0 +1,23 @@
+tipo: campos
+descripcion: "Un paquete protegido con ESP en los dos modos. En modo transporte queda la cabecera IP original a la vista y se cifran los datos y la cola. En modo túnel hay una cabecera IP nueva, y se cifran la cabecera IP original, los datos y la cola. En los dos, el código final autentica desde la cabecera ESP.|A packet protected with ESP in the two modes. In transport mode the original IP header stays in view and the data and the trailer are encrypted. In tunnel mode there is a new IP header, and the original IP header, the data and the trailer are encrypted. In both, the final code authenticates from the ESP header on."
+escala: 10
+filas:
+  - titulo: Original|Original
+    campos:
+      - { texto: "IP", ancho: 9, tono: 1 }
+      - { texto: "Datos|Data", ancho: 17 }
+  - titulo: Transporte|Transport
+    campos:
+      - { texto: "IP", ancho: 9, tono: 1 }
+      - { texto: "ESP", ancho: 7 }
+      - { texto: "Datos|Data", ancho: 17, tono: 2, debajo: "Cifrado|Encrypted" }
+      - { texto: "Cola|Trailer", ancho: 7, tono: 2, debajo: "Cifrado|Encrypted" }
+      - { texto: "Código|Code", ancho: 8 }
+  - titulo: Túnel|Tunnel
+    campos:
+      - { texto: "IP nueva|New IP", ancho: 9 }
+      - { texto: "ESP", ancho: 7 }
+      - { texto: "IP", ancho: 7, tono: 1, debajo: "Cifrado|Encrypted" }
+      - { texto: "Datos|Data", ancho: 15, tono: 2, debajo: "Cifrado|Encrypted" }
+      - { texto: "Cola|Trailer", ancho: 7, tono: 2, debajo: "Cifrado|Encrypted" }
+      - { texto: "Código|Code", ancho: 8 }

@@ -1,0 +1,6 @@
+nombre: { es: "ESP", en: "ESP" }
+tipo: definicion
+definicion:
+  es: "Protocolo de IPsec que cifra y autentica los datos. No protege la cabecera IP que lleva delante."
+  en: "IPsec protocol that encrypts and authenticates the data. It does not protect the IP header in front of it."
+relacionados: [ah, modo-tunel, modo-transporte, cifrado-autenticado]

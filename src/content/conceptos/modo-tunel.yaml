@@ -1,0 +1,6 @@
+nombre: { es: "Modo túnel", en: "Tunnel mode" }
+tipo: definicion
+definicion:
+  es: "Protege el paquete entero y lo mete en otro con las direcciones de las pasarelas."
+  en: "It protects the whole packet and puts it into another with the gateways' addresses."
+relacionados: [modo-transporte, de-sitio-a-sitio]

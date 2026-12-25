@@ -1,0 +1,6 @@
+nombre: { es: "Clave precompartida o certificado", en: "Pre-shared key or certificate" }
+tipo: regla
+definicion:
+  es: "La clave precompartida vale para pocos túneles, larga y al azar. Con muchos, certificados."
+  en: "A pre-shared key is good for a few tunnels, long and random. With many, certificates."
+relacionados: [ikev2, autoridad-privada]

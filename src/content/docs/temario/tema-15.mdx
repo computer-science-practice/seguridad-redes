@@ -1,0 +1,189 @@
+---
+title: 'Tema 15. IPsec y VPN'
+description: 'Unir redes y personas a través de Internet: AH y ESP, transporte y túnel, asociaciones de seguridad, IKEv2, el problema del NAT, WireGuard y lo que una VPN no hace.'
+sidebar:
+  label: '15. IPsec y VPN'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+La Clínica Olmeda abre una segunda consulta en otro barrio, con la red 10.1.10.0/24. Desde allí necesitan los ficheros de la sede. Un cable propio costaría una fortuna. Una VPN hace que Internet se comporte como ese cable.
+
+## Para qué sirve una VPN
+
+<Explica concepto="que-da-una-vpn">
+
+Una **VPN** mete el tráfico en un [[redes-computadores/tunel|túnel]] cifrado y autenticado que atraviesa una red en la que no se confía. Quien mira desde fuera solo ve que dos direcciones se hablan, cuánto y cuándo.
+
+</Explica>
+
+<Explica concepto="de-sitio-a-sitio">
+
+En una VPN **de sitio a sitio**, el túnel va de pasarela a pasarela. Los ordenadores de las dos redes no se enteran ni llevan nada instalado. Es el caso de la segunda consulta.
+
+</Explica>
+
+<Explica concepto="de-acceso-remoto">
+
+En una de **acceso remoto**, el túnel va del portátil de una persona a la pasarela. Hace falta un programa en el portátil y autenticar a la persona, siempre con dos factores.
+
+</Explica>
+
+<Explica concepto="malla-o-estrella">
+
+Con varias sedes hay dos formas de unirlas:
+
+- **Estrella**: todas con la central. Con n sedes, n − 1 túneles. Si cae la central, cae todo.
+- **Malla**: todas con todas. Hacen falta n(n − 1)/2 túneles.
+
+</Explica>
+
+## IPsec
+
+<Explica concepto="partes-de-ipsec">
+
+**IPsec** protege los paquetes IP, así que sirve para cualquier programa sin tocarlo. Tiene tres piezas: dos protocolos que protegen paquetes, **AH** y **ESP**, y uno que acuerda las claves, **IKE**.
+
+</Explica>
+
+<Explica concepto="ah">
+
+**AH** autentica el paquete, también las partes de la cabecera IP que no cambian por el camino, como las direcciones. **No cifra nada**. Hoy apenas se usa.
+
+</Explica>
+
+<Explica concepto="esp">
+
+**ESP** cifra y autentica. Añade una cabecera, una cola con relleno y un código al final. No protege la cabecera IP que lleva delante. Es lo que se usa casi siempre, con un [[cifrado-autenticado|cifrado autenticado]] como AES-GCM.
+
+</Explica>
+
+<Explica concepto="modo-transporte">
+
+En **modo transporte** se protege lo que va dentro del paquete y se deja su cabecera IP. Sirve entre **dos equipos** que hablan directamente.
+
+</Explica>
+
+<Explica concepto="modo-tunel">
+
+En **modo túnel** se protege el **paquete entero** y se le pone delante una cabecera nueva, con las direcciones de las pasarelas. Es lo normal entre redes: desde fuera no se ve qué ordenador habla con cuál.
+
+<Diagrama nombre="tema-15/modos" />
+
+</Explica>
+
+<Explica concepto="asociacion-de-seguridad">
+
+Una **asociación de seguridad** (SA) es lo acordado para proteger el tráfico: algoritmo, claves y duración. Vale para **un solo sentido**, así que cada túnel necesita **dos**. Cada paquete lleva un número, el **SPI**, que le dice al que recibe qué asociación usar.
+
+</Explica>
+
+<Explica concepto="politica-de-ipsec">
+
+La **política** dice qué se hace con cada tráfico: protegerlo, dejarlo pasar sin proteger o descartarlo. Por ejemplo: "de 10.0.20.0/24 a 10.1.10.0/24, ESP en modo túnel". Es una lista de reglas, y un error aquí manda tráfico **sin cifrar** sin que nadie lo note.
+
+</Explica>
+
+<Explica concepto="ventana-antirrepeticion">
+
+Para que nadie repita un paquete grabado, cada uno lleva un **número de secuencia**. Quien recibe guarda una **ventana**, de 64 por ejemplo. Si el mayor recibido es 100, acepta del 37 al 100 los que no haya visto ya, y todos los mayores. Rechaza los repetidos y los de más atrás. Así admite algo de desorden.
+
+</Explica>
+
+## IKEv2: acordar las claves
+
+<Explica concepto="ikev2">
+
+**IKEv2** acuerda las claves en **cuatro mensajes**, por el puerto UDP 500:
+
+<Diagrama nombre="tema-15/ike" />
+
+Primero, un [[intercambio-de-claves|intercambio de Diffie-Hellman]]. Después, ya cifrado, cada lado demuestra quién es. La versión 1 está retirada desde 2023.
+
+</Explica>
+
+<Explica concepto="autenticar-una-vpn">
+
+Las pasarelas se autentican con una **clave precompartida** o con **certificados**. La precompartida es sencilla, pero tiene que ser larga y al azar, y distinta por túnel. Con muchas sedes o personas, certificados: se revoca uno sin tocar los demás.
+
+</Explica>
+
+<Explica concepto="renovar-las-claves">
+
+Las claves se **renuevan** cada cierto tiempo o cantidad de datos. Si cada renovación hace un Diffie-Hellman nuevo, hay [[redes-computadores/secreto-hacia-adelante|secreto hacia adelante]]: quien robe una clave solo lee su tramo.
+
+</Explica>
+
+<Explica concepto="ipsec-y-nat">
+
+El **NAT** cambia direcciones y puertos, y eso choca con IPsec. AH falla siempre, porque autentica las direcciones. ESP no tiene puertos que el NAT pueda usar. La solución, **NAT-T**, mete ESP en UDP por el puerto **4500**. IKE detecta el NAT y lo activa solo.
+
+</Explica>
+
+<Explica concepto="tamano-con-ipsec">
+
+Todo esto ocupa sitio. En modo túnel con AES-GCM se añaden al menos 54 bytes: 20 de la cabecera nueva, 8 de ESP, 8 del valor único de cada paquete, 2 de la cola y 16 del código. Un paquete de 1500 ya no cabe. Si no se ajusta el tamaño, pasa algo muy típico: **el ping va y las webs se quedan a medias**.
+
+</Explica>
+
+## Otras VPN
+
+<Explica concepto="wireguard">
+
+**WireGuard** es una VPN moderna y muy pequeña. No negocia algoritmos: hay **un solo juego**, y si uno falla se cambia de versión. Cada lado tiene un par de claves, y la configuración une una **clave pública** con las **direcciones que puede usar**. Va por UDP, renueva claves cada dos minutos y **no contesta** a quien no conoce, así que un escaneo no la ve.
+
+</Explica>
+
+<Explica concepto="vpn-sobre-tls">
+
+Las VPN **sobre TLS**, como OpenVPN y las de muchos fabricantes, pueden ir por el puerto 443. Atraviesan casi cualquier red, porque parecen una web. Meter TCP dentro de TCP va mal cuando se pierden paquetes: mejor sobre UDP si se puede.
+
+</Explica>
+
+<Explica concepto="vpn-anticuadas">
+
+**PPTP** está rota y no debe usarse. **L2TP** solo hace el túnel, sin cifrar: necesita IPsec debajo.
+
+</Explica>
+
+## Montarla bien
+
+<Explica concepto="tunel-dividido">
+
+Con el **túnel dividido** (en inglés, *split tunnel*), por la VPN solo va lo de la clínica; el resto sale directo a Internet. Ahorra línea. A cambio, la clínica no ve ese tráfico, y el portátil está a la vez en las dos redes. Con el **túnel completo** va todo por la clínica.
+
+</Explica>
+
+<Explica concepto="donde-acaba-la-vpn">
+
+La VPN protege **hasta la pasarela**, no hasta el servidor. Y quien entra no debe llegar a todo: la pasarela da a una zona propia, y el [[cortafuegos|cortafuegos]] decide a qué servidores llega cada grupo.
+
+</Explica>
+
+<Explica concepto="la-pasarela-es-un-objetivo">
+
+La **pasarela** está a la vista de Internet y lleva dentro. Muchos ataques de ransomware empiezan por una sin actualizar o por una cuenta sin segundo factor. Es de lo primero que se parchea.
+
+</Explica>
+
+<Explica concepto="lo-que-no-hace-una-vpn">
+
+Una VPN **no limpia** un portátil infectado: le abre la puerta. Y las VPN **comerciales** no te hacen anónimo. Ocultan tu tráfico a la Wi-Fi del hotel, pero lo ve el que da el servicio: cambias en quién confías.
+
+</Explica>
+
+<Explica concepto="acceso-sin-vpn">
+
+Una alternativa es publicar **cada aplicación** detrás de un punto que comprueba a la persona y su equipo, como pide la [[confianza-cero|confianza cero]]. Quien entra ve una aplicación, no una red.
+
+</Explica>
+
+## Para practicar
+
+1. Hay cinco sedes en estrella. ¿Cuántos túneles y cuántas asociaciones de ESP hay?
+2. ¿Por qué AH no puede atravesar un NAT?
+3. Escribe la política para unir 10.0.20.0/24 y 10.1.10.0/24.
+4. La VPN conecta y el ping funciona, pero los ficheros grandes no se abren. ¿Qué miras?
+5. ¿Qué ve el dueño de una cafetería si usas la VPN de la clínica con túnel completo?

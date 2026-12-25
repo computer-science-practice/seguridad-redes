@@ -1,0 +1,6 @@
+nombre: { es: "Partes de IPsec", en: "Parts of IPsec" }
+tipo: definicion
+definicion:
+  es: "AH y ESP protegen paquetes; IKE acuerda las claves. Trabaja en la capa de red."
+  en: "AH and ESP protect packets; IKE agrees the keys. It works at the network layer."
+relacionados: [ah, esp, ikev2, { id: redes-computadores/ipsec, nombre: { es: "IPsec", en: "IPsec" } }]

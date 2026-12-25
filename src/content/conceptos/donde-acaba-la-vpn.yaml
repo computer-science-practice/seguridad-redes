@@ -1,0 +1,6 @@
+nombre: { es: "Dónde acaba la protección", en: "Where the protection ends" }
+tipo: regla
+definicion:
+  es: "En la pasarela. Desde ahí decide el cortafuegos, y conviene cifrar también dentro."
+  en: "At the gateway. From there the firewall decides, and it is a good idea to encrypt inside as well."
+relacionados: [zonas-de-red, minimo-privilegio, lo-que-no-hace-una-vpn]

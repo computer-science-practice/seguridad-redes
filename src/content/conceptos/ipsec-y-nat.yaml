@@ -1,0 +1,7 @@
+nombre: { es: "IPsec y NAT", en: "IPsec and NAT" }
+tipo: regla
+definicion:
+  es: "AH no atraviesa un NAT. ESP va dentro de UDP 4500 (NAT-T)."
+  en: "AH does not get through a NAT. ESP goes inside UDP 4500 (NAT-T)."
+alias: { es: ["NAT-T"], en: ["NAT-T"] }
+relacionados: [ah, esp, { id: redes-computadores/nat, nombre: { es: "NAT", en: "NAT" } }]

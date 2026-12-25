@@ -1,0 +1,10 @@
+nombre: { es: "Asociación de seguridad (SA)", en: "Security association (SA)" }
+tipo: definicion
+definicion:
+  es: "Algoritmo, claves y duración acordados para un sentido del tráfico. El SPI de cada paquete dice cuál usar."
+  en: "Algorithm, keys and duration agreed for one direction of the traffic. Each packet's SPI says which to use."
+alias: { es: ["SA", "SPI"], en: ["SA", "SPI"] }
+relacionados: [ikev2, politica-de-ipsec]
+errores:
+  - es: "Pensar que una vale para ida y vuelta: hacen falta dos."
+    en: "Thinking one is good for both ways: two are needed."

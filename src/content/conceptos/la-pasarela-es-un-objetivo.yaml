@@ -1,0 +1,6 @@
+nombre: { es: "La pasarela es un objetivo", en: "The gateway is a target" }
+tipo: regla
+definicion:
+  es: "Está a la vista de Internet y lleva dentro: parches rápidos y segundo factor."
+  en: "It is in view of the Internet and leads inside: quick patches and a second factor."
+relacionados: [parche, ransomware, superficie-de-ataque]

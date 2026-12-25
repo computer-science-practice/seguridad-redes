@@ -1,0 +1,7 @@
+nombre: { es: "IKEv2", en: "IKEv2" }
+tipo: definicion
+definicion:
+  es: "Acuerda claves con Diffie-Hellman y autentica a los dos lados en cuatro mensajes, por UDP 500."
+  en: "It agrees keys with Diffie-Hellman and authenticates both sides in four messages, over UDP 500."
+alias: { es: ["IKE"], en: ["IKE"] }
+relacionados: [asociacion-de-seguridad, autenticar-una-vpn, intercambio-de-claves]

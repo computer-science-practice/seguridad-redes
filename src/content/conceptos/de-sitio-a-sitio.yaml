@@ -1,0 +1,6 @@
+nombre: { es: "VPN de sitio a sitio", en: "Site-to-site VPN" }
+tipo: definicion
+definicion:
+  es: "Une dos redes con un túnel entre sus pasarelas. Los ordenadores no llevan nada instalado."
+  en: "It joins two networks with a tunnel between their gateways. The computers have nothing installed."
+relacionados: [de-acceso-remoto, modo-tunel, malla-o-estrella]

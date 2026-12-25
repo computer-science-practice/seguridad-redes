@@ -1,0 +1,6 @@
+nombre: { es: "Modo transporte", en: "Transport mode" }
+tipo: definicion
+definicion:
+  es: "Protege lo que lleva el paquete y deja su cabecera IP. Entre dos equipos."
+  en: "It protects what the packet carries and leaves its IP header. Between two computers."
+relacionados: [modo-tunel]

@@ -1,0 +1,6 @@
+nombre: { es: "Lo que no hace una VPN", en: "What a VPN does not do" }
+tipo: regla
+definicion:
+  es: "No limpia un equipo infectado ni da anonimato: con una comercial, el que ve tu tráfico es quien da el servicio."
+  en: "It does not clean an infected device or give anonymity: with a commercial one, whoever provides the service sees your traffic."
+relacionados: [que-da-una-vpn, donde-acaba-la-vpn]

@@ -1,0 +1,7 @@
+nombre: { es: "VPN que ya no se usan", en: "VPNs no longer used" }
+tipo: regla
+definicion:
+  es: "PPTP está rota. L2TP no cifra y necesita IPsec."
+  en: "PPTP is broken. L2TP does not encrypt and needs IPsec."
+alias: { es: ["PPTP", "L2TP"], en: ["PPTP", "L2TP"] }
+relacionados: [wireguard, partes-de-ipsec]

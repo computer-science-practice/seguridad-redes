@@ -1,0 +1,6 @@
+nombre: { es: "VPN de acceso remoto", en: "Remote access VPN" }
+tipo: definicion
+definicion:
+  es: "Une el equipo de una persona con la pasarela de la organización, con segundo factor."
+  en: "It joins a person's device to the organisation's gateway, with a second factor."
+relacionados: [de-sitio-a-sitio, tunel-dividido, factores-de-autenticacion]
