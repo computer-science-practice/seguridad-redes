@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- el-primer-valor-gana
+- cerrar-el-servidor-ssh
+enunciado:
+  es: 'Marcos pone `AllowGroups administradores` en un servidor lejano, reinicia SSH y cierra su sesión.
+    No puede volver a entrar: no estaba en ese grupo. ¿Qué dos pasos lo habrían evitado?'
+  en: 'Marcos puts `AllowGroups administradores` on a distant server, restarts SSH and closes his session.
+    He cannot get back in: he was not in that group. Which two steps would have prevented it?'
+opciones:
+- texto:
+    es: Cambiar el puerto y borrar `known_hosts`
+    en: Changing the port and deleting `known_hosts`
+  porque:
+    es: No tiene relación con el grupo.
+    en: It has nothing to do with the group.
+- texto:
+    es: Comprobar su grupo y probar otra entrada antes de cerrar la sesión
+    en: Checking his group and testing another login before closing the session
+  correcta: true
+  porque:
+    es: La sesión abierta sirve para deshacer.
+    en: The open session serves to undo it.
+- texto:
+    es: Permitir root y contraseñas
+    en: Allowing root and passwords
+  porque:
+    es: Debilita el servidor.
+    en: It weakens the server.
+- texto:
+    es: Usar una clave más larga y reiniciar dos veces
+    en: Using a longer key and restarting twice
+  porque:
+    es: La clave no era el problema.
+    en: The key was not the problem.
+pistas:
+- es: ¿Qué pasa con las sesiones ya abiertas al reiniciar SSH?
+  en: What happens to already open sessions when SSH is restarted?
+explicacion:
+  es: 'Igual que con [[no-quedarse-fuera|iptables]]: primero se asegura la vuelta.'
+  en: 'Just as with [[no-quedarse-fuera|iptables]]: first the way back is secured.'

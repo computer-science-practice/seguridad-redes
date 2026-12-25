@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reenviar-el-agente
+enunciado:
+  es: Marcos reenvía su agente a un servidor de pruebas que está comprometido. La clave está en una llave
+    FIDO2 que pide un toque. ¿Qué cambia?
+  en: Marcos forwards his agent to a test server that is compromised. The key is on a FIDO2 key that asks
+    for a touch. What changes?
+opciones:
+- texto:
+    es: 'Nada: el agente firma igual'
+    en: 'Nothing: the agent signs just the same'
+  porque:
+    es: La llave exige el toque.
+    en: The key demands the touch.
+- texto:
+    es: El atacante necesita que Marcos toque la llave en cada firma
+    en: The attacker needs Marcos to touch the key for each signature
+  correcta: true
+  porque:
+    es: Sin ese toque no hay firma.
+    en: Without that touch there is no signature.
+- texto:
+    es: El reenvío deja de funcionar
+    en: Forwarding stops working
+  porque:
+    es: Funciona, pero cada firma se nota.
+    en: It works, but each signature is noticed.
+- texto:
+    es: El atacante puede copiar la clave
+    en: The attacker can copy the key
+  porque:
+    es: No sale de la llave.
+    en: It does not leave the key.
+pistas:
+- es: ¿Quién autoriza cada firma?
+  en: Who authorises each signature?
+explicacion:
+  es: Si la llave pide un toque que no esperas, no la toques. Y mejor no [[reenviar-el-agente|reenviar]].
+  en: If the key asks for a touch you were not expecting, do not touch it. And better not to [[reenviar-el-agente|forward]].

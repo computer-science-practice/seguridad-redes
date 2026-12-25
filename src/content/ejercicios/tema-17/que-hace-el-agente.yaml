@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- agente-ssh
+enunciado:
+  es: ¿Qué entrega el agente SSH al programa que se lo pide?
+  en: What does the SSH agent hand to the program that asks?
+opciones:
+- texto:
+    es: Una firma
+    en: A signature
+  correcta: true
+  porque:
+    es: La clave se queda en el agente.
+    en: The key stays in the agent.
+- texto:
+    es: La frase de paso
+    en: The passphrase
+  porque:
+    es: Tampoco.
+    en: Not that either.
+- texto:
+    es: La clave privada
+    en: The private key
+  porque:
+    es: No la da nunca.
+    en: It never gives it.
+- texto:
+    es: La contraseña del servidor
+    en: The server's password
+  porque:
+    es: No la conoce.
+    en: It does not know it.
+pistas:
+- es: ¿Qué necesita SSH para autenticar?
+  en: What does SSH need to authenticate?
+explicacion:
+  es: El [[agente-ssh|agente]] es cómodo sin repartir la clave.
+  en: The [[agente-ssh|agent]] is convenient without sharing out the key.

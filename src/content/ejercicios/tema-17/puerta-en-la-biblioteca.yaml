@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ssh-al-dia
+- cadena-de-suministro
+enunciado:
+  es: La puerta trasera de `xz` no estaba en el código de OpenSSH. ¿Por qué afectaba a SSH?
+  en: The `xz` backdoor was not in OpenSSH's code. Why did it affect SSH?
+opciones:
+- texto:
+    es: Porque en algunos sistemas el servidor SSH cargaba esa biblioteca
+    en: Because on some systems the SSH server loaded that library
+  correcta: true
+  porque:
+    es: Lo que se carga actúa con sus permisos.
+    en: What is loaded acts with its permissions.
+- texto:
+    es: Porque borraba `known_hosts`
+    en: Because it deleted `known_hosts`
+  porque:
+    es: No lo hacía.
+    en: It did not.
+- texto:
+    es: Porque cambiaba el cortafuegos
+    en: Because it changed the firewall
+  porque:
+    es: No lo hacía.
+    en: It did not.
+- texto:
+    es: Porque SSH usa `xz` como contraseña
+    en: Because SSH uses `xz` as a password
+  porque:
+    es: Es una biblioteca para comprimir.
+    en: It is a compression library.
+pistas:
+- es: ¿Qué puede hacer una biblioteca dentro de un programa?
+  en: What can a library do inside a program?
+explicacion:
+  es: 'Es un ataque a la [[cadena-de-suministro|cadena de suministro]]: se confía en todo lo que un programa
+    trae detrás. [[ssh-al-dia|Se descubrió a tiempo]], antes de llegar a la mayoría.'
+  en: 'It is an attack on the [[cadena-de-suministro|supply chain]]: everything behind a program is trusted.
+    [[ssh-al-dia|It was discovered in time]], before reaching most systems.'

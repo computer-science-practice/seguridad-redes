@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- capas-de-ssh
+enunciado:
+  es: ¿Qué capa de SSH comprueba la contraseña o la clave de Marcos?
+  en: Which SSH layer checks Marcos's password or key?
+opciones:
+- texto:
+    es: La de transporte
+    en: The transport one
+  porque:
+    es: Autentica al servidor.
+    en: It authenticates the server.
+- texto:
+    es: La de autenticación
+    en: The authentication one
+  correcta: true
+  porque:
+    es: Trabaja ya sobre un canal cifrado.
+    en: It works on an already encrypted channel.
+- texto:
+    es: La de red
+    en: The network one
+  porque:
+    es: No es de SSH.
+    en: It is not part of SSH.
+- texto:
+    es: La de conexión
+    en: The connection one
+  porque:
+    es: Reparte canales.
+    en: It hands out channels.
+pistas:
+- es: El nombre ayuda.
+  en: The name helps.
+explicacion:
+  es: Primero se sabe con qué servidor se habla y luego quién eres. Es el orden de las [[capas-de-ssh|capas]].
+  en: First it is known which server you are talking to and then who you are. That is the order of the
+    [[capas-de-ssh|layers]].

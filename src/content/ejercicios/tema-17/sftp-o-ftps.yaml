@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copiar-con-ssh
+enunciado:
+  es: El cortafuegos solo deja pasar SSH hasta un servidor. ¿Con qué se pueden copiar ficheros a él?
+  en: The firewall only lets SSH through to a server. What can be used to copy files to it?
+opciones:
+- texto:
+    es: FTP
+    en: FTP
+  porque:
+    es: Otros puertos, y sin cifrar.
+    en: Other ports, and unencrypted.
+- texto:
+    es: HTTPS
+    en: HTTPS
+  porque:
+    es: Va por el 443.
+    en: It goes over 443.
+- texto:
+    es: SFTP
+    en: SFTP
+  correcta: true
+  porque:
+    es: Va dentro de SSH, por el puerto 22.
+    en: It goes inside SSH, over port 22.
+- texto:
+    es: FTPS
+    en: FTPS
+  porque:
+    es: Es FTP sobre TLS, con otros puertos.
+    en: It is FTP over TLS, with other ports.
+pistas:
+- es: Los nombres se parecen, los protocolos no.
+  en: The names are alike, the protocols are not.
+explicacion:
+  es: '[[copiar-con-ssh|SFTP]] es un canal más de SSH.'
+  en: '[[copiar-con-ssh|SFTP]] is one more SSH channel.'

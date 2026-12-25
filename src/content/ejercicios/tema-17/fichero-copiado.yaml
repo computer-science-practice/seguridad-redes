@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- frase-de-paso
+enunciado:
+  es: Alguien copia del portátil de Marcos el fichero de su clave privada. ¿Qué le frena?
+  en: Someone copies the file with Marcos's private key from his laptop. What slows them down?
+opciones:
+- texto:
+    es: La frase de paso
+    en: The passphrase
+  correcta: true
+  porque:
+    es: Sin ella, el fichero está cifrado.
+    en: Without it, the file is encrypted.
+- texto:
+    es: La clave pública
+    en: The public key
+  porque:
+    es: La conoce cualquiera.
+    en: Anyone knows it.
+- texto:
+    es: El puerto 22
+    en: Port 22
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: El fichero `known_hosts`
+    en: The `known_hosts` file
+  porque:
+    es: Guarda claves de servidores.
+    en: It stores servers' keys.
+pistas:
+- es: ¿Con qué se cifra el fichero?
+  en: What is the file encrypted with?
+explicacion:
+  es: Una [[frase-de-paso|frase]] larga da tiempo a retirar la clave. Con una [[llave-fisica-en-ssh|llave
+    física]], no habría fichero útil que copiar.
+  en: A long [[frase-de-paso|passphrase]] gives time to withdraw the key. With a [[llave-fisica-en-ssh|physical
+    key]], there would be no useful file to copy.

@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- vigilar-los-tuneles
+enunciado:
+  es: 'El registro del cortafuegos muestra estas conexiones SSH de salida. ¿Cuál se mira primero?
+
+
+    | Origen | Destino | Duración | Enviado |
+
+    | 10.0.10.40 | 198.51.100.20 | 12 min | 2 MB |
+
+    | 10.0.10.21 | 192.0.2.77 | 3 días | 9 GB |
+
+    | 10.0.10.40 | 198.51.100.20 | 40 min | 15 MB |'
+  en: 'The firewall''s log shows these outgoing SSH connections. Which is looked at first?
+
+
+    | Source | Destination | Duration | Sent |
+
+    | 10.0.10.40 | 198.51.100.20 | 12 min | 2 MB |
+
+    | 10.0.10.21 | 192.0.2.77 | 3 days | 9 GB |
+
+    | 10.0.10.40 | 198.51.100.20 | 40 min | 15 MB |'
+opciones:
+- texto:
+    es: 'Ninguna: todas van cifradas'
+    en: 'None: they are all encrypted'
+  porque:
+    es: Justo por eso se miran la duración y la cantidad.
+    en: Precisely why duration and amount are looked at.
+- texto:
+    es: La tercera
+    en: The third
+  porque:
+    es: También es normal para Marcos.
+    en: It is also normal for Marcos.
+- texto:
+    es: La primera
+    en: The first
+  porque:
+    es: Corta y desde administración.
+    en: Short and from administration.
+- texto:
+    es: La de 10.0.10.21
+    en: The one from 10.0.10.21
+  correcta: true
+  porque:
+    es: Recepción no administra nada, y son tres días.
+    en: Reception administers nothing, and it has been three days.
+pistas:
+- es: ¿Quién debería usar SSH y cuánto rato?
+  en: Who should use SSH and for how long?
+explicacion:
+  es: Aunque no se lea el contenido, el [[vigilar-los-tuneles|comportamiento]] habla.
+  en: Even if the content cannot be read, the [[vigilar-los-tuneles|behaviour]] speaks.

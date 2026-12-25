@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- certificados-ssh
+- claves-olvidadas
+enunciado:
+  es: Cinco personas administran 12 servidores, cada una con su clave autorizada en todos. Una se va y
+    otra entra. ¿Cuántos cambios hay que hacer en ficheros `authorized_keys`, contando cada clave quitada
+    o puesta en cada servidor?
+  en: Five people administer 12 servers, each with their key authorised on all of them. One leaves and
+    another joins. How many changes have to be made in `authorized_keys` files, counting each key removed
+    or added on each server?
+opciones:
+- texto:
+    es: '24'
+    en: '24'
+  correcta: true
+  porque:
+    es: 12 claves quitadas y 12 puestas.
+    en: 12 keys removed and 12 added.
+- texto:
+    es: '12'
+    en: '12'
+  porque:
+    es: Solo has contado la baja o el alta.
+    en: You have only counted the one leaving or the one joining.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: Eso sería con una lista única.
+    en: That would be with a single list.
+- texto:
+    es: '60'
+    en: '60'
+  porque:
+    es: Son todas las claves autorizadas, no los cambios.
+    en: Those are all the authorised keys, not the changes.
+pistas:
+- es: Cuenta los servidores para la baja y para el alta.
+  en: Count the servers for the one leaving and for the one joining.
+explicacion:
+  es: Son 24, y basta olvidar uno para dejar una puerta abierta. Con [[certificados-ssh|certificados]],
+    en los servidores no se toca nada.
+  en: That is 24, and forgetting one is enough to leave a door open. With [[certificados-ssh|certificates]],
+    nothing is touched on the servers.

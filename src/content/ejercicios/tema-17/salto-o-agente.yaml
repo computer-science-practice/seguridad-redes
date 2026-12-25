@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- salto-con-ssh
+- reenviar-el-agente
+enunciado:
+  es: Un atacante controla el host de salto. Marcos pasa por él con `ssh -J`. ¿Qué consigue el atacante?
+  en: An attacker controls the jump host. Marcos goes through it with `ssh -J`. What does the attacker
+    get?
+opciones:
+- texto:
+    es: Firmas del agente para entrar en otros sitios
+    en: Signatures from the agent to get in elsewhere
+  porque:
+    es: Eso sería reenviando el agente.
+    en: That would be by forwarding the agent.
+- texto:
+    es: Ver que hay una conexión, sin leerla ni usar la clave de Marcos
+    en: Seeing that there is a connection, without reading it or using Marcos's key
+  correcta: true
+  porque:
+    es: El cifrado llega hasta el servidor final.
+    en: Encryption reaches the final server.
+- texto:
+    es: La clave privada de Marcos
+    en: Marcos's private key
+  porque:
+    es: No sale de su portátil.
+    en: It does not leave his laptop.
+- texto:
+    es: Todo lo que escribe
+    en: Everything he types
+  porque:
+    es: Pasa cifrado.
+    en: It passes encrypted.
+pistas:
+- es: ¿Entre qué dos equipos va el cifrado?
+  en: Between which two computers does encryption go?
+explicacion:
+  es: Por eso se prefiere [[salto-con-ssh|-J]] a [[reenviar-el-agente|reenviar el agente]].
+  en: That is why [[salto-con-ssh|-J]] is preferred to [[reenviar-el-agente|forwarding the agent]].

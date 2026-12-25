@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- entrar-con-contrasena
+- clave-del-equipo
+enunciado:
+  es: Marcos acepta sin mirar la clave de un servidor falso y escribe su contraseña. ¿Le ha protegido
+    el cifrado?
+  en: Marcos accepts a fake server's key without looking and types his password. Has encryption protected
+    him?
+opciones:
+- texto:
+    es: 'Sí: la contraseña va resumida'
+    en: 'Yes: the password is hashed'
+  porque:
+    es: SSH la manda tal cual dentro del canal.
+    en: SSH sends it as it is inside the channel.
+- texto:
+    es: 'No: SSH no cifra la contraseña'
+    en: 'No: SSH does not encrypt the password'
+  porque:
+    es: La cifra, pero para quien no debía.
+    en: It does, but for the wrong recipient.
+- texto:
+    es: 'Sí: SSH detecta los servidores falsos'
+    en: 'Yes: SSH detects fake servers'
+  porque:
+    es: Solo si compara la huella.
+    en: Only if he compares the fingerprint.
+- texto:
+    es: 'No: el falso es el otro extremo y la recibe'
+    en: 'No: the fake one is the other end and receives it'
+  correcta: true
+  porque:
+    es: Se cifra hasta él.
+    en: It is encrypted up to it.
+pistas:
+- es: ¿Quién tiene la otra punta del canal?
+  en: Who has the other end of the channel?
+explicacion:
+  es: Cifrar sin comprobar la [[clave-del-equipo|clave del equipo]] es hablar en secreto con un desconocido.
+  en: Encrypting without checking the [[clave-del-equipo|host key]] is talking in secret to a stranger.

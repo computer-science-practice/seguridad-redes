@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- limitar-una-clave
+enunciado:
+  es: La clave de las copias nocturnas tiene `from="10.0.20.8",restrict,command="/usr/local/bin/copia"`.
+    La roban y la usan desde 10.0.10.66. ¿Qué consiguen?
+  en: The key for the nightly backups has `from="10.0.20.8",restrict,command="/usr/local/bin/copia"`.
+    It is stolen and used from 10.0.10.66. What do they get?
+opciones:
+- texto:
+    es: Solo hacer una copia
+    en: Only make a backup
+  porque:
+    es: Eso sería desde 10.0.20.8.
+    en: That would be from 10.0.20.8.
+- texto:
+    es: Una sesión normal
+    en: A normal session
+  porque:
+    es: Ni aun desde la dirección buena.
+    en: Not even from the right address.
+- texto:
+    es: 'Nada: esa dirección no está permitida'
+    en: 'Nothing: that address is not allowed'
+  correcta: true
+  porque:
+    es: Lo dice `from`.
+    en: '`from` says so.'
+- texto:
+    es: Abrir un túnel
+    en: Open a tunnel
+  porque:
+    es: '`restrict` lo impide.'
+    en: '`restrict` prevents it.'
+pistas:
+- es: Mira primero desde dónde vienen.
+  en: Look first at where they come from.
+explicacion:
+  es: '[[limitar-una-clave|Tres límites]], y cada uno cubre a los otros si falla.'
+  en: '[[limitar-una-clave|Three limits]], and each covers the others if it fails.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fuerza-bruta-en-ssh
+enunciado:
+  es: Se pasa SSH del puerto 22 al 2222. ¿Qué se consigue?
+  en: SSH is moved from port 22 to 2222. What is achieved?
+opciones:
+- texto:
+    es: Que nadie pueda atacarlo
+    en: That nobody can attack it
+  porque:
+    es: Solo hay 65 535 puertos que mirar.
+    en: There are only 65 535 ports to look at.
+- texto:
+    es: Que las contraseñas vayan cifradas
+    en: That passwords go encrypted
+  porque:
+    es: Ya iban.
+    en: They already did.
+- texto:
+    es: Menos ruido en el registro, y poco más
+    en: Less noise in the log, and little more
+  correcta: true
+  porque:
+    es: Un escaneo lo encuentra.
+    en: A scan finds it.
+- texto:
+    es: Que valga cualquier clave
+    en: That any key is valid
+  porque:
+    es: No cambia eso.
+    en: That does not change.
+pistas:
+- es: ¿Cuánto tarda un escaneo de puertos?
+  en: How long does a port scan take?
+explicacion:
+  es: Lo que [[fuerza-bruta-en-ssh|funciona]] es no aceptar contraseñas y no exponerlo.
+  en: What [[fuerza-bruta-en-ssh|works]] is not accepting passwords and not exposing it.

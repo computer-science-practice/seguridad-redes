@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- tunel-local
+enunciado:
+  es: Marcos lanza esta orden. ¿A dónde llega lo que conecte a su puerto 8080?
+  en: Marcos runs this command. Where does whatever he connects to his port 8080 reach?
+figura:
+  codigo:
+    es: ssh -L 8080:10.0.50.10:80 marcos@salto.clinicaolmeda.example
+    en: ssh -L 8080:10.0.50.10:80 marcos@salto.clinicaolmeda.example
+opciones:
+- texto:
+    es: Al puerto 8080 del host de salto
+    en: To port 8080 on the jump host
+  porque:
+    es: El 8080 está en el ordenador de Marcos.
+    en: 8080 is on Marcos's computer.
+- texto:
+    es: A 10.0.50.10, puerto 22
+    en: To 10.0.50.10, port 22
+  porque:
+    es: El puerto final es el tercero de la opción.
+    en: The final port is the third part of the option.
+- texto:
+    es: A 10.0.50.10, puerto 80, desde el host de salto
+    en: To 10.0.50.10, port 80, from the jump host
+  correcta: true
+  porque:
+    es: El salto abre la última conexión.
+    en: The jump host opens the last connection.
+- texto:
+    es: Al puerto 80 del ordenador de Marcos
+    en: To port 80 on Marcos's computer
+  porque:
+    es: Es el otro extremo.
+    en: That is the other end.
+pistas:
+- es: 'Lee: puerto mío, destino, puerto del destino.'
+  en: 'Read: my port, destination, destination''s port.'
+explicacion:
+  es: Es un [[tunel-local|túnel local]]. El servidor web verá la dirección del salto, no la de Marcos.
+  en: It is a [[tunel-local|local tunnel]]. The web server will see the jump host's address, not Marcos's.

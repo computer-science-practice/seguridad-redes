@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- tunel-remoto
+- vigilar-los-tuneles
+enunciado:
+  es: El cortafuegos bloquea todas las entradas y permite salir a cualquier sitio por el puerto 22. ¿Qué
+    riesgo queda?
+  en: The firewall blocks all incoming traffic and allows going out anywhere over port 22. What risk remains?
+opciones:
+- texto:
+    es: 'Ninguno: no hay entradas'
+    en: 'None: there is no incoming traffic'
+  porque:
+    es: Por una salida también se entra.
+    en: One can also come in through an outgoing connection.
+- texto:
+    es: Que alguien de dentro abra un túnel remoto que deje entrar a otro
+    en: That someone inside opens a remote tunnel that lets someone else in
+  correcta: true
+  porque:
+    es: Para el cortafuegos es una salida normal.
+    en: To the firewall it is a normal outgoing connection.
+- texto:
+    es: Que se vean las contraseñas
+    en: That passwords can be seen
+  porque:
+    es: SSH las cifra.
+    en: SSH encrypts them.
+- texto:
+    es: Que se llene la tabla de estados
+    en: That the state table fills up
+  porque:
+    es: No es el problema aquí.
+    en: That is not the problem here.
+pistas:
+- es: ¿En qué sentido se abre un túnel `-R`?
+  en: In which direction is an `-R` tunnel opened?
+explicacion:
+  es: Se deja salir por SSH solo a quien lo necesita, y [[vigilar-los-tuneles|se vigila]] lo que dura
+    demasiado.
+  en: Only those who need it are allowed out over SSH, and what lasts too long [[vigilar-los-tuneles|is
+    watched]].

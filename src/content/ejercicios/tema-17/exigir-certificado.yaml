@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- certificados-ssh
+- clave-del-equipo
+enunciado:
+  es: Los sesenta equipos de la clínica preguntan por la huella cada vez que se instala un servidor, y
+    la gente dice que sí sin mirar. ¿Qué lo arregla de raíz?
+  en: The clinic's sixty computers ask about the fingerprint each time a server is installed, and people
+    say yes without looking. What fixes it at the root?
+opciones:
+- texto:
+    es: Usar la misma clave en todos los servidores
+    en: Using the same key on all the servers
+  porque:
+    es: Quien tome uno se hace pasar por todos.
+    en: Whoever takes one passes itself off as all of them.
+- texto:
+    es: Firmar las claves de los equipos con una autoridad en la que confíen todos
+    en: Signing the host keys with an authority everyone trusts
+  correcta: true
+  porque:
+    es: Ya no hay pregunta.
+    en: There is no question any more.
+- texto:
+    es: Mandar la huella por SSH
+    en: Sending the fingerprint over SSH
+  porque:
+    es: Hay que saberla antes de conectar.
+    en: It has to be known before connecting.
+- texto:
+    es: Aceptar siempre cualquier clave
+    en: Always accepting any key
+  porque:
+    es: Quita el aviso y también la protección.
+    en: It removes the warning and the protection too.
+pistas:
+- es: ¿Cómo lo resuelve la web?
+  en: How does the web solve it?
+explicacion:
+  es: Una pregunta que siempre se contesta igual no protege. Con [[certificados-ssh|certificados]] decide
+    la máquina.
+  en: A question that is always answered the same does not protect. With [[certificados-ssh|certificates]]
+    the machine decides.

@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- el-primer-valor-gana
+enunciado:
+  es: Tras un cambio, este es el `sshd_config`. ¿Se puede entrar con contraseña?
+  en: After a change, this is the `sshd_config`. Can one log in with a password?
+figura:
+  codigo:
+    es: 'PermitRootLogin no
+
+      PasswordAuthentication yes
+
+      AllowGroups administradores
+
+      # cambio de seguridad
+
+      PasswordAuthentication no'
+    en: 'PermitRootLogin no
+
+      PasswordAuthentication yes
+
+      AllowGroups administradores
+
+      # cambio de seguridad
+
+      PasswordAuthentication no'
+opciones:
+- texto:
+    es: El servidor no arranca
+    en: The server does not start
+  porque:
+    es: Repetir una opción no es un error.
+    en: Repeating an option is not an error.
+- texto:
+    es: Sí, porque vale la primera línea
+    en: Yes, because the first line counts
+  correcta: true
+  porque:
+    es: El cambio del final no hace nada.
+    en: The change at the end does nothing.
+- texto:
+    es: No, porque root no puede entrar
+    en: No, because root cannot get in
+  porque:
+    es: Los demás sí.
+    en: The others can.
+- texto:
+    es: No, porque la última manda
+    en: No, because the last one rules
+  porque:
+    es: En este fichero es al revés.
+    en: In this file it is the other way round.
+pistas:
+- es: ¿Qué valor se queda cuando una opción se repite?
+  en: Which value stays when an option is repeated?
+explicacion:
+  es: Se descubre con `sshd -T`, que enseña lo que [[el-primer-valor-gana|vale de verdad]].
+  en: It is discovered with `sshd -T`, which shows what [[el-primer-valor-gana|really counts]].

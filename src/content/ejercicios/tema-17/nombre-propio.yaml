@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cerrar-el-servidor-ssh
+enunciado:
+  es: ¿Por qué se pone `PermitRootLogin no`, si al final Marcos necesitará permisos de administrador?
+  en: Why set `PermitRootLogin no`, if in the end Marcos will need administrator permissions?
+opciones:
+- texto:
+    es: Para ahorrar memoria
+    en: To save memory
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Porque así no hace falta clave
+    en: Because then no key is needed
+  porque:
+    es: Sigue haciendo falta.
+    en: It is still needed.
+- texto:
+    es: Para que quede escrito qué persona entró
+    en: So that it is recorded which person got in
+  correcta: true
+  porque:
+    es: Después sube de permisos con su nombre.
+    en: Afterwards he raises his permissions under his own name.
+- texto:
+    es: Porque root no puede usar SSH
+    en: Because root cannot use SSH
+  porque:
+    es: Podría, si se deja.
+    en: It could, if allowed.
+pistas:
+- es: 'Mira el registro: ¿qué dice "root ha entrado"?'
+  en: 'Look at the log: what does "root has logged in" say?'
+explicacion:
+  es: Y quien prueba contraseñas ya no sabe un usuario seguro. Es parte de [[cerrar-el-servidor-ssh|cerrar
+    el servidor]].
+  en: And those trying passwords no longer know a sure username. It is part of [[cerrar-el-servidor-ssh|locking
+    down the server]].

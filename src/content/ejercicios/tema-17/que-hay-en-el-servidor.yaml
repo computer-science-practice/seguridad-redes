@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entrar-con-clave
+enunciado:
+  es: Roban el fichero `authorized_keys` de un servidor. ¿Pueden entrar con él?
+  en: The `authorized_keys` file is stolen from a server. Can they get in with it?
+opciones:
+- texto:
+    es: Sí, como cualquiera de la lista
+    en: Yes, as anyone on the list
+  porque:
+    es: No tienen con qué firmar.
+    en: They have nothing to sign with.
+- texto:
+    es: Sí, si descifran la frase de paso
+    en: Yes, if they decrypt the passphrase
+  porque:
+    es: No está en ese fichero.
+    en: It is not in that file.
+- texto:
+    es: Solo desde el mismo ordenador
+    en: Only from the same computer
+  porque:
+    es: Desde ninguno.
+    en: From none.
+- texto:
+    es: 'No: solo tiene claves públicas'
+    en: 'No: it only has public keys'
+  correcta: true
+  porque:
+    es: Para firmar hace falta la privada.
+    en: Signing takes the private one.
+pistas:
+- es: ¿Qué mitad guarda el servidor?
+  en: Which half does the server store?
+explicacion:
+  es: Es la gran ventaja de [[entrar-con-clave|entrar con clave]].
+  en: That is the great advantage of [[entrar-con-clave|logging in with a key]].

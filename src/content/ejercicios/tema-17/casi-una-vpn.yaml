@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tunel-dinamico
+- vigilar-los-tuneles
+enunciado:
+  es: Un empleado se salta el proxy de la clínica con un túnel `-D` a un servidor suyo. ¿Qué ve el cortafuegos?
+  en: An employee bypasses the clinic's proxy with a `-D` tunnel to a server of theirs. What does the
+    firewall see?
+opciones:
+- texto:
+    es: Cada web que visita
+    en: Each website visited
+  porque:
+    es: Las pide su servidor, fuera.
+    en: Their server requests them, outside.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: Ve la conexión SSH.
+    en: It sees the SSH connection.
+- texto:
+    es: Una sola conexión SSH de salida
+    en: A single outgoing SSH connection
+  correcta: true
+  porque:
+    es: Las webs visitadas van dentro.
+    en: The websites visited go inside.
+- texto:
+    es: Tráfico SOCKS hacia cada web
+    en: SOCKS traffic to each website
+  porque:
+    es: SOCKS se queda en su ordenador.
+    en: SOCKS stays on their computer.
+pistas:
+- es: ¿Quién abre las conexiones con las webs?
+  en: Who opens the connections to the websites?
+explicacion:
+  es: Se evita [[filtrar-la-salida|filtrando la salida]] por SSH. El [[tunel-dinamico|túnel]] útil para
+    Marcos lo es también para saltarse normas.
+  en: It is prevented by [[filtrar-la-salida|filtering outgoing]] SSH. The [[tunel-dinamico|tunnel]] useful
+    to Marcos is also useful for bypassing rules.

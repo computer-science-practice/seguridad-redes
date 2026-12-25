@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- conexion-ssh
+enunciado:
+  es: Un servidor falso recibe la firma con la que Marcos se autentica en él. ¿Puede usarla para entrar
+    en el verdadero?
+  en: A fake server receives the signature with which Marcos authenticates to it. Can it use it to get
+    into the real one?
+opciones:
+- texto:
+    es: 'Sí: la firma es siempre la misma'
+    en: 'Yes: the signature is always the same'
+  porque:
+    es: Cambia con cada conexión.
+    en: It changes with each connection.
+- texto:
+    es: 'No: la firma incluye un número único de esa conexión'
+    en: 'No: the signature includes a number unique to that connection'
+  correcta: true
+  porque:
+    es: Con el verdadero saldría otro.
+    en: With the real one another would come out.
+- texto:
+    es: Sí, durante cinco minutos
+    en: Yes, for five minutes
+  porque:
+    es: Eso es de Kerberos.
+    en: That is Kerberos's.
+- texto:
+    es: 'No: la firma va sin cifrar'
+    en: 'No: the signature goes unencrypted'
+  porque:
+    es: Va cifrada, y no es ese el motivo.
+    en: It is encrypted, and that is not the reason.
+pistas:
+- es: ¿Qué se firma exactamente?
+  en: What exactly is signed?
+explicacion:
+  es: Con contraseña, en cambio, el falso se la habría quedado. Mira los [[conexion-ssh|pasos]].
+  en: With a password, on the other hand, the fake one would have kept it. Look at the [[conexion-ssh|steps]].

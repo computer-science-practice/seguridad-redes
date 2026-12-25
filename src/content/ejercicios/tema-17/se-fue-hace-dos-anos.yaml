@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- claves-olvidadas
+enunciado:
+  es: En una revisión aparece autorizada la clave de alguien que se fue hace dos años. ¿Por qué seguía
+    valiendo?
+  en: In a review, the key of someone who left two years ago turns up as authorised. Why was it still
+    valid?
+opciones:
+- texto:
+    es: Porque el servidor no se había reiniciado
+    en: Because the server had not been restarted
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+- texto:
+    es: Las claves SSH no caducan
+    en: SSH keys do not expire
+  correcta: true
+  porque:
+    es: Valen hasta que alguien las borra.
+    en: They are valid until someone deletes them.
+- texto:
+    es: Porque tenía frase de paso
+    en: Because it had a passphrase
+  porque:
+    es: El servidor ni lo sabe.
+    en: The server does not even know.
+- texto:
+    es: Porque era Ed25519
+    en: Because it was Ed25519
+  porque:
+    es: Pasa con todas.
+    en: It happens with all of them.
+pistas:
+- es: ¿Lleva la clave una fecha?
+  en: Does the key carry a date?
+explicacion:
+  es: Se evita con inventario o con [[certificados-ssh|certificados]]. Las [[claves-olvidadas|claves olvidadas]]
+    son puertas abiertas.
+  en: It is prevented with an inventory or with [[certificados-ssh|certificates]]. [[claves-olvidadas|Forgotten
+    keys]] are open doors.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cerrar-el-servidor-ssh
+- salto-con-ssh
+enunciado:
+  es: En el host de salto alguien pone `AllowTcpForwarding no` copiando la lista de los demás servidores.
+    ¿Qué deja de funcionar?
+  en: On the jump host someone sets `AllowTcpForwarding no`, copying the list from the other servers.
+    What stops working?
+opciones:
+- texto:
+    es: El cifrado
+    en: The encryption
+  porque:
+    es: Va en otra capa.
+    en: It is in another layer.
+- texto:
+    es: Los saltos con `-J`
+    en: Jumps with `-J`
+  correcta: true
+  porque:
+    es: El salto abre un canal hacia el destino.
+    en: The jump host opens a channel to the destination.
+- texto:
+    es: Las entradas con clave
+    en: Logins with a key
+  porque:
+    es: Siguen funcionando.
+    en: They still work.
+- texto:
+    es: El registro de entradas
+    en: The login log
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+pistas:
+- es: ¿Qué hace el salto para llevar la conexión?
+  en: What does the jump host do to carry the connection?
+explicacion:
+  es: Ahí se permite, pero solo hacia los destinos que tocan. [[cerrar-el-servidor-ssh|La lista]] se adapta
+    a cada equipo.
+  en: There it is allowed, but only to the right destinations. [[cerrar-el-servidor-ssh|The list]] is
+    adapted to each computer.

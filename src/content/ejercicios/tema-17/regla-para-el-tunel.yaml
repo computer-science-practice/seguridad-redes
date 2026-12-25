@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- tunel-local
+enunciado:
+  es: Con `ssh -L 6000:10.0.20.5:5432 marcos@10.0.99.5`, SSH conecta pero la base de datos no contesta.
+    El cortafuegos deja a 10.0.10.40 llegar a 10.0.20.5:5432. ¿Qué regla falta?
+  en: With `ssh -L 6000:10.0.20.5:5432 marcos@10.0.99.5`, SSH connects but the database does not answer.
+    The firewall allows 10.0.10.40 to reach 10.0.20.5:5432. Which rule is missing?
+opciones:
+- texto:
+    es: De 10.0.99.5 a 10.0.20.5, TCP 5432
+    en: From 10.0.99.5 to 10.0.20.5, TCP 5432
+  correcta: true
+  porque:
+    es: Quien conecta es el salto.
+    en: The one connecting is the jump host.
+- texto:
+    es: De 10.0.10.40 a 10.0.99.5, TCP 5432
+    en: From 10.0.10.40 to 10.0.99.5, TCP 5432
+  porque:
+    es: Ese tramo va por el puerto 22, y ya funciona.
+    en: That stretch goes over port 22, and already works.
+- texto:
+    es: De 10.0.20.5 a 10.0.10.40, TCP 22
+    en: From 10.0.20.5 to 10.0.10.40, TCP 22
+  porque:
+    es: La base de datos no llama a nadie.
+    en: The database calls nobody.
+- texto:
+    es: De 10.0.10.40 a 10.0.20.5, TCP 6000
+    en: From 10.0.10.40 to 10.0.20.5, TCP 6000
+  porque:
+    es: El 6000 no sale del ordenador de Marcos.
+    en: 6000 does not leave Marcos's computer.
+pistas:
+- es: ¿Quién abre la conexión con la base de datos?
+  en: Who opens the connection to the database?
+explicacion:
+  es: Un [[tunel-local|túnel]] cambia el origen que ve el cortafuegos.
+  en: A [[tunel-local|tunnel]] changes the source the firewall sees.

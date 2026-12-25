@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fuerza-bruta-en-ssh
+- ssh-al-dia
+enunciado:
+  es: Se descubre un fallo de OpenSSH que permite entrar sin autenticarse. ¿Qué clínica está más tranquila
+    esa noche?
+  en: A flaw is discovered in OpenSSH that allows getting in without authenticating. Which clinic is calmer
+    that night?
+opciones:
+- texto:
+    es: La que exige claves de Ed25519
+    en: The one that demands Ed25519 keys
+  porque:
+    es: El fallo se salta la autenticación.
+    en: The flaw skips authentication.
+- texto:
+    es: La que bloquea una dirección a los cinco fallos
+    en: The one that blocks an address after five failures
+  porque:
+    es: No hacen falta contraseñas.
+    en: No passwords are needed.
+- texto:
+    es: La que cambió el puerto al 2222
+    en: The one that changed the port to 2222
+  porque:
+    es: Un escaneo lo encuentra.
+    en: A scan finds it.
+- texto:
+    es: La que solo deja llegar a SSH desde la VPN
+    en: The one that only lets SSH be reached from the VPN
+  correcta: true
+  porque:
+    es: El fallo no se alcanza desde Internet.
+    en: The flaw cannot be reached from the Internet.
+pistas:
+- es: ¿De qué sirve la autenticación si se puede saltar?
+  en: What use is authentication if it can be skipped?
+explicacion:
+  es: Hay que actualizar igual, pero la [[superficie-de-ataque|superficie]] pequeña [[ssh-al-dia|da tiempo]].
+  en: It has to be updated all the same, but a small [[superficie-de-ataque|surface]] [[ssh-al-dia|gives
+    time]].

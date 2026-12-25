@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clave-que-cambia
+enunciado:
+  es: 'SSH se niega a conectar: la clave del servidor no es la guardada. ¿Qué se hace primero?'
+  en: 'SSH refuses to connect: the server''s key is not the stored one. What is done first?'
+opciones:
+- texto:
+    es: Entrar con contraseña en vez de con clave
+    en: Log in with a password instead of a key
+  porque:
+    es: Se la darías a quien no conoces.
+    en: You would give it to someone you do not know.
+- texto:
+    es: Borrar la clave guardada y seguir
+    en: Delete the stored key and continue
+  porque:
+    es: Es justo lo que quiere un intermediario.
+    en: That is exactly what a middleman wants.
+- texto:
+    es: Preguntar si el servidor se ha reinstalado
+    en: Ask whether the server has been reinstalled
+  correcta: true
+  porque:
+    es: Si nadie lo ha tocado, hay que sospechar.
+    en: If nobody has touched it, be suspicious.
+- texto:
+    es: Reiniciar el portátil
+    en: Restart the laptop
+  porque:
+    es: El aviso seguirá.
+    en: The warning will still be there.
+pistas:
+- es: Hay una explicación inocente y otra que no.
+  en: There is an innocent explanation and one that is not.
+explicacion:
+  es: El [[clave-que-cambia|aviso]] solo sirve si alguien lo toma en serio.
+  en: The [[clave-que-cambia|warning]] is only useful if someone takes it seriously.

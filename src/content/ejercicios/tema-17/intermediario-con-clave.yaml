@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- confiar-la-primera-vez
+- conexion-ssh
+enunciado:
+  es: Hay un intermediario en la primera conexión de Marcos, que usa clave y acepta la huella sin mirar.
+    ¿Qué puede hacer el intermediario?
+  en: There is a middleman on Marcos's first connection; Marcos uses a key and accepts the fingerprint
+    without looking. What can the middleman do?
+opciones:
+- texto:
+    es: Copiar la clave privada de Marcos
+    en: Copy Marcos's private key
+  porque:
+    es: No viaja.
+    en: It does not travel.
+- texto:
+    es: Hacerse pasar por el servidor, pero no entrar en el verdadero como Marcos
+    en: Pass itself off as the server, but not get into the real one as Marcos
+  correcta: true
+  porque:
+    es: La firma solo vale para su conexión.
+    en: The signature is only good for its connection.
+- texto:
+    es: Nada en absoluto
+    en: Nothing at all
+  porque:
+    es: Marcos escribiría órdenes y datos en un servidor falso.
+    en: Marcos would type commands and data on a fake server.
+- texto:
+    es: Entrar en el verdadero como Marcos
+    en: Get into the real one as Marcos
+  porque:
+    es: Necesitaría otra firma.
+    en: It would need another signature.
+pistas:
+- es: Separa engañar a Marcos de engañar al servidor.
+  en: Separate deceiving Marcos from deceiving the server.
+explicacion:
+  es: La clave limita el daño, pero [[confiar-la-primera-vez|la huella]] se mira igual.
+  en: The key limits the damage, but [[confiar-la-primera-vez|the fingerprint]] is looked at all the same.

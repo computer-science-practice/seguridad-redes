@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- certificados-ssh
+enunciado:
+  es: La clínica firma cada mañana un certificado SSH de 8 horas para Marcos. Le roban el portátil a las
+    20:00. ¿Qué ventaja hay sobre una clave en `authorized_keys`?
+  en: The clinic signs an 8-hour SSH certificate for Marcos each morning. His laptop is stolen at 20:00.
+    What advantage is there over a key in `authorized_keys`?
+opciones:
+- texto:
+    es: El certificado no usa clave privada
+    en: The certificate does not use a private key
+  porque:
+    es: La usa.
+    en: It does.
+- texto:
+    es: El certificado ya ha caducado
+    en: The certificate has already expired
+  correcta: true
+  porque:
+    es: No hay que ir servidor por servidor.
+    en: There is no need to go server by server.
+- texto:
+    es: Los servidores reconocen al ladrón
+    en: The servers recognise the thief
+  porque:
+    es: No saben quién lo tiene.
+    en: They do not know who has it.
+- texto:
+    es: El ladrón no puede leer el certificado
+    en: The thief cannot read the certificate
+  porque:
+    es: No es secreto.
+    en: It is not secret.
+pistas:
+- es: ¿Qué lleva un certificado que no lleva una clave?
+  en: What does a certificate have that a key does not?
+explicacion:
+  es: Con [[certificados-ssh|certificados]], el paso del tiempo hace la limpieza.
+  en: With [[certificados-ssh|certificates]], the passing of time does the cleaning.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tunel-local
+enunciado:
+  es: Marcos usa `ssh -L 6000:10.0.20.5:5432 marcos@10.0.99.5` y conecta su programa al puerto 6000. ¿En
+    qué tramo van los datos sin la protección de SSH?
+  en: Marcos uses `ssh -L 6000:10.0.20.5:5432 marcos@10.0.99.5` and connects his program to port 6000.
+    On which stretch does the data travel without SSH's protection?
+opciones:
+- texto:
+    es: En los dos
+    en: On both
+  porque:
+    es: SSH protege el primero.
+    en: SSH protects the first.
+- texto:
+    es: De Marcos a 10.0.99.5
+    en: From Marcos to 10.0.99.5
+  porque:
+    es: Ese va dentro de SSH.
+    en: That one goes inside SSH.
+- texto:
+    es: De 10.0.99.5 a 10.0.20.5
+    en: From 10.0.99.5 to 10.0.20.5
+  correcta: true
+  porque:
+    es: Al salir del túnel vuelven a ser lo que eran.
+    en: On leaving the tunnel they are what they were again.
+- texto:
+    es: En ninguno
+    en: On none
+  porque:
+    es: Falta el último tramo.
+    en: The last stretch is missing.
+pistas:
+- es: ¿Entre qué dos equipos hay SSH?
+  en: Between which two computers is there SSH?
+explicacion:
+  es: Si importa, la base de datos usa además [[que-da-tls|TLS]]. Un [[tunel-local|túnel]] llega hasta
+    el servidor SSH.
+  en: If it matters, the database uses [[que-da-tls|TLS]] as well. A [[tunel-local|tunnel]] reaches as
+    far as the SSH server.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- confiar-la-primera-vez
+enunciado:
+  es: Marcos se conecta por primera vez a un servidor y SSH le enseña una huella. ¿Qué debe hacer?
+  en: Marcos connects to a server for the first time and SSH shows him a fingerprint. What should he do?
+opciones:
+- texto:
+    es: Cambiar de puerto
+    en: Change port
+  porque:
+    es: No aclara nada.
+    en: That clears nothing up.
+- texto:
+    es: Escribir "yes" sin mirar
+    en: Type "yes" without looking
+  porque:
+    es: Aceptaría también a un intermediario.
+    en: He would accept a middleman too.
+- texto:
+    es: Compararla con la que le dé quien lo instaló
+    en: Compare it with the one given by whoever installed it
+  correcta: true
+  porque:
+    es: Por otro camino, no por esa conexión.
+    en: By another path, not through that connection.
+- texto:
+    es: Escribir su contraseña
+    en: Type his password
+  porque:
+    es: Todavía no sabe a quién se la da.
+    en: He does not yet know who he is giving it to.
+pistas:
+- es: ¿Quién sabe cuál es la buena?
+  en: Who knows which is the right one?
+explicacion:
+  es: Toda la seguridad de [[confiar-la-primera-vez|confiar la primera vez]] está en esa comparación.
+  en: All the security of [[confiar-la-primera-vez|trust on first use]] is in that comparison.
