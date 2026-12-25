@@ -1,0 +1,6 @@
+nombre: { es: "Túnel local (-L)", en: "Local tunnel (-L)" }
+tipo: definicion
+definicion:
+  es: "Un puerto de tu ordenador llega, a través del servidor SSH, a otra dirección y puerto."
+  en: "A port on your computer reaches, through the SSH server, another address and port."
+relacionados: [tunel-remoto, tunel-dinamico]

@@ -1,0 +1,6 @@
+nombre: { es: "Frase de paso", en: "Passphrase" }
+tipo: definicion
+definicion:
+  es: "Cifra el fichero de la clave privada. No viaja por la red."
+  en: "It encrypts the private key's file. It does not travel over the network."
+relacionados: [entrar-con-clave, agente-ssh]

@@ -1,0 +1,6 @@
+nombre: { es: "Túnel dinámico (-D)", en: "Dynamic tunnel (-D)" }
+tipo: definicion
+definicion:
+  es: "SSH hace de proxy SOCKS: cada programa elige el destino."
+  en: "SSH acts as a SOCKS proxy: each program chooses the destination."
+relacionados: [tunel-local, pasarela-de-circuito]

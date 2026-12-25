@@ -1,0 +1,7 @@
+nombre: { es: "Clave del equipo", en: "Host key" }
+tipo: definicion
+definicion:
+  es: "Par de claves con el que un servidor SSH demuestra cuál es."
+  en: "Key pair with which an SSH server proves which one it is."
+alias: { es: ["host key"], en: ["server key"] }
+relacionados: [confiar-la-primera-vez, clave-que-cambia]

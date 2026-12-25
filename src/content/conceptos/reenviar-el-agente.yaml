@@ -1,0 +1,6 @@
+nombre: { es: "Reenviar el agente", en: "Forwarding the agent" }
+tipo: regla
+definicion:
+  es: "Quien administre el servidor puede pedir firmas a tu agente mientras estás conectado."
+  en: "Whoever administers the server can ask your agent for signatures while you are connected."
+relacionados: [agente-ssh, salto-con-ssh]

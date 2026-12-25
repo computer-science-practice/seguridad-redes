@@ -1,0 +1,6 @@
+nombre: { es: "Pasos de una conexión SSH", en: "Steps of an SSH connection" }
+tipo: metodo
+definicion:
+  es: "Acordar claves, comprobar la firma del servidor, autenticar a la persona dentro del canal cifrado y abrir canales."
+  en: "Agree keys, check the server's signature, authenticate the person inside the encrypted channel and open channels."
+relacionados: [capas-de-ssh, clave-del-equipo, entrar-con-clave]

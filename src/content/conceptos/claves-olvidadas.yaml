@@ -1,0 +1,6 @@
+nombre: { es: "Claves olvidadas", en: "Forgotten keys" }
+tipo: regla
+definicion:
+  es: "Las claves SSH no caducan: hay que hacer inventario y borrarlas en las bajas."
+  en: "SSH keys do not expire: an inventory has to be made and they have to be deleted when people leave."
+relacionados: [altas-y-bajas, certificados-ssh]

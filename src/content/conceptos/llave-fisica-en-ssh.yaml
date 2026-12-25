@@ -1,0 +1,6 @@
+nombre: { es: "SSH con llave FIDO2", en: "SSH with a FIDO2 key" }
+tipo: regla
+definicion:
+  es: "La clave privada depende de la llave física, no se puede copiar y pide un toque."
+  en: "The private key depends on the physical key, cannot be copied and asks for a touch."
+relacionados: [passkeys, entrar-con-clave]

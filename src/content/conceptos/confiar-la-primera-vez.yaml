@@ -1,0 +1,7 @@
+nombre: { es: "Confiar la primera vez (TOFU)", en: "Trust on first use (TOFU)" }
+tipo: definicion
+definicion:
+  es: "Aceptar la clave al conectar por primera vez y recordarla. Para que sea seguro hay que comparar la huella por otro camino."
+  en: "Accepting the key on first connecting and remembering it. To be secure, the fingerprint has to be compared by another path."
+alias: { es: ["known_hosts", "TOFU"], en: ["known_hosts", "TOFU"] }
+relacionados: [clave-del-equipo, clave-que-cambia]

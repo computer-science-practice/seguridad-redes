@@ -1,0 +1,6 @@
+nombre: { es: "Capas de SSH", en: "SSH layers" }
+tipo: definicion
+definicion:
+  es: "Transporte (cifra y autentica al servidor), autenticación (de la persona) y conexión (canales)."
+  en: "Transport (encrypts and authenticates the server), authentication (of the person) and connection (channels)."
+relacionados: [para-que-ssh, conexion-ssh]

@@ -1,0 +1,6 @@
+nombre: { es: "Limitar lo que puede una clave", en: "Limiting what a key can do" }
+tipo: metodo
+definicion:
+  es: "En authorized_keys: from (desde dónde), restrict (sin túneles ni terminal) y command (una sola orden)."
+  en: "In authorized_keys: from (from where), restrict (no tunnels or terminal) and command (a single command)."
+relacionados: [minimo-privilegio, claves-olvidadas]

@@ -1,0 +1,7 @@
+nombre: { es: "SFTP y scp", en: "SFTP and scp" }
+tipo: definicion
+definicion:
+  es: "Copian ficheros dentro de SSH. FTPS es otra cosa: FTP sobre TLS."
+  en: "They copy files inside SSH. FTPS is something else: FTP over TLS."
+alias: { es: ["SFTP", "scp"], en: ["SFTP", "scp"] }
+relacionados: [para-que-ssh]

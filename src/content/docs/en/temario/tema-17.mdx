@@ -1,0 +1,222 @@
+---
+title: 'Topic 17. SSH'
+description: 'Administering computers remotely: SSH''s three layers, the host key, logging in with keys, agent, jumps, tunnels, certificates and a well locked-down server.'
+sidebar:
+  label: '17. SSH'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Marcos administers the clinic's servers from his desk. This used to be done with Telnet, which sends everything in view, password included. **SSH** replaced it. Whoever gets in through it can do anything, so it is also what attackers look for most.
+
+## What it is like inside
+
+<Explica concepto="para-que-ssh">
+
+**SSH** gives an encrypted session on another computer, over TCP port **22**. It also copies files and carries other connections inside.
+
+</Explica>
+
+<Explica concepto="capas-de-ssh">
+
+It has three layers, one on top of another:
+
+- **Transport**: agrees keys, encrypts and authenticates the **server**.
+- **Authentication**: checks who the **person** is.
+- **Connection**: divides the tunnel into **channels**: a session, a copy, a tunnel.
+
+</Explica>
+
+<Explica concepto="conexion-ssh">
+
+A connection with a key goes like this:
+
+<Diagrama nombre="tema-17/conexion" />
+
+The person authenticates when the channel is already encrypted. And their signature includes a number unique to **that connection**: it cannot be reused in another.
+
+</Explica>
+
+<Explica concepto="algoritmos-de-ssh">
+
+Algorithms are negotiated. Today, OpenSSH uses by default a [[intercambio-hibrido|hybrid exchange]] that resists quantum computers. For keys, the usual one is **Ed25519**. DSA has been removed, and RSA signatures with SHA-1 are switched off.
+
+</Explica>
+
+## Knowing which server you are talking to
+
+<Explica concepto="clave-del-equipo">
+
+Each server has its key pair, the **host key**. It signs with it at the start. In TLS an authority vouched for it; in SSH, normally **your computer remembers it**.
+
+</Explica>
+
+<Explica concepto="confiar-la-primera-vez">
+
+The first time, SSH shows the key's **fingerprint** and asks. If you say yes, it stores it in `known_hosts` and does not ask again. This is called **trust on first use** (*TOFU*). It is only secure if that time you **compare the fingerprint** with the one given to you by whoever set up the server.
+
+</Explica>
+
+<Explica concepto="clave-que-cambia">
+
+If one day the key does not match, SSH **refuses to continue** and warns very seriously. It may be that the server has been reinstalled or that there is someone [[intermediario|in the middle]]. You ask before deleting the stored key.
+
+</Explica>
+
+## Proving who you are
+
+<Explica concepto="entrar-con-contrasena">
+
+With a **password**, it travels inside the encrypted channel, but the server receives it. If it is a fake one, it keeps it. Besides, the programs that try passwords on port 22 never stop.
+
+</Explica>
+
+<Explica concepto="entrar-con-clave">
+
+With a **public key**, the server only stores the public one, in the person's `authorized_keys` file. The computer **signs** and the private one does not leave it. There is nothing to guess and nothing to steal on the server.
+
+</Explica>
+
+<Explica concepto="frase-de-paso">
+
+The private key is a file: whoever copies it gets in. That is why it is encrypted with a **passphrase**. It is thought up like a password, but stays on your computer.
+
+</Explica>
+
+<Explica concepto="llave-fisica-en-ssh">
+
+Better still: keeping the key on a **FIDO2 key**. It cannot be copied and asks for a touch at each use. SSH supports them with a key type of their own, `ed25519-sk`.
+
+</Explica>
+
+<Explica concepto="agente-ssh">
+
+Typing the passphrase every time is tiring. The **agent** asks for it once, keeps the key in memory and signs when asked. It hands the key to nobody.
+
+</Explica>
+
+<Explica concepto="reenviar-el-agente">
+
+The **agent can be forwarded** to a server in order to jump from it to another. It is dangerous: whoever administers that server can **ask your agent for signatures** while you are connected, and get in as you elsewhere.
+
+</Explica>
+
+<Explica concepto="salto-con-ssh">
+
+The good way of going through the [[host-de-salto|jump host]] is for it only to **transport** the connection:
+
+```text
+ssh -J marcos@salto.clinicaolmeda.example marcos@10.0.50.10
+```
+
+Encryption goes from the laptop to the final server. The jump host sees nothing, and needs nobody's keys.
+
+</Explica>
+
+## Tunnels
+
+<Explica concepto="tunel-local">
+
+A **local tunnel** (`-L`) opens a port on your computer that comes out at the other side:
+
+```text
+ssh -L 6000:10.0.20.5:5432 marcos@salto.clinicaolmeda.example
+```
+
+Whatever Marcos connects to his port 6000 reaches 10.0.20.5, port 5432. **The jump host is the one that opens the final connection**, so the firewall has to allow it. The stretch from the jump host to the database is no longer encrypted by SSH.
+
+</Explica>
+
+<Explica concepto="tunel-remoto">
+
+A **remote tunnel** (`-R`) goes the other way: it opens a port **on the server** that reaches your computer. From inside the clinic, someone can thus open a door inwards without touching the firewall, because the connection is **outgoing**.
+
+</Explica>
+
+<Explica concepto="tunel-dinamico">
+
+A **dynamic tunnel** (`-D`) turns SSH into a [[pasarela-de-circuito|SOCKS proxy]]: each program chooses the destination. It is almost a VPN.
+
+</Explica>
+
+<Explica concepto="vigilar-los-tuneles">
+
+The firewall sees SSH and not what it carries inside. It is controlled like this: outgoing traffic to port 22 **only from where it is needed**, tunnels switched off on the server if not used, and an eye on SSH connections that **last for days** or move a lot.
+
+</Explica>
+
+## Keeping it in order
+
+<Explica concepto="limitar-una-clave">
+
+In `authorized_keys` a key can be restrained:
+
+```text
+from="10.0.20.8",restrict,command="/usr/local/bin/copia" ssh-ed25519 AAAA... copias
+```
+
+It is only good from that address, opens no tunnels or session, and always runs that command. It is what [[minimo-privilegio|least privilege]] asks for automatic tasks.
+
+</Explica>
+
+<Explica concepto="claves-olvidadas">
+
+Keys **do not expire**. Over the years, those of people who have left or of some test remain authorised. An inventory has to be made, and they have to be deleted when people leave.
+
+</Explica>
+
+<Explica concepto="certificados-ssh">
+
+With many computers, **SSH certificates** are better. An authority at the clinic signs each person's key, with their name and an **expiry of hours**. Servers only trust the authority: there are no lists to hand out. Host keys are signed too, and the first-time question disappears. They are not the web's certificates: they have a format of their own.
+
+</Explica>
+
+<Explica concepto="cerrar-el-servidor-ssh">
+
+A well locked-down server fits in a few lines:
+
+```text
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+AllowGroups administradores
+AllowTcpForwarding no
+```
+
+You log in under your own name, only with a key and only the right group. On the jump host, tunnels are needed: there they are limited to the allowed destinations.
+
+</Explica>
+
+<Explica concepto="el-primer-valor-gana">
+
+In that file, `sshd_config`, if an option appears twice **the first one counts**. Adding a line at the end may do nothing. After changing it, the result is checked with `sshd -T`, and a session is left open in case it has to be undone.
+
+</Explica>
+
+<Explica concepto="fuerza-bruta-en-ssh">
+
+Against those trying passwords, what works is **not accepting passwords** and not leaving the port in view of the Internet: behind the VPN or only from certain addresses. Changing 22 for another number removes noise from the log, but does not protect from someone searching.
+
+</Explica>
+
+<Explica concepto="copiar-con-ssh">
+
+For copying files there are **SFTP** and `scp`, which today uses the same protocol underneath. They have nothing to do with **FTPS**, which is the old FTP over TLS.
+
+</Explica>
+
+<Explica concepto="ssh-al-dia">
+
+SSH is a program and also fails. In 2024 a flaw in OpenSSH that allowed getting in **without authenticating** was fixed, and a [[puerta-trasera|backdoor]] was discovered, put on purpose into `xz`, a library that many SSH servers loaded. It is updated soon, and not exposed without need.
+
+</Explica>
+
+## To practise
+
+1. Which SSH layer authenticates the server and which the person?
+2. A server is reinstalled and its key changes. How do you let sixty people know?
+3. Write the command to reach the internal website at 10.0.50.10, port 80, from your port 8080 going through the jump host.
+4. Why is jumping with `-J` better than forwarding the agent?
+5. What happens if `PasswordAuthentication yes` is on line 3 and `no` on line 90?

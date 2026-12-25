@@ -1,0 +1,6 @@
+nombre: { es: "Agente SSH", en: "SSH agent" }
+tipo: definicion
+definicion:
+  es: "Programa que guarda la clave abierta en memoria y firma cuando se lo piden, sin entregarla."
+  en: "Program that keeps the open key in memory and signs when asked, without handing it over."
+relacionados: [frase-de-paso, reenviar-el-agente]

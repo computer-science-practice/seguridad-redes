@@ -1,0 +1,6 @@
+nombre: { es: "Aviso de clave cambiada", en: "Changed key warning" }
+tipo: regla
+definicion:
+  es: "O se ha reinstalado el servidor o hay un intermediario. Se pregunta antes de borrar la clave guardada."
+  en: "Either the server has been reinstalled or there is a middleman. You ask before deleting the stored key."
+relacionados: [clave-del-equipo, intermediario]

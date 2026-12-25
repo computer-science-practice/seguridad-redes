@@ -1,0 +1,6 @@
+nombre: { es: "SSH con contraseña", en: "SSH with a password" }
+tipo: regla
+definicion:
+  es: "El servidor recibe la contraseña, así que uno falso se la queda. Y se puede adivinar."
+  en: "The server receives the password, so a fake one keeps it. And it can be guessed."
+relacionados: [entrar-con-clave, fuerza-bruta-en-ssh]

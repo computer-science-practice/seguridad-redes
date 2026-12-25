@@ -1,0 +1,6 @@
+nombre: { es: "SSH", en: "SSH" }
+tipo: definicion
+definicion:
+  es: "Protocolo para trabajar en otro equipo con una sesión cifrada, por TCP 22. También copia ficheros y hace túneles."
+  en: "Protocol for working on another computer with an encrypted session, over TCP 22. It also copies files and makes tunnels."
+relacionados: [capas-de-ssh, protocolos-sin-autenticacion]

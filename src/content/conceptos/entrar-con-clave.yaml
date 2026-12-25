@@ -1,0 +1,7 @@
+nombre: { es: "SSH con clave pública", en: "SSH with a public key" }
+tipo: definicion
+definicion:
+  es: "El servidor guarda la clave pública en authorized_keys, y el ordenador firma con la privada, que no sale de él."
+  en: "The server stores the public key in authorized_keys, and the computer signs with the private one, which does not leave it."
+alias: { es: ["authorized_keys"], en: ["authorized_keys"] }
+relacionados: [frase-de-paso, agente-ssh, desafio-y-respuesta]

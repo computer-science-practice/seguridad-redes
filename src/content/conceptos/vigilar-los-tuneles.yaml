@@ -1,0 +1,6 @@
+nombre: { es: "Vigilar los túneles", en: "Watching the tunnels" }
+tipo: regla
+definicion:
+  es: "El cortafuegos no ve lo que llevan. Se limita la salida al puerto 22 y se miran la duración y la cantidad."
+  en: "The firewall does not see what they carry. Outgoing traffic to port 22 is limited, and duration and amount are watched."
+relacionados: [filtrar-la-salida, vigilar-lo-cifrado, tunel-remoto]

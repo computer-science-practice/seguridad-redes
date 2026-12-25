@@ -1,0 +1,6 @@
+nombre: { es: "Fuerza bruta contra SSH", en: "Brute force against SSH" }
+tipo: regla
+definicion:
+  es: "Se para no aceptando contraseñas y no exponiendo el puerto. Cambiar de número solo quita ruido."
+  en: "It is stopped by not accepting passwords and not exposing the port. Changing the number only removes noise."
+relacionados: [adivinar-en-linea-o-sin-conexion, seguridad-por-oscuridad]

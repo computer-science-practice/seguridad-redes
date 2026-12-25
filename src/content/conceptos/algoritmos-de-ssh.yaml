@@ -1,0 +1,6 @@
+nombre: { es: "Algoritmos de SSH hoy", en: "SSH algorithms today" }
+tipo: regla
+definicion:
+  es: "Intercambio híbrido por defecto y claves Ed25519. Fuera DSA y las firmas RSA con SHA-1."
+  en: "Hybrid exchange by default and Ed25519 keys. Out with DSA and RSA signatures with SHA-1."
+relacionados: [intercambio-hibrido, que-firma-usar]

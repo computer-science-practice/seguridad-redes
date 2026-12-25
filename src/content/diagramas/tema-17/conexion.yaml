@@ -1,0 +1,11 @@
+tipo: mensajes
+descripcion: "Una conexión SSH con clave. Primero se acuerdan algoritmos y claves con Diffie-Hellman. El servidor contesta con su clave pública y una firma. Después, ya cifrado, Marcos manda su clave pública y una firma. El servidor acepta. Por último se abre un canal con la orden.|An SSH connection with a key. First, algorithms and keys are agreed with Diffie-Hellman. The server answers with its public key and a signature. Then, already encrypted, Marcos sends his public key and a signature. The server accepts. Finally a channel is opened with the command."
+escala: 34
+equipos: { marcos: "Marcos", servidor: "Servidor|Server" }
+separacion: 380
+mensajes:
+  - { de: marcos, a: servidor, sale: 0, llega: 1, texto: "Algoritmos, mi parte|Algorithms, my share" }
+  - { de: servidor, a: marcos, sale: 1.5, llega: 2.5, texto: "Mi parte, clave del equipo, firma|My share, host key, signature" }
+  - { de: marcos, a: servidor, sale: 3.2, llega: 4.2, texto: "Cifrado: soy marcos, mi clave, firma|Encrypted: I am marcos, my key, signature" }
+  - { de: servidor, a: marcos, sale: 4.7, llega: 5.7, texto: "Cifrado: aceptado|Encrypted: accepted" }
+  - { de: marcos, a: servidor, sale: 6.4, llega: 7.4, texto: "Cifrado: canal con una orden|Encrypted: channel with a command" }

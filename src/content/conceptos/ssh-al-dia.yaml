@@ -1,0 +1,6 @@
+nombre: { es: "SSH también tiene fallos", en: "SSH also has flaws" }
+tipo: regla
+definicion:
+  es: "En 2024, un fallo de OpenSSH permitía entrar sin autenticarse, y se encontró una puerta trasera en xz."
+  en: "In 2024, a flaw in OpenSSH allowed getting in without authenticating, and a backdoor was found in xz."
+relacionados: [parche, cadena-de-suministro]

@@ -1,0 +1,222 @@
+---
+title: 'Tema 17. SSH'
+description: 'Administrar equipos a distancia: las tres capas de SSH, la clave del equipo, entrar con claves, agente, saltos, túneles, certificados y un servidor bien cerrado.'
+sidebar:
+  label: '17. SSH'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Marcos administra los servidores de la clínica desde su mesa. Antes se hacía con Telnet, que manda todo a la vista, contraseña incluida. **SSH** lo sustituyó. Quien entra por él puede hacer de todo, así que es también lo que más buscan los atacantes.
+
+## Cómo es por dentro
+
+<Explica concepto="para-que-ssh">
+
+**SSH** da una sesión cifrada en otro equipo, por el puerto TCP **22**. También copia ficheros y lleva otras conexiones dentro.
+
+</Explica>
+
+<Explica concepto="capas-de-ssh">
+
+Tiene tres capas, una sobre otra:
+
+- **Transporte**: acuerda claves, cifra y autentica al **servidor**.
+- **Autenticación**: comprueba quién es la **persona**.
+- **Conexión**: reparte el túnel en **canales**: una sesión, una copia, un túnel.
+
+</Explica>
+
+<Explica concepto="conexion-ssh">
+
+Una conexión con clave va así:
+
+<Diagrama nombre="tema-17/conexion" />
+
+La persona se autentica cuando el canal ya va cifrado. Y su firma incluye un número único de **esa conexión**: no se puede reutilizar en otra.
+
+</Explica>
+
+<Explica concepto="algoritmos-de-ssh">
+
+Los algoritmos se negocian. Hoy, OpenSSH usa por defecto un [[intercambio-hibrido|intercambio híbrido]] resistente a ordenadores cuánticos. Para las claves, lo normal es **Ed25519**. DSA se ha eliminado, y las firmas RSA con SHA-1 están apagadas.
+
+</Explica>
+
+## Saber con qué servidor hablas
+
+<Explica concepto="clave-del-equipo">
+
+Cada servidor tiene su par de claves, la **clave del equipo**. Con ella firma al empezar. En TLS respondía por ella una autoridad; en SSH, lo normal es que la **recuerde tu ordenador**.
+
+</Explica>
+
+<Explica concepto="confiar-la-primera-vez">
+
+La primera vez, SSH enseña la **huella** de la clave y pregunta. Si dices que sí, la guarda en `known_hosts` y no pregunta más. Se llama **confiar la primera vez** (en inglés, *TOFU*). Es seguro solo si esa vez **comparas la huella** con la que te da quien montó el servidor.
+
+</Explica>
+
+<Explica concepto="clave-que-cambia">
+
+Si un día la clave no coincide, SSH **se niega a seguir** y avisa muy serio. Puede ser que se haya reinstalado el servidor o que haya alguien [[intermediario|en medio]]. Se pregunta antes de borrar la clave guardada.
+
+</Explica>
+
+## Demostrar quién eres
+
+<Explica concepto="entrar-con-contrasena">
+
+Con **contraseña**, viaja dentro del canal cifrado, pero el servidor la recibe. Si es falso, se la queda. Además, los programas que prueban contraseñas en el puerto 22 no paran nunca.
+
+</Explica>
+
+<Explica concepto="entrar-con-clave">
+
+Con **clave pública**, el servidor solo guarda la pública, en el fichero `authorized_keys` de la persona. El ordenador **firma** y la privada no sale de él. No hay nada que adivinar ni que robar en el servidor.
+
+</Explica>
+
+<Explica concepto="frase-de-paso">
+
+La clave privada es un fichero: quien lo copia, entra. Por eso se cifra con una **frase de paso**. Se piensa como una contraseña, pero se queda en tu ordenador.
+
+</Explica>
+
+<Explica concepto="llave-fisica-en-ssh">
+
+Mejor aún: guardar la clave en una **llave FIDO2**. No se puede copiar y pide un toque en cada uso. SSH las admite con un tipo de clave propio, `ed25519-sk`.
+
+</Explica>
+
+<Explica concepto="agente-ssh">
+
+Escribir la frase cada vez cansa. El **agente** la pide una vez, guarda la clave en memoria y firma cuando se lo piden. No entrega la clave a nadie.
+
+</Explica>
+
+<Explica concepto="reenviar-el-agente">
+
+Se puede **reenviar el agente** a un servidor para saltar desde él a otro. Es peligroso: quien administre ese servidor puede **pedir firmas** a tu agente mientras estás conectado, y entrar como tú en otros sitios.
+
+</Explica>
+
+<Explica concepto="salto-con-ssh">
+
+La forma buena de pasar por el [[host-de-salto|host de salto]] es que solo **transporte** la conexión:
+
+```text
+ssh -J marcos@salto.clinicaolmeda.example marcos@10.0.50.10
+```
+
+El cifrado va desde el portátil hasta el servidor final. El salto no ve nada, y no necesita claves de nadie.
+
+</Explica>
+
+## Túneles
+
+<Explica concepto="tunel-local">
+
+Un **túnel local** (`-L`) abre un puerto en tu ordenador que sale por el otro lado:
+
+```text
+ssh -L 6000:10.0.20.5:5432 marcos@salto.clinicaolmeda.example
+```
+
+Lo que Marcos conecte a su puerto 6000 llega a 10.0.20.5, puerto 5432. **Quien abre la conexión final es el salto**, así que el cortafuegos tiene que dejarle a él. El tramo del salto a la base de datos ya no lo cifra SSH.
+
+</Explica>
+
+<Explica concepto="tunel-remoto">
+
+Un **túnel remoto** (`-R`) va al revés: abre un puerto **en el servidor** que llega a tu ordenador. Desde dentro de la clínica, alguien puede así abrir una puerta hacia dentro sin tocar el cortafuegos, porque la conexión es **de salida**.
+
+</Explica>
+
+<Explica concepto="tunel-dinamico">
+
+Un **túnel dinámico** (`-D`) convierte SSH en un [[pasarela-de-circuito|proxy SOCKS]]: el destino lo elige cada programa. Es casi una VPN.
+
+</Explica>
+
+<Explica concepto="vigilar-los-tuneles">
+
+El cortafuegos ve SSH y no lo que lleva dentro. Se controla así: salida al puerto 22 **solo desde donde haga falta**, túneles apagados en el servidor si no se usan, y atención a conexiones SSH que **duran días** o mueven mucho.
+
+</Explica>
+
+## Tenerlo en orden
+
+<Explica concepto="limitar-una-clave">
+
+En `authorized_keys` se puede poner freno a una clave:
+
+```text
+from="10.0.20.8",restrict,command="/usr/local/bin/copia" ssh-ed25519 AAAA... copias
+```
+
+Solo vale desde esa dirección, no abre túneles ni sesión, y ejecuta siempre esa orden. Es lo que pide el [[minimo-privilegio|mínimo privilegio]] para las tareas automáticas.
+
+</Explica>
+
+<Explica concepto="claves-olvidadas">
+
+Las claves **no caducan**. Con los años quedan autorizadas las de quien se fue o las de una prueba. Hay que hacer inventario, y borrarlas en las bajas.
+
+</Explica>
+
+<Explica concepto="certificados-ssh">
+
+Con muchos equipos, mejor **certificados SSH**. Una autoridad de la clínica firma la clave de cada persona, con su nombre y una **caducidad de horas**. Los servidores solo confían en la autoridad: no hay listas que repartir. También se firman las claves de los equipos, y desaparece la pregunta de la primera vez. No son los certificados de la web: tienen su propio formato.
+
+</Explica>
+
+<Explica concepto="cerrar-el-servidor-ssh">
+
+Un servidor bien cerrado cabe en unas líneas:
+
+```text
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+AllowGroups administradores
+AllowTcpForwarding no
+```
+
+Se entra con nombre propio, solo con clave y solo el grupo que toca. En el host de salto, los túneles hacen falta: ahí se limitan a los destinos permitidos.
+
+</Explica>
+
+<Explica concepto="el-primer-valor-gana">
+
+En ese fichero, `sshd_config`, si una opción sale dos veces **vale la primera**. Añadir una línea al final puede no hacer nada. Tras cambiarlo se comprueba el resultado con `sshd -T`, y se deja abierta una sesión por si hay que deshacerlo.
+
+</Explica>
+
+<Explica concepto="fuerza-bruta-en-ssh">
+
+Contra quien prueba contraseñas, lo que funciona es **no aceptar contraseñas** y no dejar el puerto a la vista de Internet: detrás de la VPN o solo desde ciertas direcciones. Cambiar el 22 por otro número quita ruido del registro, pero no protege de quien busca.
+
+</Explica>
+
+<Explica concepto="copiar-con-ssh">
+
+Para copiar ficheros están **SFTP** y `scp`, que hoy usa el mismo protocolo por debajo. No tienen que ver con **FTPS**, que es el antiguo FTP sobre TLS.
+
+</Explica>
+
+<Explica concepto="ssh-al-dia">
+
+SSH es un programa y también falla. En 2024 se arregló un fallo de OpenSSH que permitía entrar **sin autenticarse**, y se descubrió una [[puerta-trasera|puerta trasera]] metida a propósito en `xz`, una biblioteca que muchos servidores SSH cargaban. Se actualiza pronto, y no se expone sin necesidad.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Qué capa de SSH autentica al servidor y cuál a la persona?
+2. Un servidor se reinstala y cambia su clave. ¿Cómo se lo haces saber a sesenta personas?
+3. Escribe la orden para llegar a la web interna de 10.0.50.10, puerto 80, desde tu puerto 8080 pasando por el salto.
+4. ¿Por qué el salto con `-J` es mejor que reenviar el agente?
+5. ¿Qué pasa si `PasswordAuthentication yes` está en la línea 3 y `no` en la 90?

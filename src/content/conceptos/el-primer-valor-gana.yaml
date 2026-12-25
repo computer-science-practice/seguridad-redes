@@ -1,0 +1,6 @@
+nombre: { es: "En sshd_config vale el primer valor", en: "In sshd_config the first value counts" }
+tipo: regla
+definicion:
+  es: "Si una opción se repite, cuenta la primera. Se comprueba con sshd -T."
+  en: "If an option is repeated, the first one counts. It is checked with sshd -T."
+relacionados: [cerrar-el-servidor-ssh]

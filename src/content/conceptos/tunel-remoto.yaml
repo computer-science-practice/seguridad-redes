@@ -1,0 +1,6 @@
+nombre: { es: "Túnel remoto (-R)", en: "Remote tunnel (-R)" }
+tipo: definicion
+definicion:
+  es: "Un puerto del servidor SSH llega a tu ordenador o a algo que tú alcanzas."
+  en: "A port on the SSH server reaches your computer or something you can reach."
+relacionados: [tunel-local, vigilar-los-tuneles, filtrar-la-salida]

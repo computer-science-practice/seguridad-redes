@@ -1,0 +1,7 @@
+nombre: { es: "Salto con ssh -J", en: "Jumping with ssh -J" }
+tipo: definicion
+definicion:
+  es: "El host de salto solo transporta. El cifrado va del portátil al servidor final."
+  en: "The jump host only transports. Encryption goes from the laptop to the final server."
+alias: { es: ["ProxyJump"], en: ["ProxyJump"] }
+relacionados: [host-de-salto, reenviar-el-agente, cifrar-de-extremo-a-extremo]

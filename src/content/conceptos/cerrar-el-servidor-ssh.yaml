@@ -1,0 +1,6 @@
+nombre: { es: "Cerrar bien el servidor SSH", en: "Locking down the SSH server" }
+tipo: metodo
+definicion:
+  es: "Sin root, sin contraseñas, solo ciertos grupos y sin túneles si no hacen falta."
+  en: "No root, no passwords, only certain groups and no tunnels if not needed."
+relacionados: [endurecer-un-equipo, el-primer-valor-gana]

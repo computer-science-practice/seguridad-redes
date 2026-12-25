@@ -1,0 +1,6 @@
+nombre: { es: "Certificados SSH", en: "SSH certificates" }
+tipo: definicion
+definicion:
+  es: "Una autoridad propia firma claves de personas y equipos con una caducidad corta. No son certificados X.509."
+  en: "An authority of your own signs people's and computers' keys with a short expiry. They are not X.509 certificates."
+relacionados: [autoridad-privada, claves-olvidadas, confiar-la-primera-vez]
