@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- intermediario
+- defensas-en-el-switch
+enunciado:
+  es: La toma de la sala de espera pasa a una red aparte, sin acceso a la de la oficina. ¿Qué cambia para
+    quien se enchufe ahí?
+  en: The waiting room socket is moved to a separate network, with no access to the office one. What changes
+    for anyone who plugs in there?
+opciones:
+- texto:
+    es: Ya no puede hacer un escaneo de la web de la clínica
+    en: They can no longer scan the clinic's website
+  porque:
+    es: 'Es pública: se puede llegar desde Internet.'
+    en: 'It is public: it can be reached from the Internet.'
+- texto:
+    es: Ya no puede mandar paquetes con la IP de origen falsa
+    en: They can no longer send packets with a false source IP
+  porque:
+    es: Puede; otra cosa es que alguien los filtre.
+    en: They can; whether someone filters them is another matter.
+- texto:
+    es: Ya no puede suplantar con ARP al router de la oficina
+    en: They can no longer use ARP to spoof the office's router
+  correcta: true
+  porque:
+    es: No comparte red local con la oficina.
+    en: They do not share a local network with the office.
+- texto:
+    es: Ya no puede atacar a nadie más de esa misma sala
+    en: They can no longer attack anyone else in that room
+  porque:
+    es: Los invitados comparten red entre ellos.
+    en: The guests share a network with one another.
+pistas:
+- es: ¿Con quién comparte red local ahora?
+  en: Who do they share a local network with now?
+explicacion:
+  es: Separar redes quita los ataques que solo valen dentro de una [[arp|red local]], pero solo entre
+    redes distintas.
+  en: Separating networks removes the attacks that only work within a [[arp|local network]], but only
+    between different networks.

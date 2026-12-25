@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- suplantacion-ip
+enunciado:
+  es: Un atacante manda un paquete con una dirección de origen falsa. ¿Adónde va la respuesta?
+  en: An attacker sends a packet with a false source address. Where does the answer go?
+opciones:
+- texto:
+    es: A las dos direcciones
+    en: To both addresses
+  porque:
+    es: Solo conoce una.
+    en: It only knows one.
+- texto:
+    es: Al atacante
+    en: To the attacker
+  porque:
+    es: Quien responde no sabe dónde está.
+    en: Whoever answers does not know where they are.
+- texto:
+    es: 'A ninguna: se tira'
+    en: 'To neither: it is dropped'
+  porque:
+    es: Se envía con normalidad.
+    en: It is sent as normal.
+- texto:
+    es: A la dirección falsa
+    en: To the false address
+  correcta: true
+  porque:
+    es: Quien responde se fía del origen que ve.
+    en: Whoever answers trusts the source it sees.
+pistas:
+- es: ¿Qué dirección ve quien contesta?
+  en: Which address does the one answering see?
+explicacion:
+  es: 'Es la gran limitación de [[suplantacion-ip|suplantar una IP]]: el atacante no ve lo que contestan.'
+  en: 'It is the great limitation of [[suplantacion-ip|spoofing an IP]]: the attacker does not see what
+    they answer.'

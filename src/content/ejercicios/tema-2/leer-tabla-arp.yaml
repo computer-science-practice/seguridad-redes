@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- suplantacion-arp
+enunciado:
+  es: Esta es la tabla ARP de un ordenador de la oficina. El router es 10.0.10.1. ¿Qué indica?
+  en: This is the ARP table of a computer in the office. The router is 10.0.10.1. What does it show?
+figura:
+  codigo:
+    es: '10.0.10.1    02:00:00:00:00:66
+
+      10.0.10.21   02:00:00:00:00:21
+
+      10.0.10.40   02:00:00:00:00:40
+
+      10.0.10.66   02:00:00:00:00:66
+
+      '
+    en: '10.0.10.1    02:00:00:00:00:66
+
+      10.0.10.21   02:00:00:00:00:21
+
+      10.0.10.40   02:00:00:00:00:40
+
+      10.0.10.66   02:00:00:00:00:66'
+opciones:
+- texto:
+    es: El equipo 10.0.10.40 ha recibido una IP repetida
+    en: The computer 10.0.10.40 has been given a repeated IP
+  porque:
+    es: Cada IP sale una vez.
+    en: Each IP appears once.
+- texto:
+    es: 'Nada raro: cada IP tiene apuntada una MAC'
+    en: 'Nothing odd: each IP has a MAC noted down'
+  porque:
+    es: Hay una MAC en dos líneas.
+    en: There is one MAC on two lines.
+- texto:
+    es: El equipo 10.0.10.66 se hace pasar por el router
+    en: The computer 10.0.10.66 is passing itself off as the router
+  correcta: true
+  porque:
+    es: Las dos IP tienen la misma MAC, la suya.
+    en: Both IPs have the same MAC, its own.
+- texto:
+    es: El router se hace pasar por el equipo 10.0.10.66
+    en: The router is passing itself off as the computer 10.0.10.66
+  porque:
+    es: La MAC acabada en 66 cuadra con el equipo 66, no con el router.
+    en: The MAC ending in 66 matches computer 66, not the router.
+pistas:
+- es: Busca una MAC repetida.
+  en: Look for a repeated MAC.
+explicacion:
+  es: 'Dos IP con la misma MAC, y una es la del router: es la huella de la [[suplantacion-arp|suplantación
+    de ARP]].'
+  en: 'Two IPs with the same MAC, and one is the router''s: it is the trace of [[suplantacion-arp|ARP
+    spoofing]].'

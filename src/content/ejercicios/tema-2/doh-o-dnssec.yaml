@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- dns-cifrado
+- dnssec
+enunciado:
+  es: Alguien de la Wi-Fi del hotel mira qué nombres preguntas por DNS. ¿Qué lo evita?
+  en: Someone on the hotel's Wi-Fi is looking at which names you ask DNS for. What prevents it?
+opciones:
+- texto:
+    es: DNS sobre HTTPS
+    en: DNS over HTTPS
+  correcta: true
+  porque:
+    es: Cifra las preguntas hasta el servidor DNS.
+    en: It encrypts the questions as far as the DNS server.
+- texto:
+    es: Elegir el puerto al azar
+    en: Choosing the port at random
+  porque:
+    es: Dificulta falsificar, no leer.
+    en: It makes forging harder, not reading.
+- texto:
+    es: DNSSEC
+    en: DNSSEC
+  porque:
+    es: Firma las respuestas, pero no las oculta.
+    en: It signs the answers, but does not hide them.
+- texto:
+    es: Vaciar la caché de DNS
+    en: Emptying the DNS cache
+  porque:
+    es: 'Al contrario: habría que preguntar más.'
+    en: 'On the contrary: you would have to ask more.'
+pistas:
+- es: Hace falta que no se pueda leer.
+  en: It has to be unreadable.
+explicacion:
+  es: El [[dns-cifrado|DNS cifrado]] da confidencialidad; [[dnssec|DNSSEC]], autenticidad.
+  en: '[[dns-cifrado|Encrypted DNS]] gives confidentiality; [[dnssec|DNSSEC]], authenticity.'

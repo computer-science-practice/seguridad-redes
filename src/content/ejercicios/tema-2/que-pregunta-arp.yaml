@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arp
+enunciado:
+  es: ¿Qué averigua un equipo con ARP?
+  en: What does a computer find out with ARP?
+opciones:
+- texto:
+    es: La dirección IP que tiene que usar él mismo
+    en: The IP address it has to use itself
+  porque:
+    es: Eso se lo da DHCP.
+    en: DHCP gives it that.
+- texto:
+    es: La dirección MAC de una IP de su red local
+    en: The MAC address of an IP on its local network
+  correcta: true
+  porque:
+    es: La necesita para poner destino a la trama.
+    en: It needs it to put a destination on the frame.
+- texto:
+    es: La dirección IP de un nombre de dominio
+    en: The IP address of a domain name
+  porque:
+    es: Eso lo hace DNS.
+    en: DNS does that.
+- texto:
+    es: El camino hasta otra red de Internet
+    en: The way to another network on the Internet
+  porque:
+    es: Eso es cosa de los routers.
+    en: That is the routers' business.
+pistas:
+- es: Pregunta "¿quién tiene esta IP?".
+  en: It asks "who has this IP?".
+explicacion:
+  es: '[[arp|ARP]] une la dirección IP con la MAC dentro de la red local.'
+  en: '[[arp|ARP]] links the IP address with the MAC within the local network.'

@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- envenenamiento-dns
+enunciado:
+  es: Un servidor DNS antiguo usa siempre el mismo puerto de origen, así que solo hay que acertar los
+    16 bits del identificador. Un atacante consigue colar 4096 respuestas con identificadores distintos
+    antes de que llegue la buena. ¿Qué probabilidad tiene de acertar?
+  en: An old DNS server always uses the same source port, so only the 16 bits of the identifier have to
+    be guessed. An attacker manages to get in 4096 answers with different identifiers before the good
+    one arrives. What is the probability of getting it right?
+opciones:
+- texto:
+    es: 1 entre 65 536
+    en: 1 in 65 536
+  porque:
+    es: Es la de una sola respuesta.
+    en: That is for a single answer.
+- texto:
+    es: 1 entre 16
+    en: 1 in 16
+  correcta: true
+  porque:
+    es: 65 536 / 4096 = 16.
+    en: 65 536 / 4096 = 16.
+- texto:
+    es: 1 entre 256
+    en: 1 in 256
+  porque:
+    es: Sería con 256 respuestas.
+    en: That would be with 256 answers.
+- texto:
+    es: 1 entre 4096
+    en: 1 in 4096
+  porque:
+    es: Es el número de intentos, no la probabilidad.
+    en: That is the number of attempts, not the probability.
+pistas:
+- es: ¿Cuántos identificadores hay con 16 bits?
+  en: How many identifiers are there with 16 bits?
+- es: Divide entre los que prueba.
+  en: Divide by the ones tried.
+explicacion:
+  es: 2 elevado a 16 son 65 536. Con 4096 intentos, 4096 / 65 536 = 1/16, y puede repetirlo. Por eso hizo
+    falta [[envenenamiento-dns|elegir también el puerto al azar]].
+  en: 2 to the power of 16 is 65 536. With 4096 attempts, 4096 / 65 536 = 1/16, and they can repeat it.
+    That is why it became necessary to [[envenenamiento-dns|choose the port at random too]].

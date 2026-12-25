@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- detectar-un-escaneo
+enunciado:
+  es: Un sistema avisa si un mismo origen prueba más de 20 puertos en un minuto. Un atacante quiere escanear
+    1000 puertos desde una sola dirección sin que salte. ¿Cuánto tardará, más o menos?
+  en: A system warns if one source tries more than 20 ports in a minute. An attacker wants to scan 1000
+    ports from a single address without setting it off. Roughly how long will it take?
+opciones:
+- texto:
+    es: 5 minutos
+    en: 5 minutes
+  porque:
+    es: 'Serían 200 por minuto: saltaría.'
+    en: 'That would be 200 per minute: it would go off.'
+- texto:
+    es: 1000 minutos
+    en: 1000 minutes
+  porque:
+    es: A uno por minuto; puede ir a 20.
+    en: At one per minute; it can go at 20.
+- texto:
+    es: 20 minutos
+    en: 20 minutes
+  porque:
+    es: Serían 50 puertos por minuto.
+    en: That would be 50 ports per minute.
+- texto:
+    es: 50 minutos
+    en: 50 minutes
+  correcta: true
+  porque:
+    es: 1000 / 20 = 50.
+    en: 1000 / 20 = 50.
+pistas:
+- es: ¿Cuántos puede probar cada minuto sin pasarse?
+  en: How many can it try each minute without going over?
+explicacion:
+  es: A 20 por minuto, 50 minutos. Los límites no impiden [[detectar-un-escaneo|escanear despacio]], pero
+    obligan a tardar más.
+  en: At 20 per minute, 50 minutes. Limits do not prevent [[detectar-un-escaneo|slow scanning]], but they
+    force it to take longer.

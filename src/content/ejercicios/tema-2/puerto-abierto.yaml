@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escaneo-de-puertos
+enunciado:
+  es: Un explorador manda un SYN al puerto 443 de un equipo y recibe un SYN-ACK. ¿Cómo está el puerto?
+  en: A scanner sends a SYN to port 443 of a computer and receives a SYN-ACK. What state is the port in?
+opciones:
+- texto:
+    es: Filtrado
+    en: Filtered
+  porque:
+    es: No habría llegado respuesta.
+    en: No answer would have arrived.
+- texto:
+    es: Cerrado
+    en: Closed
+  porque:
+    es: Habría respondido con un RST.
+    en: It would have answered with an RST.
+- texto:
+    es: Abierto
+    en: Open
+  correcta: true
+  porque:
+    es: Hay un programa que acepta la conexión.
+    en: There is a program accepting the connection.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: El SYN-ACK lo dice claro.
+    en: The SYN-ACK says it clearly.
+pistas:
+- es: Es el segundo paso de abrir una conexión TCP.
+  en: It is the second step in opening a TCP connection.
+explicacion:
+  es: SYN-ACK es la respuesta de quien [[escaneo-de-puertos|escucha]] en ese puerto.
+  en: SYN-ACK is the answer of someone [[escaneo-de-puertos|listening]] on that port.

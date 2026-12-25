@@ -1,0 +1,44 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- escaneo-de-puertos
+enunciado:
+  es: Este es el resultado de escanear un equipo. ¿Cuántos puertos están abiertos?
+  en: This is the result of scanning a computer. How many ports are open?
+figura:
+  codigo:
+    es: 'SYN al 22    -> SYN-ACK
+
+      SYN al 25    -> RST
+
+      SYN al 80    -> SYN-ACK
+
+      SYN al 443   -> SYN-ACK
+
+      SYN al 3306  -> (nada)
+
+      SYN al 8080  -> RST
+
+      '
+    en: 'SYN to 22    -> SYN-ACK
+
+      SYN to 25    -> RST
+
+      SYN to 80    -> SYN-ACK
+
+      SYN to 443   -> SYN-ACK
+
+      SYN to 3306  -> (nothing)
+
+      SYN to 8080  -> RST'
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: Solo cuenta una de las tres respuestas posibles.
+  en: Only one of the three possible answers counts.
+explicacion:
+  es: '[[escaneo-de-puertos|SYN-ACK]] en 22, 80 y 443. El 25 y el 8080 están cerrados, y el 3306, filtrado.'
+  en: '[[escaneo-de-puertos|SYN-ACK]] on 22, 80 and 443. 25 and 8080 are closed, and 3306, filtered.'

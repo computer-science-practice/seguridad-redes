@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- defensas-en-el-switch
+- dnssec
+- filtrado-de-origen
+enunciado:
+  es: ¿Qué defensa está mal emparejada con su ataque?
+  en: Which defence is wrongly paired with its attack?
+opciones:
+- texto:
+    es: DNSSEC contra la suplantación de ARP
+    en: DNSSEC against ARP spoofing
+  correcta: true
+  porque:
+    es: DNSSEC firma registros DNS; con ARP no hace nada.
+    en: DNSSEC signs DNS records; it does nothing about ARP.
+- texto:
+    es: Filtrado de origen contra la suplantación de IP
+    en: Source filtering against IP spoofing
+  porque:
+    es: 'Bien: tira orígenes imposibles.'
+    en: 'Correct: it drops impossible sources.'
+- texto:
+    es: Límite de MAC por boca contra la inundación
+    en: MAC limit per port against flooding
+  porque:
+    es: 'Bien: no deja llenar la tabla.'
+    en: 'Correct: it does not let the table fill up.'
+- texto:
+    es: DHCP snooping contra el DHCP falso
+    en: DHCP snooping against rogue DHCP
+  porque:
+    es: 'Bien: solo admite la boca del servidor bueno.'
+    en: 'Correct: it only accepts the good server''s port.'
+pistas:
+- es: Mira sobre qué miente cada ataque.
+  en: Look at what each attack lies about.
+explicacion:
+  es: ARP se protege en el switch, con [[defensas-en-el-switch|inspección de ARP]].
+  en: ARP is protected at the switch, with [[defensas-en-el-switch|ARP inspection]].

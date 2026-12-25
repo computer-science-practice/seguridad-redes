@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- analizador-de-trafico
+enunciado:
+  es: ¿Qué hace un analizador de tráfico?
+  en: What does a traffic analyser do?
+opciones:
+- texto:
+    es: Descifra los mensajes que van protegidos con TLS
+    en: It decrypts the messages protected with TLS
+  porque:
+    es: Los ve pasar, pero cifrados.
+    en: It sees them go by, but encrypted.
+- texto:
+    es: Bloquea los paquetes que parecen peligrosos
+    en: It blocks the packets that look dangerous
+  porque:
+    es: Solo mira.
+    en: It only looks.
+- texto:
+    es: Prueba contraseñas en los equipos de la red
+    en: It tries passwords on the network's computers
+  porque:
+    es: No manda nada.
+    en: It does not send anything.
+- texto:
+    es: Guarda y muestra los paquetes que pasan por la tarjeta
+    en: It keeps and shows the packets that pass through the card
+  correcta: true
+  porque:
+    es: Sirve para averías y para espiar.
+    en: It is used for faults and for spying.
+pistas:
+- es: 'No cambia nada: escucha.'
+  en: 'It does not change anything: it listens.'
+explicacion:
+  es: Un [[analizador-de-trafico|analizador]] solo ve lo que llega a su tarjeta, y lo cifrado lo ve cifrado.
+  en: An [[analizador-de-trafico|analyser]] only sees what reaches its card, and what is encrypted it
+    sees encrypted.

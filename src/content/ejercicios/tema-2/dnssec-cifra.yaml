@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dnssec
+enunciado:
+  es: ¿Verdadero o falso? DNSSEC oculta a quien escucha qué nombres preguntas.
+  en: True or false? DNSSEC hides which names you ask for from anyone listening.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué hace el dueño del dominio con sus registros?
+  en: What does the domain's owner do with its records?
+explicacion:
+  es: '[[dnssec|DNSSEC]] firma las respuestas: se sabe que son auténticas, pero viajan a la vista. Para
+    ocultarlas está el [[dns-cifrado|DNS cifrado]].'
+  en: '[[dnssec|DNSSEC]] signs the answers: you know they are authentic, but they travel in plain sight.
+    To hide them there is [[dns-cifrado|encrypted DNS]].'

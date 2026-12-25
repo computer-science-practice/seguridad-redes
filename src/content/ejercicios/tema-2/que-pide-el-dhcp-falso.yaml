@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- dhcp-falso
+enunciado:
+  es: Un servidor DHCP falso da a recepción una dirección IP correcta. ¿Qué otro dato tiene que falsear
+    para leer su tráfico hacia Internet?
+  en: A rogue DHCP server gives reception a correct IP address. What other piece of data must it falsify
+    to read its traffic to the Internet?
+opciones:
+- texto:
+    es: La máscara de red
+    en: The network mask
+  porque:
+    es: No lleva el tráfico hasta él.
+    en: It does not bring the traffic to it.
+- texto:
+    es: El tiempo que dura la dirección
+    en: How long the address lasts
+  porque:
+    es: Solo dice cuándo renovarla.
+    en: It only says when to renew it.
+- texto:
+    es: La dirección del router
+    en: The router's address
+  correcta: true
+  porque:
+    es: Recepción le mandará a él lo que va fuera.
+    en: Reception will send it whatever goes outside.
+- texto:
+    es: La dirección MAC de recepción
+    en: Reception's MAC address
+  porque:
+    es: La pone la tarjeta, no DHCP.
+    en: The card sets it, not DHCP.
+pistas:
+- es: ¿Por dónde sale el tráfico de una red?
+  en: Where does traffic leave a network?
+explicacion:
+  es: Con el router falso, el atacante queda de [[intermediario|intermediario]]. Se evita con [[defensas-en-el-switch|DHCP
+    snooping]].
+  en: With the false router, the attacker becomes a [[intermediario|man in the middle]]. It is prevented
+    with [[defensas-en-el-switch|DHCP snooping]].

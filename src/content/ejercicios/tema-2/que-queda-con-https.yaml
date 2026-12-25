@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cifrar-de-extremo-a-extremo
+- intermediario
+enunciado:
+  es: Un intermediario ha desviado con ARP el tráfico de recepción, que usa HTTPS para todo. ¿Qué puede
+    hacer todavía?
+  en: A man in the middle has diverted reception's traffic with ARP; reception uses HTTPS for everything.
+    What can they still do?
+opciones:
+- texto:
+    es: Leer las contraseñas que escribe en las páginas
+    en: Read the passwords it types on the pages
+  porque:
+    es: Van cifradas.
+    en: They are encrypted.
+- texto:
+    es: Cambiar una cita sin que nadie lo note
+    en: Change an appointment without anyone noticing
+  porque:
+    es: TLS detecta cualquier cambio.
+    en: TLS detects any change.
+- texto:
+    es: 'Nada: el ataque de ARP deja de funcionar'
+    en: 'Nothing: the ARP attack stops working'
+  porque:
+    es: El desvío funciona igual.
+    en: The diversion works just the same.
+- texto:
+    es: Cortarle la conexión y ver con qué servidores habla
+    en: Cut its connection and see which servers it talks to
+  correcta: true
+  porque:
+    es: Las direcciones no van cifradas, y los paquetes pasan por él.
+    en: The addresses are not encrypted, and the packets pass through them.
+pistas:
+- es: ¿Qué va cifrado y qué no?
+  en: What is encrypted and what is not?
+explicacion:
+  es: '[[cifrar-de-extremo-a-extremo|Cifrar]] protege el contenido, no la disponibilidad ni con quién
+    se habla.'
+  en: '[[cifrar-de-extremo-a-extremo|Encrypting]] protects the content, not availability or who is being
+    talked to.'

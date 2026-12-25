@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- detectar-un-escaneo
+enunciado:
+  es: ¿Qué busca probablemente quien manda esto?
+  en: What is whoever sends this probably looking for?
+figura:
+  codigo:
+    es: '03:14:01  198.51.100.9 > 203.0.113.1:22   SYN
+
+      03:14:01  198.51.100.9 > 203.0.113.2:22   SYN
+
+      03:14:01  198.51.100.9 > 203.0.113.3:22   SYN
+
+      03:14:02  198.51.100.9 > 203.0.113.4:22   SYN
+
+      '
+    en: '03:14:01  198.51.100.9 > 203.0.113.1:22   SYN
+
+      03:14:01  198.51.100.9 > 203.0.113.2:22   SYN
+
+      03:14:01  198.51.100.9 > 203.0.113.3:22   SYN
+
+      03:14:02  198.51.100.9 > 203.0.113.4:22   SYN'
+opciones:
+- texto:
+    es: Todos los servicios de un equipo
+    en: All the services of one computer
+  porque:
+    es: Cambiaría el puerto, no el equipo.
+    en: The port would change, not the computer.
+- texto:
+    es: Equipos con el puerto 22 abierto
+    en: Computers with port 22 open
+  correcta: true
+  porque:
+    es: Pregunta lo mismo a cada equipo.
+    en: They ask each computer the same thing.
+- texto:
+    es: Leer el tráfico de esos equipos
+    en: Reading those computers' traffic
+  porque:
+    es: Con un SYN no se lee nada.
+    en: Nothing is read with a SYN.
+- texto:
+    es: Que un equipo deje de funcionar
+    en: One computer to stop working
+  porque:
+    es: Solo hay una petición a cada uno.
+    en: There is only one request to each.
+pistas:
+- es: El puerto no cambia.
+  en: The port does not change.
+explicacion:
+  es: 'El mismo puerto en muchos equipos es un [[detectar-un-escaneo|escaneo horizontal]]: busca a quién
+    atacar con algo que ya sabe hacer.'
+  en: 'The same port on many computers is a [[detectar-un-escaneo|horizontal scan]]: looking for someone
+    to attack with something they already know how to do.'

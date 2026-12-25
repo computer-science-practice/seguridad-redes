@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reconocimiento-pasivo
+enunciado:
+  es: ¿Cuál de estas acciones es reconocimiento pasivo?
+  en: Which of these actions is passive reconnaissance?
+opciones:
+- texto:
+    es: Probar qué puertos tiene abiertos
+    en: Trying which ports it has open
+  porque:
+    es: 'Es un escaneo: activo.'
+    en: 'It is a scan: active.'
+- texto:
+    es: Conectarse a su servidor para ver su versión
+    en: Connecting to its server to see its version
+  porque:
+    es: Toca un equipo de la clínica.
+    en: It touches one of the clinic's computers.
+- texto:
+    es: Hacer `ping` a todas sus direcciones
+    en: Sending a `ping` to all its addresses
+  porque:
+    es: 'Es un barrido: activo.'
+    en: 'It is a sweep: active.'
+- texto:
+    es: Leer las ofertas de trabajo de la clínica
+    en: Reading the clinic's job offers
+  correcta: true
+  porque:
+    es: No manda nada a sus equipos.
+    en: It sends nothing to its computers.
+pistas:
+- es: ¿Cuál no podría notar la clínica?
+  en: Which one could the clinic not notice?
+explicacion:
+  es: El [[reconocimiento-pasivo|pasivo]] usa lo que ya es público, así que no deja rastro en la víctima.
+  en: The [[reconocimiento-pasivo|passive]] kind uses what is already public, so it leaves no trace on
+    the victim.

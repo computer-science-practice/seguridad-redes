@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- filtrado-de-origen
+enunciado:
+  es: La oficina usa 10.0.10.0/24 y su salida a Internet es 203.0.113.10. ¿Qué paquete, que llega **desde
+    Internet**, se puede tirar sin miedo a equivocarse?
+  en: The office uses 10.0.10.0/24 and its way out to the Internet is 203.0.113.10. Which packet, arriving
+    **from the Internet**, can be dropped with no fear of being wrong?
+opciones:
+- texto:
+    es: Uno con origen 198.51.100.7
+    en: One with source 198.51.100.7
+  porque:
+    es: Puede ser un paciente cualquiera.
+    en: It could be any patient.
+- texto:
+    es: Uno con destino 203.0.113.10
+    en: One with destination 203.0.113.10
+  porque:
+    es: 'Es lo normal: va a la clínica.'
+    en: 'That is normal: it is going to the clinic.'
+- texto:
+    es: Uno con origen 10.0.10.21
+    en: One with source 10.0.10.21
+  correcta: true
+  porque:
+    es: 'Es una dirección de dentro: no puede venir de fuera.'
+    en: 'It is an inside address: it cannot come from outside.'
+- texto:
+    es: Uno con origen en otro país
+    en: One with a source in another country
+  porque:
+    es: Puede ser legítimo.
+    en: It may be legitimate.
+pistas:
+- es: ¿Cuál es imposible que sea verdad?
+  en: Which one cannot possibly be true?
+explicacion:
+  es: El [[filtrado-de-origen|filtrado de origen]] tira lo que no cuadra con el sitio por el que llega.
+  en: '[[filtrado-de-origen|Source filtering]] drops what does not match the place it arrives through.'

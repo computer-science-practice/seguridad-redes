@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cortar-una-conexion
+enunciado:
+  es: En una conexión TCP ajena, un atacante consigue colar un RST con todos los datos correctos. ¿Qué
+    pasa?
+  en: In someone else's TCP connection, an attacker manages to slip in an RST with all the right details.
+    What happens?
+opciones:
+- texto:
+    es: La conexión va más despacio
+    en: The connection gets slower
+  porque:
+    es: Se cierra en el acto.
+    en: It closes on the spot.
+- texto:
+    es: El paquete se ignora siempre
+    en: The packet is always ignored
+  porque:
+    es: Si los datos cuadran, se acepta.
+    en: If the details match, it is accepted.
+- texto:
+    es: La conexión pasa al atacante
+    en: The connection goes over to the attacker
+  porque:
+    es: Solo se corta.
+    en: It is only cut.
+- texto:
+    es: La conexión se cierra
+    en: The connection closes
+  correcta: true
+  porque:
+    es: Es lo que pide un RST.
+    en: That is what an RST asks for.
+pistas:
+- es: RST viene de *reset*.
+  en: RST comes from *reset*.
+explicacion:
+  es: '[[cortar-una-conexion|Cortar una conexión]] ataca la [[disponibilidad|disponibilidad]].'
+  en: '[[cortar-una-conexion|Cutting a connection]] attacks [[disponibilidad|availability]].'

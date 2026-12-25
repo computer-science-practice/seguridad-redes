@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- suplantacion-arp
+enunciado:
+  es: Un atacante en otra ciudad quiere usar suplantación de ARP contra recepción, a través de Internet.
+    ¿Puede?
+  en: An attacker in another city wants to use ARP spoofing against reception, over the Internet. Can
+    they?
+opciones:
+- texto:
+    es: No, ARP solo funciona dentro de la red local
+    en: No, ARP only works within the local network
+  correcta: true
+  porque:
+    es: Los routers no lo reenvían.
+    en: Routers do not forward it.
+- texto:
+    es: Sí, si manda muchas respuestas seguidas
+    en: Yes, if they send many answers in a row
+  porque:
+    es: No llega ninguna.
+    en: None of them arrives.
+- texto:
+    es: Sí, si conoce la IP pública de la clínica
+    en: Yes, if they know the clinic's public IP
+  porque:
+    es: Los mensajes ARP no van sobre IP.
+    en: ARP messages do not travel over IP.
+- texto:
+    es: No, porque la clínica usa HTTPS
+    en: No, because the clinic uses HTTPS
+  porque:
+    es: HTTPS no impide engañar a ARP.
+    en: HTTPS does not stop ARP being tricked.
+pistas:
+- es: ¿Hasta dónde llega una pregunta ARP?
+  en: How far does an ARP question reach?
+explicacion:
+  es: Hace falta estar en la misma [[arp|red local]], o controlar un equipo que lo esté.
+  en: You need to be on the same [[arp|local network]], or control a computer that is.

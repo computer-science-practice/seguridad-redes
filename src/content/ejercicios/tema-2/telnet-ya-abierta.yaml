@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- secuestro-de-sesion
+enunciado:
+  es: Un técnico administra un router con un protocolo sin cifrar que pide la contraseña al empezar. Un
+    atacante ve el tráfico cuando la sesión ya está abierta. ¿Por qué no necesita la contraseña?
+  en: A technician manages a router with an unencrypted protocol that asks for the password at the start.
+    An attacker sees the traffic when the session is already open. Why do they not need the password?
+opciones:
+- texto:
+    es: Puede enviar órdenes dentro de la conexión ya abierta
+    en: They can send commands inside the connection that is already open
+  correcta: true
+  porque:
+    es: El router cree que son del técnico.
+    en: The router thinks they are the technician's.
+- texto:
+    es: Los números de secuencia contienen la contraseña
+    en: The sequence numbers contain the password
+  porque:
+    es: Solo cuentan bytes.
+    en: They only count bytes.
+- texto:
+    es: El router deja de pedirla al ver muchos paquetes
+    en: The router stops asking for it when it sees many packets
+  porque:
+    es: No tiene que ver con la cantidad.
+    en: It has nothing to do with the amount.
+- texto:
+    es: Puede abrir otra conexión sin que se la pidan
+    en: They can open another connection without being asked for it
+  porque:
+    es: En una nueva sí se la pedirían.
+    en: In a new one they would be asked.
+pistas:
+- es: ¿Cuántas veces se pide la contraseña?
+  en: How many times is the password asked for?
+explicacion:
+  es: Es un [[secuestro-de-sesion|secuestro de sesión]]. Con SSH, los datos colados no pasarían la comprobación.
+  en: It is [[secuestro-de-sesion|session hijacking]]. With SSH, the data slipped in would not pass the
+    check.

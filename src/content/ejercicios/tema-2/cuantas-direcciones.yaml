@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- barrido-de-red
+enunciado:
+  es: ¿Cuántas direcciones hay que probar para barrer entera la red 10.0.10.0/24?
+  en: How many addresses have to be tried to sweep the whole 10.0.10.0/24 network?
+respuestas:
+  es:
+  - '254'
+  en:
+  - '254'
+pistas:
+- es: 2 elevado a 8, menos dos que no son de ningún equipo.
+  en: 2 to the power of 8, minus two that belong to no computer.
+explicacion:
+  es: 256 − 2 = 254, sin contar la dirección de la red ni la de difusión. Un [[barrido-de-red|barrido]]
+    tarda segundos.
+  en: 256 − 2 = 254, not counting the network address or the broadcast address. A [[barrido-de-red|sweep]]
+    takes seconds.

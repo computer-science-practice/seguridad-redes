@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reconocimiento-activo
+- barrido-de-red
+- escaneo-de-puertos
+- identificar-el-servicio
+enunciado:
+  es: ¿En qué orden suele avanzar un atacante que ya ha elegido una red?
+  en: In what order does an attacker who has already chosen a network usually proceed?
+opciones:
+- texto:
+    es: Identificar los servicios, barrido, escaneo de puertos y buscar los CVE
+    en: Identifying the services, sweep, port scan and looking up the CVEs
+  porque:
+    es: No se puede identificar lo que aún no se ha encontrado.
+    en: You cannot identify what has not been found yet.
+- texto:
+    es: Escaneo de puertos, barrido, buscar los CVE e identificar los servicios
+    en: Port scan, sweep, looking up the CVEs and identifying the services
+  porque:
+    es: Antes de los puertos hay que saber qué equipos hay.
+    en: Before the ports you have to know which computers there are.
+- texto:
+    es: Buscar los CVE, identificar los servicios, escaneo de puertos y barrido
+    en: Looking up the CVEs, identifying the services, port scan and sweep
+  porque:
+    es: Sin saber qué hay, no se sabe qué CVE buscar.
+    en: Without knowing what is there, you do not know which CVEs to look up.
+- texto:
+    es: Barrido, escaneo de puertos, identificar los servicios y buscar sus CVE
+    en: Sweep, port scan, identifying the services and looking up their CVEs
+  correcta: true
+  porque:
+    es: De lo general a lo concreto.
+    en: From the general to the specific.
+pistas:
+- es: Cada paso usa lo que da el anterior.
+  en: Each step uses what the previous one gives.
+explicacion:
+  es: 'Es el [[reconocimiento-activo|reconocimiento activo]]: qué equipos, qué puertos, qué programas,
+    qué fallos.'
+  en: 'It is [[reconocimiento-activo|active reconnaissance]]: which computers, which ports, which programs,
+    which flaws.'

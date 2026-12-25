@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- escuchar-en-un-switch
+enunciado:
+  es: Un visitante enchufa su portátil a un switch y pone la tarjeta en modo promiscuo. Sin hacer nada
+    más, ¿qué tráfico de los demás ve?
+  en: A visitor plugs their laptop into a switch and puts the card in promiscuous mode. Without doing
+    anything else, what traffic from the others do they see?
+opciones:
+- texto:
+    es: Todo, porque está en modo promiscuo
+    en: Everything, because it is in promiscuous mode
+  porque:
+    es: Ese modo guarda lo que llega, y ahí no llega.
+    en: That mode keeps what arrives, and it does not arrive there.
+- texto:
+    es: Todo, pero cifrado por el switch
+    en: Everything, but encrypted by the switch
+  porque:
+    es: El switch no cifra.
+    en: The switch does not encrypt.
+- texto:
+    es: 'Casi nada: lo que va dirigido a todos'
+    en: 'Almost nothing: what is addressed to everyone'
+  correcta: true
+  porque:
+    es: El switch manda cada trama solo a su destino.
+    en: The switch sends each frame only to its destination.
+- texto:
+    es: Solo lo que sale hacia Internet
+    en: Only what goes out to the Internet
+  porque:
+    es: Va directo a la boca del router.
+    en: It goes straight to the router's port.
+pistas:
+- es: ¿Por qué bocas sale cada trama?
+  en: Through which ports does each frame go out?
+explicacion:
+  es: Por eso, para [[escuchar-en-un-switch|escuchar con un switch]], el atacante necesita antes engañar
+    a alguien.
+  en: That is why, to [[escuchar-en-un-switch|listen on a switch]], the attacker first needs to trick
+    someone.

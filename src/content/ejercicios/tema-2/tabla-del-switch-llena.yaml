@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- inundacion-mac
+enunciado:
+  es: En un switch aparecen de golpe 8000 direcciones MAC nuevas, todas por la misma boca. ¿Qué busca
+    el atacante?
+  en: On a switch, 8000 new MAC addresses suddenly appear, all through the same port. What is the attacker
+    after?
+opciones:
+- texto:
+    es: Que los equipos cambien su tabla ARP
+    en: For the computers to change their ARP table
+  porque:
+    es: Eso se hace con respuestas ARP falsas.
+    en: That is done with false ARP answers.
+- texto:
+    es: Que el switch mande las tramas por todas las bocas
+    en: For the switch to send the frames through all the ports
+  correcta: true
+  porque:
+    es: Con la tabla llena, no sabe dónde está cada uno.
+    en: With the table full, it does not know where each one is.
+- texto:
+    es: Que el servidor DNS guarde datos falsos
+    en: For the DNS server to keep false data
+  porque:
+    es: El switch no tiene nada que ver con DNS.
+    en: The switch has nothing to do with DNS.
+- texto:
+    es: Que el router le dé una dirección IP
+    en: For the router to give them an IP address
+  porque:
+    es: Para eso basta una petición DHCP.
+    en: One DHCP request is enough for that.
+pistas:
+- es: ¿Qué hace un switch si no sabe por dónde está el destino?
+  en: What does a switch do if it does not know where the destination is?
+explicacion:
+  es: Es una [[inundacion-mac|inundación de MAC]]. Se evita con un máximo de direcciones por boca.
+  en: It is [[inundacion-mac|MAC flooding]]. It is prevented with a maximum number of addresses per port.

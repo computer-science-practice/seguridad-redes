@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- identificar-el-servicio
+enunciado:
+  es: Al conectarse, un servidor de correo saluda con "MailBox 4.1.2 listo". ¿Por qué le sirve eso a un
+    atacante?
+  en: When you connect, a mail server greets you with "MailBox 4.1.2 ready". Why is that useful to an
+    attacker?
+opciones:
+- texto:
+    es: Puede saltarse el cifrado del servidor
+    en: They can get around the server's encryption
+  porque:
+    es: Saber la versión no rompe el cifrado.
+    en: Knowing the version does not break the encryption.
+- texto:
+    es: Puede buscar los fallos conocidos de esa versión
+    en: They can look up the known flaws of that version
+  correcta: true
+  porque:
+    es: Con el nombre y la versión, busca sus CVE.
+    en: With the name and version, they look up its CVEs.
+- texto:
+    es: Puede leer los correos que hay guardados
+    en: They can read the emails stored there
+  porque:
+    es: El saludo no da acceso a nada.
+    en: The greeting gives access to nothing.
+- texto:
+    es: Ya sabe la contraseña del administrador
+    en: They already know the administrator's password
+  porque:
+    es: El saludo no la dice.
+    en: The greeting does not say it.
+pistas:
+- es: ¿Qué se puede buscar con un nombre y un número?
+  en: What can be looked up with a name and a number?
+explicacion:
+  es: Es [[identificar-el-servicio|identificar el servicio]]. Ocultar la versión estorba un poco; lo que
+    protege es tenerla al día.
+  en: It is [[identificar-el-servicio|fingerprinting]]. Hiding the version gets in the way a little; what
+    protects you is keeping it up to date.

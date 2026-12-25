@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- suplantacion-ip
+- numeros-de-secuencia-al-azar
+enunciado:
+  es: Desde Internet y sin ver el tráfico, un atacante quiere que un servidor crea que un mensaje viene
+    de 203.0.113.10. ¿Por qué lo consigue con UDP y no con TCP?
+  en: From the Internet and without seeing the traffic, an attacker wants a server to believe that a message
+    comes from 203.0.113.10. Why do they manage it with UDP and not with TCP?
+opciones:
+- texto:
+    es: En UDP no hay dirección de origen que comprobar
+    en: In UDP there is no source address to check
+  porque:
+    es: 'La hay: va en la cabecera IP.'
+    en: 'There is one: it is in the IP header.'
+- texto:
+    es: En UDP los routers no miran nunca el destino
+    en: In UDP the routers never look at the destination
+  porque:
+    es: Miran el destino de todos los paquetes.
+    en: They look at the destination of every packet.
+- texto:
+    es: En TCP la dirección de origen va cifrada y firmada
+    en: In TCP the source address is encrypted and signed
+  porque:
+    es: Va a la vista, igual que con UDP.
+    en: It is in plain sight, just as with UDP.
+- texto:
+    es: En TCP tendría que contestar con un número que no ha visto
+    en: In TCP they would have to reply with a number they have not seen
+  correcta: true
+  porque:
+    es: El SYN-ACK va a la dirección falsa.
+    en: The SYN-ACK goes to the false address.
+pistas:
+- es: Piensa en los tres pasos de TCP.
+  en: Think about TCP's three steps.
+explicacion:
+  es: Con UDP basta un paquete. En TCP hay que confirmar el [[numeros-de-secuencia-al-azar|número de secuencia]],
+    y la respuesta no le llega a quien [[suplantacion-ip|suplanta]].
+  en: With UDP one packet is enough. In TCP the [[numeros-de-secuencia-al-azar|sequence number]] has to
+    be acknowledged, and the answer does not reach whoever is [[suplantacion-ip|spoofing]].

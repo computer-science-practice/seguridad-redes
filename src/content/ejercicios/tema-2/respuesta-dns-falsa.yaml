@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- envenenamiento-dns
+enunciado:
+  es: Un atacante no ve las preguntas que hace un servidor DNS, pero intenta colarle una respuesta falsa.
+    ¿Qué tiene que pasar para que la acepte?
+  en: An attacker cannot see the questions a DNS server asks, but tries to slip it a false answer. What
+    has to happen for it to be accepted?
+opciones:
+- texto:
+    es: Que el atacante esté en la misma red local que el servidor DNS
+    en: That the attacker is on the same local network as the DNS server
+  porque:
+    es: Ayudaría, porque vería la pregunta, pero no es necesario.
+    en: It would help, because they would see the question, but it is not necessary.
+- texto:
+    es: Que llegue antes que la buena y acierte el identificador y el puerto
+    en: That it arrives before the good one and gets the identifier and the port right
+  correcta: true
+  porque:
+    es: Si falla en algo de eso, se descarta.
+    en: If it gets any of that wrong, it is discarded.
+- texto:
+    es: Que venga firmada con la clave de quien es dueño del dominio falso
+    en: That it is signed with the key of whoever owns the false domain
+  porque:
+    es: Sin DNSSEC no se mira ninguna firma, y con él haría falta la del dominio auténtico.
+    en: Without DNSSEC no signature is looked at, and with it, it would have to be the real domain's.
+- texto:
+    es: Que llegue después de la buena y tenga un tiempo de vida más largo
+    en: That it arrives after the good one and has a longer time to live
+  porque:
+    es: La buena ya ha cerrado la pregunta.
+    en: The good one has already closed the question.
+pistas:
+- es: El servidor compara la respuesta con lo que preguntó.
+  en: The server compares the answer with what it asked.
+explicacion:
+  es: 'Por eso [[envenenamiento-dns|se elige también el puerto al azar]]: acertar los dos es muchísimo
+    más difícil.'
+  en: 'That is why [[envenenamiento-dns|the port is also chosen at random]]: getting both right is far
+    harder.'

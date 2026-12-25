@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escaneo-de-puertos
+enunciado:
+  es: A la misma pregunta, otro puerto contesta con un RST. ¿Qué significa?
+  en: To the same question, another port answers with an RST. What does it mean?
+opciones:
+- texto:
+    es: Hay un filtro que tira todas las preguntas
+    en: There is a filter that drops all the questions
+  porque:
+    es: Entonces no habría respuesta.
+    en: Then there would be no answer.
+- texto:
+    es: El servicio está abierto, pero ocupado
+    en: The service is open, but busy
+  porque:
+    es: RST dice que no hay servicio.
+    en: RST says there is no service.
+- texto:
+    es: El equipo existe, pero ahí no escucha ningún programa
+    en: The computer exists, but no program is listening there
+  correcta: true
+  porque:
+    es: El puerto está cerrado.
+    en: The port is closed.
+- texto:
+    es: El equipo está apagado o no existe en la red
+    en: The computer is off or does not exist on the network
+  porque:
+    es: Entonces no contestaría.
+    en: Then it would not answer.
+pistas:
+- es: Alguien ha contestado.
+  en: Someone has answered.
+explicacion:
+  es: 'Un puerto [[escaneo-de-puertos|cerrado]] también da información: ese equipo está encendido.'
+  en: 'A [[escaneo-de-puertos|closed]] port also gives information: that computer is on.'

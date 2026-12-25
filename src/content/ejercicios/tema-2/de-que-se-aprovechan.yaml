@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- protocolos-sin-autenticacion
+enunciado:
+  es: ¿Por qué funcionan la suplantación de ARP y el DHCP falso?
+  en: Why do ARP spoofing and rogue DHCP work?
+opciones:
+- texto:
+    es: Porque los equipos no están actualizados
+    en: Because the computers are not up to date
+  porque:
+    es: Pasa igual con todo al día.
+    en: It happens just the same with everything up to date.
+- texto:
+    es: Porque los programas que los usan tienen errores
+    en: Because the programs that use them have bugs
+  porque:
+    es: Funcionan como están diseñados.
+    en: They work as designed.
+- texto:
+    es: Porque la contraseña de esos protocolos es fácil
+    en: Because those protocols' password is easy
+  porque:
+    es: No tienen contraseña.
+    en: They have no password.
+- texto:
+    es: Porque esos protocolos no comprueban quién contesta
+    en: Because those protocols do not check who answers
+  correcta: true
+  porque:
+    es: Se creen la primera respuesta que llega.
+    en: They believe the first answer that arrives.
+pistas:
+- es: No hay ningún programa roto.
+  en: There is no broken program.
+explicacion:
+  es: 'Son [[protocolos-sin-autenticacion|protocolos que se fían]]: hacen lo que deben con un dato falso.'
+  en: 'They are [[protocolos-sin-autenticacion|trusting protocols]]: they do what they should with a false
+    piece of data.'
