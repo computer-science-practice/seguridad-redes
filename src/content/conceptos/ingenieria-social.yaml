@@ -1,0 +1,6 @@
+nombre: { es: "Ingeniería social", en: "Social engineering" }
+tipo: definicion
+definicion:
+  es: "Conseguir algo engañando a una persona: con autoridad, prisa, miedo o ganas de ayudar."
+  en: "Getting something by tricking a person: with authority, hurry, fear or their wish to help."
+relacionados: [phishing, fraude-del-directivo]

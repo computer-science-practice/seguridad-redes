@@ -1,0 +1,7 @@
+nombre: { es: "Smishing y vishing", en: "Smishing and vishing" }
+tipo: definicion
+definicion:
+  es: "Phishing por SMS (smishing), por llamada (vishing) o con códigos QR."
+  en: "Phishing by SMS (smishing), by phone call (vishing) or with QR codes."
+alias: { es: ["smishing", "vishing"], en: ["smishing", "vishing"] }
+relacionados: [phishing]

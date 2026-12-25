@@ -1,0 +1,6 @@
+nombre: { es: "Fallo de permisos", en: "Broken access control" }
+tipo: definicion
+definicion:
+  es: "La web comprueba quién eres, pero no si lo que pides es tuyo. Se comprueba en el servidor, en cada petición."
+  en: "The website checks who you are, but not whether what you ask for is yours. It is checked on the server, on every request."
+relacionados: [minimo-privilegio, owasp-top-10]

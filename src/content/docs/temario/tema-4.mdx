@@ -1,0 +1,231 @@
+---
+title: 'Tema 4. Ataques a personas y programas'
+description: 'Ingeniería social y phishing, tipos de malware, ransomware y copias de seguridad, y los fallos de programación más comunes: desbordamientos, inyección, XSS y permisos.'
+sidebar:
+  label: '4. Ataques a personas y programas'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Marcos, de administración, recibe un correo de un proveedor de siempre: "Os adjunto la factura pendiente. Si no se paga hoy, cortamos el servicio". Abre el adjunto. Tres días después, los ficheros de la Clínica Olmeda están cifrados.
+
+La red estaba bien protegida. El atacante no ha pasado por ella: ha pasado por Marcos, que hacía su trabajo. Este tema va de los dos caminos que no se cierran con un cable: las personas y los programas.
+
+## Engañar a las personas
+
+<Explica concepto="ingenieria-social">
+
+La **ingeniería social** es conseguir algo engañando a una persona en vez de atacar una máquina. Funciona porque usa reacciones normales:
+
+- **Autoridad**: "soy el director".
+- **Prisa**: "si no, hoy se corta el servicio".
+- **Miedo**: "han entrado en tu cuenta".
+- **Ganas de ayudar**: "me he quedado fuera, ¿me abres?".
+
+No es cosa de gente torpe. Con el mensaje adecuado, un mal día le pasa a cualquiera.
+
+</Explica>
+
+<Explica concepto="phishing">
+
+El **phishing** es la forma más común: un mensaje falso que lleva a dar una contraseña en una página que imita a la buena, a abrir un fichero o a pagar. El clásico se manda igual a miles de personas. Con que pique una de cada mil, compensa.
+
+</Explica>
+
+<Explica concepto="phishing-dirigido">
+
+El **phishing dirigido** (en inglés, *spear phishing*) se prepara para una persona concreta, con su nombre, su proveedor y su manera de escribir. Todo eso sale del reconocimiento. Es mucho más creíble, y no salta en los filtros que buscan mensajes repetidos.
+
+</Explica>
+
+<Explica concepto="fraude-del-directivo">
+
+Un caso que mueve mucho dinero es el **fraude del directivo**: un correo que parece de la dirección o de un proveedor pide una transferencia urgente o un cambio de número de cuenta. No lleva enlaces ni ficheros, así que ningún antivirus lo ve.
+
+Se para con un procedimiento: todo cambio de cuenta se confirma **por otro medio**, llamando a un teléfono que ya se tenía. No al que viene en el correo.
+
+</Explica>
+
+<Explica concepto="otros-canales">
+
+No solo pasa por correo. Hay phishing por SMS (*smishing*), por llamada (*vishing*) y con códigos QR pegados encima de los de verdad. Hoy se puede imitar la voz de alguien con unos segundos de grabación, así que reconocer la voz ya no basta.
+
+</Explica>
+
+## Leer una dirección web
+
+<Explica concepto="leer-un-enlace">
+
+El nombre de un sitio se lee **de derecha a izquierda**. Lo que cuenta es el dominio que se registró: las dos últimas partes, casi siempre. Lo de delante lo pone el dueño como quiera.
+
+| Dirección | De quién es |
+|---|---|
+| `citas.clinicaolmeda.example` | De la clínica |
+| `clinicaolmeda.example.pagos.test` | De quien tenga `pagos.test` |
+| `clinica-olmeda.example` | De otro: el guion lo hace un dominio distinto |
+
+Lo que viene después de la primera barra, como en `pagos.test/clinicaolmeda.example`, es una página y no dice nada del dueño.
+
+</Explica>
+
+El candado del navegador dice que la conexión va cifrada con ese sitio. No dice que el sitio sea honrado: las páginas de phishing también lo tienen.
+
+<Explica concepto="defenderse-del-phishing">
+
+Contra el phishing se suman capas, porque ninguna lo para todo:
+
+- **Filtros** de correo que quitan lo evidente.
+- **Un segundo factor** que no se pueda copiar en una página falsa. Se verá en el tema 13.
+- **Formación**, y un botón fácil para avisar de un mensaje raro. Importa más que avisen pronto que que nadie falle nunca.
+- **No castigar** a quien picó. Si tiene miedo, lo dirá tarde.
+
+</Explica>
+
+## Programas maliciosos
+
+<Explica concepto="malware">
+
+El **malware** (de *malicious software*) es cualquier programa hecho para dañar o espiar. Se clasifica por **cómo se extiende** y por **qué hace**. Uno mismo puede ser varias cosas.
+
+</Explica>
+
+<Explica concepto="virus">
+
+Un **virus** se pega a un fichero o a un programa. Se extiende cuando alguien abre ese fichero en otro equipo: necesita a una persona.
+
+</Explica>
+
+<Explica concepto="gusano">
+
+Un **gusano** (en inglés, *worm*) se extiende **solo** por la red, aprovechando una vulnerabilidad. No necesita que nadie abra nada. Por eso son los más rápidos: cada equipo infectado busca otros.
+
+</Explica>
+
+<Explica concepto="troyano">
+
+Un **troyano** parece un programa útil, y alguien lo instala por su voluntad. Dentro lleva otra cosa. No se copia solo: se extiende con el engaño.
+
+</Explica>
+
+<Explica concepto="puerta-trasera">
+
+Una **puerta trasera** (en inglés, *backdoor*) deja volver a entrar sin pasar por la contraseña. Muchos troyanos la instalan. Sirve para asentarse, la tercera fase del tema 1.
+
+</Explica>
+
+<Explica concepto="programas-espia">
+
+Un **programa espía** (en inglés, *spyware*) roba información sin que se note: las teclas que se pulsan, las contraseñas guardadas en el navegador, capturas de la pantalla.
+
+</Explica>
+
+<Explica concepto="ransomware">
+
+El **ransomware** cifra los ficheros y pide dinero por la clave. Lo habitual ahora es que antes los **copie** fuera y amenace también con publicarlos. Se llama doble extorsión, y cambia las cosas: recuperar los ficheros ya no resuelve todo.
+
+Pagar no garantiza nada: ni que la clave funcione ni que borren su copia.
+
+</Explica>
+
+<Explica concepto="copias-3-2-1">
+
+La defensa que más vale contra el ransomware son las copias de seguridad, con la regla **3-2-1**: **tres** copias de los datos, en **dos** soportes distintos, y **una** fuera del edificio. Hoy se añade que una esté **desconectada** o no se pueda modificar, porque lo primero que busca el atacante son las copias.
+
+Una copia que nunca se ha intentado recuperar no es una copia: es una esperanza.
+
+</Explica>
+
+<Explica concepto="como-encuentra-malware-un-antivirus">
+
+Un **antivirus** busca de dos maneras. Por **firma**: compara el fichero con una lista de malware conocido. Es rápido y casi no se equivoca, pero no ve lo nuevo. Por **comportamiento**: mira qué hace el programa, como cifrar cientos de ficheros en un minuto. Ve cosas nuevas, y a veces acusa a un programa bueno.
+
+</Explica>
+
+<Explica concepto="cadena-de-suministro">
+
+En un ataque a la **cadena de suministro**, el malware no te lo manda un desconocido, sino un proveedor en el que confías: han entrado en su empresa y han metido algo en una actualización, o en una biblioteca que usan muchos programas. Llega firmado y por el canal de siempre. Ayudan saber qué componentes lleva cada programa y el mínimo privilegio.
+
+</Explica>
+
+## Fallos en los programas
+
+Un programa que habla con la red recibe datos de desconocidos. Casi todos los fallos graves salen de confiar en esos datos.
+
+<Explica concepto="desbordamiento-de-buffer">
+
+En lenguajes como C, cuando se reserva sitio para un texto de 16 letras nadie impide escribir 24. Es un **desbordamiento de búfer** (en inglés, *buffer overflow*): lo que sobra cae encima de lo que hay detrás en la memoria.
+
+```c
+char nombre[16];
+strcpy(nombre, recibido);   // no mira cuánto ocupa
+```
+
+Detrás suele estar la **dirección de vuelta**: el punto del programa por el que hay que seguir al acabar la función. Si se cambia, el programa salta a donde diga quien mandó el texto.
+
+</Explica>
+
+<Diagrama nombre="tema-4/desbordamiento" />
+
+<Explica concepto="defensas-de-memoria">
+
+Lo primero es no tener el fallo: comprobar el tamaño antes de copiar, o usar un lenguaje que lo compruebe solo, como Java o Rust. Además, hay tres redes de seguridad:
+
+- Un **canario**: un valor secreto puesto justo antes de la dirección de vuelta. Si ha cambiado al terminar la función, el programa se para.
+- **Memoria no ejecutable**: la zona de los datos no se puede ejecutar como código.
+- **Direcciones al azar** (en inglés, *ASLR*): cada vez que arranca, el programa está en otro sitio de la memoria, y no se sabe a dónde saltar.
+
+Con ellas, muchos ataques acaban en un programa que se cierra. Se pierde disponibilidad, pero no el control.
+
+</Explica>
+
+<Explica concepto="inyeccion">
+
+En una **inyección**, el programa construye una orden pegando texto del usuario, y parte de ese texto se toma como orden. Con SQL, la búsqueda de citas podría ser así:
+
+```java
+"SELECT * FROM cita WHERE apellido = '" + texto + "'"
+```
+
+Si `texto` es `Ruiz`, bien. Si contiene una comilla, el apellido se acaba ahí, y lo que sigue ya es SQL. Se evita **separando la orden de los datos**: la consulta se escribe con huecos y los valores se mandan aparte, así que nunca se leen como SQL. Está explicado con detalle en [Bases de Datos](https://computer-science-practice.github.io/bases-datos/).
+
+</Explica>
+
+<Explica concepto="xss">
+
+El **XSS** (en inglés, *cross-site scripting*) es una inyección en la página que ven otros. La web de la clínica deja poner comentarios y los muestra tal cual. Alguien escribe uno con código JavaScript dentro, y ese código **se ejecuta en el navegador de cada visitante**, como si fuera de la clínica. Puede leer lo que se ve en la página o actuar en nombre del visitante.
+
+Se evita **escapando** el texto al mostrarlo: `<` se escribe `&lt;`, y el navegador lo dibuja en vez de obedecerlo.
+
+</Explica>
+
+<Explica concepto="fallo-de-permisos">
+
+El fallo más común en las webs, según la lista de OWASP de 2025, es más sencillo: **no comprobar los permisos**. Un paciente ve su informe en `/informe?id=1041`. Cambia el número por 1042 y ve el de otro. La web comprobó que había entrado con su cuenta, pero no que ese informe fuera suyo.
+
+Cada petición tiene que comprobarse **en el servidor**. Ocultar el botón no sirve: la dirección se puede escribir a mano.
+
+</Explica>
+
+<Explica concepto="validar-la-entrada">
+
+La regla general es **validar la entrada**: todo lo que viene de fuera se comprueba en el servidor antes de usarlo. Mejor decir **qué se admite** (un apellido son letras, espacios, guiones y apóstrofos, 60 como mucho) que hacer una lista de lo prohibido, porque siempre faltará algo. Y no sustituye a lo anterior: O'Brien es un apellido válido, y lleva una comilla.
+
+</Explica>
+
+<Explica concepto="owasp-top-10">
+
+**OWASP** es una organización sin ánimo de lucro que publica cada pocos años los diez riesgos más importantes de las aplicaciones web, el **OWASP Top 10**. Es una buena lista para revisar un programa propio.
+
+</Explica>
+
+Fíjate en que los tres ataques a la web funcionan igual con HTTPS. El cifrado protege el camino; estos fallos están en un extremo.
+
+## Para practicar
+
+1. Busca en tu correo un mensaje que intente darte prisa. ¿Cuáles de las cuatro reacciones usa?
+2. ¿De quién es `https://banco.example.seguro.test/banco.example/entrar`?
+3. Un programa malicioso llega en un adjunto, espera a que alguien lo abra y, desde ese equipo, salta solo a los demás por un fallo de Windows. ¿Qué tipos de malware es?
+4. Una empresa guarda sus datos en un servidor y hace una copia cada noche en un disco que está siempre enchufado a él. ¿Qué partes de la regla 3-2-1 no cumple?
+5. Una tienda enseña cada pedido en `/pedido/5520`. ¿Qué tiene que comprobar el servidor antes de responder?

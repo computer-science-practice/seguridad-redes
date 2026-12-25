@@ -1,0 +1,6 @@
+nombre: { es: "Phishing", en: "Phishing" }
+tipo: definicion
+definicion:
+  es: "Mensaje falso que busca que des una contraseña, abras un fichero o pagues."
+  en: "False message that tries to get you to give a password, open a file or pay."
+relacionados: [phishing-dirigido, otros-canales, defenderse-del-phishing]

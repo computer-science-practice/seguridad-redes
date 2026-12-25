@@ -1,0 +1,11 @@
+nombre: { es: "Leer un enlace", en: "Reading a link" }
+tipo: metodo
+definicion:
+  es: "Buscar el dominio de derecha a izquierda, antes de la primera barra. Lo que va delante del dominio registrado lo elige su dueño."
+  en: "Find the domain from right to left, before the first slash. What goes in front of the registered domain is chosen by its owner."
+relacionados: [phishing, { id: redes-computadores/nombre-de-dominio, nombre: { es: "Nombre de dominio", en: "Domain name" } }]
+errores:
+  - es: "Fiarse porque el nombre conocido aparece en algún sitio de la dirección."
+    en: "Trusting it because the well-known name appears somewhere in the address."
+  - es: "Fiarse del candado: solo dice que la conexión va cifrada."
+    en: "Trusting the padlock: it only says the connection is encrypted."

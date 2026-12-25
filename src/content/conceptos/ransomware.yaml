@@ -1,0 +1,7 @@
+nombre: { es: "Ransomware", en: "Ransomware" }
+tipo: definicion
+definicion:
+  es: "Malware que cifra los ficheros y pide dinero por la clave. Con doble extorsión, además amenaza con publicarlos."
+  en: "Malware that encrypts the files and asks for money for the key. With double extortion, it also threatens to publish them."
+alias: { es: ["doble extorsión"], en: ["double extortion"] }
+relacionados: [copias-3-2-1, malware]

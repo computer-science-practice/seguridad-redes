@@ -13,7 +13,7 @@ Versión condensada de cada tema, pensada para repasar.
 1. [Seguridad y riesgo](tema-1/)
 2. [Ataques a las redes TCP/IP](tema-2/)
 3. [Denegación de servicio](tema-3/)
-4. Ataques a personas y programas
+4. [Ataques a personas y programas](tema-4/)
 
 ## Proteger la red
 

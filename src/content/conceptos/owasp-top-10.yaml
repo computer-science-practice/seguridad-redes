@@ -1,0 +1,6 @@
+nombre: { es: "OWASP Top 10", en: "OWASP Top 10" }
+tipo: definicion
+definicion:
+  es: "Lista de los diez riesgos más importantes de las aplicaciones web, que se renueva cada pocos años."
+  en: "List of the ten most important risks for web applications, renewed every few years."
+relacionados: [fallo-de-permisos, inyeccion]

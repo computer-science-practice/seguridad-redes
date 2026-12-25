@@ -1,0 +1,7 @@
+nombre: { es: "Programa espía", en: "Spyware" }
+tipo: definicion
+definicion:
+  es: "Malware que roba información sin que se note: teclas, contraseñas, pantalla."
+  en: "Malware that steals information without being noticed: keys, passwords, screen."
+alias: { es: ["spyware"], en: ["keylogger"] }
+relacionados: [malware]

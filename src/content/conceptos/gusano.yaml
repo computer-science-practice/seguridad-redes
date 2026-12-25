@@ -1,0 +1,7 @@
+nombre: { es: "Gusano", en: "Worm" }
+tipo: definicion
+definicion:
+  es: "Malware que se extiende solo por la red, por una vulnerabilidad."
+  en: "Malware that spreads by itself over the network, through a vulnerability."
+alias: { es: ["worm"], en: ["computer worm"] }
+relacionados: [virus, parche]

@@ -1,0 +1,7 @@
+nombre: { es: "Fraude del directivo", en: "CEO fraud" }
+tipo: definicion
+definicion:
+  es: "Correo que parece de la dirección o de un proveedor y pide una transferencia o un cambio de cuenta. Se confirma siempre por otro medio."
+  en: "Email that seems to come from management or a supplier and asks for a transfer or a change of account. It is always confirmed by another means."
+alias: { es: ["fraude del CEO", "BEC"], en: ["business email compromise", "BEC"] }
+relacionados: [ingenieria-social, phishing-dirigido]

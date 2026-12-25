@@ -1,0 +1,9 @@
+nombre: { es: "Copias 3-2-1", en: "3-2-1 backups" }
+tipo: regla
+definicion:
+  es: "Tres copias, en dos soportes distintos, una fuera del edificio; y una desconectada o que no se pueda modificar."
+  en: "Three copies, on two different media, one outside the building; and one disconnected or impossible to modify."
+relacionados: [ransomware, disponibilidad]
+errores:
+  - es: "No probar nunca a recuperarlas."
+    en: "Never trying to restore them."

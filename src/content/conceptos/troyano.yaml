@@ -1,0 +1,6 @@
+nombre: { es: "Troyano", en: "Trojan" }
+tipo: definicion
+definicion:
+  es: "Malware que parece un programa útil para que alguien lo instale."
+  en: "Malware that looks like a useful program so that someone installs it."
+relacionados: [puerta-trasera, ingenieria-social]

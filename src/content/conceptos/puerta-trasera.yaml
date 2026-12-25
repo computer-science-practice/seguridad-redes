@@ -1,0 +1,7 @@
+nombre: { es: "Puerta trasera", en: "Backdoor" }
+tipo: definicion
+definicion:
+  es: "Manera oculta de volver a entrar en un equipo sin pasar por la contraseña."
+  en: "Hidden way of getting back into a computer without going through the password."
+alias: { es: ["backdoor"], en: ["back door"] }
+relacionados: [troyano, fases-de-un-ataque]

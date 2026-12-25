@@ -1,0 +1,6 @@
+nombre: { es: "Inyección", en: "Injection" }
+tipo: definicion
+definicion:
+  es: "Parte de los datos del usuario se interpreta como una orden. Se evita mandando la orden y los datos por separado."
+  en: "Part of the user's data is interpreted as a command. It is prevented by sending the command and the data separately."
+relacionados: [xss, validar-la-entrada, { id: bases-datos/inyeccion-sql, nombre: { es: "Inyección SQL", en: "SQL injection" } }]

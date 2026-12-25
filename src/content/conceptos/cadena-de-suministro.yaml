@@ -1,0 +1,6 @@
+nombre: { es: "Ataque a la cadena de suministro", en: "Supply chain attack" }
+tipo: definicion
+definicion:
+  es: "El malware llega dentro de una actualización o una biblioteca de un proveedor de confianza."
+  en: "The malware arrives inside an update or a library from a trusted supplier."
+relacionados: [malware, minimo-privilegio]

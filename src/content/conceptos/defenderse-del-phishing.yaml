@@ -1,0 +1,6 @@
+nombre: { es: "Defenderse del phishing", en: "Defending against phishing" }
+tipo: metodo
+definicion:
+  es: "Filtros, un segundo factor que no se pueda copiar, formación, avisar pronto y no castigar."
+  en: "Filters, a second factor that cannot be copied, training, reporting early and not punishing."
+relacionados: [phishing, defensa-en-profundidad]

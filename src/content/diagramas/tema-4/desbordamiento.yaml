@@ -1,0 +1,13 @@
+tipo: campos
+descripcion: "La memoria de una función, con el espacio para un nombre de 16 bytes seguido de la dirección de vuelta, de 8. Con el nombre Marta, de 5 letras, caben las letras y el resto queda libre. Con un texto de 24, los 16 primeros llenan el espacio y los 8 siguientes caen encima de la dirección de vuelta.|A function's memory, with the space for a 16-byte name followed by the return address, 8 bytes. With the name Marta, 5 letters, the letters fit and the rest is free. With a text of 24, the first 16 fill the space and the next 8 fall on top of the return address."
+escala: 20
+filas:
+  - titulo: Lo previsto|As planned
+    campos:
+      - { texto: Marta, ancho: 5, tono: 1 }
+      - { texto: Libre|Free, ancho: 11, debajo: "Nombre: 16 bytes|Name: 16 bytes" }
+      - { texto: Dirección de vuelta|Return address, ancho: 8, tono: 2, debajo: "8 bytes" }
+  - titulo: Con 24 letras|With 24 letters
+    campos:
+      - { texto: "AAAAAAAAAAAAAAAA", ancho: 16, tono: 1 }
+      - { texto: "BBBBBBBB", ancho: 8, tono: 3, debajo: "Ya no es la de antes|No longer the original" }

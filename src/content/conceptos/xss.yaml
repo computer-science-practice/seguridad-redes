@@ -1,0 +1,7 @@
+nombre: { es: "XSS", en: "XSS" }
+tipo: definicion
+definicion:
+  es: "Código de un usuario que se ejecuta en el navegador de los demás porque la web lo muestra sin escapar."
+  en: "A user's code that runs in other people's browsers because the website shows it without escaping it."
+alias: { es: ["cross-site scripting"], en: ["cross-site scripting"] }
+relacionados: [inyeccion]

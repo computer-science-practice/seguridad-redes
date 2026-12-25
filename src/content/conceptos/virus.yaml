@@ -1,0 +1,6 @@
+nombre: { es: "Virus", en: "Virus" }
+tipo: definicion
+definicion:
+  es: "Malware que se pega a un fichero y se extiende cuando alguien lo abre en otro equipo."
+  en: "Malware that attaches itself to a file and spreads when someone opens it on another computer."
+relacionados: [gusano, malware]

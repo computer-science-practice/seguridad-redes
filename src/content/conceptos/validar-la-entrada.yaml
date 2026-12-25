@@ -1,0 +1,9 @@
+nombre: { es: "Validar la entrada", en: "Validating the input" }
+tipo: regla
+definicion:
+  es: "Comprobar en el servidor todo lo que viene de fuera, diciendo qué se admite."
+  en: "Checking on the server everything that comes from outside, saying what is allowed."
+relacionados: [inyeccion, desbordamiento-de-buffer]
+errores:
+  - es: "Comprobar solo en el navegador: quien ataca no lo usa."
+    en: "Checking only in the browser: whoever attacks does not use it."

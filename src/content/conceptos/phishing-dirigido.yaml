@@ -1,0 +1,7 @@
+nombre: { es: "Phishing dirigido", en: "Spear phishing" }
+tipo: definicion
+definicion:
+  es: "Phishing preparado para una persona concreta, con datos suyos."
+  en: "Phishing prepared for one particular person, with details about them."
+alias: { es: ["spear phishing"], en: ["targeted phishing"] }
+relacionados: [phishing, reconocimiento-pasivo]

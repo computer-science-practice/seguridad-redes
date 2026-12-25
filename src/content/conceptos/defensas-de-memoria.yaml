@@ -1,0 +1,7 @@
+nombre: { es: "Defensas de la memoria", en: "Memory defences" }
+tipo: metodo
+definicion:
+  es: "Canario antes de la dirección de vuelta, memoria de datos no ejecutable y direcciones al azar (ASLR)."
+  en: "Canary before the return address, non-executable data memory and random addresses (ASLR)."
+alias: { es: ["canario", "ASLR"], en: ["canary", "ASLR"] }
+relacionados: [desbordamiento-de-buffer]

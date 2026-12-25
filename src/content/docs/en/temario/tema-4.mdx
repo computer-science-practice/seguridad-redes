@@ -1,0 +1,231 @@
+---
+title: 'Topic 4. Attacks on people and programs'
+description: 'Social engineering and phishing, types of malware, ransomware and backups, and the most common programming flaws: overflows, injection, XSS and permissions.'
+sidebar:
+  label: '4. Attacks on people and programs'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Marcos, from the office, receives an email from a regular supplier: "I attach the outstanding invoice. If it is not paid today, we will cut off the service". He opens the attachment. Three days later, Clínica Olmeda's files are encrypted.
+
+The network was well protected. The attacker did not go through it: they went through Marcos, who was doing his job. This topic is about the two ways in that are not closed with a cable: people and programs.
+
+## Tricking people
+
+<Explica concepto="ingenieria-social">
+
+**Social engineering** is getting something by tricking a person instead of attacking a machine. It works because it uses normal reactions:
+
+- **Authority**: "I am the director".
+- **Hurry**: "otherwise, the service will be cut off today".
+- **Fear**: "someone has got into your account".
+- **Wanting to help**: "I am locked out, can you open the door for me?".
+
+It is not something that happens to clumsy people. With the right message, on a bad day it happens to anyone.
+
+</Explica>
+
+<Explica concepto="phishing">
+
+**Phishing** is the most common form: a false message that leads you to give a password on a page that imitates the good one, to open a file or to pay. The classic one is sent in the same form to thousands of people. If one in a thousand falls for it, it is worth it.
+
+</Explica>
+
+<Explica concepto="phishing-dirigido">
+
+**Spear phishing** is prepared for one particular person, with their name, their supplier and their way of writing. All that comes from reconnaissance. It is much more believable, and it does not trip the filters that look for repeated messages.
+
+</Explica>
+
+<Explica concepto="fraude-del-directivo">
+
+One case that moves a lot of money is **CEO fraud** (*business email compromise*): an email that seems to come from management or from a supplier asks for an urgent transfer or a change of account number. It carries no links or files, so no antivirus sees it.
+
+It is stopped with a procedure: every change of account is confirmed **by another means**, calling a phone number you already had. Not the one in the email.
+
+</Explica>
+
+<Explica concepto="otros-canales">
+
+It does not only happen by email. There is phishing by SMS (*smishing*), by phone call (*vishing*) and with QR codes stuck on top of the real ones. Today someone's voice can be imitated from a few seconds of recording, so recognising the voice is no longer enough.
+
+</Explica>
+
+## Reading a web address
+
+<Explica concepto="leer-un-enlace">
+
+The name of a site is read **from right to left**. What counts is the domain that was registered: almost always, the last two parts. What goes in front is whatever the owner likes.
+
+| Address | Whose it is |
+|---|---|
+| `citas.clinicaolmeda.example` | The clinic's |
+| `clinicaolmeda.example.pagos.test` | Whoever has `pagos.test` |
+| `clinica-olmeda.example` | Someone else's: the hyphen makes it a different domain |
+
+What comes after the first slash, as in `pagos.test/clinicaolmeda.example`, is a page and says nothing about the owner.
+
+</Explica>
+
+The browser's padlock says that the connection to that site is encrypted. It does not say that the site is honest: phishing pages have it too.
+
+<Explica concepto="defenderse-del-phishing">
+
+Against phishing, layers are added up, because none stops it all:
+
+- Email **filters** that remove the obvious.
+- **A second factor** that cannot be copied onto a false page. It is covered in topic 13.
+- **Training**, and an easy button to report an odd message. Reporting early matters more than nobody ever failing.
+- **Not punishing** whoever fell for it. If they are afraid, they will say so late.
+
+</Explica>
+
+## Malicious programs
+
+<Explica concepto="malware">
+
+**Malware** (from *malicious software*) is any program made to do harm or to spy. It is classified by **how it spreads** and by **what it does**. A single one can be several things.
+
+</Explica>
+
+<Explica concepto="virus">
+
+A **virus** attaches itself to a file or a program. It spreads when someone opens that file on another computer: it needs a person.
+
+</Explica>
+
+<Explica concepto="gusano">
+
+A **worm** spreads **by itself** over the network, taking advantage of a vulnerability. It does not need anyone to open anything. That is why they are the fastest: each infected computer looks for others.
+
+</Explica>
+
+<Explica concepto="troyano">
+
+A **Trojan** looks like a useful program, and someone installs it of their own free will. It carries something else inside. It does not copy itself: it spreads through deception.
+
+</Explica>
+
+<Explica concepto="puerta-trasera">
+
+A **backdoor** lets someone get back in without going through the password. Many Trojans install one. It is used for settling in, the third phase of topic 1.
+
+</Explica>
+
+<Explica concepto="programas-espia">
+
+**Spyware** steals information without being noticed: the keys that are pressed, the passwords saved in the browser, screenshots.
+
+</Explica>
+
+<Explica concepto="ransomware">
+
+**Ransomware** encrypts the files and asks for money for the key. What usually happens now is that it first **copies** them outside and also threatens to publish them. It is called double extortion, and it changes things: recovering the files no longer solves everything.
+
+Paying guarantees nothing: neither that the key works nor that they delete their copy.
+
+</Explica>
+
+<Explica concepto="copias-3-2-1">
+
+The defence that is worth most against ransomware is backups, with the **3-2-1** rule: **three** copies of the data, on **two** different media, and **one** outside the building. Today it is added that one should be **disconnected** or impossible to modify, because the first thing the attacker looks for is the backups.
+
+A backup nobody has ever tried to restore is not a backup: it is a hope.
+
+</Explica>
+
+<Explica concepto="como-encuentra-malware-un-antivirus">
+
+An **antivirus** searches in two ways. By **signature**: it compares the file with a list of known malware. It is fast and hardly ever wrong, but it does not see what is new. By **behaviour**: it looks at what the program does, such as encrypting hundreds of files in a minute. It sees new things, and sometimes it accuses a good program.
+
+</Explica>
+
+<Explica concepto="cadena-de-suministro">
+
+In a **supply chain** attack, the malware is not sent to you by a stranger, but by a supplier you trust: someone has got into their company and put something in an update, or in a library many programs use. It arrives signed and through the usual channel. Knowing which components each program contains helps, and so does least privilege.
+
+</Explica>
+
+## Flaws in programs
+
+A program that talks to the network receives data from strangers. Almost all serious flaws come from trusting that data.
+
+<Explica concepto="desbordamiento-de-buffer">
+
+In languages such as C, when room is set aside for a text of 16 letters, nobody stops you writing 24. It is a **buffer overflow**: what is left over falls on top of what comes next in memory.
+
+```c
+char name[16];
+strcpy(name, received);   // does not look at how long it is
+```
+
+What comes next is often the **return address**: the point of the program to continue from when the function ends. If it is changed, the program jumps wherever whoever sent the text says.
+
+</Explica>
+
+<Diagrama nombre="tema-4/desbordamiento" />
+
+<Explica concepto="defensas-de-memoria">
+
+The first thing is not to have the flaw: checking the size before copying, or using a language that checks it by itself, such as Java or Rust. Besides that, there are three safety nets:
+
+- A **canary**: a secret value placed just before the return address. If it has changed when the function ends, the program stops.
+- **Non-executable memory**: the data area cannot be run as code.
+- **Random addresses** (*ASLR*): each time it starts, the program is somewhere else in memory, and nobody knows where to jump to.
+
+With them, many attacks end in a program that closes. Availability is lost, but not control.
+
+</Explica>
+
+<Explica concepto="inyeccion">
+
+In an **injection**, the program builds a command by joining on text from the user, and part of that text is taken as a command. With SQL, the search for appointments could look like this:
+
+```java
+"SELECT * FROM appointment WHERE surname = '" + text + "'"
+```
+
+If `text` is `Ruiz`, fine. If it contains a quote, the surname ends there, and what follows is already SQL. It is prevented by **separating the command from the data**: the query is written with gaps and the values are sent separately, so they are never read as SQL. It is explained in detail in [Databases](https://computer-science-practice.github.io/bases-datos/en/).
+
+</Explica>
+
+<Explica concepto="xss">
+
+**XSS** (*cross-site scripting*) is an injection into the page other people see. The clinic's website lets people leave comments and shows them as they are. Someone writes one with JavaScript code inside, and that code **runs in each visitor's browser**, as if it were the clinic's. It can read what is on the page or act on the visitor's behalf.
+
+It is prevented by **escaping** the text when showing it: `<` is written `&lt;`, and the browser draws it instead of obeying it.
+
+</Explica>
+
+<Explica concepto="fallo-de-permisos">
+
+The most common flaw on websites, according to OWASP's 2025 list, is simpler: **not checking permissions**. A patient sees their report at `/informe?id=1041`. They change the number to 1042 and see someone else's. The website checked that they had logged in, but not that the report was theirs.
+
+Every request has to be checked **on the server**. Hiding the button is no use: the address can be typed by hand.
+
+</Explica>
+
+<Explica concepto="validar-la-entrada">
+
+The general rule is to **validate the input**: everything that comes from outside is checked on the server before it is used. It is better to say **what is allowed** (a surname is letters, spaces, hyphens and apostrophes, 60 at most) than to make a list of what is forbidden, because something will always be missing. And it does not replace the previous measures: O'Brien is a valid surname, and it has a quote in it.
+
+</Explica>
+
+<Explica concepto="owasp-top-10">
+
+**OWASP** is a non-profit organisation that publishes the ten most important risks for web applications every few years, the **OWASP Top 10**. It is a good list for reviewing a program of your own.
+
+</Explica>
+
+Notice that the three attacks on the website work just the same with HTTPS. Encryption protects the path; these flaws are at one end.
+
+## To practise
+
+1. Look in your email for a message that tries to hurry you. Which of the four reactions does it use?
+2. Whose is `https://banco.example.seguro.test/banco.example/entrar`?
+3. A malicious program arrives in an attachment, waits for someone to open it and, from that computer, jumps by itself to the others through a flaw in Windows. Which types of malware is it?
+4. A company keeps its data on a server and makes a copy every night on a disk that is always plugged into it. Which parts of the 3-2-1 rule does it not meet?
+5. A shop shows each order at `/pedido/5520`. What does the server have to check before answering?

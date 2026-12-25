@@ -1,0 +1,7 @@
+nombre: { es: "Desbordamiento de búfer", en: "Buffer overflow" }
+tipo: definicion
+definicion:
+  es: "Escribir en la memoria más de lo que cabe en el espacio reservado, encima de otros datos."
+  en: "Writing more into memory than fits in the space set aside, on top of other data."
+alias: { es: ["buffer overflow"], en: ["buffer overrun"] }
+relacionados: [defensas-de-memoria, validar-la-entrada]
