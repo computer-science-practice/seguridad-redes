@@ -1,0 +1,6 @@
+nombre: { es: "SIEM", en: "SIEM" }
+tipo: definicion
+definicion:
+  es: "Sistema que reúne los registros de todos los equipos, los pasa a un formato común, los relaciona y avisa."
+  en: "System that gathers the logs from all the computers, converts them to a common format, relates them and raises alerts."
+relacionados: [correlacion, soc, deteccion-distribuida]

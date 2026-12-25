@@ -1,0 +1,6 @@
+nombre: { es: "Leer una línea de registro", en: "Reading a log line" }
+tipo: metodo
+definicion:
+  es: "Buscar quién, cuándo, qué hizo y con qué resultado. Lo que funcionó preocupa más que lo que falló."
+  en: "Look for who, when, what they did and with what result. What worked is more worrying than what failed."
+relacionados: [registro-de-actividad, correlacion]

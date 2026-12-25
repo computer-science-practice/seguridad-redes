@@ -1,0 +1,7 @@
+nombre: { es: "Relojes en hora", en: "Synchronised clocks" }
+tipo: regla
+definicion:
+  es: "Todos los equipos se sincronizan con NTP y apuntan en UTC o con su zona, para poder ordenar los sucesos."
+  en: "All computers synchronise with NTP and log in UTC or with their time zone, so that events can be put in order."
+alias: { es: ["NTP", "UTC"], en: ["NTP", "UTC"] }
+relacionados: [correlacion, registro-central]

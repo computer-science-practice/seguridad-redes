@@ -1,0 +1,6 @@
+nombre: { es: "Contener", en: "Containing" }
+tipo: metodo
+definicion:
+  es: "Cortar el ataque sin destruir pruebas: aislar el equipo, bloquear la cuenta y la dirección."
+  en: "Cutting off the attack without destroying evidence: isolating the computer, blocking the account and the address."
+relacionados: [no-apagar, fases-de-la-respuesta]

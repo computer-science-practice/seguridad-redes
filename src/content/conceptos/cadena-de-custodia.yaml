@@ -1,0 +1,6 @@
+nombre: { es: "Cadena de custodia", en: "Chain of custody" }
+tipo: definicion
+definicion:
+  es: "Anotación de quién ha tenido una prueba, cuándo y para qué, con su resumen, para demostrar que no se ha tocado."
+  en: "Record of who has had a piece of evidence, when and what for, with its hash, to show that it has not been touched."
+relacionados: [orden-de-volatilidad, integridad]

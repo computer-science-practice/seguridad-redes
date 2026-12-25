@@ -1,0 +1,7 @@
+nombre: { es: "Centro de operaciones de seguridad", en: "Security operations centre" }
+tipo: definicion
+definicion:
+  es: "Equipo de personas que atiende los avisos, descarta los falsos e investiga los serios."
+  en: "Team of people who attend to the alerts, rule out the false ones and investigate the serious ones."
+alias: { es: ["SOC"], en: ["SOC"] }
+relacionados: [siem, fatiga-de-alertas]

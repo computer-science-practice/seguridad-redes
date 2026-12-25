@@ -1,0 +1,6 @@
+nombre: { es: "No apagar un equipo tomado", en: "Do not switch off a taken computer" }
+tipo: regla
+definicion:
+  es: "Al apagarlo se pierde la memoria: programas abiertos, conexiones y claves. Se aísla y se deja encendido."
+  en: "On switching it off the memory is lost: open programs, connections and keys. It is isolated and left on."
+relacionados: [orden-de-volatilidad, contener]

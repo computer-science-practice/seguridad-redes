@@ -25,7 +25,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 8. [Detección de intrusos](tema-8/)
 9. [Reglas de Suricata](tema-9/)
-10. Registros, SIEM y respuesta a incidentes
+10. [Registros, SIEM y respuesta a incidentes](tema-10/)
 
 ## Criptografía y autenticación
 

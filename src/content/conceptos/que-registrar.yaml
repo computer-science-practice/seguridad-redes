@@ -1,0 +1,6 @@
+nombre: { es: "Qué registrar", en: "What to log" }
+tipo: regla
+definicion:
+  es: "Entradas, cambios de permisos, denegaciones, avisos y accesos a datos delicados. Nunca contraseñas ni datos de salud."
+  en: "Logins, changes of permissions, denials, alerts and access to sensitive data. Never passwords or health data."
+relacionados: [registro-de-actividad, cuanto-guardar]

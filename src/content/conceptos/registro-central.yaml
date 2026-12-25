@@ -1,0 +1,7 @@
+nombre: { es: "Registro central", en: "Central log" }
+tipo: definicion
+definicion:
+  es: "Equipo aparte que recibe al momento las líneas de los demás y solo admite añadir. Así un intruso no puede borrarlas."
+  en: "Separate computer that receives the others' lines at once and only accepts additions. That way an intruder cannot delete them."
+alias: { es: ["syslog"], en: ["syslog"] }
+relacionados: [siem, endurecer-un-equipo]

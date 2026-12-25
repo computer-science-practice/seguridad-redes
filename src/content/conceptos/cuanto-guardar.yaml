@@ -1,0 +1,6 @@
+nombre: { es: "Cuánto guardar los registros", en: "How long to keep logs" }
+tipo: regla
+definicion:
+  es: "Lo bastante para investigar y no más, porque tienen datos personales. El plazo se escribe y se cumple."
+  en: "Long enough to investigate and no longer, because they hold personal data. The period is written down and complied with."
+relacionados: [registro-de-actividad, que-registrar]

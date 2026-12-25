@@ -1,0 +1,6 @@
+nombre: { es: "Incidente de seguridad", en: "Security incident" }
+tipo: definicion
+definicion:
+  es: "Suceso que daña la seguridad o está a punto de hacerlo."
+  en: "Event that harms security or is about to."
+relacionados: [fases-de-la-respuesta]

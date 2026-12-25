@@ -1,0 +1,247 @@
+---
+title: 'Topic 10. Logs, SIEM and incident response'
+description: 'What to log and where, how a SIEM joins up loose clues, and what to do when there is an incident: contain, keep evidence, recover and notify in time.'
+sidebar:
+  label: '10. Logs, SIEM and incident response'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+It is 2:14 at night and someone is downloading Clínica Olmeda's patient database. Each computer has noted down a piece of what has happened. This topic is about putting those pieces together, and about knowing what to do next.
+
+## Noting down what happens
+
+<Explica concepto="registro-de-actividad">
+
+A **log** is the list of what happens on a computer, line by line and with its time: who logs in, what is requested, what fails. Without logs there is no way of knowing what happened.
+
+</Explica>
+
+<Explica concepto="que-registrar">
+
+It is best to log:
+
+- Logins, good and failed, and changes of permissions.
+- What the firewall denies and what the IDS raises alerts about.
+- Requests to the website, questions to DNS and access to sensitive data.
+- When the log itself is switched off: it is the first thing an intruder does.
+
+And passwords, cards or health data are **not** logged. The log would be another place to steal them from.
+
+</Explica>
+
+<Explica concepto="leer-un-registro">
+
+Each program writes in its own way. This line is from the website:
+
+```text
+198.51.100.7 - - [03/Nov/2026:02:14:07 +0100] "GET /admin HTTP/1.1" 403 512
+```
+
+Who, when, what they asked for, what the answer was (403, forbidden) and how many bytes they were sent. And these are from SSH logins to that same server, through a port someone opened for a test and never closed again:
+
+```text
+nov 03 02:15:31 web sshd[811]: Failed password for root from 198.51.100.7 port 50122
+nov 03 02:15:58 web sshd[811]: Accepted password for marcos from 198.51.100.7 port 50140
+```
+
+The second is the worrying one: they have got in.
+
+</Explica>
+
+<Explica concepto="hora-sincronizada">
+
+To put in order what several computers have seen, they all have to be **on time**. They are synchronised with NTP, and the time zone is noted or, better, everything in **UTC**. With a clock two minutes slow, the consequence seems to come before the cause.
+
+</Explica>
+
+<Explica concepto="registro-central">
+
+An intruder deletes their tracks from the computer they have taken. That is why each line is sent at once to a **central log**, another computer that only accepts additions. The most common format for sending them is **syslog**.
+
+</Explica>
+
+<Explica concepto="cuanto-guardar">
+
+How long are they kept? Long enough to investigate: an intruder may have been inside for months. But logs hold personal data, such as addresses and names, so they are not kept for ever. A period is decided, written down and complied with.
+
+</Explica>
+
+## Putting the clues together
+
+<Explica concepto="siem">
+
+A **SIEM** (security information and event management) receives the logs from all the computers and does three things: it converts them to a **common format**, **relates** them and **raises alerts**. It also allows you to search all of them at once.
+
+</Explica>
+
+<Explica concepto="correlacion">
+
+**Correlating** is joining events that say nothing on their own:
+
+| Time | Computer | Event |
+|---|---|---|
+| 02:15:31 | Website | Wrong password from 198.51.100.7 (30 times) |
+| 02:15:58 | Website | Right password from 198.51.100.7 |
+| 02:17:10 | Database | The website asks for 40 000 records; 20 is normal |
+| 02:19:44 | Firewall | The website sends 900 MB to 198.51.100.7 |
+
+Each line may have an explanation. The four together are a theft.
+
+</Explica>
+
+<Explica concepto="regla-de-correlacion">
+
+In the SIEM it is written as a **rule**: "ten failed logins and then a good one, from the same source, in five minutes". As with the IDS, each rule gives false alarms and has to be tuned.
+
+</Explica>
+
+<Explica concepto="indicador-de-compromiso">
+
+An **indicator of compromise** (IoC) is a piece of data that gives away a known attack: an IP address, a domain, the hash of a file. Organisations pass them on to each other, and they are searched for in the logs, including those from months ago.
+
+They expire soon, because the attacker changes address in a moment.
+
+</Explica>
+
+<Explica concepto="tacticas-y-tecnicas">
+
+What is hard to change is the **way of working**. MITRE ATT&CK is a public catalogue of what attackers do, arranged by **tactics** (what for: getting in, staying, moving around) and **techniques** (how). It is useful for asking yourself which techniques you would be able to see and which not.
+
+</Explica>
+
+<Explica concepto="buscar-amenazas">
+
+Not everything goes off on its own. **Threat hunting** is starting from a suspicion, "if someone used Marcos's account at night, what would we see?", and going to the logs to check it.
+
+</Explica>
+
+<Explica concepto="soc">
+
+The people who attend to all this form a **security operations centre** (SOC). Some look at the alerts and rule out the false ones, others investigate the serious ones. A small clinic usually hires it from outside.
+
+</Explica>
+
+## When it really happens
+
+<Explica concepto="incidente">
+
+An **event** is anything that happens. An **incident** is an event that harms security, or is about to: data copied, a computer taken, a service down.
+
+</Explica>
+
+<Explica concepto="fases-de-la-respuesta">
+
+The response is prepared beforehand and follows some **phases**:
+
+1. **Preparation**: plan, telephone numbers, backups and rehearsals.
+2. **Detection and analysis**: is it true?, how far does it reach?
+3. **Containment**: keeping it from getting worse.
+4. **Eradication**: removing the intruder and the hole they came in through.
+5. **Recovery**: going back into service, watching closely.
+6. **Lessons learned**: what to change.
+
+It is not a straight line. Often, while cleaning up, another taken computer turns up, and it is back to the analysis.
+
+</Explica>
+
+<Explica concepto="plan-de-respuesta">
+
+The **response plan** says who decides, who is called and what is done in the most likely cases. It has to be on paper too: with ransomware, the file with the plan is encrypted. And it is rehearsed, because nothing is learned at three in the morning.
+
+</Explica>
+
+<Explica concepto="contener">
+
+**Containing** is cutting off without destroying. The computer is disconnected from the network or moved to an isolated zone, the account is blocked and the address is cut off at the firewall.
+
+There is a hard decision: if it is cut off at once, the intruder knows they have been seen, and may have other doors left. If you wait to see them all, they are still inside. With health data going out, it is cut off.
+
+</Explica>
+
+<Explica concepto="no-apagar">
+
+A taken computer is **not switched off or reinstalled** straight away. In memory are the open programs, the connections and sometimes the keys, and they are lost on switching off. It is isolated from the network and left on.
+
+</Explica>
+
+<Explica concepto="orden-de-volatilidad">
+
+Evidence is collected in **order of volatility**: first what disappears soonest.
+
+1. Memory and open connections.
+2. Disk.
+3. Logs already on another computer.
+4. Backups.
+
+</Explica>
+
+<Explica concepto="cadena-de-custodia">
+
+For evidence to be valid, you have to be able to show that nobody has touched it. You work on a **copy** of the disk, calculate the hash of the original and note down who has had it, when and what for. That is the **chain of custody**.
+
+</Explica>
+
+<Explica concepto="erradicar-y-recuperar">
+
+Deleting the malware that has been seen is not enough: there may be more. The safe thing is to **reinstall** from scratch, apply the patches, change **all** the passwords and keys that have been through that computer and bring the data from a backup **older than the entry** of the intruder. If the hole is not closed, they will be back.
+
+</Explica>
+
+<Explica concepto="rpo-y-rto">
+
+Two numbers are decided beforehand, and say which backups are needed:
+
+- **RPO**: how much data can be lost. With a backup every 24 hours, up to 24 hours of appointments.
+- **RTO**: how long it can take to be working again.
+
+</Explica>
+
+<Explica concepto="lecciones-aprendidas">
+
+A few days later everyone is brought together and what happened, what worked and what is going to change is written down, with a name and a date. **Without looking for culprits**: if Marcos is punished for speaking up, the next person will not speak up.
+
+</Explica>
+
+<Explica concepto="tiempo-de-deteccion-y-respuesta">
+
+To know whether things are improving two averages are measured: the **time to detect** (MTTD), from the start of the attack until it is seen, and the **time to respond** (MTTR), from when it is seen until it is resolved.
+
+</Explica>
+
+## Notifying in time
+
+<Explica concepto="avisar-de-una-brecha">
+
+If **personal data** has been affected, the GDPR requires the data protection authority to be notified **within 72 hours** of becoming aware, unless it is unlikely to cause a risk to people. In Spain it is the Agencia Española de Protección de Datos or the corresponding regional one. If the risk is **high**, as with medical records, those affected are also told as soon as possible.
+
+</Explica>
+
+<Explica concepto="avisos-de-nis2">
+
+The **NIS2** directive requires companies and bodies in important sectors, healthcare among them, to report serious incidents:
+
+- **24 hours**: an early warning.
+- **72 hours**: the notification, with what is already known.
+- **One month** after the notification: the final report.
+
+It is European, and each country turns it into its own law. At the end of 2026, Spain had not yet passed it, so it is best to check how things stand.
+
+</Explica>
+
+<Explica concepto="a-quien-pedir-ayuda">
+
+In Spain, companies and citizens can ask **INCIBE-CERT** for help, and public administrations, **CCN-CERT**. If there is a crime, it is reported to the police or the Guardia Civil.
+
+</Explica>
+
+The deadlines run from when you know, not from when you understand everything. The first notification can be incomplete.
+
+## To practise
+
+1. In the correlation table, which event would you change so that it stopped looking like a theft?
+2. Write a correlation rule for "someone uses the same account from two countries within an hour".
+3. The clinic discovers a breach on Friday at 18:00. Until when can it notify the authority?
+4. Why should you not log in with the administration account on a taken computer?
+5. Write down the first five calls in a small company's response plan.

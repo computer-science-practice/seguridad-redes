@@ -1,0 +1,6 @@
+nombre: { es: "Fases de la respuesta a un incidente", en: "Phases of incident response" }
+tipo: metodo
+definicion:
+  es: "Preparación, detección y análisis, contención, erradicación, recuperación y lecciones aprendidas."
+  en: "Preparation, detection and analysis, containment, eradication, recovery and lessons learned."
+relacionados: [plan-de-respuesta, contener, erradicar-y-recuperar, lecciones-aprendidas]

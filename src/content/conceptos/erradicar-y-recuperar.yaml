@@ -1,0 +1,9 @@
+nombre: { es: "Erradicar y recuperar", en: "Eradicating and recovering" }
+tipo: metodo
+definicion:
+  es: "Reinstalar, poner parches, cambiar todas las claves y traer los datos de una copia anterior a la entrada."
+  en: "Reinstalling, applying patches, changing all the keys and bringing the data from a backup older than the entry."
+relacionados: [copias-3-2-1, parche, fases-de-la-respuesta]
+errores:
+  - es: "Volver a la última copia sin mirar si el intruso ya estaba dentro."
+    en: "Going back to the latest backup without checking whether the intruder was already inside."

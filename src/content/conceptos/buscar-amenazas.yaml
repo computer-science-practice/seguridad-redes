@@ -1,0 +1,7 @@
+nombre: { es: "Búsqueda de amenazas", en: "Threat hunting" }
+tipo: definicion
+definicion:
+  es: "Ir a los registros con una sospecha concreta, sin esperar a que salte un aviso."
+  en: "Going to the logs with a specific suspicion, without waiting for an alert to go off."
+alias: { es: ["threat hunting"], en: ["hunting"] }
+relacionados: [siem, tacticas-y-tecnicas]

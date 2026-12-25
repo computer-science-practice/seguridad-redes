@@ -49,7 +49,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 8. [Intrusion detection](temario/tema-8/) · [summary](resumen/tema-8/) · [exercises](ejercicios/tema-8/) · [exam](ejercicios/tema-8/examen/)
 9. [Suricata rules](temario/tema-9/) · [summary](resumen/tema-9/) · [exercises](ejercicios/tema-9/) · [exam](ejercicios/tema-9/examen/)
-10. Logs, SIEM and incident response
+10. [Logs, SIEM and incident response](temario/tema-10/) · [summary](resumen/tema-10/) · [exercises](ejercicios/tema-10/) · [exam](ejercicios/tema-10/examen/)
 
 ### Cryptography and authentication
 

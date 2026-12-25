@@ -1,0 +1,7 @@
+nombre: { es: "Indicador de compromiso", en: "Indicator of compromise" }
+tipo: definicion
+definicion:
+  es: "Dato que delata un ataque conocido: una dirección, un dominio, el resumen de un fichero. Caduca pronto."
+  en: "Piece of data that gives away a known attack: an address, a domain, the hash of a file. It expires soon."
+alias: { es: ["IoC"], en: ["IoC"] }
+relacionados: [tacticas-y-tecnicas, deteccion-por-firmas]

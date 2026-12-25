@@ -1,0 +1,6 @@
+nombre: { es: "Orden de volatilidad", en: "Order of volatility" }
+tipo: regla
+definicion:
+  es: "Se recoge primero lo que antes desaparece: memoria, disco, registros de fuera y copias."
+  en: "What disappears soonest is collected first: memory, disk, logs elsewhere and backups."
+relacionados: [no-apagar, cadena-de-custodia]

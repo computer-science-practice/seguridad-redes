@@ -1,0 +1,6 @@
+nombre: { es: "INCIBE-CERT y CCN-CERT", en: "INCIBE-CERT and CCN-CERT" }
+tipo: regla
+definicion:
+  es: "El primero ayuda a empresas y ciudadanos en España; el segundo, a las administraciones públicas."
+  en: "The first helps companies and citizens in Spain; the second, public administrations."
+relacionados: [avisar-de-una-brecha]

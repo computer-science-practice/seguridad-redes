@@ -1,0 +1,6 @@
+nombre: { es: "Lecciones aprendidas", en: "Lessons learned" }
+tipo: metodo
+definicion:
+  es: "Reunión tras el incidente para escribir qué pasó y qué se cambia, sin buscar culpables."
+  en: "Meeting after the incident to write down what happened and what is going to change, without looking for culprits."
+relacionados: [fases-de-la-respuesta, tiempo-de-deteccion-y-respuesta]

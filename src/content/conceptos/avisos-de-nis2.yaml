@@ -1,0 +1,7 @@
+nombre: { es: "Plazos de NIS2", en: "NIS2 deadlines" }
+tipo: regla
+definicion:
+  es: "Incidentes graves en sectores importantes: aviso en 24 horas, notificación en 72 e informe final un mes después de esta."
+  en: "Serious incidents in important sectors: early warning in 24 hours, notification in 72 and final report a month after it."
+alias: { es: ["NIS2"], en: ["NIS2"] }
+relacionados: [avisar-de-una-brecha]

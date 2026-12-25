@@ -1,0 +1,6 @@
+nombre: { es: "Regla de correlación", en: "Correlation rule" }
+tipo: metodo
+definicion:
+  es: "Describe varios sucesos, su orden, lo que tienen en común y en cuánto tiempo ocurren."
+  en: "It describes several events, their order, what they have in common and how long they take."
+relacionados: [correlacion, afinar-un-ids]

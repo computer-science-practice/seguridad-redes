@@ -1,0 +1,6 @@
+nombre: { es: "Plan de respuesta", en: "Response plan" }
+tipo: definicion
+definicion:
+  es: "Quién decide, a quién se llama y qué se hace en los casos más probables. También en papel, y ensayado."
+  en: "Who decides, who is called and what is done in the most likely cases. On paper too, and rehearsed."
+relacionados: [fases-de-la-respuesta]

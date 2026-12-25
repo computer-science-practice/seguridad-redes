@@ -1,0 +1,6 @@
+nombre: { es: "MTTD y MTTR", en: "MTTD and MTTR" }
+tipo: definicion
+definicion:
+  es: "Medias del tiempo desde que empieza un ataque hasta que se ve, y desde que se ve hasta que se resuelve."
+  en: "Averages of the time from the start of an attack until it is seen, and from when it is seen until it is resolved."
+relacionados: [lecciones-aprendidas]

@@ -1,0 +1,7 @@
+nombre: { es: "Avisar de una brecha de datos", en: "Notifying a data breach" }
+tipo: regla
+definicion:
+  es: "RGPD: 72 horas a la autoridad de protección de datos desde que se conoce, salvo riesgo improbable. Si el riesgo es alto, también a los afectados."
+  en: "GDPR: 72 hours to the data protection authority from becoming aware, unless a risk is unlikely. If the risk is high, those affected too."
+alias: { es: ["RGPD", "72 horas"], en: ["GDPR", "72 hours"] }
+relacionados: [avisos-de-nis2, incidente]

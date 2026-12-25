@@ -1,0 +1,6 @@
+nombre: { es: "Correlación", en: "Correlation" }
+tipo: definicion
+definicion:
+  es: "Unir sucesos de varios equipos que por separado no dicen nada."
+  en: "Joining events from several computers that say nothing on their own."
+relacionados: [siem, regla-de-correlacion, hora-sincronizada]

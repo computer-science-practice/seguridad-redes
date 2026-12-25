@@ -1,0 +1,7 @@
+nombre: { es: "Tácticas y técnicas (ATT&CK)", en: "Tactics and techniques (ATT&CK)" }
+tipo: definicion
+definicion:
+  es: "Catálogo de cómo trabajan los atacantes: para qué hacen cada cosa y cómo la hacen."
+  en: "Catalogue of how attackers work: what they do each thing for and how they do it."
+alias: { es: ["MITRE ATT&CK"], en: ["MITRE ATT&CK"] }
+relacionados: [indicador-de-compromiso, fases-de-un-ataque]

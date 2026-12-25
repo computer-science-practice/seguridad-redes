@@ -1,0 +1,7 @@
+nombre: { es: "Registro de actividad", en: "Log" }
+tipo: definicion
+definicion:
+  es: "Lista, con hora, de lo que ocurre en un equipo o un programa."
+  en: "List, with times, of what happens on a computer or in a program."
+alias: { es: ["log"], en: ["log file"] }
+relacionados: [que-registrar, registro-central]

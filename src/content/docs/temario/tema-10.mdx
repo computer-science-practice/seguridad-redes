@@ -1,0 +1,247 @@
+---
+title: 'Tema 10. Registros, SIEM y respuesta a incidentes'
+description: 'Qué apuntar y dónde, cómo une un SIEM las pistas sueltas, y qué hacer cuando hay un incidente: contener, guardar pruebas, recuperar y avisar a tiempo.'
+sidebar:
+  label: '10. Registros, SIEM y respuesta a incidentes'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Son las 2:14 de la noche y alguien descarga la base de pacientes de la Clínica Olmeda. Cada equipo ha apuntado un trozo de lo que ha pasado. Este tema trata de juntar esos trozos, y de saber qué hacer después.
+
+## Apuntar lo que pasa
+
+<Explica concepto="registro-de-actividad">
+
+Un **registro** (en inglés, *log*) es la lista de lo que ocurre en un equipo, línea a línea y con su hora: quién entra, qué se pide, qué falla. Sin registros no se puede saber qué pasó.
+
+</Explica>
+
+<Explica concepto="que-registrar">
+
+Conviene apuntar:
+
+- Entradas en el sistema, buenas y fallidas, y cambios de permisos.
+- Lo que el cortafuegos deniega y lo que avisa el IDS.
+- Peticiones a la web, preguntas al DNS y accesos a datos delicados.
+- Cuándo se apaga el propio registro: es lo primero que hace un intruso.
+
+Y **no** se apuntan contraseñas, tarjetas ni datos de salud. El registro sería otro sitio del que robarlos.
+
+</Explica>
+
+<Explica concepto="leer-un-registro">
+
+Cada programa escribe a su manera. Esta línea es de la web:
+
+```text
+198.51.100.7 - - [03/Nov/2026:02:14:07 +0100] "GET /admin HTTP/1.1" 403 512
+```
+
+Quién, cuándo, qué pidió, qué se le contestó (403, prohibido) y cuántos bytes se le mandaron. Y estas son del acceso por SSH a ese mismo servidor, por un puerto que alguien abrió para una prueba y no volvió a cerrar:
+
+```text
+nov 03 02:15:31 web sshd[811]: Failed password for root from 198.51.100.7 port 50122
+nov 03 02:15:58 web sshd[811]: Accepted password for marcos from 198.51.100.7 port 50140
+```
+
+La segunda es la preocupante: ha entrado.
+
+</Explica>
+
+<Explica concepto="hora-sincronizada">
+
+Para ordenar lo que han visto varios equipos, todos tienen que estar **en hora**. Se sincronizan con NTP, y se apunta la zona horaria o, mejor, todo en **UTC**. Con un reloj dos minutos atrasado, la consecuencia parece ir antes que la causa.
+
+</Explica>
+
+<Explica concepto="registro-central">
+
+Un intruso borra sus huellas del equipo que ha tomado. Por eso cada línea se manda al momento a un **registro central**, otro equipo que solo admite añadir. El formato más común para enviarlas es **syslog**.
+
+</Explica>
+
+<Explica concepto="cuanto-guardar">
+
+¿Cuánto tiempo se guardan? Lo bastante para investigar: un intruso puede llevar meses dentro. Pero los registros tienen datos personales, como direcciones y nombres, así que no se guardan para siempre. Se decide un plazo, se escribe y se cumple.
+
+</Explica>
+
+## Juntar las pistas
+
+<Explica concepto="siem">
+
+Un **SIEM** (gestión de información y eventos de seguridad) recibe los registros de todos los equipos y hace tres cosas: los pasa a un **formato común**, los **relaciona** y **avisa**. También permite buscar en todos a la vez.
+
+</Explica>
+
+<Explica concepto="correlacion">
+
+**Correlacionar** es unir sucesos que por separado no dicen nada:
+
+| Hora | Equipo | Suceso |
+|---|---|---|
+| 02:15:31 | Web | Contraseña mala desde 198.51.100.7 (30 veces) |
+| 02:15:58 | Web | Contraseña buena desde 198.51.100.7 |
+| 02:17:10 | Base de datos | La web pide 40 000 fichas; lo normal son 20 |
+| 02:19:44 | Cortafuegos | La web envía 900 MB a 198.51.100.7 |
+
+Cada línea puede tener una explicación. Las cuatro juntas son un robo.
+
+</Explica>
+
+<Explica concepto="regla-de-correlacion">
+
+En el SIEM se escribe como una **regla**: "diez entradas fallidas y después una buena, desde el mismo origen, en cinco minutos". Como con el IDS, cada regla da falsas alarmas y hay que afinarla.
+
+</Explica>
+
+<Explica concepto="indicador-de-compromiso">
+
+Un **indicador de compromiso** (IoC) es un dato que delata un ataque conocido: una dirección IP, un dominio, el resumen de un fichero. Las organizaciones se los pasan unas a otras, y se buscan en los registros, también en los de hace meses.
+
+Caducan pronto, porque el atacante cambia de dirección en un momento.
+
+</Explica>
+
+<Explica concepto="tacticas-y-tecnicas">
+
+Lo que cuesta cambiar es la **forma de trabajar**. MITRE ATT&CK es un catálogo público de lo que hacen los atacantes, ordenado por **tácticas** (para qué: entrar, quedarse, moverse) y **técnicas** (cómo). Sirve para preguntarse qué técnicas sabríamos ver y cuáles no.
+
+</Explica>
+
+<Explica concepto="buscar-amenazas">
+
+No todo salta solo. **Buscar amenazas** (en inglés, *threat hunting*) es partir de una sospecha, "si alguien usara la cuenta de Marcos de noche, ¿qué veríamos?", e ir a los registros a comprobarlo.
+
+</Explica>
+
+<Explica concepto="soc">
+
+Las personas que atienden todo esto forman un **centro de operaciones de seguridad** (SOC). Unos miran los avisos y descartan los falsos, otros investigan los serios. Una clínica pequeña suele contratarlo fuera.
+
+</Explica>
+
+## Cuando pasa de verdad
+
+<Explica concepto="incidente">
+
+Un **suceso** es cualquier cosa que ocurre. Un **incidente** es un suceso que daña la seguridad, o que está a punto: datos copiados, un equipo tomado, un servicio caído.
+
+</Explica>
+
+<Explica concepto="fases-de-la-respuesta">
+
+La respuesta se prepara antes y sigue unas **fases**:
+
+1. **Preparación**: plan, teléfonos, copias y ensayos.
+2. **Detección y análisis**: ¿es verdad?, ¿hasta dónde llega?
+3. **Contención**: que no vaya a más.
+4. **Erradicación**: quitar al intruso y el agujero por el que entró.
+5. **Recuperación**: volver al servicio, vigilando de cerca.
+6. **Lecciones aprendidas**: qué cambiar.
+
+No es una línea recta. Muchas veces, al limpiar aparece otro equipo tomado, y se vuelve al análisis.
+
+</Explica>
+
+<Explica concepto="plan-de-respuesta">
+
+El **plan de respuesta** dice quién decide, a quién se llama y qué se hace en los casos más probables. Tiene que estar también en papel: con un ransomware, el fichero del plan está cifrado. Y se ensaya, porque a las tres de la noche no se aprende nada.
+
+</Explica>
+
+<Explica concepto="contener">
+
+**Contener** es cortar sin destruir. Se desconecta el equipo de la red o se pasa a una zona aislada, se bloquea la cuenta y se corta la dirección en el cortafuegos.
+
+Hay una decisión difícil: si se corta enseguida, el intruso sabe que lo han visto, y quizá le queden otras puertas. Si se espera para verlas todas, sigue dentro. Con datos de salud saliendo, se corta.
+
+</Explica>
+
+<Explica concepto="no-apagar">
+
+Un equipo tomado **no se apaga ni se reinstala** a la primera. En la memoria están los programas abiertos, las conexiones y a veces las claves, y al apagar se pierden. Se aísla de la red y se deja encendido.
+
+</Explica>
+
+<Explica concepto="orden-de-volatilidad">
+
+Las pruebas se recogen por **orden de volatilidad**: primero lo que antes desaparece.
+
+1. Memoria y conexiones abiertas.
+2. Disco.
+3. Registros que ya están en otro equipo.
+4. Copias de seguridad.
+
+</Explica>
+
+<Explica concepto="cadena-de-custodia">
+
+Para que una prueba valga, hay que poder demostrar que nadie la ha tocado. Se trabaja sobre una **copia** del disco, se calcula el resumen del original y se apunta quién la ha tenido, cuándo y para qué. Es la **cadena de custodia**.
+
+</Explica>
+
+<Explica concepto="erradicar-y-recuperar">
+
+Borrar el malware que se ha visto no basta: puede haber otro. Lo seguro es **reinstalar** desde cero, poner los parches, cambiar **todas** las contraseñas y claves que hayan pasado por ese equipo y traer los datos de una copia **anterior a la entrada** del intruso. Si no se cierra el agujero, volverá.
+
+</Explica>
+
+<Explica concepto="rpo-y-rto">
+
+Dos números se deciden antes, y dicen qué copias hacen falta:
+
+- **RPO**: cuántos datos se pueden perder. Con una copia cada 24 horas, hasta 24 horas de citas.
+- **RTO**: cuánto se puede tardar en volver a funcionar.
+
+</Explica>
+
+<Explica concepto="lecciones-aprendidas">
+
+A los pocos días se reúne a todos y se escribe qué pasó, qué funcionó y qué se cambia, con nombre y fecha. **Sin buscar culpables**: si a Marcos se le castiga por contarlo, el próximo no lo contará.
+
+</Explica>
+
+<Explica concepto="tiempo-de-deteccion-y-respuesta">
+
+Para saber si se mejora se miden dos medias: el **tiempo hasta detectar** (MTTD), desde que empieza el ataque hasta que se ve, y el **tiempo hasta responder** (MTTR), desde que se ve hasta que se resuelve.
+
+</Explica>
+
+## Avisar a tiempo
+
+<Explica concepto="avisar-de-una-brecha">
+
+Si se han visto afectados **datos personales**, el RGPD obliga a avisar a la autoridad de protección de datos **en 72 horas** desde que se conoce, salvo que sea improbable que cause un riesgo a las personas. En España es la Agencia Española de Protección de Datos o la autonómica que corresponda. Si el riesgo es **alto**, como con historias clínicas, se avisa también a los afectados cuanto antes.
+
+</Explica>
+
+<Explica concepto="avisos-de-nis2">
+
+La directiva **NIS2** obliga a las empresas y organismos de sectores importantes, entre ellos la sanidad, a informar de los incidentes graves:
+
+- **24 horas**: un primer aviso.
+- **72 horas**: la notificación, con lo que ya se sabe.
+- **Un mes** después de la notificación: el informe final.
+
+Es europea, y cada país la pasa a su ley. A finales de 2026, España aún no la había aprobado, así que conviene mirar cómo está.
+
+</Explica>
+
+<Explica concepto="a-quien-pedir-ayuda">
+
+En España, las empresas y los ciudadanos pueden pedir ayuda a **INCIBE-CERT**, y las administraciones públicas, al **CCN-CERT**. Si hay delito, se denuncia a la policía o a la Guardia Civil.
+
+</Explica>
+
+Los plazos corren desde que se sabe, no desde que se entiende todo. El primer aviso puede ir incompleto.
+
+## Para practicar
+
+1. En la tabla de correlación, ¿qué suceso cambiarías para que dejara de parecer un robo?
+2. Escribe una regla de correlación para "alguien usa la misma cuenta desde dos países en una hora".
+3. La clínica descubre una brecha el viernes a las 18:00. ¿Hasta cuándo puede avisar a la autoridad?
+4. ¿Por qué no se debe entrar con la cuenta de administración en un equipo tomado?
+5. Escribe las cinco primeras llamadas del plan de respuesta de una empresa pequeña.

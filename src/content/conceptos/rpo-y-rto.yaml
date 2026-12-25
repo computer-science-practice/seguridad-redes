@@ -1,0 +1,6 @@
+nombre: { es: "RPO y RTO", en: "RPO and RTO" }
+tipo: definicion
+definicion:
+  es: "RPO: cuántos datos, en tiempo, se pueden perder. RTO: cuánto se puede tardar en volver a funcionar."
+  en: "RPO: how much data, in time, can be lost. RTO: how long it can take to be working again."
+relacionados: [copias-3-2-1, erradicar-y-recuperar]
