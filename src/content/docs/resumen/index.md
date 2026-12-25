@@ -1,0 +1,42 @@
+---
+title: Resumen
+description: Resúmenes de Seguridad en Redes para repasar.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Versión condensada de cada tema, pensada para repasar.
+
+## Amenazas
+
+1. Seguridad y riesgo
+2. Ataques a las redes TCP/IP
+3. Denegación de servicio
+4. Ataques a personas y programas
+
+## Proteger la red
+
+5. Cortafuegos
+6. Reglas de filtrado con iptables
+7. Zonas desmilitarizadas, bastiones y confianza cero
+
+## Detectar y responder
+
+8. Detección de intrusos
+9. Reglas de Suricata
+10. Registros, SIEM y respuesta a incidentes
+
+## Criptografía y autenticación
+
+11. Criptografía aplicada
+12. Certificados y PKI
+13. Autenticación
+
+## Protocolos seguros
+
+14. Wi-Fi: de WEP a WPA3
+15. IPsec y VPN
+16. TLS
+17. SSH
+18. Correo seguro

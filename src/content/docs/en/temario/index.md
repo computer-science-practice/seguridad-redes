@@ -1,0 +1,42 @@
+---
+title: Lessons
+description: Network Security lessons, topic by topic.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+A full explanation of each topic in the subject.
+
+## Threats
+
+1. Security and risk
+2. Attacks on TCP/IP networks
+3. Denial of service
+4. Attacks on people and programs
+
+## Protecting the network
+
+5. Firewalls
+6. Filtering rules with iptables
+7. Demilitarised zones, bastions and zero trust
+
+## Detecting and responding
+
+8. Intrusion detection
+9. Suricata rules
+10. Logs, SIEM and incident response
+
+## Cryptography and authentication
+
+11. Applied cryptography
+12. Certificates and PKI
+13. Authentication
+
+## Secure protocols
+
+14. Wi-Fi: from WEP to WPA3
+15. IPsec and VPNs
+16. TLS
+17. SSH
+18. Secure email

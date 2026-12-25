@@ -1,0 +1,67 @@
+---
+title: Seguridad en Redes
+description: Material de refuerzo para aprender seguridad en redes (ataques, cortafuegos, detección de intrusos, respuesta a incidentes, certificados, autenticación, Wi-Fi, VPN, TLS, SSH y correo seguro), para el Grado en Ingeniería Informática.
+tableOfContents: false
+---
+
+Internet se pensó para que los mensajes llegaran, no para que llegaran a salvo. Esta asignatura explica qué puede
+salir mal en una red y qué se hace para evitarlo: cómo funcionan los ataques, cómo se decide qué tráfico entra, cómo se
+descubre a quien ya ha entrado y cómo se protege lo que viaja por un cable que no es tuyo.
+
+Un mismo ejemplo recorre la asignatura: la Clínica Olmeda, un centro médico inventado que da citas por Internet y guarda
+los historiales de sus pacientes. En cada tema se le añade una protección o se descubre un fallo.
+
+Los ataques se explican para poder reconocerlos y evitarlos: cómo funcionan, cómo se detectan y cómo se paran, sin
+instrucciones para lanzarlos. Probarlos en una red ajena sin permiso es un delito.
+
+Se da por sabido lo que se explica en
+[Redes de Computadores](https://computer-science-practice.github.io/redes-computadores/): direcciones, puertos, TCP, DNS y
+las ideas básicas del cifrado.
+
+Según la universidad, esta materia tiene otros nombres, como "Seguridad en Redes de Computadores" o "Seguridad en Redes y
+Sistemas". El contenido también puede variar: compáralo con la guía docente de tu asignatura.
+
+## Qué vas a encontrar
+
+- **Temario**: la explicación completa de cada tema, con ejemplos propios.
+- **Conceptos**: una ficha por definición, regla o método. Los términos enlazados del texto abren
+  una ventanita con la definición, sin salir de la página.
+- **Resumen**: cada tema en una página, para repasar.
+
+Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
+
+## Los temas
+
+### Amenazas
+
+1. Seguridad y riesgo
+2. Ataques a las redes TCP/IP
+3. Denegación de servicio
+4. Ataques a personas y programas
+
+### Proteger la red
+
+5. Cortafuegos
+6. Reglas de filtrado con iptables
+7. Zonas desmilitarizadas, bastiones y confianza cero
+
+### Detectar y responder
+
+8. Detección de intrusos
+9. Reglas de Suricata
+10. Registros, SIEM y respuesta a incidentes
+
+### Criptografía y autenticación
+
+11. Criptografía aplicada
+12. Certificados y PKI
+13. Autenticación
+
+### Protocolos seguros
+
+14. Wi-Fi: de WEP a WPA3
+15. IPsec y VPN
+16. TLS
+17. SSH
+18. Correo seguro
+

@@ -1,0 +1,67 @@
+---
+title: Network Security
+description: Study material for learning network security (attacks, firewalls, intrusion detection, incident response, certificates, authentication, Wi-Fi, VPNs, TLS, SSH and secure email), for Computer Science degree students.
+tableOfContents: false
+---
+
+The Internet was designed so that messages would arrive, not so that they would arrive safely. This subject explains
+what can go wrong on a network and what is done to prevent it: how attacks work, how to decide which traffic gets in, how
+to discover someone who has already got in and how to protect what travels along a cable that is not yours.
+
+A single example runs through the subject: Clínica Olmeda, an invented medical centre that takes appointments over the
+Internet and keeps its patients' records. In each topic a protection is added or a flaw is discovered.
+
+Attacks are explained so that you can recognise and prevent them: how they work, how they are detected and how they are
+stopped, with no instructions for launching them. Trying them on someone else's network without permission is a crime.
+
+It takes for granted what is explained in
+[Computer Networks](https://computer-science-practice.github.io/redes-computadores/en/): addresses, ports, TCP, DNS and the
+basic ideas of encryption.
+
+Depending on the university, this subject has other names, such as "Seguridad en Redes de Computadores" or "Seguridad en
+Redes y Sistemas" in Spanish. The content may also vary: compare it with the syllabus of your own course.
+
+## What you will find
+
+- **Lessons**: the full explanation of each topic, with original examples.
+- **Concepts**: one card per definition, rule or method. Linked terms in the text open a small window
+  with the definition, without leaving the page.
+- **Summary**: each topic on one page, for revision.
+
+Each topic builds on the previous ones, so it is best to follow the order.
+
+## The topics
+
+### Threats
+
+1. Security and risk
+2. Attacks on TCP/IP networks
+3. Denial of service
+4. Attacks on people and programs
+
+### Protecting the network
+
+5. Firewalls
+6. Filtering rules with iptables
+7. Demilitarised zones, bastions and zero trust
+
+### Detecting and responding
+
+8. Intrusion detection
+9. Suricata rules
+10. Logs, SIEM and incident response
+
+### Cryptography and authentication
+
+11. Applied cryptography
+12. Certificates and PKI
+13. Authentication
+
+### Secure protocols
+
+14. Wi-Fi: from WEP to WPA3
+15. IPsec and VPNs
+16. TLS
+17. SSH
+18. Secure email
+
