@@ -42,7 +42,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 ### Protecting the network
 
 5. [Firewalls](temario/tema-5/) · [summary](resumen/tema-5/) · [exercises](ejercicios/tema-5/) · [exam](ejercicios/tema-5/examen/)
-6. Filtering rules with iptables
+6. [Filtering rules with iptables](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
 7. Demilitarised zones, bastions and zero trust
 
 ### Detecting and responding

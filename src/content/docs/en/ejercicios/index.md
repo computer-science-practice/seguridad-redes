@@ -19,3 +19,4 @@ case, some firewall rules, a log or an exchange of messages.
 ## Protecting the network
 
 5. [Firewalls](tema-5/) · [exam](tema-5/examen/)
+6. [Filtering rules with iptables](tema-6/) · [exam](tema-6/examen/)

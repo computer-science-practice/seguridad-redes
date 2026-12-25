@@ -18,7 +18,7 @@ Explicación completa de cada tema de la asignatura.
 ## Proteger la red
 
 5. [Cortafuegos](tema-5/)
-6. Reglas de filtrado con iptables
+6. [Reglas de filtrado con iptables](tema-6/)
 7. Zonas desmilitarizadas, bastiones y confianza cero
 
 ## Detectar y responder

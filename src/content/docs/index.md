@@ -42,7 +42,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 ### Proteger la red
 
 5. [Cortafuegos](temario/tema-5/) · [resumen](resumen/tema-5/) · [ejercicios](ejercicios/tema-5/) · [examen](ejercicios/tema-5/examen/)
-6. Reglas de filtrado con iptables
+6. [Reglas de filtrado con iptables](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
 7. Zonas desmilitarizadas, bastiones y confianza cero
 
 ### Detectar y responder
