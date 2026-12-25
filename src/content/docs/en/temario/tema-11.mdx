@@ -141,7 +141,7 @@ There are three usual options for signing:
 
 - **RSA**, with 3072 bits or more. Large keys and signatures; checking is fast.
 - **ECDSA**. Small, but it needs a random number for each signature: if it is repeated, the private key is discovered.
-- **Ed25519**. Small and fast, and it obtains that number from the message itself, so it does not depend on randomness.
+- **Ed25519**. Small and fast, and it obtains that number from the message and the key, so it does not depend on randomness.
 
 </Explica>
 

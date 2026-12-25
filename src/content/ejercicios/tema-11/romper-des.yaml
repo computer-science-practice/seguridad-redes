@@ -16,11 +16,11 @@ opciones:
     es: 72 000 segundos.
     en: 72 000 seconds.
 - texto:
-    es: 1 horas
-    en: 1 hours
+    es: 72 horas
+    en: 72 hours
   porque:
-    es: Has dividido entre los segundos de un día.
-    en: You have divided by the seconds in a day.
+    es: 'Son 72 000 segundos: falta pasarlos a horas.'
+    en: 'Those are 72 000 seconds: they still have to be converted to hours.'
 - texto:
     es: 1201 horas
     en: 1201 hours
