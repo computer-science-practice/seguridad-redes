@@ -20,3 +20,4 @@ un caso, unas reglas de cortafuegos, un registro o un intercambio de mensajes.
 
 5. [Cortafuegos](tema-5/) · [examen](tema-5/examen/)
 6. [Reglas de filtrado con iptables](tema-6/) · [examen](tema-6/examen/)
+7. [Zonas desmilitarizadas, bastiones y confianza cero](tema-7/) · [examen](tema-7/examen/)

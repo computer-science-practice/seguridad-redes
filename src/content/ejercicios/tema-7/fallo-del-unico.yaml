@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dmz-de-tres-patas
+- dmz-con-dos-cortafuegos
+enunciado:
+  es: En un cortafuegos de tres patas alguien se equivoca y permite todo desde Internet. En otra clínica,
+    con dos cortafuegos, pasa lo mismo en el exterior. ¿En qué se diferencia el resultado?
+  en: On a three-legged firewall someone makes a mistake and allows everything from the Internet. In another
+    clinic, with two firewalls, the same happens on the outer one. How does the result differ?
+opciones:
+- texto:
+    es: En la primera no queda abierto nada
+    en: In the first nothing is left open
+  porque:
+    es: Lo permite todo.
+    en: It allows everything.
+- texto:
+    es: En la segunda queda abierto lo mismo
+    en: In the second the same is left open
+  porque:
+    es: Falta cruzar el interior.
+    en: The inner one still has to be crossed.
+- texto:
+    es: En la primera solo queda abierta la DMZ
+    en: In the first only the DMZ is left open
+  porque:
+    es: Ese cortafuegos lleva también a la red interna.
+    en: That firewall also leads to the internal network.
+- texto:
+    es: En la segunda solo queda abierta la DMZ
+    en: In the second only the DMZ is left open
+  correcta: true
+  porque:
+    es: El interior sigue filtrando.
+    en: The inner one is still filtering.
+pistas:
+- es: ¿Qué hay entre Internet y la red interna en cada caso?
+  en: What is there between the Internet and the internal network in each case?
+explicacion:
+  es: El precio de [[dmz-de-tres-patas|un solo cortafuegos]] es que un solo error basta.
+  en: The price of [[dmz-de-tres-patas|a single firewall]] is that a single mistake is enough.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- la-vlan-no-filtra
+enunciado:
+  es: La clínica pone a los invitados en la VLAN 30 y a la oficina en la 10. Un invitado abre las carpetas
+    de recepción. ¿Qué ha fallado?
+  en: The clinic puts guests in VLAN 30 and the office in 10. A guest opens reception's folders. What
+    has gone wrong?
+opciones:
+- texto:
+    es: Las dos VLAN comparten el mismo switch
+    en: The two VLANs share the same switch
+  porque:
+    es: Es lo normal y no las une.
+    en: That is normal and does not join them.
+- texto:
+    es: Las tramas no van cifradas en el cable
+    en: The frames are not encrypted on the cable
+  porque:
+    es: No hace falta escuchar para entrar.
+    en: No eavesdropping is needed to get in.
+- texto:
+    es: El router que une las dos VLAN no tiene reglas
+    en: The router joining the two VLANs has no rules
+  correcta: true
+  porque:
+    es: Lo pasa todo de una a otra.
+    en: It passes everything from one to the other.
+- texto:
+    es: El número de la VLAN de invitados es más alto
+    en: The guest VLAN's number is higher
+  porque:
+    es: El número no da permisos.
+    en: The number gives no permissions.
+pistas:
+- es: ¿Por dónde pasa un paquete de la 30 a la 10?
+  en: What does a packet from 30 to 10 go through?
+explicacion:
+  es: '[[la-vlan-no-filtra|La VLAN separa, pero no filtra]].'
+  en: '[[la-vlan-no-filtra|The VLAN separates, but does not filter]].'

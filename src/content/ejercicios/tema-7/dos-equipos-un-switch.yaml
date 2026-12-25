@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vlan
+enunciado:
+  es: Dos ordenadores están en el mismo switch, uno en la VLAN 10 y otro en la 20. ¿Cómo se hablan?
+  en: Two computers are on the same switch, one in VLAN 10 and the other in 20. How do they talk to each
+    other?
+opciones:
+- texto:
+    es: 'De ninguna manera: están aislados para siempre'
+    en: 'In no way: they are isolated for ever'
+  porque:
+    es: Se pueden unir con un router.
+    en: They can be joined with a router.
+- texto:
+    es: Cambiando su dirección MAC
+    en: By changing their MAC address
+  porque:
+    es: La VLAN la da la boca del switch.
+    en: The VLAN is given by the switch port.
+- texto:
+    es: A través de un router o un cortafuegos
+    en: Through a router or a firewall
+  correcta: true
+  porque:
+    es: Están en redes distintas.
+    en: They are on different networks.
+- texto:
+    es: Directamente, porque comparten switch
+    en: Directly, because they share a switch
+  porque:
+    es: El switch no pasa tramas de una VLAN a otra.
+    en: The switch does not pass frames from one VLAN to another.
+pistas:
+- es: Son dos redes, aunque compartan aparato.
+  en: They are two networks, even if they share a device.
+explicacion:
+  es: Una [[vlan|VLAN]] es una red aparte dentro del mismo switch.
+  en: A [[vlan|VLAN]] is a separate network within the same switch.

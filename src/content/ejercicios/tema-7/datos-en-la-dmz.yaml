@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-la-dmz-hacia-dentro
+enunciado:
+  es: Para no abrir ninguna puerta de la DMZ hacia dentro, alguien propone llevar la base de datos de
+    pacientes a la DMZ. ¿Qué te parece?
+  en: So as not to open any door from the DMZ inwards, someone suggests moving the patient database to
+    the DMZ. What do you think?
+opciones:
+- texto:
+    es: 'Mejor: la DMZ es la zona más protegida'
+    en: 'Better: the DMZ is the most protected zone'
+  porque:
+    es: Es la más expuesta.
+    en: It is the most exposed.
+- texto:
+    es: 'Mejor: así no hay ninguna regla hacia dentro'
+    en: 'Better: that way there is no rule inwards'
+  porque:
+    es: No hay regla porque no hay separación.
+    en: There is no rule because there is no separation.
+- texto:
+    es: 'Igual: los datos se protegen con la contraseña'
+    en: 'The same: the data is protected by the password'
+  porque:
+    es: Se pierde una barrera.
+    en: One barrier is lost.
+- texto:
+    es: 'Peor: quien tome la web tendrá al lado todos los datos'
+    en: 'Worse: whoever takes the website will have all the data next to it'
+  correcta: true
+  porque:
+    es: En la DMZ no hay cortafuegos entre los dos.
+    en: In the DMZ there is no firewall between the two.
+pistas:
+- es: ¿Qué zona se da por perdida algún día?
+  en: Which zone is assumed to be lost some day?
+explicacion:
+  es: Mejor una puerta estrecha hacia dentro que [[de-la-dmz-hacia-dentro|los datos en la DMZ]].
+  en: Better a narrow door inwards than [[de-la-dmz-hacia-dentro|the data in the DMZ]].

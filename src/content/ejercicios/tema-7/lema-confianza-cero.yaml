@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- confianza-cero
+enunciado:
+  es: En la confianza cero, ¿qué derechos da estar conectado por cable a la red de la clínica?
+  en: In zero trust, what rights does being connected by cable to the clinic's network give?
+opciones:
+- texto:
+    es: Ninguno
+    en: None
+  correcta: true
+  porque:
+    es: Hay que verificar cada acceso igual que desde fuera.
+    en: Each access has to be verified just as from outside.
+- texto:
+    es: Leer, pero no cambiar
+    en: Reading, but not changing
+  porque:
+    es: Leer historias ya sería grave.
+    en: Reading records would already be serious.
+- texto:
+    es: Todos, si el cortafuegos funciona bien
+    en: All of them, if the firewall works well
+  porque:
+    es: Ese es el modelo del castillo.
+    en: That is the castle model.
+- texto:
+    es: Los mismos que a cualquier empleado
+    en: The same as any employee has
+  porque:
+    es: La red no dice quién eres.
+    en: The network does not say who you are.
+pistas:
+- es: El nombre lo dice.
+  en: The name says it.
+explicacion:
+  es: La [[confianza-cero|confianza cero]] mira la identidad y el equipo, no el sitio.
+  en: '[[confianza-cero|Zero trust]] looks at the identity and the computer, not the place.'

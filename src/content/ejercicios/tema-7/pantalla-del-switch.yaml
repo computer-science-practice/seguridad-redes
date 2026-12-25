@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- red-de-gestion
+enunciado:
+  es: Desde el ordenador de recepción se puede abrir la página de configuración del switch. ¿Qué falta?
+  en: From reception's computer the switch's configuration page can be opened. What is missing?
+opciones:
+- texto:
+    es: Una red de gestión aparte
+    en: A separate management network
+  correcta: true
+  porque:
+    es: Solo quien administra debería llegar a esa página.
+    en: Only whoever administers should reach that page.
+- texto:
+    es: Un DNS dividido
+    en: A split DNS
+  porque:
+    es: Esconde nombres, no páginas.
+    en: It hides names, not pages.
+- texto:
+    es: Una DMZ con dos cortafuegos
+    en: A DMZ with two firewalls
+  porque:
+    es: Protege de Internet; esto pasa dentro.
+    en: It protects from the Internet; this happens inside.
+- texto:
+    es: Una red de invitados
+    en: A guest network
+  porque:
+    es: Es para los de fuera, y recepción no lo es.
+    en: It is for outsiders, and reception is not one.
+pistas:
+- es: ¿Quién necesita ver esa página?
+  en: Who needs to see that page?
+explicacion:
+  es: En la [[red-de-gestion|red de gestión]] están los mandos de la red.
+  en: The network's controls are in the [[red-de-gestion|management network]].

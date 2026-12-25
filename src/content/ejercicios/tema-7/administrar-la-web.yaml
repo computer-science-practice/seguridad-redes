@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- host-de-salto
+enunciado:
+  es: 10.0.99.5 es el equipo de salto. Administración, 10.0.10.40, quiere entrar por SSH (puerto 22) en
+    la web, 10.0.50.10. ¿Cómo lo consigue con estas reglas?
+  en: 10.0.99.5 is the jump host. Administration, 10.0.10.40, wants to get into the website, 10.0.50.10,
+    over SSH (port 22). How do they manage it with these rules?
+figura:
+  codigo:
+    es: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      iptables -A FORWARD -s 10.0.10.40 -d 10.0.99.5 -p tcp --dport 22 -j ACCEPT
+
+      iptables -A FORWARD -s 10.0.99.5 -d 10.0.50.0/24 -p tcp --dport 22 -j ACCEPT'
+    en: 'iptables -P FORWARD DROP
+
+      iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+      iptables -A FORWARD -s 10.0.10.40 -d 10.0.99.5 -p tcp --dport 22 -j ACCEPT
+
+      iptables -A FORWARD -s 10.0.99.5 -d 10.0.50.0/24 -p tcp --dport 22 -j ACCEPT'
+opciones:
+- texto:
+    es: Se conecta directamente, gracias a la regla 3
+    en: They connect directly, thanks to rule 3
+  porque:
+    es: El origen tiene que ser 10.0.99.5.
+    en: The source has to be 10.0.99.5.
+- texto:
+    es: No puede entrar de ninguna manera
+    en: They cannot get in at all
+  porque:
+    es: Hay un camino en dos pasos.
+    en: There is a two-step path.
+- texto:
+    es: Se conecta directamente, gracias a la regla 1
+    en: They connect directly, thanks to rule 1
+  porque:
+    es: La 1 es para conexiones ya permitidas.
+    en: 1 is for connections already allowed.
+- texto:
+    es: Entra primero en 10.0.99.5 y desde ahí en la web
+    en: They first log in to 10.0.99.5 and from there to the website
+  correcta: true
+  porque:
+    es: 'Son dos conexiones: reglas 2 y 3.'
+    en: 'They are two connections: rules 2 and 3.'
+pistas:
+- es: ¿Desde qué dirección acepta la web el puerto 22?
+  en: From which address does the website accept port 22?
+explicacion:
+  es: El [[host-de-salto|equipo de salto]] obliga a pasar por un sitio vigilado.
+  en: The [[host-de-salto|jump host]] forces you through a watched place.

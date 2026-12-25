@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- red-de-invitados
+enunciado:
+  es: Un paciente pide la Wi-Fi en la sala de espera. ¿A qué puede llegar desde la red de invitados?
+  en: A patient asks for the Wi-Fi in the waiting room. What can they reach from the guest network?
+opciones:
+- texto:
+    es: Solo a la página de los servidores internos
+    en: Only the internal servers' page
+  porque:
+    es: Es justo lo que no debe ver.
+    en: That is just what they must not see.
+- texto:
+    es: A todo lo que tenga la clínica
+    en: Everything the clinic has
+  porque:
+    es: Su móvil puede traer malware.
+    en: Their phone may bring malware.
+- texto:
+    es: A Internet
+    en: The Internet
+  correcta: true
+  porque:
+    es: Y nada más.
+    en: And nothing else.
+- texto:
+    es: A Internet y a las impresoras de la oficina
+    en: The Internet and the office printers
+  porque:
+    es: Las impresoras son de dentro.
+    en: The printers are inside.
+pistas:
+- es: ¿Qué sabemos de ese móvil?
+  en: What do we know about that phone?
+explicacion:
+  es: Lo que no se controla va a una [[red-de-invitados|zona aparte]].
+  en: What is not controlled goes in a [[red-de-invitados|separate zone]].

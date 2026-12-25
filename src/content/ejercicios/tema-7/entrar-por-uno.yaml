@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- host-de-salto
+enunciado:
+  es: ¿Para qué sirve un equipo de salto?
+  en: What is a jump host for?
+opciones:
+- texto:
+    es: Para copiar los datos de la clínica cada noche
+    en: To copy the clinic's data every night
+  porque:
+    es: Eso es una copia de seguridad.
+    en: That is a backup.
+- texto:
+    es: Para atraer a los atacantes y estudiarlos
+    en: To attract attackers and study them
+  porque:
+    es: 'Justo lo contrario: es de los que más se protegen.'
+    en: 'Just the opposite: it is one of the most protected.'
+- texto:
+    es: Para que los pacientes lleguen antes a la página web
+    en: So that patients reach the website sooner
+  porque:
+    es: No tiene que ver con las visitas.
+    en: It has nothing to do with visits.
+- texto:
+    es: Para que toda la administración pase por un solo camino vigilado
+    en: So that all administration goes through a single watched path
+  correcta: true
+  porque:
+    es: Los servidores no la aceptan de otro sitio.
+    en: The servers do not accept it from anywhere else.
+pistas:
+- es: Primero entras en él, y de él saltas a los demás.
+  en: First you log in to it, and from it you jump to the others.
+explicacion:
+  es: Con un [[host-de-salto|equipo de salto]] se sabe quién ha administrado qué, y cuándo.
+  en: With a [[host-de-salto|jump host]] you know who has administered what, and when.

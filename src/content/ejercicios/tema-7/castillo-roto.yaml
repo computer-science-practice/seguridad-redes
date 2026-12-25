@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- problema-del-perimetro
+- confianza-cero
+enunciado:
+  es: Marcos abre un adjunto y su ordenador queda en manos de un atacante. La clínica solo tiene un buen
+    cortafuegos hacia Internet. ¿Qué pasa?
+  en: Marcos opens an attachment and his computer ends up in an attacker's hands. The clinic only has
+    a good firewall towards the Internet. What happens?
+opciones:
+- texto:
+    es: El atacante no puede hacer nada desde dentro
+    en: The attacker cannot do anything from inside
+  porque:
+    es: Tiene los permisos de Marcos y a sus vecinos a mano.
+    en: They have Marcos's permissions and his neighbours at hand.
+- texto:
+    es: El cortafuegos lo encierra en ese ordenador
+    en: The firewall locks them into that computer
+  porque:
+    es: El tráfico entre vecinos no pasa por él.
+    en: Traffic between neighbours does not go through it.
+- texto:
+    es: El cortafuegos detecta el adjunto y lo borra
+    en: The firewall detects the attachment and deletes it
+  porque:
+    es: Ya se ha abierto.
+    en: It has already been opened.
+- texto:
+    es: El atacante se mueve por dentro sin encontrar barreras
+    en: The attacker moves around inside without meeting barriers
+  correcta: true
+  porque:
+    es: La muralla ya está a su espalda.
+    en: The wall is already behind them.
+pistas:
+- es: Es el modelo del castillo.
+  en: It is the castle model.
+explicacion:
+  es: 'Por eso [[problema-del-perimetro|la muralla no basta]]: hacen falta zonas dentro y [[confianza-cero|verificar
+    cada acceso]].'
+  en: 'That is why [[problema-del-perimetro|the wall is not enough]]: zones inside and [[confianza-cero|verifying
+    each access]] are needed.'

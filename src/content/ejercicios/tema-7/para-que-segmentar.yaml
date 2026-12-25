@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- zonas-de-red
+enunciado:
+  es: ¿Qué se gana sobre todo al repartir la red en zonas?
+  en: What is mainly gained by dividing the network into zones?
+opciones:
+- texto:
+    es: Que quien toma un equipo no llegue a todos
+    en: That whoever takes one computer does not reach them all
+  correcta: true
+  porque:
+    es: Encuentra un cortafuegos al salir de la zona.
+    en: They meet a firewall on leaving the zone.
+- texto:
+    es: Que no haga falta poner contraseñas
+    en: That passwords are not needed
+  porque:
+    es: Son barreras distintas.
+    en: They are different barriers.
+- texto:
+    es: Que el tráfico de dentro vaya cifrado
+    en: That inside traffic is encrypted
+  porque:
+    es: Separar no cifra.
+    en: Separating does not encrypt.
+- texto:
+    es: Que los paquetes lleguen más rápido
+    en: That packets arrive faster
+  porque:
+    es: Pasan por un control más.
+    en: They go through one more control.
+pistas:
+- es: Piensa en el movimiento lateral.
+  en: Think of lateral movement.
+explicacion:
+  es: '[[zonas-de-red|Segmentar]] limita el daño, no evita la entrada.'
+  en: '[[zonas-de-red|Segmenting]] limits the damage, it does not prevent the entry.'

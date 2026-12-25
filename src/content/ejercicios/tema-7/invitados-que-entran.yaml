@@ -1,0 +1,45 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- red-de-invitados
+- regla-tapada
+enunciado:
+  es: 'La red de invitados es 10.0.30.0/24. Un invitado consigue abrir la web interna del servidor 10.0.20.12,
+    por el 443. ¿Qué regla lo permite?
+
+
+    | | Acción | Origen | Destino | Protocolo | Puerto |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Permitir | 10.0.10.0/24 | 10.0.20.8 | TCP | 445 |
+
+    | 2 | Permitir | 10.0.30.0/24 | Cualquiera | TCP | 443 |
+
+    | 3 | Denegar | Cualquiera | Cualquiera | Cualquiera | Cualquiera |'
+  en: 'The guest network is 10.0.30.0/24. A guest manages to open the internal website on server 10.0.20.12,
+    through 443. Which rule allows it?
+
+
+    | | Action | Source | Destination | Protocol | Port |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Allow | 10.0.10.0/24 | 10.0.20.8 | TCP | 445 |
+
+    | 2 | Allow | 10.0.30.0/24 | Any | TCP | 443 |
+
+    | 3 | Deny | Any | Any | Any | Any |'
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: ¿"Cualquiera" quiere decir solo Internet?
+  en: Does "Any" mean only the Internet?
+explicacion:
+  es: La 2 quería decir "a Internet", pero dice "a cualquier sitio", y eso incluye lo de dentro. Hay que
+    denegar antes el paso de la [[red-de-invitados|red de invitados]] a 10.0.0.0/8.
+  en: 2 meant "to the Internet", but it says "to anywhere", and that includes the inside. Passage from
+    the [[red-de-invitados|guest network]] to 10.0.0.0/8 has to be denied first.

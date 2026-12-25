@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- dmz-de-tres-patas
+enunciado:
+  es: Un solo cortafuegos separa Internet, la DMZ y la red interna. ¿Cuántas tarjetas de red usa, una
+    por zona?
+  en: A single firewall separates the Internet, the DMZ and the internal network. How many network cards
+    does it use, one per zone?
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: Una por cada lado.
+  en: One for each side.
+explicacion:
+  es: Por eso se llama [[dmz-de-tres-patas|de tres patas]].
+  en: That is why it is called [[dmz-de-tres-patas|three-legged]].

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- dns-dividido
+enunciado:
+  es: Desde Internet se pregunta al DNS de la clínica por `historias.clinicaolmeda.example`, un servidor
+    interno, y contesta 10.0.20.5. ¿Cómo se corrige?
+  en: From the Internet, the clinic's DNS is asked for `historias.clinicaolmeda.example`, an internal
+    server, and it answers 10.0.20.5. How is it corrected?
+opciones:
+- texto:
+    es: Con un DNS para fuera y otro para dentro
+    en: With one DNS for outside and another for inside
+  correcta: true
+  porque:
+    es: El de fuera no conoce ese nombre.
+    en: The outside one does not know that name.
+- texto:
+    es: Apagando el DNS público
+    en: Switching off the public DNS
+  porque:
+    es: Nadie encontraría la web.
+    en: Nobody would find the website.
+- texto:
+    es: Llevando el servidor a la DMZ
+    en: Moving the server to the DMZ
+  porque:
+    es: Quedaría más a la vista.
+    en: It would be more exposed.
+- texto:
+    es: Cambiando la dirección del servidor
+    en: Changing the server's address
+  porque:
+    es: El DNS contaría la nueva.
+    en: The DNS would tell the new one.
+pistas:
+- es: No todo el mundo necesita saber los mismos nombres.
+  en: Not everyone needs to know the same names.
+explicacion:
+  es: El [[dns-dividido|DNS dividido]] quita información al [[reconocimiento-activo|reconocimiento]].
+    No sustituye al cortafuegos.
+  en: '[[dns-dividido|Split DNS]] takes information away from [[reconocimiento-activo|reconnaissance]].
+    It does not replace the firewall.'

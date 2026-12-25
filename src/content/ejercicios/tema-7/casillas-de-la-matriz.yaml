@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- matriz-de-zonas
+enunciado:
+  es: Una empresa tiene 6 zonas. ¿Cuántas casillas hay que decidir en la matriz, sin contar las de una
+    zona consigo misma?
+  en: A company has 6 zones. How many boxes have to be decided in the matrix, not counting those of a
+    zone with itself?
+respuestas:
+  es:
+  - '30'
+  en:
+  - '30'
+pistas:
+- es: De A hacia B y de B hacia A son dos casillas.
+  en: From A to B and from B to A are two boxes.
+explicacion:
+  es: 'Cada zona puede empezar hacia las otras 5: 6 · 5 = 30. Más zonas dan más control y también más
+    trabajo: es el precio de la [[matriz-de-zonas|matriz]].'
+  en: 'Each zone may start towards the other 5: 6 · 5 = 30. More zones give more control and also more
+    work: it is the price of the [[matriz-de-zonas|matrix]].'

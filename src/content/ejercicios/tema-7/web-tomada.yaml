@@ -1,0 +1,72 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-la-dmz-hacia-dentro
+- dmz
+enunciado:
+  es: 'Un atacante toma el servidor web, 10.0.50.10. Con estas reglas, ¿a qué puede llegar dentro?
+
+
+    | | Acción | Origen | Destino | Protocolo | Puerto |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Permitir | Cualquiera | 10.0.50.10 | TCP | 443 |
+
+    | 2 | Permitir | Cualquiera | 10.0.50.25 | TCP | 25 |
+
+    | 3 | Permitir | 10.0.50.10 | 10.0.20.5 | TCP | 5432 |
+
+    | 4 | Permitir | 10.0.10.0/24 | 10.0.20.8 | TCP | 445 |
+
+    | 5 | Denegar | Cualquiera | Cualquiera | Cualquiera | Cualquiera |'
+  en: 'An attacker takes the web server, 10.0.50.10. With these rules, what can they reach inside?
+
+
+    | | Action | Source | Destination | Protocol | Port |
+
+    |---|---|---|---|---|---|
+
+    | 1 | Allow | Any | 10.0.50.10 | TCP | 443 |
+
+    | 2 | Allow | Any | 10.0.50.25 | TCP | 25 |
+
+    | 3 | Allow | 10.0.50.10 | 10.0.20.5 | TCP | 5432 |
+
+    | 4 | Allow | 10.0.10.0/24 | 10.0.20.8 | TCP | 445 |
+
+    | 5 | Deny | Any | Any | Any | Any |'
+opciones:
+- texto:
+    es: A toda la red 10.0.20.0/24
+    en: The whole 10.0.20.0/24 network
+  porque:
+    es: La regla 3 dice un destino y un puerto.
+    en: Rule 3 states one destination and one port.
+- texto:
+    es: Solo a la base de datos, por el 5432
+    en: Only the database, through 5432
+  correcta: true
+  porque:
+    es: Es la regla 3.
+    en: It is rule 3.
+- texto:
+    es: A la base de datos y a los ficheros
+    en: The database and the files
+  porque:
+    es: La regla 4 es para la oficina.
+    en: Rule 4 is for the office.
+- texto:
+    es: 'A nada: la DMZ está aislada'
+    en: 'Nothing: the DMZ is isolated'
+  porque:
+    es: 'Hay una puerta abierta: la 3.'
+    en: 'There is one open door: 3.'
+pistas:
+- es: Busca las reglas en las que el origen pueda ser 10.0.50.10.
+  en: Look for the rules where the source can be 10.0.50.10.
+explicacion:
+  es: Es [[de-la-dmz-hacia-dentro|la casilla más delicada]]. Por eso el usuario de la web en la base de
+    datos también tiene que estar limitado.
+  en: It is [[de-la-dmz-hacia-dentro|the most delicate box]]. That is why the website's user in the database
+    has to be limited too.

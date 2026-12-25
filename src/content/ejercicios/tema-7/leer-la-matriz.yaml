@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- matriz-de-zonas
+enunciado:
+  es: En la matriz, la casilla "de Oficina a Servidores internos" dice "Ficheros 445", y la contraria,
+    "Nada". ¿Pueden llegar a la oficina los ficheros que pide?
+  en: In the matrix, the box "from Office to Internal servers" says "Files 445", and the opposite one,
+    "Nothing". Can the files the office asks for reach it?
+opciones:
+- texto:
+    es: 'Sí: entre zonas internas no se aplica la matriz'
+    en: 'Yes: the matrix does not apply between internal zones'
+  porque:
+    es: Se aplica entre todas.
+    en: It applies between all of them.
+- texto:
+    es: 'No: la oficina puede enviar, pero no recibir'
+    en: 'No: the office can send, but not receive'
+  porque:
+    es: Así no serviría para nada.
+    en: That would be useless.
+- texto:
+    es: 'No: hay que cambiar "Nada" por "Ficheros 445"'
+    en: 'No: "Nothing" has to be changed to "Files 445"'
+  porque:
+    es: Dejaría que el servidor empezara conexiones.
+    en: It would let the server start connections.
+- texto:
+    es: 'Sí: son la respuesta a una conexión que empezó la oficina'
+    en: 'Yes: they are the answer to a connection the office started'
+  correcta: true
+  porque:
+    es: La matriz dice quién puede empezar.
+    en: The matrix says who may start.
+pistas:
+- es: Recuerda el filtrado con estado.
+  en: Remember stateful filtering.
+explicacion:
+  es: Con [[filtrado-con-estado|estado]], la [[matriz-de-zonas|matriz]] solo habla de quién empieza.
+  en: With [[filtrado-con-estado|state]], the [[matriz-de-zonas|matrix]] only talks about who starts.

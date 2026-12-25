@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- red-de-invitados
+- vlan
+- zonas-de-red
+enunciado:
+  es: Las cámaras de vigilancia de la clínica ya no reciben parches y no se pueden cambiar este año. ¿Qué
+    es lo más sensato?
+  en: The clinic's security cameras no longer get patches and cannot be replaced this year. What is the
+    most sensible thing?
+opciones:
+- texto:
+    es: La DMZ, junto a la web y el correo
+    en: The DMZ, next to the website and the mail
+  porque:
+    es: Quedarían al lado de los más atacados.
+    en: They would be next to the most attacked.
+- texto:
+    es: Internet directamente, para no tocar la red
+    en: The Internet directly, so as not to touch the network
+  porque:
+    es: Tardarían poco en caer.
+    en: They would soon fall.
+- texto:
+    es: La red de la oficina, para tenerlas a la vista
+    en: The office network, to keep them in view
+  porque:
+    es: Serían la puerta a los ordenadores.
+    en: They would be the door to the computers.
+- texto:
+    es: Una zona propia que solo hable con el grabador
+    en: A zone of their own that only talks to the recorder
+  correcta: true
+  porque:
+    es: Si cae una, no lleva a ningún sitio.
+    en: If one falls, it leads nowhere.
+pistas:
+- es: No se puede quitar el fallo. ¿Se puede limitar el daño?
+  en: The flaw cannot be removed. Can the damage be limited?
+explicacion:
+  es: Lo que no se puede arreglar se [[zonas-de-red|aísla]]. Con una [[vlan|VLAN]] no hacen falta cables
+    nuevos.
+  en: What cannot be fixed is [[zonas-de-red|isolated]]. With a [[vlan|VLAN]] no new cables are needed.

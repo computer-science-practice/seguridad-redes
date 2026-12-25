@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dmz
+enunciado:
+  es: ¿Cuál de estos equipos va en la DMZ?
+  en: Which of these computers goes in the DMZ?
+opciones:
+- texto:
+    es: El ordenador de recepción
+    en: Reception's computer
+  porque:
+    es: Nadie de fuera se conecta a él.
+    en: Nobody outside connects to it.
+- texto:
+    es: La base de datos de pacientes
+    en: The patient database
+  porque:
+    es: Los datos van dentro.
+    en: Data goes inside.
+- texto:
+    es: El servidor de copias de seguridad
+    en: The backup server
+  porque:
+    es: Es de lo que más hay que esconder.
+    en: It is one of the things most in need of hiding.
+- texto:
+    es: El servidor de la web pública
+    en: The public website's server
+  correcta: true
+  porque:
+    es: Tiene que atender a desconocidos.
+    en: It has to serve strangers.
+pistas:
+- es: ¿A cuál tienen que llegar los de fuera?
+  en: Which one do those outside have to reach?
+explicacion:
+  es: En la [[dmz|DMZ]] solo va lo que se ve desde Internet.
+  en: Only what is seen from the Internet goes in the [[dmz|DMZ]].

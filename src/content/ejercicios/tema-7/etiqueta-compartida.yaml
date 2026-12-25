@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- vlan
+enunciado:
+  es: Por el cable que une dos switches pasan tramas de las VLAN 10, 20 y 30. ¿Cómo sabe el segundo switch
+    a cuál pertenece cada una?
+  en: Frames from VLANs 10, 20 and 30 go through the cable joining two switches. How does the second switch
+    know which one each belongs to?
+opciones:
+- texto:
+    es: Por la etiqueta 802.1Q que lleva la trama
+    en: From the 802.1Q tag the frame carries
+  correcta: true
+  porque:
+    es: El primer switch la añade.
+    en: The first switch adds it.
+- texto:
+    es: Por el puerto TCP de destino
+    en: From the TCP destination port
+  porque:
+    es: Es de otra capa, y no dice la VLAN.
+    en: It belongs to another layer, and does not say the VLAN.
+- texto:
+    es: Por la dirección IP de origen
+    en: From the source IP address
+  porque:
+    es: El switch no la mira para eso.
+    en: The switch does not look at it for that.
+- texto:
+    es: Por la boca por la que entra
+    en: From the port it comes in through
+  porque:
+    es: Todas entran por la misma.
+    en: They all come in through the same one.
+pistas:
+- es: Comparten cable, así que algo tiene que viajar con cada trama.
+  en: They share a cable, so something has to travel with each frame.
+explicacion:
+  es: Es la [[vlan|etiqueta]] con el número de VLAN. En las bocas de los ordenadores se quita.
+  en: It is the [[vlan|tag]] with the VLAN number. On the computers' ports it is removed.

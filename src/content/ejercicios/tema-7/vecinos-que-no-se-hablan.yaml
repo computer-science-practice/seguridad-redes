@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- microsegmentacion
+enunciado:
+  es: En la zona de servidores internos hay veinte. Un gusano entra en uno y no llega a los otros diecinueve,
+    aunque están en la misma red. ¿Qué lo ha parado?
+  en: There are twenty servers in the internal server zone. A worm gets into one and does not reach the
+    other nineteen, even though they are on the same network. What has stopped it?
+opciones:
+- texto:
+    es: El cortafuegos de Internet
+    en: The Internet firewall
+  porque:
+    es: Ese tráfico no pasa por él.
+    en: That traffic does not go through it.
+- texto:
+    es: La DMZ
+    en: The DMZ
+  porque:
+    es: Separa zonas, no vecinos.
+    en: It separates zones, not neighbours.
+- texto:
+    es: El DNS dividido
+    en: Split DNS
+  porque:
+    es: El gusano prueba direcciones.
+    en: The worm tries addresses.
+- texto:
+    es: La microsegmentación
+    en: Microsegmentation
+  correcta: true
+  porque:
+    es: Cada servidor filtra a sus vecinos.
+    en: Each server filters its neighbours.
+pistas:
+- es: ¿Qué control hay entre dos equipos de la misma red?
+  en: What control is there between two computers on the same network?
+explicacion:
+  es: Con [[microsegmentacion|microsegmentación]], la zona es cada equipo.
+  en: With [[microsegmentacion|microsegmentation]], the zone is each computer.

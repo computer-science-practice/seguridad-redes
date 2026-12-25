@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- confianza-cero
+- decidir-cada-acceso
+enunciado:
+  es: Una persona entra en las facturas desde su portátil de trabajo, pero no desde el ordenador de un
+    hotel, con la misma contraseña. ¿Por qué?
+  en: A person gets into the invoices from their work laptop, but not from a hotel computer, with the
+    same password. Why?
+opciones:
+- texto:
+    es: Los hoteles bloquean las páginas de facturas
+    en: Hotels block invoice pages
+  porque:
+    es: Es una decisión de la empresa.
+    en: It is the company's decision.
+- texto:
+    es: La contraseña solo vale para una dirección IP
+    en: The password is only good for one IP address
+  porque:
+    es: La red no es lo que se mira.
+    en: The network is not what is looked at.
+- texto:
+    es: Las facturas solo se abren dentro de la oficina
+    en: The invoices only open inside the office
+  porque:
+    es: Desde casa, con su portátil, se abren.
+    en: From home, with their laptop, they open.
+- texto:
+    es: También se comprueba el estado del equipo
+    en: The state of the computer is checked too
+  correcta: true
+  porque:
+    es: El del hotel no se conoce ni se sabe si está limpio.
+    en: The hotel one is not known, nor whether it is clean.
+pistas:
+- es: No basta con saber quién es.
+  en: Knowing who it is is not enough.
+explicacion:
+  es: En la [[confianza-cero|confianza cero]], [[decidir-cada-acceso|cada decisión]] junta la persona,
+    el equipo y lo que se pide.
+  en: In [[confianza-cero|zero trust]], [[decidir-cada-acceso|each decision]] brings together the person,
+    the computer and what is being asked for.

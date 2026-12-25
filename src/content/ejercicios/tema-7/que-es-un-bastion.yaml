@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bastion
+- endurecer-un-equipo
+enunciado:
+  es: ¿Cuál es el mejor bastión?
+  en: Which is the best bastion?
+opciones:
+- texto:
+    es: Un equipo viejo que ya no recibe parches
+    en: An old computer that no longer gets patches
+  porque:
+    es: Caería el primero.
+    en: It would be the first to fall.
+- texto:
+    es: Un servidor con un solo servicio y todo lo demás quitado
+    en: A server with a single service and everything else removed
+  correcta: true
+  porque:
+    es: Menos cosas que atacar.
+    en: Fewer things to attack.
+- texto:
+    es: El ordenador de administración, que es de confianza
+    en: Administration's computer, which is trusted
+  porque:
+    es: No se expone un equipo de trabajo.
+    en: You do not expose a work computer.
+- texto:
+    es: Un servidor con todos los servicios juntos, para vigilar uno solo
+    en: A server with all the services together, to watch just one
+  porque:
+    es: Un fallo en cualquiera los da todos.
+    en: A flaw in any of them gives them all away.
+pistas:
+- es: 'Va a recibir ataques: ¿cómo lo quieres?'
+  en: 'It is going to be attacked: how do you want it?'
+explicacion:
+  es: 'Un [[bastion|bastión]] se [[endurecer-un-equipo|endurece]]: menos superficie, parches y registros
+    fuera.'
+  en: 'A [[bastion|bastion]] is [[endurecer-un-equipo|hardened]]: less surface, patches and logs elsewhere.'

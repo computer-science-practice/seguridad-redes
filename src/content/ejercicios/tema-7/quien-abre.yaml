@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- decidir-cada-acceso
+enunciado:
+  es: En la guía del NIST, ¿quién abre o corta la conexión delante del recurso?
+  en: In the NIST guide, who opens or cuts off the connection in front of the resource?
+opciones:
+- texto:
+    es: El propio recurso
+    en: The resource itself
+  porque:
+    es: El control va delante.
+    en: The control goes in front.
+- texto:
+    es: El punto de decisión
+    en: The decision point
+  porque:
+    es: Responde sí o no, pero no está en medio.
+    en: It answers yes or no, but it is not in the middle.
+- texto:
+    es: La persona que pide el acceso
+    en: The person asking for access
+  porque:
+    es: Solo pide.
+    en: They only ask.
+- texto:
+    es: El punto de aplicación
+    en: The enforcement point
+  correcta: true
+  porque:
+    es: Hace cumplir lo decidido.
+    en: It enforces what has been decided.
+pistas:
+- es: Uno piensa y otro actúa.
+  en: One thinks and the other acts.
+explicacion:
+  es: '[[decidir-cada-acceso|Decidir y aplicar]] van separados: así las decisiones se cambian en un solo
+    sitio.'
+  en: '[[decidir-cada-acceso|Deciding and enforcing]] are separate: that way decisions are changed in
+    a single place.'

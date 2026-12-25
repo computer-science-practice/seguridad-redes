@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- matriz-de-zonas
+- filtrar-la-salida
+enunciado:
+  es: En la matriz de la clínica, la DMZ puede empezar hacia Internet solo el correo (25). ¿Qué consigue
+    eso si un atacante toma la **web**, y la regla dice que el origen es el servidor de correo?
+  en: In the clinic's matrix, the DMZ may start only mail (25) towards the Internet. What does that achieve
+    if an attacker takes the **website**, and the rule says that the source is the mail server?
+opciones:
+- texto:
+    es: La web queda aislada también de la base de datos
+    en: The website is cut off from the database too
+  porque:
+    es: Esa casilla es otra.
+    en: That is a different box.
+- texto:
+    es: La web puede mandar correo basura
+    en: The website can send spam
+  porque:
+    es: El origen permitido es otro equipo.
+    en: The allowed source is another computer.
+- texto:
+    es: La web no puede llamar a su mando y control
+    en: The website cannot call its command and control
+  correcta: true
+  porque:
+    es: Ninguna regla la deja empezar hacia fuera.
+    en: No rule lets it start towards the outside.
+- texto:
+    es: La web deja de contestar a los pacientes
+    en: The website stops answering the patients
+  porque:
+    es: Contestar no es empezar.
+    en: Answering is not starting.
+pistas:
+- es: Mira qué puede **empezar** la web.
+  en: Look at what the website may **start**.
+explicacion:
+  es: La [[matriz-de-zonas|matriz]] también sirve para [[filtrar-la-salida|filtrar la salida]]. Las reglas
+    dicen el equipo, no solo la zona.
+  en: The [[matriz-de-zonas|matrix]] is also useful for [[filtrar-la-salida|filtering outbound traffic]].
+    The rules state the computer, not only the zone.

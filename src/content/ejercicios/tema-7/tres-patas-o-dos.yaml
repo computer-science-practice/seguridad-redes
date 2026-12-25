@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- dmz-con-dos-cortafuegos
+- dmz-de-tres-patas
+enunciado:
+  es: ¿Qué ventaja tiene poner la DMZ entre dos cortafuegos de fabricantes distintos?
+  en: What is the advantage of putting the DMZ between two firewalls from different manufacturers?
+opciones:
+- texto:
+    es: Un mismo fallo no abre los dos
+    en: The same flaw does not open both
+  correcta: true
+  porque:
+    es: Con tres patas, caería todo a la vez.
+    en: With three legs, everything would fall at once.
+- texto:
+    es: La web queda fuera del alcance de Internet
+    en: The website is out of the Internet's reach
+  porque:
+    es: Tiene que seguir llegando.
+    en: It still has to be reachable.
+- texto:
+    es: Cuesta menos que un solo cortafuegos
+    en: It costs less than a single firewall
+  porque:
+    es: Cuesta más.
+    en: It costs more.
+- texto:
+    es: Hay que escribir la mitad de reglas
+    en: Half as many rules have to be written
+  porque:
+    es: Hay más.
+    en: There are more.
+pistas:
+- es: ¿Qué hay que vencer para llegar dentro?
+  en: What has to be beaten to get inside?
+explicacion:
+  es: 'Es [[defensa-en-profundidad|defensa en profundidad]]: [[dmz-con-dos-cortafuegos|dos barreras]]
+    que no fallan igual.'
+  en: 'It is [[defensa-en-profundidad|defence in depth]]: [[dmz-con-dos-cortafuegos|two barriers]] that
+    do not fail alike.'

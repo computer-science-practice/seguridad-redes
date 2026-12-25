@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- perimetro-y-confianza-cero
+enunciado:
+  es: La clínica quiere pasar a la confianza cero. ¿Qué hace primero?
+  en: The clinic wants to move to zero trust. What does it do first?
+opciones:
+- texto:
+    es: Una lista de sus recursos y de quién usa cada uno
+    en: A list of its resources and of who uses each one
+  correcta: true
+  porque:
+    es: Sin eso no se puede decidir ningún acceso.
+    en: Without that no access can be decided.
+- texto:
+    es: Comprar un aparato de confianza cero y enchufarlo
+    en: Buy a zero trust device and plug it in
+  porque:
+    es: No es un producto.
+    en: It is not a product.
+- texto:
+    es: Pasar todos los programas a la vez en un fin de semana
+    en: Move all the programs at once in a weekend
+  porque:
+    es: Se va de uno en uno.
+    en: It is done one at a time.
+- texto:
+    es: Quitar el cortafuegos, que ya no pinta nada
+    en: Remove the firewall, which is no longer any use
+  porque:
+    es: Las dos cosas conviven.
+    en: The two things live side by side.
+pistas:
+- es: Para dar el permiso justo hay que saber…
+  en: To give just the right permission you have to know…
+explicacion:
+  es: Se empieza por [[perimetro-y-confianza-cero|saber qué hay]] y se sigue por lo más valioso.
+  en: You start by [[perimetro-y-confianza-cero|knowing what there is]] and go on with the most valuable.

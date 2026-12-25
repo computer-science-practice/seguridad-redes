@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- de-la-dmz-hacia-dentro
+- matriz-de-zonas
+enunciado:
+  es: Cada noche hay que copiar los ficheros de la web, en la DMZ, al servidor de copias, que está dentro.
+    ¿Quién debe empezar la conexión?
+  en: Every night the website's files, in the DMZ, have to be copied to the backup server, which is inside.
+    Who should start the connection?
+opciones:
+- texto:
+    es: La web, que los manda al servidor de copias
+    en: The website, which sends them to the backup server
+  porque:
+    es: Quien tome la web tendría un camino hasta las copias.
+    en: Whoever takes the website would have a path to the backups.
+- texto:
+    es: 'Cualquiera de los dos: el resultado es el mismo'
+    en: 'Either of them: the result is the same'
+  porque:
+    es: Los datos llegan igual, pero la puerta es distinta.
+    en: The data arrives all the same, but the door is a different one.
+- texto:
+    es: El servidor de copias, que va a buscarlos
+    en: The backup server, which goes and gets them
+  correcta: true
+  porque:
+    es: Así no se abre nada de la DMZ hacia dentro.
+    en: That way nothing is opened from the DMZ inwards.
+- texto:
+    es: 'Ninguno: la DMZ no necesita copias'
+    en: 'Neither: the DMZ needs no backups'
+  porque:
+    es: También hay que poder recuperarla.
+    en: It has to be recoverable too.
+pistas:
+- es: ¿Qué puerta queda abierta en cada caso, y para quién?
+  en: Which door is left open in each case, and for whom?
+explicacion:
+  es: Siempre que se pueda, [[de-la-dmz-hacia-dentro|empieza el de dentro]]. Además, un [[ransomware|ransomware]]
+    en la web no llegaría a borrar las copias.
+  en: Whenever possible, [[de-la-dmz-hacia-dentro|the inside one starts]]. Besides, [[ransomware|ransomware]]
+    on the website would not get to delete the backups.

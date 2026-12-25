@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- confianza-cero
+- problema-del-perimetro
+enunciado:
+  es: ¿Cuál de estas políticas **no** encaja con la confianza cero?
+  en: Which of these policies does **not** fit zero trust?
+opciones:
+- texto:
+    es: Desde la oficina no se pide contraseña, porque es la red de la clínica
+    en: From the office no password is asked for, because it is the clinic's network
+  correcta: true
+  porque:
+    es: Se fía del sitio.
+    en: It trusts the place.
+- texto:
+    es: El tráfico entre servidores internos va cifrado
+    en: Traffic between internal servers is encrypted
+  porque:
+    es: Da por hecho que alguien puede escuchar.
+    en: It assumes someone may be listening.
+- texto:
+    es: Si el antivirus de un portátil se apaga, se le corta el acceso
+    en: If a laptop's antivirus is switched off, its access is cut off
+  porque:
+    es: Vigila el estado del equipo.
+    en: It watches the computer's state.
+- texto:
+    es: El permiso para ver las facturas caduca a las ocho horas
+    en: Permission to see the invoices expires after eight hours
+  porque:
+    es: Es un permiso por un tiempo.
+    en: It is a permission for a time.
+pistas:
+- es: Busca la que da derechos por estar dentro.
+  en: Look for the one that gives rights for being inside.
+explicacion:
+  es: La red desde la que se llega [[confianza-cero|no da derechos]].
+  en: The network you arrive from [[confianza-cero|gives no rights]].

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- host-de-salto
+- endurecer-un-equipo
+enunciado:
+  es: Un atacante toma el equipo de salto. ¿Qué medida habría reducido más el daño?
+  en: An attacker takes the jump host. Which measure would have reduced the damage most?
+opciones:
+- texto:
+    es: Que sus registros se queden solo en él
+    en: Its logs staying only on it
+  porque:
+    es: El atacante los borraría.
+    en: The attacker would delete them.
+- texto:
+    es: Que guarde las contraseñas de todos los servidores
+    en: It keeping the passwords of all the servers
+  porque:
+    es: Se las daría todas al atacante.
+    en: It would give them all to the attacker.
+- texto:
+    es: Que el equipo de salto tenga además la web pública
+    en: The jump host also having the public website
+  porque:
+    es: Aumenta mucho su superficie de ataque.
+    en: It greatly increases its attack surface.
+- texto:
+    es: Que cada servidor pida también su propia autenticación
+    en: Each server also asking for its own authentication
+  correcta: true
+  porque:
+    es: Estar en el equipo de salto no bastaría.
+    en: Being on the jump host would not be enough.
+pistas:
+- es: Piensa en la defensa en profundidad.
+  en: Think of defence in depth.
+explicacion:
+  es: Quien pasa por el [[host-de-salto|equipo de salto]] llega a la puerta de todos, así que cada puerta
+    tiene que seguir cerrada.
+  en: Whoever goes through the [[host-de-salto|jump host]] gets to everyone's door, so each door has to
+    stay locked.
