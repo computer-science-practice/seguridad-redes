@@ -1,0 +1,9 @@
+nombre: { es: "Regla de la vuelta", en: "Way-back rule" }
+tipo: metodo
+definicion:
+  es: "Primera regla de casi todo cortafuegos: aceptar ESTABLISHED y RELATED. Las demás dicen quién puede empezar."
+  en: "First rule of almost every firewall: accept ESTABLISHED and RELATED. The rest say who may start."
+ejemplo:
+  es: "`iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT`"
+  en: "`iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT`"
+relacionados: [estados-de-conntrack, el-problema-de-la-vuelta]

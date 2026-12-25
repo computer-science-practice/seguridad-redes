@@ -1,0 +1,6 @@
+nombre: { es: "iptables", en: "iptables" }
+tipo: definicion
+definicion:
+  es: "Orden de Linux con la que se dan al núcleo las reglas para filtrar y traducir paquetes."
+  en: "Linux command used to give the kernel the rules for filtering and translating packets."
+relacionados: [tabla-filter-y-nat, cadenas, nftables]

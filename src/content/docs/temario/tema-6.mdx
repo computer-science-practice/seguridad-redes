@@ -1,0 +1,275 @@
+---
+title: 'Tema 6. Reglas de filtrado con iptables'
+description: 'Cómo se escribe un cortafuegos en Linux con iptables: tablas, cadenas, reglas, estados, registro, NAT y los errores que dejan a todos fuera.'
+sidebar:
+  label: '6. Reglas de filtrado con iptables'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El cortafuegos de la Clínica Olmeda es un ordenador con Linux y tres tarjetas de red. En el tema anterior escribimos sus reglas en una tabla. Ahora se las decimos a la máquina.
+
+En todo el tema, `eth0` es el lado de Internet, `eth1` el de los servidores (10.0.50.0/24) y `eth2` el de dentro, con la oficina (10.0.10.0/24).
+
+## Dónde se mira cada paquete
+
+<Explica concepto="iptables">
+
+En Linux, los paquetes los filtra el propio núcleo del sistema. **iptables** es la orden con la que se le dan las reglas. Hay que ser administrador para usarla.
+
+</Explica>
+
+<Explica concepto="tabla-filter-y-nat">
+
+Las reglas se reparten en **tablas**, según para qué sirven. Las dos que más se usan:
+
+- **filter**: decide si un paquete pasa. Es la que se usa si no se dice otra.
+- **nat**: cambia direcciones y puertos. Se elige con `-t nat`.
+
+</Explica>
+
+<Explica concepto="cadenas">
+
+Dentro de cada tabla hay **cadenas**: listas de reglas que se miran en un momento concreto. En *filter* hay tres, y cada paquete pasa solo por una:
+
+- **INPUT**: el paquete es **para** el propio cortafuegos.
+- **OUTPUT**: el paquete lo ha creado el propio cortafuegos.
+- **FORWARD**: el paquete **atraviesa** el cortafuegos, de una red a otra.
+
+</Explica>
+
+Un paciente que abre la web de la clínica pasa por FORWARD. El técnico que entra en el cortafuegos para cambiar una regla pasa por INPUT. Confundirlas es el error más común: la regla está bien escrita, pero en un sitio por el que ese paquete no pasa.
+
+## Escribir una regla
+
+<Explica concepto="anatomia-de-una-regla">
+
+Una regla dice en qué cadena va, con qué paquetes cuadra y qué se hace con ellos:
+
+```bash
+iptables -A FORWARD -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+```
+
+Añade (`-A`) a FORWARD: lo que vaya a 10.0.50.10, por TCP y al puerto 443, se acepta (`-j`). Un paquete tiene que cumplir **todas** las condiciones.
+
+</Explica>
+
+<Explica concepto="condiciones-de-iptables">
+
+Las condiciones más usadas:
+
+| Opción | Mira |
+|---|---|
+| `-s`, `-d` | Dirección o red de origen y de destino |
+| `-i`, `-o` | Tarjeta por la que entra y por la que sale |
+| `-p` | Protocolo: `tcp`, `udp`, `icmp` |
+| `--sport`, `--dport` | Puerto de origen y de destino |
+| `-m multiport --dports 80,443` | Varios puertos a la vez |
+
+Los puertos necesitan `-p tcp` o `-p udp` delante. Un `!` antes de una condición la niega: `! -s 10.0.10.0/24` es "si no viene de la oficina". Lo que no se dice vale para todo.
+
+En INPUT no hay tarjeta de salida, y en OUTPUT no la hay de entrada.
+
+</Explica>
+
+<Explica concepto="acciones-de-iptables">
+
+Tras `-j` va la acción:
+
+- **ACCEPT**: pasa.
+- **DROP**: se descarta en silencio.
+- **REJECT**: se rechaza, contestando que no.
+- **LOG**: se apunta en el registro del sistema **y se sigue** con la regla siguiente.
+
+Las tres primeras acaban el recorrido. LOG no: por eso va antes que la regla que deniega.
+
+</Explica>
+
+<Explica concepto="politica-de-una-cadena">
+
+Si ninguna regla decide, se aplica la **política de la cadena**. Se pone con `-P`, y solo puede ser ACCEPT o DROP:
+
+```bash
+iptables -P FORWARD DROP
+```
+
+De fábrica es ACCEPT: un cortafuegos sin configurar lo deja pasar todo.
+
+</Explica>
+
+<Explica concepto="ordenes-de-iptables">
+
+Para manejar las listas:
+
+| Orden | Hace |
+|---|---|
+| `-A cadena …` | Añade al **final** |
+| `-I cadena 2 …` | Inserta en el puesto 2; sin número, en el primero |
+| `-D cadena 2` | Borra la regla 2 |
+| `-L -n -v --line-numbers` | Lista, con números y cuántos paquetes han cuadrado |
+| `-F cadena` | Borra todas las reglas, pero **no** la política |
+
+Los contadores ayudan mucho: una regla con cero paquetes en un mes sobra o está tapada.
+
+</Explica>
+
+## Dejar volver las respuestas
+
+<Explica concepto="estados-de-conntrack">
+
+El filtrado con estado lo da el módulo **conntrack**. Clasifica cada paquete:
+
+- **NEW**: empieza una conexión.
+- **ESTABLISHED**: es de una conexión que ya ha tenido paquetes en los dos sentidos.
+- **RELATED**: es nuevo, pero viene de otra que existe, como un aviso de ICMP de que un destino no se alcanza.
+- **INVALID**: no encaja con nada.
+
+</Explica>
+
+<Explica concepto="regla-de-la-vuelta">
+
+Casi todos los cortafuegos empiezan con esta regla:
+
+```bash
+iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+```
+
+Deja pasar la vuelta de todo lo permitido. Va la primera porque la inmensa mayoría de los paquetes son de conexiones ya abiertas, y así se deciden enseguida. Las demás reglas solo se ocupan de quién empieza.
+
+</Explica>
+
+## El cortafuegos de la clínica
+
+<Explica concepto="un-cortafuegos-completo">
+
+```bash
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+iptables -P OUTPUT ACCEPT
+
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A INPUT -i eth2 -s 10.0.10.40 -p tcp --dport 22 -j ACCEPT
+
+iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -i eth0 -o eth1 -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+iptables -A FORWARD -i eth0 -o eth1 -d 10.0.50.25 -p tcp --dport 25 -j ACCEPT
+iptables -A FORWARD -i eth2 -o eth0 -s 10.0.10.0/24 -p tcp --dport 443 -j ACCEPT
+iptables -A FORWARD -j LOG --log-prefix "DENEGADO: "
+```
+
+Primero, las políticas: denegar lo que entra y lo que atraviesa. Después, lo que se permite. Al final, se apunta lo que va a morir en la política.
+
+`lo` es la tarjeta interna con la que un equipo habla consigo mismo. Si se corta, fallan programas del propio cortafuegos.
+
+</Explica>
+
+Sigamos tres paquetes que llegan por `eth0`:
+
+- 198.51.100.7 abre la web (443). FORWARD: la regla 1 no, porque es nuevo; la 2 sí. **Pasa**.
+- 198.51.100.7 prueba el 22 de la web. No cuadra ninguna hasta la 5, que lo apunta. Decide la política: **DROP**.
+- 198.51.100.7 prueba el 22 del propio cortafuegos. Es INPUT: la 3 pide `eth2`. Decide la política: **DROP**.
+
+<Explica concepto="spoofing-en-el-borde">
+
+Por `eth0` no puede llegar un paquete con origen de dentro. Si llega, es falso, y se tira antes que nada:
+
+```bash
+iptables -I FORWARD -i eth0 -s 10.0.0.0/8 -j DROP
+```
+
+Como lleva `-I`, se pone la primera.
+
+</Explica>
+
+## Poner orden
+
+<Explica concepto="cadenas-propias">
+
+Cuando hay muchas reglas, se agrupan en **cadenas propias**. Se crean con `-N` y se salta a ellas con `-j`:
+
+```bash
+iptables -N A_SERVIDORES
+iptables -A FORWARD -i eth0 -o eth1 -j A_SERVIDORES
+iptables -A A_SERVIDORES -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+iptables -A A_SERVIDORES -d 10.0.50.25 -p tcp --dport 25 -j ACCEPT
+```
+
+Si se llega al final de una cadena propia sin decidir, se **vuelve** a la que llamó, a la regla siguiente. La acción **RETURN** hace volver antes. Una cadena propia no tiene política.
+
+</Explica>
+
+<Explica concepto="limitar-con-iptables">
+
+El módulo **limit** pone un ritmo máximo a una regla. Se usa sobre todo para que el registro no se llene durante un ataque:
+
+```bash
+iptables -A FORWARD -m limit --limit 5/min -j LOG
+```
+
+La regla cuadra, de media, cinco veces por minuto (con una pequeña ráfaga al principio). El resto de paquetes no cuadra y sigue adelante.
+
+</Explica>
+
+## Cambiar direcciones
+
+<Explica concepto="nat-con-iptables">
+
+La tabla *nat* tiene otras cadenas. **PREROUTING** se mira nada más llegar el paquete, y **POSTROUTING**, justo antes de salir:
+
+```bash
+iptables -t nat -A PREROUTING -i eth0 -d 203.0.113.10 -p tcp --dport 443 -j DNAT --to-destination 10.0.50.10
+iptables -t nat -A POSTROUTING -o eth0 -s 10.0.10.0/24 -j SNAT --to-source 203.0.113.10
+```
+
+- **DNAT** cambia el destino: lo que llega a la dirección pública va a la web.
+- **SNAT** cambia el origen: la oficina sale con la dirección pública. Si esa dirección cambia a menudo, se usa **MASQUERADE**, que coge la que haya.
+
+FORWARD se mira **entre las dos**. Por eso sus reglas ven la dirección de dentro. Y ojo: DNAT solo traduce. Para que el paquete pase, FORWARD tiene que permitirlo.
+
+</Explica>
+
+## No quedarse fuera
+
+<Explica concepto="no-quedarse-fuera">
+
+Si te conectas al cortafuegos por la red y pones la política de INPUT en DROP antes de permitirte a ti, te has cerrado la puerta con las llaves dentro. Antes de cambiar nada:
+
+1. Permite primero tu conexión y después cierra.
+2. Programa que las reglas antiguas vuelvan solas en cinco minutos, y cancélalo si todo va bien.
+3. Ten otra manera de llegar, como una pantalla y un teclado.
+
+</Explica>
+
+<Explica concepto="guardar-las-reglas">
+
+Las reglas viven en memoria: al reiniciar, **se pierden**. `iptables-save` las escribe en un fichero e `iptables-restore` las carga todas de una vez.
+
+</Explica>
+
+<Explica concepto="ipv6-aparte">
+
+iptables solo mira **IPv4**. Para IPv6 está `ip6tables`, con sus propias reglas. Es un olvido clásico: todo cerrado por IPv4 y todo abierto por IPv6.
+
+</Explica>
+
+<Explica concepto="nftables">
+
+**nftables** es el sucesor de iptables, y es lo que hay por debajo en los Linux actuales: muchas veces la orden `iptables` traduce a nftables sin decirlo. Las ideas son las mismas, con otra escritura:
+
+```text
+nft add rule inet filter forward ip daddr 10.0.50.10 tcp dport 443 accept
+```
+
+Una de sus mejoras es que la familia `inet` sirve para IPv4 e IPv6 a la vez.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe la regla que permite a la oficina preguntar por DNS (UDP 53) al servidor 10.0.50.53.
+2. ¿En qué cadena va una regla para que nadie haga ping al cortafuegos?
+3. En el cortafuegos completo, ¿qué pasa si la regla de LOG se pone la primera de FORWARD?
+4. Reescribe las reglas 2 y 3 de FORWARD con una cadena propia.
+5. ¿Qué le falta a un cortafuegos que tiene DNAT hacia la web pero ninguna regla en FORWARD?

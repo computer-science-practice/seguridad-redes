@@ -1,0 +1,9 @@
+nombre: { es: "Órdenes para manejar las reglas", en: "Commands to handle the rules" }
+tipo: regla
+definicion:
+  es: "`-A` añade al final, `-I` inserta, `-D` borra una, `-F` las borra todas, `-L` las lista."
+  en: "`-A` appends at the end, `-I` inserts, `-D` deletes one, `-F` deletes them all, `-L` lists them."
+relacionados: [tabla-de-reglas, politica-de-una-cadena]
+errores:
+  - es: "Vaciar con `-F` teniendo la política en DROP: se corta todo."
+    en: "Emptying with `-F` while the policy is DROP: everything is cut off."

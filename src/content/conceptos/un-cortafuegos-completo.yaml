@@ -1,0 +1,6 @@
+nombre: { es: "Orden de un cortafuegos", en: "Layout of a firewall" }
+tipo: metodo
+definicion:
+  es: "Políticas en DROP, la regla de la vuelta, lo que se permite y, al final, LOG de lo que se va a denegar."
+  en: "Policies set to DROP, the way-back rule, what is allowed and, at the end, LOG of what is about to be denied."
+relacionados: [regla-de-la-vuelta, politica-de-una-cadena, acciones-de-iptables]

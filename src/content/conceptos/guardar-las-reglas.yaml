@@ -1,0 +1,6 @@
+nombre: { es: "Guardar las reglas", en: "Saving the rules" }
+tipo: regla
+definicion:
+  es: "Se pierden al reiniciar. `iptables-save` las guarda e `iptables-restore` las carga."
+  en: "They are lost on restarting. `iptables-save` saves them and `iptables-restore` loads them."
+relacionados: [ordenes-de-iptables]

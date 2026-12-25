@@ -1,0 +1,6 @@
+nombre: { es: "IPv6 va aparte", en: "IPv6 goes separately" }
+tipo: regla
+definicion:
+  es: "iptables solo filtra IPv4. Para IPv6 hacen falta reglas en `ip6tables`."
+  en: "iptables only filters IPv4. For IPv6, rules are needed in `ip6tables`."
+relacionados: [iptables, nftables]

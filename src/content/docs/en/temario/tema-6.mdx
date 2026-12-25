@@ -1,0 +1,275 @@
+---
+title: 'Topic 6. Filtering rules with iptables'
+description: 'How to write a firewall on Linux with iptables: tables, chains, rules, states, logging, NAT and the mistakes that lock everyone out.'
+sidebar:
+  label: '6. Filtering rules with iptables'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Clínica Olmeda's firewall is a computer with Linux and three network cards. In the previous topic we wrote its rules in a table. Now we tell them to the machine.
+
+Throughout the topic, `eth0` is the Internet side, `eth1` the servers' side (10.0.50.0/24) and `eth2` the inside, with the office (10.0.10.0/24).
+
+## Where each packet is looked at
+
+<Explica concepto="iptables">
+
+On Linux, packets are filtered by the system's own kernel. **iptables** is the command used to give it the rules. You have to be an administrator to use it.
+
+</Explica>
+
+<Explica concepto="tabla-filter-y-nat">
+
+The rules are shared out into **tables**, according to what they are for. The two most used:
+
+- **filter**: decides whether a packet gets through. It is the one used if no other is named.
+- **nat**: changes addresses and ports. It is chosen with `-t nat`.
+
+</Explica>
+
+<Explica concepto="cadenas">
+
+Inside each table there are **chains**: lists of rules looked at at a particular moment. In *filter* there are three, and each packet goes through only one:
+
+- **INPUT**: the packet is **for** the firewall itself.
+- **OUTPUT**: the packet was created by the firewall itself.
+- **FORWARD**: the packet **crosses** the firewall, from one network to another.
+
+</Explica>
+
+A patient opening the clinic's website goes through FORWARD. The technician who logs in to the firewall to change a rule goes through INPUT. Mixing them up is the most common mistake: the rule is well written, but in a place that packet does not go through.
+
+## Writing a rule
+
+<Explica concepto="anatomia-de-una-regla">
+
+A rule says which chain it goes in, which packets it matches and what is done with them:
+
+```bash
+iptables -A FORWARD -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+```
+
+Append (`-A`) to FORWARD: whatever goes to 10.0.50.10, over TCP and to port 443, is accepted (`-j`). A packet has to meet **all** the conditions.
+
+</Explica>
+
+<Explica concepto="condiciones-de-iptables">
+
+The most used conditions:
+
+| Option | Looks at |
+|---|---|
+| `-s`, `-d` | Source and destination address or network |
+| `-i`, `-o` | Card it comes in through and goes out through |
+| `-p` | Protocol: `tcp`, `udp`, `icmp` |
+| `--sport`, `--dport` | Source and destination port |
+| `-m multiport --dports 80,443` | Several ports at once |
+
+Ports need `-p tcp` or `-p udp` before them. A `!` before a condition negates it: `! -s 10.0.10.0/24` is "if it does not come from the office". What is not said is good for anything.
+
+In INPUT there is no outgoing card, and in OUTPUT there is no incoming one.
+
+</Explica>
+
+<Explica concepto="acciones-de-iptables">
+
+After `-j` comes the action:
+
+- **ACCEPT**: it gets through.
+- **DROP**: it is dropped in silence.
+- **REJECT**: it is rejected, answering no.
+- **LOG**: it is noted in the system log **and it carries on** with the next rule.
+
+The first three end the journey. LOG does not: that is why it goes before the rule that denies.
+
+</Explica>
+
+<Explica concepto="politica-de-una-cadena">
+
+If no rule decides, the **chain's policy** is applied. It is set with `-P`, and it can only be ACCEPT or DROP:
+
+```bash
+iptables -P FORWARD DROP
+```
+
+Out of the box it is ACCEPT: a firewall that has not been configured lets everything through.
+
+</Explica>
+
+<Explica concepto="ordenes-de-iptables">
+
+To handle the lists:
+
+| Command | Does |
+|---|---|
+| `-A chain …` | Appends at the **end** |
+| `-I chain 2 …` | Inserts at position 2; with no number, at the first |
+| `-D chain 2` | Deletes rule 2 |
+| `-L -n -v --line-numbers` | Lists, with numbers and how many packets have matched |
+| `-F chain` | Deletes all the rules, but **not** the policy |
+
+The counters help a lot: a rule with zero packets in a month is not needed or is shadowed.
+
+</Explica>
+
+## Letting the answers back in
+
+<Explica concepto="estados-de-conntrack">
+
+Stateful filtering is provided by the **conntrack** module. It classifies each packet:
+
+- **NEW**: it starts a connection.
+- **ESTABLISHED**: it belongs to a connection that has already had packets in both directions.
+- **RELATED**: it is new, but comes from another that exists, such as an ICMP notice that a destination cannot be reached.
+- **INVALID**: it does not fit anything.
+
+</Explica>
+
+<Explica concepto="regla-de-la-vuelta">
+
+Almost all firewalls start with this rule:
+
+```bash
+iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+```
+
+It lets through the way back of everything allowed. It goes first because the vast majority of packets belong to connections already open, and that way they are decided at once. The other rules only deal with who starts.
+
+</Explica>
+
+## The clinic's firewall
+
+<Explica concepto="un-cortafuegos-completo">
+
+```bash
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+iptables -P OUTPUT ACCEPT
+
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A INPUT -i eth2 -s 10.0.10.40 -p tcp --dport 22 -j ACCEPT
+
+iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -i eth0 -o eth1 -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+iptables -A FORWARD -i eth0 -o eth1 -d 10.0.50.25 -p tcp --dport 25 -j ACCEPT
+iptables -A FORWARD -i eth2 -o eth0 -s 10.0.10.0/24 -p tcp --dport 443 -j ACCEPT
+iptables -A FORWARD -j LOG --log-prefix "DENIED: "
+```
+
+First, the policies: deny what comes in and what crosses. Then, what is allowed. At the end, whatever is about to die in the policy is noted down.
+
+`lo` is the internal card with which a computer talks to itself. If it is cut off, programs on the firewall itself fail.
+
+</Explica>
+
+Let us follow three packets arriving through `eth0`:
+
+- 198.51.100.7 opens the website (443). FORWARD: not rule 1, because it is new; rule 2, yes. **It gets through**.
+- 198.51.100.7 tries port 22 of the website. None matches until 5, which notes it down. The policy decides: **DROP**.
+- 198.51.100.7 tries port 22 of the firewall itself. It is INPUT: 3 asks for `eth2`. The policy decides: **DROP**.
+
+<Explica concepto="spoofing-en-el-borde">
+
+A packet with an inside source cannot arrive through `eth0`. If one does, it is false, and it is thrown away before anything else:
+
+```bash
+iptables -I FORWARD -i eth0 -s 10.0.0.0/8 -j DROP
+```
+
+As it has `-I`, it is placed first.
+
+</Explica>
+
+## Keeping things tidy
+
+<Explica concepto="cadenas-propias">
+
+When there are many rules, they are grouped into **user-defined chains**. They are created with `-N` and jumped to with `-j`:
+
+```bash
+iptables -N TO_SERVERS
+iptables -A FORWARD -i eth0 -o eth1 -j TO_SERVERS
+iptables -A TO_SERVERS -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT
+iptables -A TO_SERVERS -d 10.0.50.25 -p tcp --dport 25 -j ACCEPT
+```
+
+If the end of a user-defined chain is reached without a decision, it goes **back** to the one that called it, to the next rule. The **RETURN** action makes it go back earlier. A user-defined chain has no policy.
+
+</Explica>
+
+<Explica concepto="limitar-con-iptables">
+
+The **limit** module sets a maximum rate for a rule. It is used above all so that the log does not fill up during an attack:
+
+```bash
+iptables -A FORWARD -m limit --limit 5/min -j LOG
+```
+
+The rule matches, on average, five times a minute (with a small burst at the start). The rest of the packets do not match and carry on.
+
+</Explica>
+
+## Changing addresses
+
+<Explica concepto="nat-con-iptables">
+
+The *nat* table has other chains. **PREROUTING** is looked at as soon as the packet arrives, and **POSTROUTING**, just before it leaves:
+
+```bash
+iptables -t nat -A PREROUTING -i eth0 -d 203.0.113.10 -p tcp --dport 443 -j DNAT --to-destination 10.0.50.10
+iptables -t nat -A POSTROUTING -o eth0 -s 10.0.10.0/24 -j SNAT --to-source 203.0.113.10
+```
+
+- **DNAT** changes the destination: what arrives at the public address goes to the website.
+- **SNAT** changes the source: the office goes out with the public address. If that address changes often, **MASQUERADE** is used, which takes whichever there is.
+
+FORWARD is looked at **between the two**. That is why its rules see the inside address. And beware: DNAT only translates. For the packet to get through, FORWARD has to allow it.
+
+</Explica>
+
+## Not locking yourself out
+
+<Explica concepto="no-quedarse-fuera">
+
+If you connect to the firewall over the network and set the INPUT policy to DROP before allowing yourself in, you have shut the door with the keys inside. Before changing anything:
+
+1. Allow your own connection first and then close.
+2. Schedule the old rules to come back on their own in five minutes, and cancel it if all goes well.
+3. Have another way of getting there, such as a screen and a keyboard.
+
+</Explica>
+
+<Explica concepto="guardar-las-reglas">
+
+The rules live in memory: on restarting, **they are lost**. `iptables-save` writes them to a file and `iptables-restore` loads them all at once.
+
+</Explica>
+
+<Explica concepto="ipv6-aparte">
+
+iptables only looks at **IPv4**. For IPv6 there is `ip6tables`, with its own rules. It is a classic oversight: everything closed over IPv4 and everything open over IPv6.
+
+</Explica>
+
+<Explica concepto="nftables">
+
+**nftables** is the successor of iptables, and it is what lies underneath in current Linux systems: many times the `iptables` command translates to nftables without saying so. The ideas are the same, written differently:
+
+```text
+nft add rule inet filter forward ip daddr 10.0.50.10 tcp dport 443 accept
+```
+
+One of its improvements is that the `inet` family is good for IPv4 and IPv6 at the same time.
+
+</Explica>
+
+## To practise
+
+1. Write the rule that lets the office ask server 10.0.50.53 over DNS (UDP 53).
+2. Which chain does a rule go in so that nobody pings the firewall?
+3. In the complete firewall, what happens if the LOG rule is put first in FORWARD?
+4. Rewrite rules 2 and 3 of FORWARD with a user-defined chain.
+5. What is missing from a firewall that has DNAT towards the website but no rule in FORWARD?

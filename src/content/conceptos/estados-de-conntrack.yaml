@@ -1,0 +1,7 @@
+nombre: { es: "Estados de conntrack", en: "conntrack states" }
+tipo: definicion
+definicion:
+  es: "NEW empieza una conexión, ESTABLISHED pertenece a una que ya funciona, RELATED viene de otra que existe, INVALID no encaja."
+  en: "NEW starts a connection, ESTABLISHED belongs to one already working, RELATED comes from another that exists, INVALID does not fit."
+alias: { es: ["NEW", "ESTABLISHED", "RELATED"], en: ["NEW", "ESTABLISHED", "RELATED"] }
+relacionados: [filtrado-con-estado, regla-de-la-vuelta]

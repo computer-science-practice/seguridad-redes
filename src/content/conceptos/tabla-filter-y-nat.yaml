@@ -1,0 +1,6 @@
+nombre: { es: "Tablas filter y nat", en: "filter and nat tables" }
+tipo: definicion
+definicion:
+  es: "Filter decide si un paquete pasa; nat cambia direcciones y puertos. Sin `-t` se usa filter."
+  en: "Filter decides whether a packet gets through; nat changes addresses and ports. Without `-t`, filter is used."
+relacionados: [cadenas, nat-con-iptables]

@@ -1,0 +1,10 @@
+nombre: { es: "DNAT, SNAT y MASQUERADE", en: "DNAT, SNAT and MASQUERADE" }
+tipo: definicion
+definicion:
+  es: "DNAT cambia el destino en PREROUTING; SNAT cambia el origen en POSTROUTING; MASQUERADE es un SNAT con la dirección que haya."
+  en: "DNAT changes the destination in PREROUTING; SNAT changes the source in POSTROUTING; MASQUERADE is an SNAT with whichever address there is."
+alias: { es: ["PREROUTING", "POSTROUTING"], en: ["PREROUTING", "POSTROUTING"] }
+relacionados: [tabla-filter-y-nat, { id: redes-computadores/nat, nombre: { es: "NAT", en: "NAT" } }]
+errores:
+  - es: "Creer que DNAT deja pasar: solo traduce, y FORWARD decide."
+    en: "Believing that DNAT lets it through: it only translates, and FORWARD decides."

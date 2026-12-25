@@ -1,0 +1,6 @@
+nombre: { es: "Política de una cadena", en: "Policy of a chain" }
+tipo: regla
+definicion:
+  es: "Lo que se hace si ninguna regla decide. Se pone con `-P`: ACCEPT, la de fábrica, o DROP."
+  en: "What is done if no rule decides. It is set with `-P`: ACCEPT, the one out of the box, or DROP."
+relacionados: [politica-por-defecto, cadenas]

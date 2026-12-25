@@ -1,0 +1,10 @@
+nombre: { es: "Cadenas INPUT, OUTPUT y FORWARD", en: "INPUT, OUTPUT and FORWARD chains" }
+tipo: definicion
+definicion:
+  es: "INPUT mira lo que va al propio equipo, OUTPUT lo que crea y FORWARD lo que lo atraviesa."
+  en: "INPUT looks at what goes to the computer itself, OUTPUT at what it creates and FORWARD at what crosses it."
+alias: { es: ["INPUT", "OUTPUT", "FORWARD"], en: ["INPUT", "OUTPUT", "FORWARD"] }
+relacionados: [tabla-filter-y-nat, politica-de-una-cadena]
+errores:
+  - es: "Proteger la web con reglas en INPUT: su tráfico atraviesa el cortafuegos, va por FORWARD."
+    en: "Protecting the website with rules in INPUT: its traffic crosses the firewall, it goes through FORWARD."

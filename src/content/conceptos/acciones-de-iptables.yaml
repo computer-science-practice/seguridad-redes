@@ -1,0 +1,9 @@
+nombre: { es: "Acciones ACCEPT, DROP, REJECT y LOG", en: "ACCEPT, DROP, REJECT and LOG actions" }
+tipo: regla
+definicion:
+  es: "ACCEPT deja pasar, DROP descarta y REJECT contesta que no. LOG apunta el paquete y sigue con la regla siguiente."
+  en: "ACCEPT lets through, DROP drops and REJECT answers no. LOG notes the packet down and carries on with the next rule."
+relacionados: [descartar-o-rechazar, anatomia-de-una-regla]
+errores:
+  - es: "Poner LOG detrás de DROP: no se llega nunca."
+    en: "Putting LOG after DROP: it is never reached."

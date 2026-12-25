@@ -1,0 +1,6 @@
+nombre: { es: "nftables", en: "nftables" }
+tipo: definicion
+definicion:
+  es: "Sucesor de iptables, con las mismas ideas y otra escritura. La familia `inet` vale para IPv4 e IPv6."
+  en: "Successor of iptables, with the same ideas and a different syntax. The `inet` family is good for IPv4 and IPv6."
+relacionados: [iptables, ipv6-aparte]

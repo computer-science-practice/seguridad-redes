@@ -1,0 +1,9 @@
+nombre: { es: "Condiciones de una regla", en: "Conditions of a rule" }
+tipo: regla
+definicion:
+  es: "`-s` y `-d`, direcciones; `-i` y `-o`, tarjetas; `-p`, protocolo; `--sport` y `--dport`, puertos. `!` niega la condición."
+  en: "`-s` and `-d`, addresses; `-i` and `-o`, cards; `-p`, protocol; `--sport` and `--dport`, ports. `!` negates the condition."
+relacionados: [anatomia-de-una-regla]
+errores:
+  - es: "Poner `--dport` sin `-p tcp` o `-p udp`: iptables da un error."
+    en: "Using `--dport` without `-p tcp` or `-p udp`: iptables gives an error."

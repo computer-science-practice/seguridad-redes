@@ -1,0 +1,6 @@
+nombre: { es: "Direcciones de dentro que llegan de fuera", en: "Inside addresses arriving from outside" }
+tipo: metodo
+definicion:
+  es: "En la tarjeta de Internet se tira lo que trae un origen de la red propia: es falso."
+  en: "On the Internet card, whatever has a source from one's own network is thrown away: it is false."
+relacionados: [falsificar-la-ip, filtrado-de-paquetes]

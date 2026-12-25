@@ -1,0 +1,6 @@
+nombre: { es: "No quedarse fuera", en: "Not locking yourself out" }
+tipo: metodo
+definicion:
+  es: "Permitir la conexión propia antes de cerrar, y programar que las reglas antiguas vuelvan solas."
+  en: "Allow your own connection before closing, and schedule the old rules to come back on their own."
+relacionados: [politica-de-una-cadena, ordenes-de-iptables]

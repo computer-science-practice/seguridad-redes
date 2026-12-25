@@ -1,0 +1,6 @@
+nombre: { es: "Módulo limit", en: "limit module" }
+tipo: definicion
+definicion:
+  es: "Hace que una regla cuadre solo un número de veces por unidad de tiempo. Lo demás sigue adelante."
+  en: "It makes a rule match only a number of times per unit of time. The rest carries on."
+relacionados: [limitar-el-ritmo, acciones-de-iptables]

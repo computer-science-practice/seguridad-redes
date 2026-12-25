@@ -1,0 +1,7 @@
+nombre: { es: "Cadenas propias", en: "User-defined chains" }
+tipo: definicion
+definicion:
+  es: "Lista de reglas con nombre a la que se salta con `-j`. Si no decide, se vuelve a la cadena que llamó. No tiene política."
+  en: "Named list of rules jumped to with `-j`. If it does not decide, it goes back to the chain that called it. It has no policy."
+alias: { es: ["RETURN"], en: ["RETURN"] }
+relacionados: [cadenas, politica-de-una-cadena]

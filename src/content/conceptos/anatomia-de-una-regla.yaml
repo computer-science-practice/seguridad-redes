@@ -1,0 +1,9 @@
+nombre: { es: "Anatomía de una regla", en: "Anatomy of a rule" }
+tipo: definicion
+definicion:
+  es: "Cadena, condiciones y acción. El paquete tiene que cumplir todas las condiciones."
+  en: "Chain, conditions and action. The packet has to meet all the conditions."
+ejemplo:
+  es: "`iptables -A FORWARD -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT`"
+  en: "`iptables -A FORWARD -d 10.0.50.10 -p tcp --dport 443 -j ACCEPT`"
+relacionados: [condiciones-de-iptables, acciones-de-iptables]
