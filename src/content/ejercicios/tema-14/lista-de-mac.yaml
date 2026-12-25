@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- filtrar-por-mac
+enunciado:
+  es: ¿Por qué una lista de direcciones MAC permitidas no para a un atacante?
+  en: Why does a list of allowed MAC addresses not stop an attacker?
+opciones:
+- texto:
+    es: Porque ve las permitidas en el aire y se pone una
+    en: Because they see the allowed ones in the air and take one
+  correcta: true
+  porque:
+    es: Van sin cifrar.
+    en: They go unencrypted.
+- texto:
+    es: Porque la lista se borra al apagar el equipo
+    en: Because the list is deleted when the device is switched off
+  porque:
+    es: Queda guardada.
+    en: It stays stored.
+- texto:
+    es: Porque los puntos de acceso no conocen la MAC
+    en: Because access points do not know the MAC
+  porque:
+    es: 'La conocen: es la de la trama.'
+    en: 'They do: it is the frame''s.'
+- texto:
+    es: Porque las direcciones MAC cambian cada minuto
+    en: Because MAC addresses change every minute
+  porque:
+    es: No tan a menudo.
+    en: Not that often.
+pistas:
+- es: ¿Qué parte de la trama no se cifra?
+  en: Which part of the frame is not encrypted?
+explicacion:
+  es: '[[filtrar-por-mac|Filtrar por MAC]] solo da trabajo a quien administra la red.'
+  en: '[[filtrar-por-mac|Filtering by MAC]] only makes work for whoever manages the network.'

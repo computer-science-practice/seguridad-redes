@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- krack
+- parche
+enunciado:
+  es: En 2017 se publica KRACK. La contraseña de la clínica es excelente. ¿Qué hay que hacer?
+  en: KRACK is published in 2017. The clinic's password is excellent. What has to be done?
+opciones:
+- texto:
+    es: 'Nada: solo afecta a contraseñas malas'
+    en: 'Nothing: it only affects bad passwords'
+  porque:
+    es: Afecta a cualquiera.
+    en: It affects any.
+- texto:
+    es: Volver a WEP
+    en: Go back to WEP
+  porque:
+    es: Es muchísimo peor.
+    en: That is very much worse.
+- texto:
+    es: Actualizar portátiles, móviles y puntos de acceso
+    en: Update laptops, phones and access points
+  correcta: true
+  porque:
+    es: El fallo está en cómo se instala la clave.
+    en: The flaw is in how the key is installed.
+- texto:
+    es: Cambiar la contraseña por otra más larga
+    en: Change the password for a longer one
+  porque:
+    es: El ataque no la adivina.
+    en: The attack does not guess it.
+pistas:
+- es: ¿El ataque necesita la contraseña?
+  en: Does the attack need the password?
+explicacion:
+  es: '[[krack|KRACK]] hacía repetir nonces. Se cura con un [[parche|parche]].'
+  en: '[[krack|KRACK]] made nonces repeat. It is cured with a [[parche|patch]].'

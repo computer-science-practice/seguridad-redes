@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- apreton-de-cuatro-pasos
+enunciado:
+  es: En el apretón de cuatro pasos de WPA2, ¿en qué mensaje viaja la contraseña?
+  en: In the WPA2 four-way handshake, in which message does the password travel?
+opciones:
+- texto:
+    es: En ninguno
+    en: In none
+  correcta: true
+  porque:
+    es: Cada lado la usa para calcular.
+    en: Each side uses it to calculate.
+- texto:
+    es: En el primero
+    en: In the first
+  porque:
+    es: Lleva un número al azar.
+    en: It carries a random number.
+- texto:
+    es: En el tercero, cifrada
+    en: In the third, encrypted
+  porque:
+    es: Lleva la clave de grupo.
+    en: It carries the group key.
+- texto:
+    es: En el segundo
+    en: In the second
+  porque:
+    es: Lleva otro número y un código.
+    en: It carries another number and a code.
+pistas:
+- es: ¿Haría falta mandarla, si los dos ya la saben?
+  en: Would it have to be sent, if both already know it?
+explicacion:
+  es: El [[apreton-de-cuatro-pasos|apretón]] demuestra que se sabe, sin decirla.
+  en: The [[apreton-de-cuatro-pasos|handshake]] proves it is known, without saying it.

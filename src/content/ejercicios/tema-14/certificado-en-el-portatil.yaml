@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- eap
+- autenticacion-mutua
+enunciado:
+  es: ¿Qué gana la clínica usando EAP-TLS en lugar de PEAP con contraseña?
+  en: What does the clinic gain by using EAP-TLS instead of PEAP with a password?
+opciones:
+- texto:
+    es: No hace falta servidor RADIUS
+    en: No RADIUS server is needed
+  porque:
+    es: Sigue haciendo falta.
+    en: It is still needed.
+- texto:
+    es: La red deja de necesitar cifrado
+    en: The network stops needing encryption
+  porque:
+    es: Sigue cifrada.
+    en: It is still encrypted.
+- texto:
+    es: No hay contraseña que robar
+    en: There is no password to steal
+  correcta: true
+  porque:
+    es: Cada equipo firma con su clave privada.
+    en: Each device signs with its private key.
+- texto:
+    es: No hay que instalar nada en los equipos
+    en: Nothing has to be installed on the devices
+  porque:
+    es: 'Hay que darles un certificado: ese es el coste.'
+    en: 'They have to be given a certificate: that is the cost.'
+pistas:
+- es: ¿Qué enseña el equipo en cada caso?
+  en: What does the device show in each case?
+explicacion:
+  es: '[[eap|EAP-TLS]] es más seguro y más trabajo: necesita una [[autoridad-privada|autoridad privada]].'
+  en: '[[eap|EAP-TLS]] is more secure and more work: it needs a [[autoridad-privada|private authority]].'

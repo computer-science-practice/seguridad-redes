@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- punto-de-acceso-falso
+enunciado:
+  es: En la estación, tu móvil se conecta solo a "WiFi-Estacion", que es abierta. ¿Cómo sabe que es la
+    de verdad?
+  en: At the station, your phone connects by itself to "WiFi-Estacion", which is open. How does it know
+    it is the real one?
+opciones:
+- texto:
+    es: Porque ya te conectaste ayer
+    en: Because you already connected yesterday
+  porque:
+    es: Ayer también miró solo el nombre.
+    en: Yesterday it only looked at the name too.
+- texto:
+    es: Porque la señal es más fuerte
+    en: Because the signal is stronger
+  porque:
+    es: El falso puede oírse mejor.
+    en: The fake one may be heard better.
+- texto:
+    es: 'No lo sabe: solo mira el nombre'
+    en: 'It does not: it only looks at the name'
+  correcta: true
+  porque:
+    es: Cualquiera puede emitir ese nombre.
+    en: Anyone can transmit that name.
+- texto:
+    es: Por el certificado de la estación
+    en: By the station's certificate
+  porque:
+    es: En una red abierta no hay.
+    en: There is none on an open network.
+pistas:
+- es: ¿Qué demuestra un punto de acceso abierto?
+  en: What does an open access point prove?
+explicacion:
+  es: Es el terreno del [[punto-de-acceso-falso|gemelo malvado]]. Conviene que el móvil olvide las redes
+    abiertas.
+  en: It is the ground of the [[punto-de-acceso-falso|evil twin]]. It is a good idea for the phone to
+    forget open networks.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- wifi-abierta-cifrada
+enunciado:
+  es: 'Una cafetería usa Enhanced Open: sin contraseña, pero cifrada. ¿De qué protege?'
+  en: 'A café uses Enhanced Open: no password, but encrypted. What does it protect from?'
+opciones:
+- texto:
+    es: De un virus en tu portátil
+    en: From a virus on your laptop
+  porque:
+    es: El cifrado no lo mira.
+    en: Encryption does not look at it.
+- texto:
+    es: De que otra mesa escuche lo que mandas
+    en: From another table listening to what you send
+  correcta: true
+  porque:
+    es: Cada equipo tiene su clave.
+    en: Each device has its own key.
+- texto:
+    es: De un punto de acceso falso con el mismo nombre
+    en: From a fake access point with the same name
+  porque:
+    es: No demuestra de quién es.
+    en: It does not prove whose it is.
+- texto:
+    es: De las webs de phishing
+    en: From phishing websites
+  porque:
+    es: Llegan igual.
+    en: They arrive just the same.
+pistas:
+- es: Cifra, pero ¿autentica?
+  en: It encrypts, but does it authenticate?
+explicacion:
+  es: '[[wifi-abierta-cifrada|OWE]] es mejor que una [[red-abierta|red abierta]], sin ser una red de confianza.'
+  en: '[[wifi-abierta-cifrada|OWE]] is better than an [[red-abierta|open network]], without being a trusted
+    network.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- wps
+enunciado:
+  es: 'El PIN de WPS se comprueba en dos partes: primero 4 cifras; después otras 3, porque la octava sale
+    de las demás. ¿Cuántas pruebas bastan?'
+  en: 'The WPS PIN is checked in two parts: first 4 digits; then another 3, because the eighth comes from
+    the rest. How many attempts are enough?'
+opciones:
+- texto:
+    es: 10 000 000
+    en: 10 000 000
+  porque:
+    es: Eso sería si hubiera que acertar las 7 a la vez.
+    en: That would be if all 7 had to be right at once.
+- texto:
+    es: 100 000 000
+    en: 100 000 000
+  porque:
+    es: Es sin tener en cuenta las dos partes ni la octava cifra.
+    en: That ignores the two parts and the eighth digit.
+- texto:
+    es: 11 000
+    en: 11 000
+  correcta: true
+  porque:
+    es: 10⁴ + 10³.
+    en: 10⁴ + 10³.
+- texto:
+    es: 20 000
+    en: 20 000
+  porque:
+    es: La segunda parte tiene 3 cifras libres, no 4.
+    en: The second part has 3 free digits, not 4.
+pistas:
+- es: 'Las dos partes se adivinan por separado: se suman.'
+  en: 'The two parts are guessed separately: they are added.'
+explicacion:
+  es: 10 000 + 1000. Comprobar por partes convierte un producto en una suma. Por eso [[wps|WPS]] se apaga.
+  en: 10 000 + 1000. Checking in parts turns a product into a sum. That is why [[wps|WPS]] is switched
+    off.

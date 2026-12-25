@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comprobar-el-certificado-de-la-wifi
+- punto-de-acceso-falso
+enunciado:
+  es: La Wi-Fi usa PEAP. El móvil de Marta avisa de un certificado desconocido y Marta pulsa "Confiar".
+    Era un punto de acceso falso. ¿Qué ha entregado?
+  en: The Wi-Fi uses PEAP. Marta's phone warns of an unknown certificate and Marta presses "Trust". It
+    was a fake access point. What has she handed over?
+opciones:
+- texto:
+    es: La clave privada de la clínica
+    en: The clinic's private key
+  porque:
+    es: Marta no la tiene.
+    en: Marta does not have it.
+- texto:
+    es: La prueba de su contraseña, con la que intentar averiguarla
+    en: The proof of her password, with which to try to find it out
+  correcta: true
+  porque:
+    es: Dentro del túnel, el falso hace de servidor.
+    en: Inside the tunnel, the fake acts as the server.
+- texto:
+    es: Solo su dirección MAC
+    en: Only her MAC address
+  porque:
+    es: Esa ya se veía.
+    en: That was already visible.
+- texto:
+    es: Nada, porque el túnel va cifrado
+    en: Nothing, because the tunnel is encrypted
+  porque:
+    es: Cifrado con el atacante.
+    en: Encrypted with the attacker.
+pistas:
+- es: ¿Con quién ha hecho el túnel?
+  en: Who has she made the tunnel with?
+explicacion:
+  es: Un túnel solo vale lo que vale la [[comprobar-el-certificado-de-la-wifi|comprobación]] del otro
+    extremo.
+  en: A tunnel is only worth as much as the [[comprobar-el-certificado-de-la-wifi|check]] on the other
+    end.

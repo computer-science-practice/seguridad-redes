@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modo-de-transicion
+enunciado:
+  es: La red acepta WPA2 y WPA3 con la misma contraseña. ¿Cómo puede un atacante probar contraseñas sin
+    conexión?
+  en: The network accepts WPA2 and WPA3 with the same password. How can an attacker try passwords offline?
+opciones:
+- texto:
+    es: Con una red falsa del mismo nombre, solo WPA2, y lo que conteste un portátil
+    en: With a fake network of the same name, WPA2 only, and whatever a laptop answers
+  correcta: true
+  porque:
+    es: El segundo mensaje ya lleva un código que se puede comprobar.
+    en: The second message already carries a code that can be checked.
+- texto:
+    es: Grabando una conexión hecha con WPA3
+    en: By recording a connection made with WPA3
+  porque:
+    es: Eso no permite comprobar nada.
+    en: That does not allow anything to be checked.
+- texto:
+    es: Pidiendo la contraseña al punto de acceso
+    en: By asking the access point for the password
+  porque:
+    es: No la da.
+    en: It does not give it.
+- texto:
+    es: Descifrando las tramas de gestión
+    en: By decrypting the management frames
+  porque:
+    es: No llevan la contraseña.
+    en: They do not carry the password.
+pistas:
+- es: ¿Cuál de los dos apretones se puede atacar en casa?
+  en: Which of the two handshakes can be attacked at home?
+explicacion:
+  es: Mientras se acepte lo viejo, manda [[modo-de-transicion|lo viejo]].
+  en: As long as the old is accepted, [[modo-de-transicion|the old]] rules.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- apreton-de-cuatro-pasos
+- sal
+enunciado:
+  es: Dos clínicas ponen la misma contraseña a su WPA2, pero las redes tienen nombres distintos. ¿Sirven
+    para la segunda los resultados calculados para la primera?
+  en: Two clinics give their WPA2 the same password, but the networks have different names. Are the results
+    calculated for the first any good for the second?
+opciones:
+- texto:
+    es: 'No: cada una cifra con un algoritmo distinto'
+    en: 'No: each encrypts with a different algorithm'
+  porque:
+    es: Las dos usan AES.
+    en: Both use AES.
+- texto:
+    es: 'Sí: la contraseña es la misma'
+    en: 'Yes: the password is the same'
+  porque:
+    es: No es lo único que entra.
+    en: It is not the only thing that goes in.
+- texto:
+    es: 'No: el nombre entra en el cálculo, como una sal'
+    en: 'No: the name goes into the calculation, like a salt'
+  correcta: true
+  porque:
+    es: Con otro nombre sale otra clave.
+    en: With another name, another key comes out.
+- texto:
+    es: Sí, si las dos usan AES
+    en: Yes, if both use AES
+  porque:
+    es: El cifrado viene después.
+    en: The encryption comes afterwards.
+pistas:
+- es: ¿Con qué dos cosas se calcula la clave?
+  en: Which two things is the key calculated with?
+explicacion:
+  es: 'El nombre hace de [[sal|sal]]. Por eso no conviene dejar el nombre de fábrica: hay tablas hechas
+    para los más comunes.'
+  en: 'The name acts as a [[sal|salt]]. That is why leaving the factory name is not a good idea: there
+    are tables made for the most common ones.'

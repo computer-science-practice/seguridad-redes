@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-de-wep
+enunciado:
+  es: Alguien defiende que su WEP es segura porque la contraseña es larga y al azar. ¿Por qué se equivoca?
+  en: Someone argues that their WEP is secure because the password is long and random. Why are they wrong?
+opciones:
+- texto:
+    es: WEP no cifra nada
+    en: WEP encrypts nothing
+  porque:
+    es: Cifra, pero mal.
+    en: It encrypts, but badly.
+- texto:
+    es: WEP solo mira las cuatro primeras letras
+    en: WEP only looks at the first four letters
+  porque:
+    es: Usa toda la clave.
+    en: It uses the whole key.
+- texto:
+    es: La contraseña viaja en el IV
+    en: The password travels in the IV
+  porque:
+    es: El IV es otro número.
+    en: The IV is another number.
+- texto:
+    es: La clave se deduce de las tramas, no se adivina
+    en: The key is deduced from the frames, not guessed
+  correcta: true
+  porque:
+    es: RC4 la va delatando.
+    en: RC4 gradually gives it away.
+pistas:
+- es: ¿Se están probando contraseñas una a una?
+  en: Are passwords being tried one by one?
+explicacion:
+  es: Es la diferencia entre atacar la contraseña y atacar el [[clave-de-wep|diseño]].
+  en: It is the difference between attacking the password and attacking the [[clave-de-wep|design]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- sae
+enunciado:
+  es: Un atacante graba cómo se conecta un portátil a una WPA3 personal. ¿Para qué le sirve?
+  en: An attacker records a laptop connecting to a WPA3 personal network. What use is it to them?
+opciones:
+- texto:
+    es: 'Para nada: con eso no puede comprobar contraseñas'
+    en: 'None: they cannot check passwords with that'
+  correcta: true
+  porque:
+    es: Cada prueba pide hablar con el punto de acceso.
+    en: Each attempt requires talking to the access point.
+- texto:
+    es: Para probar contraseñas en su casa
+    en: To try passwords at home
+  porque:
+    es: Eso era en WPA2.
+    en: That was in WPA2.
+- texto:
+    es: Para conectarse repitiendo la grabación
+    en: To connect by replaying the recording
+  porque:
+    es: Los números cambian cada vez.
+    en: The numbers change every time.
+- texto:
+    es: Para leer el tráfico si después averigua la contraseña
+    en: To read the traffic if they later find out the password
+  porque:
+    es: 'Tampoco: hay secreto hacia adelante.'
+    en: 'Not that either: there is forward secrecy.'
+pistas:
+- es: ¿Qué arregló SAE?
+  en: What did SAE fix?
+explicacion:
+  es: '[[sae|SAE]] convierte el ataque sin conexión en uno en línea, que se puede frenar.'
+  en: '[[sae|SAE]] turns the offline attack into an online one, which can be slowed down.'

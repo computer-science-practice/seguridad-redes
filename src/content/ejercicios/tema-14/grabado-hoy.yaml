@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- todos-comparten-la-clave
+- sae
+enunciado:
+  es: Alguien grabó durante meses el tráfico de la WPA2 de la clínica, apretones incluidos. Hoy averigua
+    la contraseña, que se cambia esa misma tarde. ¿Qué puede leer?
+  en: Someone recorded the traffic of the clinic's WPA2 for months, handshakes included. Today they find
+    out the password, which is changed that same afternoon. What can they read?
+opciones:
+- texto:
+    es: Todo, incluso lo que iba por HTTPS
+    en: Everything, even what went over HTTPS
+  porque:
+    es: HTTPS sigue cifrado por dentro.
+    en: HTTPS is still encrypted inside.
+- texto:
+    es: Lo grabado con la contraseña vieja
+    en: What was recorded with the old password
+  correcta: true
+  porque:
+    es: WPA2 personal no tiene secreto hacia adelante.
+    en: WPA2 personal has no forward secrecy.
+- texto:
+    es: Solo lo que se mande desde mañana
+    en: Only what is sent from tomorrow
+  porque:
+    es: Eso va con la nueva.
+    en: That goes with the new one.
+- texto:
+    es: Nada, porque ya se ha cambiado
+    en: Nothing, because it has already been changed
+  porque:
+    es: Lo grabado no cambia.
+    en: What was recorded does not change.
+pistas:
+- es: ¿De qué salieron las claves de aquellas conexiones?
+  en: What did the keys of those connections come from?
+explicacion:
+  es: Con [[sae|WPA3]], lo grabado seguiría cerrado.
+  en: With [[sae|WPA3]], what was recorded would stay closed.

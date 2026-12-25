@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- punto-no-autorizado
+enunciado:
+  es: Un médico enchufa su router de casa a la toma de su consulta para tener mejor señal. ¿Qué ha creado?
+  en: A doctor plugs their home router into the socket in their surgery to get a better signal. What have
+    they created?
+opciones:
+- texto:
+    es: Una red de invitados
+    en: A guest network
+  porque:
+    es: Está dentro de la red interna.
+    en: It is inside the internal network.
+- texto:
+    es: Un gemelo malvado
+    en: An evil twin
+  porque:
+    es: No copia el nombre de nadie para engañar.
+    en: It does not copy anyone's name to deceive.
+- texto:
+    es: Una DMZ
+    en: A DMZ
+  porque:
+    es: No separa nada.
+    en: It separates nothing.
+- texto:
+    es: Un punto de acceso no autorizado
+    en: A rogue access point
+  correcta: true
+  porque:
+    es: Abre la red interna sin control.
+    en: It opens the internal network without control.
+pistas:
+- es: No hay mala idea, pero nadie lo ha aprobado.
+  en: There is no ill intent, but nobody has approved it.
+explicacion:
+  es: Un [[punto-no-autorizado|punto no autorizado]] deja la clínica al alcance de la calle.
+  en: A [[punto-no-autorizado|rogue access point]] leaves the clinic within reach of the street.

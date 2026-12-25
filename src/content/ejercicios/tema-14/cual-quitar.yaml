@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- wep
+- wpa-y-tkip
+- sae
+enunciado:
+  es: ¿Qué opción de esta lista es la peor para una Wi-Fi?
+  en: Which option on this list is the worst for a Wi-Fi network?
+opciones:
+- texto:
+    es: WPA3
+    en: WPA3
+  porque:
+    es: Es la mejor.
+    en: It is the best.
+- texto:
+    es: WEP
+    en: WEP
+  correcta: true
+  porque:
+    es: Se rompe en minutos.
+    en: It is broken in minutes.
+- texto:
+    es: WPA con TKIP
+    en: WPA with TKIP
+  porque:
+    es: Está retirado, pero aguanta más que WEP.
+    en: It is withdrawn, but holds out longer than WEP.
+- texto:
+    es: WPA2 con AES
+    en: WPA2 with AES
+  porque:
+    es: Es aceptable con buena contraseña.
+    en: It is acceptable with a good password.
+pistas:
+- es: Es la más antigua.
+  en: It is the oldest.
+explicacion:
+  es: El orden es [[wep|WEP]], [[wpa-y-tkip|WPA]], [[wpa2|WPA2]] y [[sae|WPA3]], de peor a mejor.
+  en: The order is [[wep|WEP]], [[wpa-y-tkip|WPA]], [[wpa2|WPA2]] and [[sae|WPA3]], from worst to best.

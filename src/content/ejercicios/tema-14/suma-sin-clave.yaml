@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- integridad-de-wep
+enunciado:
+  es: WEP lleva un CRC-32 cifrado y aun así se pueden cambiar mensajes. ¿Qué tendría que haber usado?
+  en: WEP carries an encrypted CRC-32 and even so messages can be changed. What should it have used?
+opciones:
+- texto:
+    es: Un CRC más largo, de 64 bits
+    en: A longer CRC, of 64 bits
+  porque:
+    es: Se corrige igual.
+    en: It is corrected just the same.
+- texto:
+    es: Una suma de todos los bytes
+    en: A sum of all the bytes
+  porque:
+    es: Es aún más débil.
+    en: It is even weaker.
+- texto:
+    es: Dos CRC, uno detrás de otro
+    en: Two CRCs, one after the other
+  porque:
+    es: Los dos se corrigen.
+    en: Both are corrected.
+- texto:
+    es: Un código calculado con una clave
+    en: A code calculated with a key
+  correcta: true
+  porque:
+    es: Sin la clave, no se puede corregir.
+    en: Without the key, it cannot be corrected.
+pistas:
+- es: ¿Qué sabe hacer cualquiera con un CRC?
+  en: What can anyone do with a CRC?
+explicacion:
+  es: Un CRC sirve contra el ruido; contra una persona hace falta un [[hmac|código con clave]]. Es lo
+    que hace CCMP.
+  en: A CRC works against noise; against a person a [[hmac|code with a key]] is needed. That is what CCMP
+    does.

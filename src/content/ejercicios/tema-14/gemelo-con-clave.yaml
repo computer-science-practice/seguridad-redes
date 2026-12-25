@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- punto-de-acceso-falso
+- sae
+enunciado:
+  es: Un gemelo malvado copia el nombre de una red WPA3 personal, sin saber la contraseña. Un portátil
+    intenta conectarse. ¿Qué pasa?
+  en: An evil twin copies the name of a WPA3 personal network, without knowing the password. A laptop
+    tries to connect. What happens?
+opciones:
+- texto:
+    es: La conexión no se completa
+    en: The connection is not completed
+  correcta: true
+  porque:
+    es: Los dos lados tienen que demostrar que la saben.
+    en: Both sides have to prove they know it.
+- texto:
+    es: Se conecta, porque solo cuenta el nombre
+    en: It connects, because only the name counts
+  porque:
+    es: Eso pasa en una red abierta.
+    en: That happens on an open network.
+- texto:
+    es: El gemelo recibe la contraseña
+    en: The twin receives the password
+  porque:
+    es: No se manda nunca.
+    en: It is never sent.
+- texto:
+    es: Se conecta, pero sin cifrar
+    en: It connects, but unencrypted
+  porque:
+    es: El portátil no lo acepta.
+    en: The laptop does not accept it.
+pistas:
+- es: ¿Solo se autentica el portátil?
+  en: Is the laptop the only one that authenticates?
+explicacion:
+  es: La contraseña autentica también a la red. El [[punto-de-acceso-falso|gemelo]] funciona en redes
+    abiertas, o si la contraseña la sabe todo el mundo.
+  en: The password authenticates the network too. The [[punto-de-acceso-falso|twin]] works on open networks,
+    or if everyone knows the password.

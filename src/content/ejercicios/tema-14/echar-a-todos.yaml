@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tramas-de-gestion
+enunciado:
+  es: Los portátiles se desconectan de la Wi-Fi todos a la vez, una y otra vez. El registro muestra muchas
+    tramas de "te desconecto" que el punto de acceso no envió. ¿Qué lo evita?
+  en: The laptops all disconnect from the Wi-Fi at once, again and again. The log shows many "I am disconnecting
+    you" frames that the access point did not send. What prevents it?
+opciones:
+- texto:
+    es: Proteger las tramas de gestión
+    en: Protecting management frames
+  correcta: true
+  porque:
+    es: Las falsas se descartan.
+    en: The false ones are discarded.
+- texto:
+    es: Un certificado en la web
+    en: A certificate on the website
+  porque:
+    es: Es otra capa.
+    en: That is another layer.
+- texto:
+    es: Ocultar el nombre de la red
+    en: Hiding the name of the network
+  porque:
+    es: No impide emitir.
+    en: It does not prevent transmitting.
+- texto:
+    es: Una contraseña más larga
+    en: A longer password
+  porque:
+    es: Esas tramas no la necesitan.
+    en: Those frames do not need it.
+pistas:
+- es: ¿Qué tipo de trama se está falsificando?
+  en: What type of frame is being forged?
+explicacion:
+  es: '[[tramas-de-gestion|PMF]] es obligatorio en WPA3 y se puede activar en WPA2.'
+  en: '[[tramas-de-gestion|PMF]] is compulsory in WPA3 and can be turned on in WPA2.'

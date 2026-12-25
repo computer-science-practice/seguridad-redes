@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ocultar-el-nombre
+enunciado:
+  es: Un compañero propone ocultar el nombre de la Wi-Fi para que nadie la ataque. ¿Qué le dices?
+  en: A colleague suggests hiding the Wi-Fi's name so that nobody attacks it. What do you tell them?
+opciones:
+- texto:
+    es: Que es la mejor protección que hay
+    en: That it is the best protection there is
+  porque:
+    es: No protege nada.
+    en: It protects nothing.
+- texto:
+    es: Que el nombre se ve en cuanto alguien se conecta
+    en: That the name is seen as soon as someone connects
+  correcta: true
+  porque:
+    es: Basta con escuchar un rato.
+    en: Listening for a while is enough.
+- texto:
+    es: Que así la red va cifrada
+    en: That this way the network is encrypted
+  porque:
+    es: El nombre y el cifrado no tienen relación.
+    en: The name and the encryption are unrelated.
+- texto:
+    es: Que entonces hay que quitar la contraseña
+    en: That then the password has to be removed
+  porque:
+    es: Sería abrirla del todo.
+    en: That would be opening it completely.
+pistas:
+- es: ¿Necesitan los equipos decir ese nombre?
+  en: Do the devices need to say that name?
+explicacion:
+  es: '[[ocultar-el-nombre|Ocultar el nombre]] es [[seguridad-por-oscuridad|seguridad por oscuridad]].'
+  en: '[[ocultar-el-nombre|Hiding the name]] is [[seguridad-por-oscuridad|security through obscurity]].'

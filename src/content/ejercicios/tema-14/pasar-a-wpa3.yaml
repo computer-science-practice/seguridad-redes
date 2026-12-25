@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modo-de-transicion
+- wps
+- una-buena-wifi
+enunciado:
+  es: Quedan dos portátiles que solo saben WPA2 y sesenta equipos que valen para WPA3. ¿Qué plan es mejor?
+  en: There are two laptops left that only know WPA2 and sixty devices ready for WPA3. Which plan is better?
+opciones:
+- texto:
+    es: Solo WPA3 en la red principal y otra red, limitada, para esos dos
+    en: WPA3 only on the main network and another, limited one for those two
+  correcta: true
+  porque:
+    es: Lo viejo no debilita a todos.
+    en: The old does not weaken everyone.
+- texto:
+    es: Todos en WPA2 hasta comprar otros
+    en: Everyone on WPA2 until others are bought
+  porque:
+    es: Pierden todos por dos.
+    en: Everyone loses because of two.
+- texto:
+    es: Modo de transición para siempre
+    en: Transition mode for ever
+  porque:
+    es: Deja abiertos los ataques de WPA2 a los sesenta.
+    en: It leaves the sixty open to WPA2's attacks.
+- texto:
+    es: Red abierta para los dos viejos
+    en: An open network for the two old ones
+  porque:
+    es: Los deja sin cifrar.
+    en: It leaves them unencrypted.
+pistas:
+- es: ¿Cómo se aísla lo que no se puede actualizar?
+  en: How is what cannot be updated isolated?
+explicacion:
+  es: Separar es la salida de siempre para lo viejo. El [[modo-de-transicion|modo de transición]] tiene
+    fecha de fin.
+  en: Separating is the usual way out for old things. [[modo-de-transicion|Transition mode]] has an end
+    date.

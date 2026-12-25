@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- iv-repetido
+- no-repetir-el-nonce
+enunciado:
+  es: Dos tramas de WEP llevan el mismo IV. Los cifrados son `11011111` y `10011101`. Se sabe que el primer
+    mensaje era `10110010`. ¿Cuál era el segundo?
+  en: Two WEP frames carry the same IV. The ciphertexts are `11011111` and `10011101`. The first message
+    is known to have been `10110010`. What was the second?
+opciones:
+- texto:
+    es: '`01100010`'
+    en: '`01100010`'
+  porque:
+    es: Has invertido el segundo cifrado.
+    en: You have inverted the second ciphertext.
+- texto:
+    es: '`01000010`'
+    en: '`01000010`'
+  porque:
+    es: Es el XOR de los dos cifrados; falta hacer XOR con el primer mensaje.
+    en: That is the XOR of the two ciphertexts; XORing with the first message is missing.
+- texto:
+    es: '`11110000`'
+    en: '`11110000`'
+  correcta: true
+  porque:
+    es: Es el XOR de los tres valores.
+    en: It is the XOR of the three values.
+- texto:
+    es: '`01101101`'
+    en: '`01101101`'
+  porque:
+    es: Es la secuencia con la que se cifró.
+    en: That is the sequence used to encrypt.
+pistas:
+- es: Primer cifrado XOR primer mensaje da la secuencia.
+  en: First ciphertext XOR first message gives the sequence.
+explicacion:
+  es: 'La secuencia es `01101101`, y `10011101` XOR `01101101` da `11110000`. No ha hecho falta la contraseña:
+    basta con [[iv-repetido|repetir el IV]].'
+  en: 'The sequence is `01101101`, and `10011101` XOR `01101101` gives `11110000`. The password was not
+    needed: [[iv-repetido|repeating the IV]] is enough.'

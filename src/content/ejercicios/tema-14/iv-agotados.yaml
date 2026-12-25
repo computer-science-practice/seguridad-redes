@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- iv-repetido
+enunciado:
+  es: Una red con WEP manda 5000 tramas por segundo y cuenta los IV de uno en uno. ¿Cuánto tarda en gastar
+    los 2²⁴?
+  en: A network with WEP sends 5000 frames per second and counts the IVs one by one. How long does it
+    take to use up all 2²⁴?
+opciones:
+- texto:
+    es: Unos 56 minutos
+    en: About 56 minutes
+  correcta: true
+  porque:
+    es: 16 777 216 / 5000 = 3355 s.
+    en: 16 777 216 / 5000 = 3355 s.
+- texto:
+    es: Unos 447 minutos
+    en: About 447 minutes
+  porque:
+    es: Las tramas se cuentan enteras, no por bits.
+    en: Frames are counted whole, not by bits.
+- texto:
+    es: Unos 3355 minutos
+    en: About 3355 minutes
+  porque:
+    es: Son segundos, no minutos.
+    en: Those are seconds, not minutes.
+- texto:
+    es: Unos 28 minutos
+    en: About 28 minutes
+  porque:
+    es: Has usado 2²³.
+    en: You have used 2²³.
+pistas:
+- es: Divide y pasa a minutos.
+  en: Divide and convert to minutes.
+explicacion:
+  es: 3355 s son unos 56 minutos. A partir de ahí, todos los [[iv-repetido|IV se repiten]].
+  en: 3355 s are about 56 minutes. From then on, all the [[iv-repetido|IVs repeat]].

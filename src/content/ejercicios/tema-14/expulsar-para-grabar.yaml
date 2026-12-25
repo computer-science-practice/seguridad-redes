@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tramas-de-gestion
+- adivinar-la-clave-de-wpa2
+enunciado:
+  es: Ante una WPA2 sin tramas de gestión protegidas, ¿para qué puede querer un atacante desconectar un
+    momento a un portátil?
+  en: Facing a WPA2 network without protected management frames, why might an attacker want to disconnect
+    a laptop for a moment?
+opciones:
+- texto:
+    es: Para que el portátil pase a WEP
+    en: So that the laptop switches to WEP
+  porque:
+    es: No pasa solo.
+    en: It does not switch by itself.
+- texto:
+    es: Para quedarse con su dirección IP
+    en: To keep its IP address
+  porque:
+    es: No le da la contraseña.
+    en: That does not give them the password.
+- texto:
+    es: Para que el punto de acceso cambie la contraseña
+    en: So that the access point changes the password
+  porque:
+    es: No la cambia.
+    en: It does not change it.
+- texto:
+    es: Para que se conecte otra vez y grabar el apretón
+    en: So that it connects again and the handshake is recorded
+  correcta: true
+  porque:
+    es: Es lo único que le falta.
+    en: It is the only thing they lack.
+pistas:
+- es: ¿Cuándo se hacen los cuatro pasos?
+  en: When are the four steps carried out?
+explicacion:
+  es: Sin [[tramas-de-gestion|PMF]], el atacante no tiene que esperar. Una contraseña larga lo sigue parando.
+  en: Without [[tramas-de-gestion|PMF]], the attacker does not have to wait. A long password still stops
+    them.

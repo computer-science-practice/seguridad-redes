@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- una-buena-wifi
+- red-de-invitados
+enunciado:
+  es: La sala de espera tiene un televisor con Wi-Fi que no se actualiza desde hace años. ¿Dónde se conecta?
+  en: The waiting room has a television with Wi-Fi that has not been updated for years. Where is it connected?
+opciones:
+- texto:
+    es: 'En ninguna: hay que cambiar la Wi-Fi a WEP'
+    en: 'On none: the Wi-Fi has to be changed to WEP'
+  porque:
+    es: Nunca se baja la de todos por uno.
+    en: Everyone's is never lowered for the sake of one.
+- texto:
+    es: En la de los servidores, para vigilarlo
+    en: On the servers' one, to watch it
+  porque:
+    es: Es el peor sitio.
+    en: That is the worst place.
+- texto:
+    es: En la del personal, con la contraseña de Marta
+    en: On the staff's, with Marta's password
+  porque:
+    es: Pondría en la red interna el equipo más débil.
+    en: It would put the weakest device on the internal network.
+- texto:
+    es: En una red aparte, sin acceso a los servidores
+    en: On a separate network, without access to the servers
+  correcta: true
+  porque:
+    es: Si lo toman, no llegan lejos.
+    en: If it is taken over, they do not get far.
+pistas:
+- es: ¿Qué necesita alcanzar un televisor?
+  en: What does a television need to reach?
+explicacion:
+  es: En [[una-buena-wifi|una Wi-Fi bien montada]], cada clase de aparato tiene su red y sus reglas.
+  en: In [[una-buena-wifi|a well set up Wi-Fi]], each class of device has its network and its rules.

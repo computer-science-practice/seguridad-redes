@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- todos-comparten-la-clave
+enunciado:
+  es: Una cafetería tiene WPA2 y la contraseña en un cartel. ¿Quién puede llegar a leer tus tramas?
+  en: A café has WPA2 and the password on a sign. Who can manage to read your frames?
+opciones:
+- texto:
+    es: Cualquiera de la calle que no sepa la contraseña
+    en: Anyone in the street who does not know the password
+  porque:
+    es: A ese sí lo para.
+    en: It does stop them.
+- texto:
+    es: Otro cliente que sepa la contraseña y grabe cómo te conectas
+    en: Another customer who knows the password and records you connecting
+  correcta: true
+  porque:
+    es: Con eso calcula tus claves.
+    en: With that they calculate your keys.
+- texto:
+    es: Nadie, porque va cifrada
+    en: Nobody, because it is encrypted
+  porque:
+    es: La clave está en el cartel.
+    en: The key is on the sign.
+- texto:
+    es: Solo tu compañía de teléfono
+    en: Only your phone company
+  porque:
+    es: No participa.
+    en: It takes no part.
+pistas:
+- es: ¿De qué salen las claves de tu conexión?
+  en: What do your connection's keys come from?
+explicacion:
+  es: Con [[sae|WPA3]] no pasaría, y HTTPS te protege en los dos casos.
+  en: With [[sae|WPA3]] it would not happen, and HTTPS protects you in both cases.

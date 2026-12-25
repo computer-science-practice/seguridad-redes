@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- punto-no-autorizado
+- wifi-de-empresa
+enunciado:
+  es: La Wi-Fi de la clínica es perfecta, pero en la sala de espera hay una toma de red que da a la red
+    interna. ¿Qué medida la protege igual que a la Wi-Fi?
+  en: The clinic's Wi-Fi is perfect, but in the waiting room there is a network socket leading to the
+    internal network. Which measure protects it as the Wi-Fi is protected?
+opciones:
+- texto:
+    es: 802.1X también en el switch
+    en: 802.1X on the switch as well
+  correcta: true
+  porque:
+    es: La toma no da paso hasta que alguien se autentica.
+    en: The socket gives no access until someone authenticates.
+- texto:
+    es: WPA3 en el switch
+    en: WPA3 on the switch
+  porque:
+    es: WPA3 es solo para la radio.
+    en: WPA3 is only for radio.
+- texto:
+    es: Un nombre de red oculto
+    en: A hidden network name
+  porque:
+    es: Una toma no tiene nombre.
+    en: A socket has no name.
+- texto:
+    es: Bajar la potencia de la Wi-Fi
+    en: Lowering the Wi-Fi's power
+  porque:
+    es: No afecta al cable.
+    en: It does not affect the cable.
+pistas:
+- es: ¿Qué protocolo pregunta a RADIUS antes de abrir el paso?
+  en: Which protocol asks RADIUS before opening the way?
+explicacion:
+  es: '[[wifi-de-empresa|802.1X]] nació para el cable. Y una toma sin uso se desconecta.'
+  en: '[[wifi-de-empresa|802.1X]] was born for cable. And an unused socket is disconnected.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- personal-o-empresa
+- wifi-de-empresa
+enunciado:
+  es: Se va una persona de la clínica. ¿Qué ventaja tiene el modo empresa sobre el personal?
+  en: A person leaves the clinic. What advantage does enterprise mode have over personal mode?
+opciones:
+- texto:
+    es: No hay que hacer nada
+    en: Nothing has to be done
+  porque:
+    es: Hay que cerrar la cuenta.
+    en: The account has to be closed.
+- texto:
+    es: Su portátil se borra solo
+    en: Their laptop wipes itself
+  porque:
+    es: La Wi-Fi no hace eso.
+    en: Wi-Fi does not do that.
+- texto:
+    es: Se cierra su cuenta y nadie más nota nada
+    en: Their account is closed and nobody else notices anything
+  correcta: true
+  porque:
+    es: En el personal habría que cambiar la contraseña de todos.
+    en: In personal mode everyone's password would have to be changed.
+- texto:
+    es: La red va más rápida
+    en: The network goes faster
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+pistas:
+- es: ¿Quién más sabe la contraseña común?
+  en: Who else knows the shared password?
+explicacion:
+  es: Es el motivo principal de usar [[wifi-de-empresa|802.1X]].
+  en: It is the main reason for using [[wifi-de-empresa|802.1X]].

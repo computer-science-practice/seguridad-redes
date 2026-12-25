@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- aire-compartido
+- red-abierta
+enunciado:
+  es: Usas la Wi-Fi abierta de un aeropuerto para entrar en tu banco por HTTPS. ¿Qué puede ver quien escucha?
+  en: You use an airport's open Wi-Fi to access your bank over HTTPS. What can someone listening see?
+opciones:
+- texto:
+    es: Nada de nada
+    en: Nothing at all
+  porque:
+    es: Las direcciones IP van a la vista.
+    en: IP addresses are in view.
+- texto:
+    es: Solo el saldo de la cuenta
+    en: Only the account balance
+  porque:
+    es: 'Es contenido: va cifrado.'
+    en: 'That is content: it is encrypted.'
+- texto:
+    es: Todo, también la contraseña
+    en: Everything, including the password
+  porque:
+    es: Va dentro de HTTPS.
+    en: It goes inside HTTPS.
+- texto:
+    es: Que hablas con el servidor del banco, pero no qué haces
+    en: That you are talking to the bank's server, but not what you are doing
+  correcta: true
+  porque:
+    es: HTTPS cifra el contenido.
+    en: HTTPS encrypts the content.
+pistas:
+- es: ¿Qué capa cifra y cuál no?
+  en: Which layer encrypts and which does not?
+explicacion:
+  es: En una [[red-abierta|red abierta]] te protege HTTPS, siempre que no aceptes un aviso de certificado.
+  en: On an [[red-abierta|open network]] HTTPS protects you, as long as you do not accept a certificate
+    warning.

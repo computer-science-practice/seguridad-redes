@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- wps
+enunciado:
+  es: ¿Qué se hace con WPS en los puntos de acceso de la clínica?
+  en: What is done with WPS on the clinic's access points?
+opciones:
+- texto:
+    es: Usarlo en lugar de la contraseña
+    en: Use it instead of the password
+  porque:
+    es: Es más débil.
+    en: It is weaker.
+- texto:
+    es: Desactivarlo
+    en: Disable it
+  correcta: true
+  porque:
+    es: Su PIN se adivina con unas 11 000 pruebas.
+    en: Its PIN is guessed in some 11 000 attempts.
+- texto:
+    es: Dejarlo solo para los invitados
+    en: Leave it only for the guests
+  porque:
+    es: No aporta nada.
+    en: It contributes nothing.
+- texto:
+    es: Ponerle un PIN más difícil
+    en: Give it a harder PIN
+  porque:
+    es: Todos tienen ocho cifras y se comprueban por mitades.
+    en: They all have eight digits and are checked in halves.
+pistas:
+- es: ¿Se puede arreglar un PIN que se comprueba en dos mitades?
+  en: Can a PIN checked in two halves be fixed?
+explicacion:
+  es: '[[wps|WPS]] es cómodo, pero abre una puerta más débil que la principal.'
+  en: '[[wps|WPS]] is convenient, but opens a door weaker than the main one.'

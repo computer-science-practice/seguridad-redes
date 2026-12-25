@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- adivinar-la-clave-de-wpa2
+enunciado:
+  es: La contraseña de una WPA2 son 8 cifras. Un atacante con el apretón grabado prueba un millón por
+    segundo. ¿Cuánto tarda como mucho?
+  en: The password of a WPA2 network is 8 digits. An attacker with the recorded handshake tries a million
+    per second. How long does it take at most?
+opciones:
+- texto:
+    es: 50 segundos
+    en: 50 seconds
+  porque:
+    es: Esa es la media, no el máximo.
+    en: That is the average, not the maximum.
+- texto:
+    es: 100 segundos
+    en: 100 seconds
+  correcta: true
+  porque:
+    es: 10⁸ / 10⁶ = 100.
+    en: 10⁸ / 10⁶ = 100.
+- texto:
+    es: 10 000 segundos
+    en: 10 000 seconds
+  porque:
+    es: Has fallado en dos potencias de 10.
+    en: You are out by two powers of 10.
+- texto:
+    es: 8 segundos
+    en: 8 seconds
+  porque:
+    es: 'Eso es una prueba por cifra: no se comprueban por separado.'
+    en: 'That is one attempt per digit: they are not checked separately.'
+pistas:
+- es: Ocho cifras son 10⁸ contraseñas.
+  en: Eight digits are 10⁸ passwords.
+explicacion:
+  es: Menos de dos minutos. Muchos routers traían de fábrica [[adivinar-la-clave-de-wpa2|contraseñas]]
+    así.
+  en: Less than two minutes. Many routers came from the factory with [[adivinar-la-clave-de-wpa2|passwords]]
+    like that.
