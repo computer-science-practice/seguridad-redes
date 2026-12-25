@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- activo
+enunciado:
+  es: 'La clínica hace su lista de activos: servidores, ordenadores, historiales y la web. ¿Qué se está
+    dejando que también es un activo?'
+  en: 'The clinic makes its list of assets: servers, computers, records and the website. What is it leaving
+    out that is also an asset?'
+opciones:
+- texto:
+    es: Los intentos de entrar en su red
+    en: The attempts to get into its network
+  porque:
+    es: Son ataques.
+    en: They are attacks.
+- texto:
+    es: Las bandas que piden rescates
+    en: The gangs that demand ransoms
+  porque:
+    es: Son una amenaza.
+    en: They are a threat.
+- texto:
+    es: Los fallos de sus programas
+    en: The flaws in its programs
+  porque:
+    es: Son vulnerabilidades.
+    en: They are vulnerabilities.
+- texto:
+    es: La confianza de sus pacientes
+    en: Its patients' trust
+  correcta: true
+  porque:
+    es: Tiene valor, y un ataque la puede dañar.
+    en: It has value, and an attack can damage it.
+pistas:
+- es: No todos los activos son cosas.
+  en: Not all assets are things.
+explicacion:
+  es: Un [[activo|activo]] es todo lo que tiene valor, también la buena fama.
+  en: An [[activo|asset]] is anything that has value, including a good name.

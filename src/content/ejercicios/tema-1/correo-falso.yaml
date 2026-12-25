@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- autenticidad
+enunciado:
+  es: Llega un correo con el nombre de la directora, pero no lo ha escrito ella. ¿Qué le falta al mensaje?
+  en: An email arrives with the director's name, but the director did not write it. What is the message
+    missing?
+opciones:
+- texto:
+    es: Autenticidad
+    en: Authenticity
+  correcta: true
+  porque:
+    es: No es de quien dice ser.
+    en: It is not from who it says it is.
+- texto:
+    es: Disponibilidad
+    en: Availability
+  porque:
+    es: Ha llegado sin problemas.
+    en: It arrived without trouble.
+- texto:
+    es: Confidencialidad
+    en: Confidentiality
+  porque:
+    es: No sabemos si alguien más lo ha leído, ni importa aquí.
+    en: We do not know whether anyone else has read it, and it does not matter here.
+- texto:
+    es: Integridad
+    en: Integrity
+  porque:
+    es: 'Nadie lo ha cambiado por el camino: ya salió falso.'
+    en: 'Nobody changed it on the way: it was already false when it left.'
+pistas:
+- es: ¿Quién lo ha escrito de verdad?
+  en: Who really wrote it?
+explicacion:
+  es: La [[autenticidad|autenticidad]] dice que cada mensaje es de quien dice ser.
+  en: '[[autenticidad|Authenticity]] says that each message is from who it says it is.'

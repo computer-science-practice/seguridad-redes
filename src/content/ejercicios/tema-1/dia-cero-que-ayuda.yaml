@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- dia-cero
+- defensa-en-profundidad
+enunciado:
+  es: Se está usando un fallo del servidor web que todavía no tiene parche. ¿Qué ayuda a la clínica?
+  en: A flaw in the web server that has no patch yet is being used. What helps the clinic?
+opciones:
+- texto:
+    es: Mirar qué nota CVSS tiene ese fallo del servidor
+    en: Looking up the CVSS score of that server flaw
+  porque:
+    es: Saber lo grave que es no lo para.
+    en: Knowing how serious it is does not stop it.
+- texto:
+    es: Esperar a que el fallo tenga su número de CVE
+    en: Waiting for the flaw to get its CVE number
+  porque:
+    es: El nombre tampoco protege.
+    en: The name does not protect either.
+- texto:
+    es: Que desde el servidor web no se llegue a los historiales
+    en: That the records cannot be reached from the web server
+  correcta: true
+  porque:
+    es: Limita el daño aunque entren.
+    en: It limits the damage even if they get in.
+- texto:
+    es: Instalar las actualizaciones del servidor cada noche
+    en: Installing the server's updates every night
+  porque:
+    es: Todavía no existe la que lo arregla.
+    en: The one that fixes it does not exist yet.
+pistas:
+- es: Sin parche, la primera barrera cae. ¿Qué queda detrás?
+  en: With no patch, the first barrier falls. What is left behind it?
+explicacion:
+  es: 'Contra un [[dia-cero|día cero]] sirve la [[defensa-en-profundidad|defensa en profundidad]]: que
+    una barrera caída no baste.'
+  en: 'What helps against a [[dia-cero|zero-day]] is [[defensa-en-profundidad|defence in depth]]: that
+    one fallen barrier is not enough.'

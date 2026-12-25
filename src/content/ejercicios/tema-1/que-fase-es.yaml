@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- fases-de-un-ataque
+enunciado:
+  es: Desde el ordenador de recepción, un intruso se conecta al servidor de ficheros con una contraseña
+    que ha encontrado. ¿Qué fase es?
+  en: From the reception computer, an intruder connects to the file server with a password they have found.
+    Which phase is it?
+opciones:
+- texto:
+    es: Reconocimiento
+    en: Reconnaissance
+  porque:
+    es: Eso fue antes de entrar.
+    en: That was before getting in.
+- texto:
+    es: Asentarse
+    en: Settling in
+  porque:
+    es: No busca volver, sino avanzar.
+    en: They are not trying to come back, but to move on.
+- texto:
+    es: Acceso inicial
+    en: Initial access
+  porque:
+    es: 'Ya estaba dentro: en recepción.'
+    en: 'They were already in: at reception.'
+- texto:
+    es: Movimiento lateral
+    en: Lateral movement
+  correcta: true
+  porque:
+    es: Pasa de un equipo a otro dentro de la red.
+    en: They go from one computer to another inside the network.
+pistas:
+- es: Ya estaba dentro. ¿Hacia dónde va?
+  en: They were already in. Where are they going?
+explicacion:
+  es: El [[fases-de-un-ataque|movimiento lateral]] lleva del primer equipo, casi siempre poco importante,
+    a los que interesan.
+  en: '[[fases-de-un-ataque|Lateral movement]] leads from the first computer, almost always an unimportant
+    one, to those of interest.'

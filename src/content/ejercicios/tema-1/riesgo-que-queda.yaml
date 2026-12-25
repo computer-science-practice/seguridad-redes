@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- riesgo-residual
+- tratar-el-riesgo
+enunciado:
+  es: 'La clínica cifra los portátiles, hace copias y contrata un seguro. La dirección dice: "Ya no tenemos
+    riesgo". ¿Qué falla en esa frase?'
+  en: 'The clinic encrypts its laptops, makes backups and takes out insurance. Management says: "We no
+    longer have any risk". What is wrong with that sentence?'
+opciones:
+- texto:
+    es: Que un seguro no es una manera válida de tratar un riesgo
+    en: That insurance is not a valid way of treating a risk
+  porque:
+    es: 'Sí lo es: transferirlo.'
+    en: 'It is: transferring it.'
+- texto:
+    es: Siempre queda un riesgo residual, que hay que conocer y aceptar
+    en: A residual risk always remains, which has to be known and accepted
+  correcta: true
+  porque:
+    es: Las medidas lo bajan, no lo borran.
+    en: The measures lower it, they do not erase it.
+- texto:
+    es: Que las copias aumentan la probabilidad de un ataque
+    en: That backups increase the probability of an attack
+  porque:
+    es: No la cambian; bajan el impacto.
+    en: They do not change it; they lower the impact.
+- texto:
+    es: Nada, si las tres medidas están bien hechas
+    en: Nothing, if the three measures are done properly
+  porque:
+    es: Ni así llega a cero.
+    en: Not even then does it reach zero.
+pistas:
+- es: ¿Existe la seguridad total?
+  en: Does total security exist?
+explicacion:
+  es: Lo que queda es el [[riesgo-residual|riesgo residual]]. Hay que saber cuál es, para decidir si se
+    acepta.
+  en: What remains is the [[riesgo-residual|residual risk]]. You have to know what it is, to decide whether
+    to accept it.

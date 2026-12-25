@@ -1,0 +1,67 @@
+tipo: test
+dificultad: media
+conceptos:
+- matriz-de-riesgos
+enunciado:
+  es: '¿Por cuál de estos riesgos hay que empezar?
+
+
+    | Riesgo | Probabilidad | Impacto |
+
+    |---|---|---|
+
+    | A. Roban un móvil de trabajo | 4 | 2 |
+
+    | B. Falla el servidor de correo | 3 | 3 |
+
+    | C. Se filtran los historiales | 2 | 5 |
+
+    | D. Se quema el edificio | 1 | 5 |'
+  en: 'Which of these risks should you start with?
+
+
+    | Risk | Probability | Impact |
+
+    |---|---|---|
+
+    | A. A work phone is stolen | 4 | 2 |
+
+    | B. The mail server fails | 3 | 3 |
+
+    | C. The records leak | 2 | 5 |
+
+    | D. The building burns down | 1 | 5 |'
+opciones:
+- texto:
+    es: C
+    en: C
+  correcta: true
+  porque:
+    es: 2 × 5 = 10, el mayor.
+    en: 2 × 5 = 10, the highest.
+- texto:
+    es: D
+    en: D
+  porque:
+    es: '1 × 5 = 5: grave, pero muy poco probable.'
+    en: '1 × 5 = 5: serious, but very unlikely.'
+- texto:
+    es: B
+    en: B
+  porque:
+    es: 3 × 3 = 9.
+    en: 3 × 3 = 9.
+- texto:
+    es: A
+    en: A
+  porque:
+    es: 4 × 2 = 8.
+    en: 4 × 2 = 8.
+pistas:
+- es: Multiplica las dos columnas.
+  en: Multiply the two columns.
+explicacion:
+  es: En la [[matriz-de-riesgos|matriz]] salen 8, 9, 10 y 5. Ni el más probable ni el más grave tienen
+    por qué ir primero.
+  en: In the [[matriz-de-riesgos|matrix]] you get 8, 9, 10 and 5. Neither the most likely nor the most
+    serious has to come first.

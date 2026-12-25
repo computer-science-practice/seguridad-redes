@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-controles
+enunciado:
+  es: Recuperar los ficheros desde una copia de seguridad después de un ataque, ¿qué tipo de control es?
+  en: 'Restoring the files from a backup after an attack: what type of control is it?'
+opciones:
+- texto:
+    es: 'Ninguno: no es una medida de seguridad'
+    en: 'None: it is not a security measure'
+  porque:
+    es: Lo es, y de las más importantes.
+    en: It is, and one of the most important.
+- texto:
+    es: Preventivo
+    en: Preventive
+  porque:
+    es: No impide que el ataque ocurra.
+    en: It does not stop the attack from happening.
+- texto:
+    es: De detección
+    en: Detective
+  porque:
+    es: No avisa de nada.
+    en: It does not warn about anything.
+- texto:
+    es: Correctivo
+    en: Corrective
+  correcta: true
+  porque:
+    es: Arregla el daño ya hecho.
+    en: It repairs damage already done.
+pistas:
+- es: ¿Actúa antes, durante o después?
+  en: Does it act before, during or after?
+explicacion:
+  es: Los [[tipos-de-controles|controles]] correctivos actúan cuando el daño ya está hecho.
+  en: Corrective [[tipos-de-controles|controls]] act when the damage has already been done.

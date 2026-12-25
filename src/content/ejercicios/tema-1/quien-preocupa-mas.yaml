@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- quien-ataca
+- minimo-privilegio
+enunciado:
+  es: Contra cierto atacante no sirve de casi nada que la red esté muy cerrada hacia fuera. Ayudan más
+    el mínimo privilegio y mirar quién consulta qué. ¿De quién se trata?
+  en: Against a certain attacker, it is of almost no use for the network to be very closed to the outside.
+    Least privilege and looking at who consults what help more. Who is it?
+opciones:
+- texto:
+    es: Un Estado con mucho tiempo y medios
+    en: A state with plenty of time and means
+  porque:
+    es: Puede acabar entrando, pero cerrar le cuesta más.
+    en: It may end up getting in, but closing things makes it harder.
+- texto:
+    es: Un empleado con mala intención
+    en: An employee with bad intentions
+  correcta: true
+  porque:
+    es: Ya está dentro y tiene cuenta.
+    en: They are already inside and have an account.
+- texto:
+    es: Un grupo de activistas contra la clínica
+    en: A group of activists against the clinic
+  porque:
+    es: También tiene que entrar desde fuera.
+    en: They also have to get in from outside.
+- texto:
+    es: Una banda que ataca a miles de empresas
+    en: A gang that attacks thousands of companies
+  porque:
+    es: 'Viene de fuera: cerrar le estorba.'
+    en: 'It comes from outside: closing things gets in its way.'
+pistas:
+- es: ¿Quién no necesita entrar?
+  en: Who does not need to get in?
+explicacion:
+  es: 'Al [[quien-ataca|personal de dentro]] no lo para la puerta: lo limitan sus [[minimo-privilegio|permisos]]
+    y que quede registro.'
+  en: '[[quien-ataca|Insiders]] are not stopped by the door: they are limited by their [[minimo-privilegio|permissions]]
+    and by there being a log.'

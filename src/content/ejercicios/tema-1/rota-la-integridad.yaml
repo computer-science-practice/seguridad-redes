@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- integridad
+enunciado:
+  es: Un fallo de un programa cambia la dosis de un medicamento en varias recetas. ¿Qué propiedad se ha
+    roto?
+  en: A bug in a program changes the dose of a medicine in several prescriptions. Which property has been
+    broken?
+opciones:
+- texto:
+    es: La integridad
+    en: Integrity
+  correcta: true
+  porque:
+    es: La información ha cambiado cuando no debía.
+    en: The information has changed when it should not have.
+- texto:
+    es: La disponibilidad
+    en: Availability
+  porque:
+    es: Las recetas se pueden consultar; lo malo es que están mal.
+    en: The prescriptions can be looked up; the problem is that they are wrong.
+- texto:
+    es: Ninguna, porque no ha sido un ataque
+    en: None, because it was not an attack
+  porque:
+    es: Un error también la rompe.
+    en: A mistake breaks it too.
+- texto:
+    es: La confidencialidad
+    en: Confidentiality
+  porque:
+    es: Nadie de fuera ha visto las recetas.
+    en: Nobody from outside has seen the prescriptions.
+pistas:
+- es: No hace falta que haya un atacante.
+  en: There does not have to be an attacker.
+explicacion:
+  es: La [[integridad|integridad]] se rompe por mala intención o por error.
+  en: '[[integridad|Integrity]] is broken by bad intentions or by mistake.'

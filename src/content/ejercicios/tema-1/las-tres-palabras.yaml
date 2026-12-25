@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- ataque
+- amenaza
+- vulnerabilidad
+enunciado:
+  es: En la clínica, la red Wi-Fi de invitados tiene la contraseña "clinica". Un expaciente enfadado la
+    adivina y se conecta. ¿Qué es cada cosa?
+  en: In the clinic, the guest Wi-Fi network has the password "clinica". An angry former patient guesses
+    it and connects. What is each thing?
+opciones:
+- texto:
+    es: La contraseña es la vulnerabilidad, el expaciente, el ataque, y conectarse, la amenaza
+    en: The password is the vulnerability, the former patient, the attack, and connecting, the threat
+  porque:
+    es: Están cambiados los dos últimos.
+    en: The last two are swapped.
+- texto:
+    es: La contraseña es la amenaza, el expaciente, el ataque, y conectarse, la vulnerabilidad
+    en: The password is the threat, the former patient, the attack, and connecting, the vulnerability
+  porque:
+    es: La contraseña es la debilidad.
+    en: The password is the weakness.
+- texto:
+    es: La contraseña es el ataque, el expaciente, la vulnerabilidad, y conectarse, la amenaza
+    en: The password is the attack, the former patient, the vulnerability, and connecting, the threat
+  porque:
+    es: El ataque es lo que se hace, no lo que está mal.
+    en: The attack is what is done, not what is wrong.
+- texto:
+    es: La contraseña es la vulnerabilidad, el expaciente, la amenaza, y conectarse, el ataque
+    en: The password is the vulnerability, the former patient, the threat, and connecting, the attack
+  correcta: true
+  porque:
+    es: Debilidad, quien puede causar daño e intento.
+    en: Weakness, who can cause harm and attempt.
+pistas:
+- es: Primero busca la debilidad; después, quién y qué hace.
+  en: First look for the weakness; then, who and what they do.
+explicacion:
+  es: '[[vulnerabilidad|Vulnerabilidad]]: la contraseña fácil. [[amenaza|Amenaza]]: quien quiere hacer
+    daño. [[ataque|Ataque]]: el intento.'
+  en: '[[vulnerabilidad|Vulnerability]]: the easy password. [[amenaza|Threat]]: whoever wants to do harm.
+    [[ataque|Attack]]: the attempt.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- confidencialidad
+enunciado:
+  es: Un administrativo de la clínica lee por curiosidad el historial de un vecino. No cambia nada. ¿Qué
+    se ha roto?
+  en: Someone in the clinic's office reads a neighbour's record out of curiosity. They change nothing.
+    What has been broken?
+opciones:
+- texto:
+    es: La confidencialidad
+    en: Confidentiality
+  correcta: true
+  porque:
+    es: Lo ha visto quien no debía.
+    en: Someone who should not see it has seen it.
+- texto:
+    es: Nada, porque trabaja en la clínica
+    en: Nothing, because they work at the clinic
+  porque:
+    es: Trabajar allí no da permiso para verlo todo.
+    en: Working there does not give permission to see everything.
+- texto:
+    es: La disponibilidad
+    en: Availability
+  porque:
+    es: El historial sigue estando a mano.
+    en: The record is still there to be used.
+- texto:
+    es: La integridad
+    en: Integrity
+  porque:
+    es: El historial sigue igual.
+    en: The record is still the same.
+pistas:
+- es: ¿Ha cambiado algo? ¿Lo ha visto alguien que no debía?
+  en: Has anything changed? Has someone seen it who should not?
+explicacion:
+  es: 'La [[confidencialidad|confidencialidad]] también se rompe desde dentro: importa quién necesita
+    verlo, no dónde trabaja.'
+  en: '[[confidencialidad|Confidentiality]] can be broken from the inside too: what matters is who needs
+    to see it, not where they work.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- tratar-el-riesgo
+- superficie-de-ataque
+enunciado:
+  es: La clínica guardaba una foto del DNI de cada paciente. Se da cuenta de que no la necesita y deja
+    de pedirla y borra las que tenía. ¿Qué hace con el riesgo de que se filtren?
+  en: The clinic kept a photo of each patient's ID card. It realises it does not need it, stops asking
+    for it and deletes the ones it had. What is it doing with the risk of them leaking?
+opciones:
+- texto:
+    es: Aceptarlo
+    en: Accepting it
+  porque:
+    es: Ha quitado lo que lo causaba.
+    en: It has removed what caused it.
+- texto:
+    es: Evitarlo
+    en: Avoiding it
+  correcta: true
+  porque:
+    es: Lo que no se guarda no se puede filtrar.
+    en: What is not kept cannot leak.
+- texto:
+    es: Detectarlo
+    en: Detecting it
+  porque:
+    es: No es una de las cuatro salidas, y tampoco hay nada que detectar.
+    en: It is not one of the four ways out, and there is nothing to detect either.
+- texto:
+    es: Transferirlo
+    en: Transferring it
+  porque:
+    es: Nadie más carga con él.
+    en: Nobody else takes it on.
+pistas:
+- es: ¿Puede filtrarse ahora esa foto?
+  en: Can that photo leak now?
+explicacion:
+  es: 'Es la salida más limpia: [[tratar-el-riesgo|evitar el riesgo]] quitando su causa.'
+  en: 'It is the cleanest way out: [[tratar-el-riesgo|avoiding the risk]] by removing its cause.'

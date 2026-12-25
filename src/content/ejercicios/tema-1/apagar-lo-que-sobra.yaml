@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- superficie-de-ataque
+enunciado:
+  es: Un servidor tiene encendido un servicio de impresión que nadie usa. ¿Por qué conviene apagarlo?
+  en: A server has a print service running that nobody uses. Why is it best to switch it off?
+opciones:
+- texto:
+    es: Porque un fallo en él sería una entrada más
+    en: Because a flaw in it would be one more way in
+  correcta: true
+  porque:
+    es: Reduce lo que se puede atacar.
+    en: It reduces what can be attacked.
+- texto:
+    es: Porque así el servidor deja de necesitar parches
+    en: Because then the server no longer needs patches
+  porque:
+    es: Lo demás sigue necesitándolos.
+    en: Everything else still needs them.
+- texto:
+    es: Porque un servicio sin usar es ya un ataque
+    en: Because an unused service is already an attack
+  porque:
+    es: Como mucho, una vulnerabilidad.
+    en: At most, a vulnerability.
+- texto:
+    es: Porque así el riesgo del servidor pasa a ser cero
+    en: Because then the server's risk becomes zero
+  porque:
+    es: Siempre queda riesgo.
+    en: Some risk always remains.
+pistas:
+- es: No da nada, y puede fallar.
+  en: It gives nothing, and it can fail.
+explicacion:
+  es: Menos servicios, menos [[superficie-de-ataque|superficie de ataque]].
+  en: Fewer services, less [[superficie-de-ataque|attack surface]].

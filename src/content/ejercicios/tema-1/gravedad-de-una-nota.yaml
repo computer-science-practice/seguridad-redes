@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cvss
+enunciado:
+  es: Un fallo tiene una nota CVSS de 9,1. ¿Qué gravedad es?
+  en: A flaw has a CVSS score of 9,1. What severity is that?
+opciones:
+- texto:
+    es: Alta
+    en: High
+  porque:
+    es: Llega hasta 8,9.
+    en: That goes up to 8,9.
+- texto:
+    es: Crítica
+    en: Critical
+  correcta: true
+  porque:
+    es: Lo es desde 9,0.
+    en: It is from 9,0 upwards.
+- texto:
+    es: Baja
+    en: Low
+  porque:
+    es: Llega hasta 3,9.
+    en: That goes up to 3,9.
+- texto:
+    es: Media
+    en: Medium
+  porque:
+    es: Llega hasta 6,9.
+    en: That goes up to 6,9.
+pistas:
+- es: La nota máxima es 10.
+  en: The highest score is 10.
+explicacion:
+  es: En [[cvss|CVSS]], de 9,0 a 10 es crítica.
+  en: In [[cvss|CVSS]], from 9,0 to 10 is critical.

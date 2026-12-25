@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipos-de-controles
+enunciado:
+  es: Una empresa solo tiene controles preventivos, muy buenos. Un intruso entra con una contraseña robada
+    y pasa cuatro meses dentro. ¿Qué le ha faltado sobre todo?
+  en: A company only has preventive controls, and very good ones. An intruder gets in with a stolen password
+    and spends four months inside. What has it been missing above all?
+opciones:
+- texto:
+    es: Más controles preventivos
+    en: More preventive controls
+  porque:
+    es: Siempre puede fallar alguno, como aquí.
+    en: One can always fail, as here.
+- texto:
+    es: Controles de detección
+    en: Detective controls
+  correcta: true
+  porque:
+    es: Nadie se enteró en cuatro meses.
+    en: Nobody noticed in four months.
+- texto:
+    es: Un seguro contra intrusos
+    en: Insurance against intruders
+  porque:
+    es: Pagaría parte del daño, sin acortar los cuatro meses.
+    en: It would pay for part of the damage, without shortening the four months.
+- texto:
+    es: Controles correctivos
+    en: Corrective controls
+  porque:
+    es: También, pero no puede arreglar lo que no sabe que pasa.
+    en: Those too, but it cannot repair what it does not know is happening.
+pistas:
+- es: ¿Qué habría acortado los cuatro meses?
+  en: What would have shortened the four months?
+explicacion:
+  es: Los [[tipos-de-controles|de detección]] avisan cuando los preventivos fallan.
+  en: '[[tipos-de-controles|Detective ones]] warn when the preventive ones fail.'

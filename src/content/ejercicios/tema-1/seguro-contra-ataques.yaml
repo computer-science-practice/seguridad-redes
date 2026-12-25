@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- tratar-el-riesgo
+enunciado:
+  es: La clínica contrata un seguro que paga los daños de un ataque. ¿Qué hace con el riesgo?
+  en: The clinic takes out insurance that pays for the damage from an attack. What is it doing with the
+    risk?
+opciones:
+- texto:
+    es: Aceptarlo
+    en: Accepting it
+  porque:
+    es: 'Ha hecho algo: pagar un seguro.'
+    en: 'It has done something: pay for insurance.'
+- texto:
+    es: Evitarlo
+    en: Avoiding it
+  porque:
+    es: Sigue haciendo lo mismo que antes.
+    en: It keeps doing the same as before.
+- texto:
+    es: Reducir la probabilidad
+    en: Reducing the probability
+  porque:
+    es: El seguro no para a nadie.
+    en: Insurance does not stop anyone.
+- texto:
+    es: Transferirlo
+    en: Transferring it
+  correcta: true
+  porque:
+    es: Otro paga el daño.
+    en: Someone else pays for the damage.
+pistas:
+- es: ¿Quién paga si ocurre?
+  en: Who pays if it happens?
+explicacion:
+  es: Al [[tratar-el-riesgo|transferirlo]], el ataque es igual de probable y la fama se pierde lo mismo;
+    lo que cambia es quién paga.
+  en: When you [[tratar-el-riesgo|transfer it]], the attack is just as likely and your good name suffers
+    the same; what changes is who pays.

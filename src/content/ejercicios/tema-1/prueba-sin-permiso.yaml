@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- probar-con-permiso
+enunciado:
+  es: ¿Qué diferencia una prueba de penetración de un ataque?
+  en: What makes a penetration test different from an attack?
+opciones:
+- texto:
+    es: Que en la prueba no se usan técnicas reales
+    en: That in the test no real techniques are used
+  porque:
+    es: 'Sí se usan: si no, no serviría.'
+    en: 'They are used: otherwise it would be no use.'
+- texto:
+    es: Que en la prueba nunca se consigue entrar
+    en: That in the test nobody ever gets in
+  porque:
+    es: Muchas veces se consigue, y de eso se aprende.
+    en: Often they do, and that is what you learn from.
+- texto:
+    es: El permiso por escrito y los límites acordados
+    en: The written permission and the agreed limits
+  correcta: true
+  porque:
+    es: Es lo que la hace legal.
+    en: That is what makes it legal.
+- texto:
+    es: Que la prueba la hace siempre un programa
+    en: That the test is always done by a program
+  porque:
+    es: La hacen personas, con programas.
+    en: People do it, with programs.
+pistas:
+- es: Las técnicas pueden ser las mismas.
+  en: The techniques may be the same.
+explicacion:
+  es: En una [[probar-con-permiso|prueba de penetración]], el dueño del sistema ha dado permiso.
+  en: In a [[probar-con-permiso|penetration test]], the owner of the system has given permission.

@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- compensa-una-medida
+- perdida-anual-esperada
+enunciado:
+  es: Cada fraude por correo le cuesta a la clínica 30 000 €, y pasa una vez cada dos años. Con un curso
+    para el personal y un segundo control de los pagos, cada uno costaría 6000 €, igual de a menudo. La
+    medida cuesta 5000 € al año. ¿Cuánto se gana al año con ella?
+  en: Each email fraud costs the clinic 30 000 €, and it happens once every two years. With training for
+    the staff and a second check on payments, each would cost 6000 €, just as often. The measure costs
+    5000 € a year. How much is gained per year with it?
+opciones:
+- texto:
+    es: 7000 €
+    en: 7000 €
+  correcta: true
+  porque:
+    es: Ahorra 12 000 € y cuesta 5000 €.
+    en: It saves 12 000 € and costs 5000 €.
+- texto:
+    es: 19 000 €
+    en: 19 000 €
+  porque:
+    es: Has restado el coste de un incidente entero, y pasa uno cada dos años.
+    en: You have used the cost of a whole incident, and one happens every two years.
+- texto:
+    es: 12 000 €
+    en: 12 000 €
+  porque:
+    es: Es lo que ahorra, sin restar lo que cuesta.
+    en: That is what it saves, without subtracting what it costs.
+- texto:
+    es: 10 000 €
+    en: 10 000 €
+  porque:
+    es: 'Falta restar lo que se sigue perdiendo: 3000 € al año.'
+    en: 'What is still lost has not been subtracted: 3000 € a year.'
+pistas:
+- es: Calcula la pérdida anual antes y después.
+  en: Work out the annual loss before and after.
+- es: Al ahorro, réstale lo que cuesta la medida.
+  en: From the saving, subtract what the measure costs.
+explicacion:
+  es: 'Antes: 30 000 × 0,5 = 15 000 €. Después: 6000 × 0,5 = 3000 €. Ahorra 12 000 € y cuesta 5000 €:
+    [[compensa-una-medida|compensa]], con 7000 € de ganancia.'
+  en: 'Before: 30 000 × 0,5 = 15 000 €. After: 6000 × 0,5 = 3000 €. It saves 12 000 € and costs 5000 €:
+    it is [[compensa-una-medida|worth it]], with a gain of 7000 €.'

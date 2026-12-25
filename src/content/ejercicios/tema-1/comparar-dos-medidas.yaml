@@ -1,0 +1,64 @@
+tipo: test
+dificultad: alta
+conceptos:
+- compensa-una-medida
+- riesgo
+enunciado:
+  es: 'Un riesgo cuesta ahora 10 000 € al año. Solo se puede elegir una medida. ¿Cuál conviene?
+
+
+    | Medida | Coste al año | Pérdida anual con ella |
+
+    |---|---|---|
+
+    | A | 1000 € | 7000 € |
+
+    | B | 4000 € | 2000 € |
+
+    | C | 9500 € | 0 € |'
+  en: 'A risk now costs 10 000 € a year. Only one measure can be chosen. Which is best?
+
+
+    | Measure | Cost per year | Annual loss with it |
+
+    |---|---|---|
+
+    | A | 1000 € | 7000 € |
+
+    | B | 4000 € | 2000 € |
+
+    | C | 9500 € | 0 € |'
+opciones:
+- texto:
+    es: A
+    en: A
+  porque:
+    es: Es la más barata, pero en total son 8000 €.
+    en: It is the cheapest, but in total it is 8000 €.
+- texto:
+    es: C
+    en: C
+  porque:
+    es: Quita todo el riesgo, pero cuesta 9500 €.
+    en: It removes all the risk, but costs 9500 €.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: No hacer nada cuesta 10 000 €.
+    en: Doing nothing costs 10 000 €.
+- texto:
+    es: B
+    en: B
+  correcta: true
+  porque:
+    es: Entre medida y pérdida, 6000 € al año.
+    en: Between measure and loss, 6000 € a year.
+pistas:
+- es: Suma lo que cuesta cada una y lo que se sigue perdiendo.
+  en: Add what each one costs and what is still lost.
+explicacion:
+  es: 'A: 8000 €. B: 6000 €. C: 9500 €. La mejor no es la más barata ni la que deja menos [[riesgo|riesgo]],
+    sino la que menos cuesta [[compensa-una-medida|en total]].'
+  en: 'A: 8000 €. B: 6000 €. C: 9500 €. The best is neither the cheapest nor the one that leaves least
+    [[riesgo|risk]], but the one that costs least [[compensa-una-medida|in total]].'

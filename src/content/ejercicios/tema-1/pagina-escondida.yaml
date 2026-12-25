@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- seguridad-por-oscuridad
+enunciado:
+  es: La página de administración de la web no tiene contraseña, pero está en una dirección que "nadie
+    conoce". ¿Qué problema hay?
+  en: The website's administration page has no password, but it is at an address "nobody knows". What
+    is the problem?
+opciones:
+- texto:
+    es: Que la dirección debería cambiarse cada mes
+    en: That the address should be changed every month
+  porque:
+    es: Seguiría siendo la única barrera.
+    en: It would still be the only barrier.
+- texto:
+    es: Si alguien descubre la dirección, no hay más defensa
+    en: If someone discovers the address, there is no other defence
+  correcta: true
+  porque:
+    es: Ocultar era la única barrera.
+    en: Hiding was the only barrier.
+- texto:
+    es: Que los pacientes no podrán encontrarla
+    en: That patients will not be able to find it
+  porque:
+    es: No tienen que entrar ahí.
+    en: They do not have to get in there.
+- texto:
+    es: Ninguno, mientras la dirección sea larga
+    en: None, as long as the address is long
+  porque:
+    es: Queda en el historial del navegador, en enlaces, en registros…
+    en: It stays in the browser history, in links, in logs…
+pistas:
+- es: ¿Qué queda el día que se sepa?
+  en: What is left the day it becomes known?
+explicacion:
+  es: 'Es [[seguridad-por-oscuridad|seguridad por oscuridad]]: puede sumar, pero hace falta una contraseña.'
+  en: 'It is [[seguridad-por-oscuridad|security through obscurity]]: it may add something, but a password
+    is needed.'

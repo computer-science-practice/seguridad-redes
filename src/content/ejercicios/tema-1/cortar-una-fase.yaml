@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fases-de-un-ataque
+enunciado:
+  es: Un intruso ya está en el ordenador de recepción. ¿Qué medida corta el ataque en la fase de movimiento
+    lateral?
+  en: An intruder is already in the reception computer. Which measure cuts the attack at the lateral movement
+    phase?
+opciones:
+- texto:
+    es: Filtrar los adjuntos de los correos que llegan
+    en: Filtering the attachments of incoming emails
+  porque:
+    es: Corta el acceso inicial, y ya está dentro.
+    en: It cuts initial access, and they are already in.
+- texto:
+    es: Quitar de la web los nombres de los empleados
+    en: Removing the employees' names from the website
+  porque:
+    es: Estorba el reconocimiento, que ya pasó.
+    en: It hinders reconnaissance, which is already over.
+- texto:
+    es: Tener copias de seguridad de los historiales
+    en: Having backups of the records
+  porque:
+    es: Reduce el daño del final, no impide moverse.
+    en: It reduces the final damage, it does not stop them moving.
+- texto:
+    es: Que recepción no pueda conectarse al servidor de ficheros
+    en: Not letting reception connect to the file server
+  correcta: true
+  porque:
+    es: El paso siguiente queda cerrado.
+    en: The next step is closed.
+pistas:
+- es: ¿Qué intentará hacer ahora?
+  en: What will they try to do now?
+explicacion:
+  es: Cada fase tiene sus defensas. Para cortar el [[fases-de-un-ataque|movimiento lateral]], limitar
+    qué equipo habla con cuál.
+  en: Each phase has its defences. To cut [[fases-de-un-ataque|lateral movement]], limit which computer
+    talks to which.

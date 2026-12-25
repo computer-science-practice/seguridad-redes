@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- perdida-anual-esperada
+enunciado:
+  es: Cada portátil perdido le cuesta a la clínica 6000 €, y se pierde uno cada dos años. ¿Cuál es la
+    pérdida anual esperada?
+  en: Each lost laptop costs the clinic 6000 €, and one is lost every two years. What is the annualised
+    loss expectancy?
+opciones:
+- texto:
+    es: 12 000 €
+    en: 12 000 €
+  porque:
+    es: 'Has multiplicado por 2: sería perder dos al año.'
+    en: 'You have multiplied by 2: that would be losing two a year.'
+- texto:
+    es: 1500 €
+    en: 1500 €
+  porque:
+    es: Has dividido dos veces entre 2.
+    en: You have divided by 2 twice.
+- texto:
+    es: 6000 €
+    en: 6000 €
+  porque:
+    es: Eso cuesta uno, no lo que toca cada año.
+    en: That is what one costs, not the share of each year.
+- texto:
+    es: 3000 €
+    en: 3000 €
+  correcta: true
+  porque:
+    es: 6000 × 0,5 veces al año.
+    en: 6000 × 0,5 times a year.
+pistas:
+- es: ¿Cuántos se pierden al año, de media?
+  en: How many are lost per year, on average?
+explicacion:
+  es: 'Uno cada dos años son 0,5 al año: la [[perdida-anual-esperada|pérdida anual]] es 6000 × 0,5 = 3000
+    €.'
+  en: 'One every two years is 0,5 a year: the [[perdida-anual-esperada|annual loss]] is 6000 × 0,5 = 3000
+    €.'

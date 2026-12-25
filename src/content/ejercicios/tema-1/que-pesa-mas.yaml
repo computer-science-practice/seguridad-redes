@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- disponibilidad
+- integridad
+- confidencialidad
+enunciado:
+  es: ¿En cuál de estos activos importa más la integridad que la confidencialidad?
+  en: In which of these assets does integrity matter more than confidentiality?
+opciones:
+- texto:
+    es: El horario de urgencias, publicado en la web
+    en: The emergency hours, published on the website
+  correcta: true
+  porque:
+    es: Es público, pero un cambio falso haría daño.
+    en: It is public, but a false change would do harm.
+- texto:
+    es: Las notas de una consulta de psicología
+    en: The notes of a psychology session
+  porque:
+    es: Que alguien las lea es el peor daño.
+    en: Someone reading them is the worst damage.
+- texto:
+    es: Los números de cuenta de las nóminas
+    en: The account numbers for the payroll
+  porque:
+    es: También hay que mantenerlos en secreto.
+    en: They also have to be kept secret.
+- texto:
+    es: Las contraseñas del personal
+    en: The staff's passwords
+  porque:
+    es: Lo primero es que nadie las vea.
+    en: The first thing is that nobody sees them.
+pistas:
+- es: Busca algo que ya puede ver todo el mundo.
+  en: Look for something everyone can already see.
+explicacion:
+  es: Si algo es público, la [[confidencialidad|confidencialidad]] no cuenta, y la [[integridad|integridad]]
+    sigue contando.
+  en: If something is public, [[confidencialidad|confidentiality]] does not count, and [[integridad|integrity]]
+    still does.

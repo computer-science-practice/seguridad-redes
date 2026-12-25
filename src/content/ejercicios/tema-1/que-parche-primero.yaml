@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- cvss
+- riesgo
+- parche
+enunciado:
+  es: 'Hay dos parches pendientes y tiempo para uno. ¿Cuál va primero?
+
+
+    | Fallo | CVSS | Dónde está |
+
+    |---|---|---|
+
+    | A | 9,8 | Un equipo de pruebas apagado y sin datos |
+
+    | B | 7,5 | La web de citas; ya hay quien lo usa para atacar |'
+  en: 'There are two patches pending and time for one. Which goes first?
+
+
+    | Flaw | CVSS | Where it is |
+
+    |---|---|---|
+
+    | A | 9,8 | A test computer, switched off and with no data |
+
+    | B | 7,5 | The appointments website; someone is already using it to attack |'
+opciones:
+- texto:
+    es: 'Da igual: los dos pasan de 7'
+    en: 'It does not matter: both are above 7'
+  porque:
+    es: El riesgo de los dos es muy distinto.
+    en: The risk of the two is very different.
+- texto:
+    es: A, porque es crítico y B solo alto
+    en: A, because it is critical and B only high
+  porque:
+    es: 'Es la misma idea: mira solo la gravedad.'
+    en: 'It is the same idea: it only looks at severity.'
+- texto:
+    es: A, porque su nota es más alta
+    en: A, because its score is higher
+  porque:
+    es: La nota no sabe dónde está el fallo.
+    en: The score does not know where the flaw is.
+- texto:
+    es: B, porque está expuesto y se está usando
+    en: B, because it is exposed and being used
+  correcta: true
+  porque:
+    es: Probabilidad e impacto son altos.
+    en: Probability and impact are high.
+pistas:
+- es: ¿Qué pasa si mañana alguien ataca cada uno?
+  en: What happens if someone attacks each one tomorrow?
+explicacion:
+  es: El [[cvss|CVSS]] mide el fallo; el [[riesgo|riesgo]] depende también de tu red.
+  en: '[[cvss|CVSS]] measures the flaw; the [[riesgo|risk]] also depends on your network.'

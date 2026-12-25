@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- compensa-una-medida
+- perdida-anual-esperada
+enunciado:
+  es: Un corte de la web cuesta 2000 €, y hay seis al año. Con una segunda conexión habría uno al año.
+    ¿Cuánto puede costar al año, como máximo, esa conexión para no perder dinero con ella?
+  en: A website outage costs 2000 €, and there are six a year. With a second connection there would be
+    one a year. What is the most that connection can cost per year without losing money on it?
+opciones:
+- texto:
+    es: 10 000 €
+    en: 10 000 €
+  correcta: true
+  porque:
+    es: 'Es justo lo que ahorra: cinco cortes.'
+    en: 'It is exactly what it saves: five outages.'
+- texto:
+    es: 14 000 €
+    en: 14 000 €
+  porque:
+    es: Has sumado el corte que queda en vez de restarlo.
+    en: You have added the remaining outage instead of subtracting it.
+- texto:
+    es: 2000 €
+    en: 2000 €
+  porque:
+    es: Es lo que cuesta un corte.
+    en: That is what one outage costs.
+- texto:
+    es: 12 000 €
+    en: 12 000 €
+  porque:
+    es: 'Sigue habiendo un corte al año: esos 2000 € no se ahorran.'
+    en: 'There is still one outage a year: those 2000 € are not saved.'
+pistas:
+- es: ¿Cuántos cortes se evita?
+  en: How many outages does it avoid?
+explicacion:
+  es: 'De 12 000 € al año se pasa a 2000 €. Ahorra 10 000 €: si cuesta más, no [[compensa-una-medida|compensa]].'
+  en: 'It goes from 12 000 € a year to 2000 €. It saves 10 000 €: if it costs more, it is not [[compensa-una-medida|worth
+    it]].'

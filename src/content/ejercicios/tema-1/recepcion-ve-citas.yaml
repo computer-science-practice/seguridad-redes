@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- minimo-privilegio
+enunciado:
+  es: En recepción se pueden ver las citas, pero no los diagnósticos. ¿Qué idea se está aplicando?
+  en: Reception can see the appointments, but not the diagnoses. Which idea is being applied?
+opciones:
+- texto:
+    es: Defensa en profundidad
+    en: Defence in depth
+  porque:
+    es: Esa pone varias barreras seguidas.
+    en: That one puts several barriers in a row.
+- texto:
+    es: Seguridad por oscuridad
+    en: Security through obscurity
+  porque:
+    es: Nadie oculta cómo funciona.
+    en: Nobody is hiding how it works.
+- texto:
+    es: Transferir el riesgo
+    en: Transferring the risk
+  porque:
+    es: Nadie más paga el daño.
+    en: Nobody else pays for the damage.
+- texto:
+    es: Mínimo privilegio
+    en: Least privilege
+  correcta: true
+  porque:
+    es: Cada uno, solo con lo que necesita.
+    en: Each person has only what they need.
+pistas:
+- es: ¿Para qué necesitaría recepción los diagnósticos?
+  en: What would reception need the diagnoses for?
+explicacion:
+  es: Con el [[minimo-privilegio|mínimo privilegio]], quien robe esa contraseña tampoco verá los diagnósticos.
+  en: With [[minimo-privilegio|least privilege]], whoever steals that password will not see the diagnoses
+    either.

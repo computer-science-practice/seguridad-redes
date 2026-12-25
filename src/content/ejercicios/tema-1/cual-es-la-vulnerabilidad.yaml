@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vulnerabilidad
+enunciado:
+  es: ¿Cuál de estas es una vulnerabilidad?
+  en: Which of these is a vulnerability?
+opciones:
+- texto:
+    es: Una banda que pide rescates por los datos
+    en: A gang that demands ransoms for data
+  porque:
+    es: Es una amenaza.
+    en: It is a threat.
+- texto:
+    es: Un servidor sin actualizar desde hace un año
+    en: A server that has not been updated for a year
+  correcta: true
+  porque:
+    es: Es una debilidad que alguien puede aprovechar.
+    en: It is a weakness someone can take advantage of.
+- texto:
+    es: Un intento de entrar en la web de citas
+    en: An attempt to get into the appointments website
+  porque:
+    es: Es un ataque.
+    en: It is an attack.
+- texto:
+    es: Los historiales de los pacientes de la clínica
+    en: The records of the clinic's patients
+  porque:
+    es: Son un activo.
+    en: They are an asset.
+pistas:
+- es: Busca la debilidad, no quién la usa.
+  en: Look for the weakness, not for who uses it.
+explicacion:
+  es: La [[vulnerabilidad|vulnerabilidad]] está en lo tuyo, y la puedes arreglar. La [[amenaza|amenaza]],
+    casi nunca.
+  en: The [[vulnerabilidad|vulnerability]] is in what is yours, and you can fix it. The [[amenaza|threat]],
+    hardly ever.

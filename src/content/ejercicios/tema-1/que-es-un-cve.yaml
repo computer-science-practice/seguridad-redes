@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cve
+enunciado:
+  es: ¿Para qué sirve un CVE, como CVE-2021-44228?
+  en: What is a CVE, such as CVE-2021-44228, for?
+opciones:
+- texto:
+    es: Para instalar el arreglo de ese fallo
+    en: To install the fix for that flaw
+  porque:
+    es: Eso lo hace un parche.
+    en: A patch does that.
+- texto:
+    es: Para que todos llamen igual al mismo fallo
+    en: So that everyone uses the same name for the same flaw
+  correcta: true
+  porque:
+    es: Es un identificador público.
+    en: It is a public identifier.
+- texto:
+    es: Para decir lo grave que es ese fallo
+    en: To say how serious that flaw is
+  porque:
+    es: De eso se ocupa el CVSS.
+    en: That is what CVSS is for.
+- texto:
+    es: Para guardar en secreto ese fallo
+    en: To keep that flaw secret
+  porque:
+    es: 'Al contrario: es público.'
+    en: 'On the contrary: it is public.'
+pistas:
+- es: Lleva un año y un número.
+  en: It has a year and a number.
+explicacion:
+  es: El [[cve|CVE]] es el nombre; el [[cvss|CVSS]], la gravedad.
+  en: The [[cve|CVE]] is the name; the [[cvss|CVSS]], the severity.

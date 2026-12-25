@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tratar-el-riesgo
+enunciado:
+  es: ¿En cuál de estos casos se está aceptando un riesgo como es debido?
+  en: In which of these cases is a risk being properly accepted?
+opciones:
+- texto:
+    es: Se anota que proteger una impresora vieja cuesta más que cambiarla si falla
+    en: It is noted down that protecting an old printer costs more than replacing it if it fails
+  correcta: true
+  porque:
+    es: Es una decisión, con su motivo y por escrito.
+    en: It is a decision, with its reason and in writing.
+- texto:
+    es: Nadie sabía que el servidor antiguo seguía conectado a la red
+    en: Nobody knew that the old server was still connected to the network
+  porque:
+    es: 'Es un olvido: ni se ha pensado.'
+    en: 'It is an oversight: nobody has even thought about it.'
+- texto:
+    es: Se instala un filtro de correo y quedan unos pocos sin parar
+    en: A mail filter is installed and a few still get through
+  porque:
+    es: Eso es reducirlo.
+    en: That is reducing it.
+- texto:
+    es: El técnico no instala un parche crítico porque le da pereza
+    en: The technician does not install a critical patch out of laziness
+  porque:
+    es: No es quien decide, ni hay un motivo.
+    en: It is not their decision, and there is no reason.
+pistas:
+- es: Aceptar es decidir.
+  en: Accepting is deciding.
+explicacion:
+  es: '[[tratar-el-riesgo|Aceptar]] vale cuando la medida cuesta más que el daño y alguien responde de
+    la decisión.'
+  en: '[[tratar-el-riesgo|Accepting]] is fine when the measure costs more than the damage and someone
+    answers for the decision.'

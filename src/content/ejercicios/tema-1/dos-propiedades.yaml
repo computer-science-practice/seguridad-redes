@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- integridad
+- disponibilidad
+enunciado:
+  es: Un programa malicioso cifra todos los historiales de la clínica. No los copia ni los envía a nadie.
+    ¿Qué se ha roto con seguridad?
+  en: A malicious program encrypts all the clinic's records. It does not copy them or send them to anyone.
+    What has definitely been broken?
+opciones:
+- texto:
+    es: Las tres, porque están cifrados
+    en: All three, because they are encrypted
+  porque:
+    es: Cifrar no los enseña a nadie; al revés.
+    en: Encrypting does not show them to anyone; quite the opposite.
+- texto:
+    es: La disponibilidad y la integridad
+    en: Availability and integrity
+  correcta: true
+  porque:
+    es: No se pueden usar, y los ficheros ya no son los que eran.
+    en: They cannot be used, and the files are no longer what they were.
+- texto:
+    es: La confidencialidad y la disponibilidad
+    en: Confidentiality and availability
+  porque:
+    es: Nadie de fuera los ha visto.
+    en: Nobody from outside has seen them.
+- texto:
+    es: La confidencialidad y la integridad
+    en: Confidentiality and integrity
+  porque:
+    es: Nadie los ha visto, y falta la más evidente.
+    en: Nobody has seen them, and the most obvious one is missing.
+pistas:
+- es: ¿Se pueden usar? ¿Son los de antes? ¿Los ha visto alguien?
+  en: Can they be used? Are they the same as before? Has anyone seen them?
+explicacion:
+  es: 'Se pierde la [[disponibilidad|disponibilidad]], y los ficheros han cambiado sin permiso: tampoco
+    hay [[integridad|integridad]].'
+  en: '[[disponibilidad|Availability]] is lost, and the files have been changed without permission: there
+    is no [[integridad|integrity]] either.'

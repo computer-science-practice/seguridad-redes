@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disponibilidad
+enunciado:
+  es: Una obra en la calle corta la fibra y la web de citas no funciona en toda la mañana. ¿Qué se ha
+    roto?
+  en: Roadworks cut the fibre and the appointments website does not work all morning. What has been broken?
+opciones:
+- texto:
+    es: La autenticidad
+    en: Authenticity
+  porque:
+    es: Nadie se ha hecho pasar por nadie.
+    en: Nobody has pretended to be anyone else.
+- texto:
+    es: La disponibilidad
+    en: Availability
+  correcta: true
+  porque:
+    es: El servicio no está cuando hace falta.
+    en: The service is not there when it is needed.
+- texto:
+    es: La confidencialidad
+    en: Confidentiality
+  porque:
+    es: Nadie ha visto los datos.
+    en: Nobody has seen the data.
+- texto:
+    es: La integridad
+    en: Integrity
+  porque:
+    es: Los datos siguen igual.
+    en: The data is still the same.
+pistas:
+- es: Los datos están bien, pero no se puede llegar a ellos.
+  en: The data is fine, but it cannot be reached.
+explicacion:
+  es: 'También cuentan los accidentes: la [[disponibilidad|disponibilidad]] no distingue entre una excavadora
+    y un ataque.'
+  en: 'Accidents count too: [[disponibilidad|availability]] does not tell a digger from an attack.'
