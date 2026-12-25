@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lo-que-no-para-dmarc
+- buzones-protegidos
+enunciado:
+  es: 'Un proveedor de la clínica sufre el robo de una cuenta. Desde ella llega a Marcos: "hemos cambiado
+    de banco". SPF, DKIM y DMARC pasan. ¿Qué lo para?'
+  en: 'One of the clinic''s suppliers has an account stolen. From it, Marcos receives: "we have changed
+    banks". SPF, DKIM and DMARC pass. What stops it?'
+opciones:
+- texto:
+    es: Comprobar que la firma DKIM es correcta
+    en: Checking that the DKIM signature is correct
+  porque:
+    es: Lo es.
+    en: It is.
+- texto:
+    es: Subir el DMARC de la clínica a `reject`
+    en: Raising the clinic's DMARC to `reject`
+  porque:
+    es: El dominio es del proveedor, y el correo es suyo.
+    en: The domain is the supplier's, and so is the email.
+- texto:
+    es: Llamar al proveedor al teléfono de siempre antes de cambiar la cuenta
+    en: Calling the supplier on the usual number before changing the account
+  correcta: true
+  porque:
+    es: Se comprueba por otro camino.
+    en: It is checked by another path.
+- texto:
+    es: Contestar al correo preguntando si es verdad
+    en: Replying to the email asking whether it is true
+  porque:
+    es: Contestaría el ladrón.
+    en: The thief would reply.
+pistas:
+- es: El correo es auténtico; quien escribe, no.
+  en: The email is authentic; the writer is not.
+explicacion:
+  es: Es el [[fraude-del-directivo|fraude]] más difícil de ver. [[lo-que-no-para-dmarc|La técnica]] acaba
+    y empieza la costumbre de comprobar.
+  en: It is the hardest [[fraude-del-directivo|fraud]] to see. [[lo-que-no-para-dmarc|Technology]] ends
+    and the habit of checking begins.

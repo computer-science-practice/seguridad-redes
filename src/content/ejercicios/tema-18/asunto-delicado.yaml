@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lo-que-no-tapa-el-cifrado-de-correo
+enunciado:
+  es: 'Un médico cifra un correo con S/MIME y pone de asunto "Resultado del análisis de Pilar: positivo".
+    ¿Qué problema hay?'
+  en: 'A doctor encrypts an email with S/MIME and sets the subject to "Pilar''s test result: positive".
+    What is the problem?'
+opciones:
+- texto:
+    es: El asunto suele ir sin cifrar
+    en: The subject usually goes unencrypted
+  correcta: true
+  porque:
+    es: Lo ve cualquier servidor del camino.
+    en: Any server on the way sees it.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Es un dato de salud a la vista.
+    en: It is health data in view.
+- texto:
+    es: El destinatario no podrá abrirlo
+    en: The recipient will not be able to open it
+  porque:
+    es: Podrá.
+    en: They will.
+- texto:
+    es: S/MIME no permite asuntos largos
+    en: S/MIME does not allow long subjects
+  porque:
+    es: No es un problema de tamaño.
+    en: It is not a matter of size.
+pistas:
+- es: ¿Qué parte del correo se cifra?
+  en: Which part of the email is encrypted?
+explicacion:
+  es: 'En el [[lo-que-no-tapa-el-cifrado-de-correo|asunto]], algo neutro: "Documento de la clínica".'
+  en: 'In the [[lo-que-no-tapa-el-cifrado-de-correo|subject]], something neutral: "Document from the clinic".'

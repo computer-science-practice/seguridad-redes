@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- efail
+enunciado:
+  es: Un programa de correo descifra un mensaje y carga solo una imagen cuya dirección, metida por el
+    atacante, contiene el texto descifrado. ¿Qué dos defensas lo evitan?
+  en: An email program decrypts a message and by itself loads an image whose address, inserted by the
+    attacker, contains the decrypted text. Which two defences prevent it?
+opciones:
+- texto:
+    es: Cifrar dos veces
+    en: Encrypting twice
+  porque:
+    es: El programa descifraría las dos.
+    en: The program would decrypt both.
+- texto:
+    es: Cifrado que detecte cambios y no cargar contenido de fuera
+    en: Encryption that detects changes and not loading outside content
+  correcta: true
+  porque:
+    es: Cada una bastaría.
+    en: Either would be enough.
+- texto:
+    es: SPF y DMARC
+    en: SPF and DMARC
+  porque:
+    es: Miran el remitente.
+    en: They look at the sender.
+- texto:
+    es: Una clave más larga y otro asunto
+    en: A longer key and another subject
+  porque:
+    es: La clave no se ha roto.
+    en: The key has not been broken.
+pistas:
+- es: ¿Cómo entra el cambio y por dónde sale el texto?
+  en: How does the change get in and where does the text get out?
+explicacion:
+  es: 'Es la idea de [[efail|EFAIL]]: quien descifra es el programa, y es él quien habla de más.'
+  en: 'That is the idea of [[efail|EFAIL]]: the program does the decrypting, and it is the one that says
+    too much.'

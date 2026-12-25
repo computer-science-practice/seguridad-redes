@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- desplegar-dmarc
+enunciado:
+  es: La clínica nunca ha tenido DMARC. ¿Con qué política empieza?
+  en: The clinic has never had DMARC. Which policy does it start with?
+opciones:
+- texto:
+    es: '`p=reject`, para no perder tiempo'
+    en: '`p=reject`, so as not to waste time'
+  porque:
+    es: Se perderían recordatorios y facturas.
+    en: Reminders and invoices would be lost.
+- texto:
+    es: '`p=quarantine`, sin dirección de informes'
+    en: '`p=quarantine`, with no report address'
+  porque:
+    es: Se iría a ciegas.
+    en: That would be going in blind.
+- texto:
+    es: 'Ninguna: basta con SPF'
+    en: 'None: SPF is enough'
+  porque:
+    es: SPF no mira el campo De.
+    en: SPF does not look at the From field.
+- texto:
+    es: '`p=none`, leyendo los informes'
+    en: '`p=none`, reading the reports'
+  correcta: true
+  porque:
+    es: Se descubren envíos legítimos olvidados.
+    en: Forgotten legitimate sending is discovered.
+pistas:
+- es: ¿Sabes seguro quién envía en tu nombre?
+  en: Do you know for certain who sends on your behalf?
+explicacion:
+  es: Se [[desplegar-dmarc|sube por pasos]], y sin quedarse para siempre en `none`, que no protege.
+  en: You [[desplegar-dmarc|go up in steps]], and do not stay on `none` for ever, as it does not protect.

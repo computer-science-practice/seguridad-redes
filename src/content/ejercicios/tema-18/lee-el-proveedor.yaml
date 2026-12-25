@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- correo-en-cada-tramo
+- correo-de-extremo-a-extremo
+enunciado:
+  es: Todos los servidores usan TLS y el mensaje no va cifrado con S/MIME ni OpenPGP. ¿Quién puede leerlo,
+    además de los dos interesados?
+  en: All the servers use TLS and the message is not encrypted with S/MIME or OpenPGP. Who can read it,
+    besides the two people concerned?
+opciones:
+- texto:
+    es: Nadie
+    en: Nobody
+  porque:
+    es: TLS acaba en cada servidor.
+    en: TLS ends at each server.
+- texto:
+    es: La Wi-Fi de la cafetería
+    en: The café's Wi-Fi
+  porque:
+    es: Ese tramo va con TLS.
+    en: That stretch goes with TLS.
+- texto:
+    es: Los routers de Internet
+    en: The Internet's routers
+  porque:
+    es: Ven TLS.
+    en: They see TLS.
+- texto:
+    es: Los proveedores de correo de los dos
+    en: Both people's email providers
+  correcta: true
+  porque:
+    es: En sus servidores está sin cifrar.
+    en: On their servers it is unencrypted.
+pistas:
+- es: ¿Dónde se descifra y se vuelve a cifrar?
+  en: Where is it decrypted and encrypted again?
+explicacion:
+  es: TLS protege [[correo-en-cada-tramo|cada tramo]]; el cifrado de extremo a extremo, todo el camino.
+  en: TLS protects [[correo-en-cada-tramo|each stretch]]; end-to-end encryption, the whole way.

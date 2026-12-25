@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-un-registro-spf
+enunciado:
+  es: Un correo con sobre de `clinicaolmeda.example` llega desde 198.51.100.70. ¿Qué dice SPF?
+  en: An email with a `clinicaolmeda.example` envelope arrives from 198.51.100.70. What does SPF say?
+figura:
+  codigo:
+    es: 'clinicaolmeda.example  v=spf1 ip4:203.0.113.10 include:_spf.envios.example -all
+
+      _spf.envios.example    v=spf1 ip4:198.51.100.64/28 -all'
+    en: 'clinicaolmeda.example  v=spf1 ip4:203.0.113.10 include:_spf.envios.example -all
+
+      _spf.envios.example    v=spf1 ip4:198.51.100.64/28 -all'
+opciones:
+- texto:
+    es: Falla, porque no es 203.0.113.10
+    en: It fails, because it is not 203.0.113.10
+  porque:
+    es: Hay que seguir leyendo.
+    en: You have to keep reading.
+- texto:
+    es: No se sabe sin mirar DKIM
+    en: It is not known without looking at DKIM
+  porque:
+    es: SPF no depende de DKIM.
+    en: SPF does not depend on DKIM.
+- texto:
+    es: Pasa, por el `include`
+    en: It passes, through the `include`
+  correcta: true
+  porque:
+    es: /28 va de .64 a .79.
+    en: /28 goes from .64 to .79.
+- texto:
+    es: Falla, por el `-all` del segundo registro
+    en: It fails, because of the second record's `-all`
+  porque:
+    es: Antes coincide `ip4`.
+    en: '`ip4` matches first.'
+pistas:
+- es: ¿Qué direcciones hay en 198.51.100.64/28?
+  en: Which addresses are there in 198.51.100.64/28?
+explicacion:
+  es: 'Son 16: de .64 a .79. Al leer un [[leer-un-registro-spf|registro SPF]], vale lo primero que coincide.'
+  en: 'There are 16: from .64 to .79. On reading an [[leer-un-registro-spf|SPF record]], the first match
+    counts.'

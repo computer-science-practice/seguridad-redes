@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-los-resultados
+- alineacion
+enunciado:
+  es: ¿Qué se deduce de esta cabecera, puesta por el servidor de la clínica?
+  en: What can be deduced from this header, put there by the clinic's server?
+figura:
+  codigo:
+    es: 'spf=pass smtp.mailfrom=ofertas.example;
+
+      dkim=pass header.d=ofertas.example;
+
+      dmarc=fail header.from=clinicaolmeda.example'
+    en: 'spf=pass smtp.mailfrom=ofertas.example;
+
+      dkim=pass header.d=ofertas.example;
+
+      dmarc=fail header.from=clinicaolmeda.example'
+opciones:
+- texto:
+    es: Lo envió `ofertas.example` fingiendo ser la clínica
+    en: '`ofertas.example` sent it pretending to be the clinic'
+  correcta: true
+  porque:
+    es: Ningún dominio aprobado coincide con el De.
+    en: No approved domain matches the From.
+- texto:
+    es: 'Lo envió la clínica: dos de tres pasan'
+    en: 'The clinic sent it: two out of three pass'
+  porque:
+    es: No es una votación.
+    en: It is not a vote.
+- texto:
+    es: La firma DKIM está rota
+    en: The DKIM signature is broken
+  porque:
+    es: Es correcta, pero de otro.
+    en: It is correct, but someone else's.
+- texto:
+    es: El correo se reenvió
+    en: The email was forwarded
+  porque:
+    es: Entonces fallaría SPF.
+    en: Then SPF would fail.
+pistas:
+- es: ¿Para qué dominio pasa cada una?
+  en: For which domain does each pass?
+explicacion:
+  es: Falta la [[alineacion|alineación]]. Es lo primero que se mira al [[leer-los-resultados|leer los
+    resultados]].
+  en: '[[alineacion|Alignment]] is missing. It is the first thing to look at when [[leer-los-resultados|reading
+    the results]].'

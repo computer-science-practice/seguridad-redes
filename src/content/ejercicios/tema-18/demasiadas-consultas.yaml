@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- limites-de-spf
+enunciado:
+  es: Un registro SPF tiene `mx` y cuatro `include`. Cada uno de esos cuatro dominios lleva otros dos
+    `include`, que ya solo tienen direcciones. Contando una consulta por `mx` y por cada `include`, ¿cuántas
+    hacen falta para recorrerlo todo?
+  en: An SPF record has `mx` and four `include`s. Each of those four domains has another two `include`s,
+    which only have addresses. Counting one lookup for `mx` and for each `include`, how many are needed
+    to go through it all?
+opciones:
+- texto:
+    es: '13'
+    en: '13'
+  correcta: true
+  porque:
+    es: 1 + 4 + 8.
+    en: 1 + 4 + 8.
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: Faltan los de dentro.
+    en: The inner ones are missing.
+- texto:
+    es: '12'
+    en: '12'
+  porque:
+    es: Falta `mx`.
+    en: '`mx` is missing.'
+- texto:
+    es: '10'
+    en: '10'
+  porque:
+    es: Ese es el máximo permitido.
+    en: That is the maximum allowed.
+pistas:
+- es: Los `include` de dentro también cuentan.
+  en: The inner `include`s count too.
+explicacion:
+  es: 'Son 13, más de 10: SPF da error. Hay que [[limites-de-spf|quitar servicios]] que ya no se usen
+    o poner sus direcciones.'
+  en: 'That is 13, more than 10: SPF gives an error. [[limites-de-spf|Services no longer used]] have to
+    be removed, or their addresses put in.'

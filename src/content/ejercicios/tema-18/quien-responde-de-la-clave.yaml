@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- s-mime
+- openpgp
+enunciado:
+  es: ¿Cuál es la diferencia principal entre S/MIME y OpenPGP?
+  en: What is the main difference between S/MIME and OpenPGP?
+opciones:
+- texto:
+    es: S/MIME no usa claves públicas
+    en: S/MIME does not use public keys
+  porque:
+    es: Las usa.
+    en: It does.
+- texto:
+    es: S/MIME firma y OpenPGP solo cifra
+    en: S/MIME signs and OpenPGP only encrypts
+  porque:
+    es: Los dos hacen las dos cosas.
+    en: Both do both.
+- texto:
+    es: OpenPGP va entre servidores
+    en: OpenPGP goes between servers
+  porque:
+    es: Los dos son de extremo a extremo.
+    en: Both are end to end.
+- texto:
+    es: En S/MIME, una autoridad dice de quién es cada clave; en OpenPGP, lo compruebas tú
+    en: In S/MIME, an authority says whose each key is; in OpenPGP, you check it
+  correcta: true
+  porque:
+    es: Cambia en quién se confía.
+    en: Whom you trust changes.
+pistas:
+- es: ¿Quién avala las claves?
+  en: Who vouches for the keys?
+explicacion:
+  es: Los dos cifran bien; se diferencian en el reparto de claves. Y [[openpgp|OpenPGP]] y [[s-mime|S/MIME]]
+    no se entienden entre ellos.
+  en: Both encrypt well; they differ in how keys are shared out. And [[openpgp|OpenPGP]] and [[s-mime|S/MIME]]
+    do not understand each other.

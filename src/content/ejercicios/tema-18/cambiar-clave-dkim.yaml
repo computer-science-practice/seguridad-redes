@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-una-firma-dkim
+- dkim
+enunciado:
+  es: Se quiere cambiar la clave DKIM sin que falle ningún correo. ¿Qué orden es el correcto?
+  en: The DKIM key is to be changed without any email failing. Which order is right?
+opciones:
+- texto:
+    es: Publicar la nueva con otro selector, firmar con ella y retirar la vieja días después
+    en: Publish the new one with another selector, sign with it and withdraw the old one days later
+  correcta: true
+  porque:
+    es: Los correos en camino aún usan la vieja.
+    en: Emails on their way still use the old one.
+- texto:
+    es: Borrar la vieja, publicar la nueva y firmar
+    en: Delete the old one, publish the new one and sign
+  porque:
+    es: Los que están en camino fallarían.
+    en: Those on their way would fail.
+- texto:
+    es: Firmar con la nueva y publicarla después
+    en: Sign with the new one and publish it afterwards
+  porque:
+    es: Nadie podría comprobar las primeras.
+    en: Nobody could check the first ones.
+- texto:
+    es: Cambiar la clave sin cambiar el selector
+    en: Change the key without changing the selector
+  porque:
+    es: Las copias en caché del DNS darían error.
+    en: The DNS's cached copies would give an error.
+pistas:
+- es: Un correo puede tardar días en entregarse.
+  en: An email can take days to be delivered.
+explicacion:
+  es: Los [[leer-una-firma-dkim|selectores]] existen para eso.
+  en: That is what [[leer-una-firma-dkim|selectors]] exist for.

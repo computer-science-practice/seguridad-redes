@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- limites-de-dkim
+enunciado:
+  es: Un correo de estafa lleva una firma DKIM correcta. ¿Es una contradicción?
+  en: A scam email carries a correct DKIM signature. Is that a contradiction?
+opciones:
+- texto:
+    es: 'Sí: habrá robado la clave de la clínica'
+    en: 'Yes: they must have stolen the clinic''s key'
+  porque:
+    es: No le hace falta.
+    en: They do not need to.
+- texto:
+    es: 'No: el estafador firma con su propio dominio'
+    en: 'No: the fraudster signs with their own domain'
+  correcta: true
+  porque:
+    es: La firma dice quién, no si es honrado.
+    en: The signature says who, not whether they are honest.
+- texto:
+    es: 'No: DKIM no comprueba nada'
+    en: 'No: DKIM checks nothing'
+  porque:
+    es: Comprueba que ese dominio lo firmó.
+    en: It checks that that domain signed it.
+- texto:
+    es: 'Sí: DKIM solo lo dan las autoridades'
+    en: 'Yes: only the authorities grant DKIM'
+  porque:
+    es: Cada dominio publica su clave.
+    en: Each domain publishes its key.
+pistas:
+- es: ¿Quién puede tener un dominio?
+  en: Who can have a domain?
+explicacion:
+  es: Pasa lo mismo que con el candado de la web. DKIM tiene [[limites-de-dkim|ese límite]].
+  en: The same happens as with the web's padlock. DKIM has [[limites-de-dkim|that limit]].

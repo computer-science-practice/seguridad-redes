@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- spf
+enunciado:
+  es: ¿Qué publica un dominio con SPF?
+  en: What does a domain publish with SPF?
+opciones:
+- texto:
+    es: La contraseña del servidor
+    en: The server's password
+  porque:
+    es: Nunca.
+    en: Never.
+- texto:
+    es: Las direcciones de correo de sus empleados
+    en: Its employees' email addresses
+  porque:
+    es: Sería un regalo para los estafadores.
+    en: That would be a gift to fraudsters.
+- texto:
+    es: Una firma de cada mensaje
+    en: A signature of each message
+  porque:
+    es: Eso es DKIM, y va en el mensaje.
+    en: That is DKIM, and it goes in the message.
+- texto:
+    es: Las direcciones IP que pueden enviar en su nombre
+    en: The IP addresses that may send on its behalf
+  correcta: true
+  porque:
+    es: Quien recibe las compara.
+    en: The receiver compares them.
+pistas:
+- es: Es una lista de permitidos.
+  en: It is a list of what is allowed.
+explicacion:
+  es: '[[spf|SPF]] lo mira el servidor que recibe, no el que envía.'
+  en: '[[spf|SPF]] is looked at by the receiving server, not the sending one.'

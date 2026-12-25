@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- alineacion
+- dmarc
+enunciado:
+  es: El campo De es `clinicaolmeda.example`. SPF pasa para `correo.clinicaolmeda.example` y DKIM falla.
+    ¿Qué dice DMARC?
+  en: The From field is `clinicaolmeda.example`. SPF passes for `correo.clinicaolmeda.example` and DKIM
+    fails. What does DMARC say?
+opciones:
+- texto:
+    es: Pasa en el modo normal y falla en el estricto
+    en: It passes in normal mode and fails in strict mode
+  correcta: true
+  porque:
+    es: Son de la misma organización, pero no iguales.
+    en: They are from the same organisation, but not equal.
+- texto:
+    es: Pasa en los dos
+    en: It passes in both
+  porque:
+    es: El estricto exige el mismo nombre.
+    en: Strict mode demands the same name.
+- texto:
+    es: Pasa solo en el estricto
+    en: It passes only in strict mode
+  porque:
+    es: Al revés.
+    en: The other way round.
+- texto:
+    es: Falla en los dos, porque DKIM falla
+    en: It fails in both, because DKIM fails
+  porque:
+    es: Basta con uno de los dos.
+    en: One of the two is enough.
+pistas:
+- es: ¿Qué pide cada modo?
+  en: What does each mode ask?
+explicacion:
+  es: El modo normal suele bastar. El estricto protege si [[alineacion|algún subdominio]] lo lleva otra
+    empresa.
+  en: Normal mode is usually enough. Strict mode protects if [[alineacion|some subdomain]] is run by another
+    company.

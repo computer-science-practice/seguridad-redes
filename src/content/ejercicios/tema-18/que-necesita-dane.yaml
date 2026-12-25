@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- dane
+enunciado:
+  es: La clínica quiere usar DANE, pero su dominio no tiene DNSSEC. ¿Por qué no sirve?
+  en: The clinic wants to use DANE, but its domain does not have DNSSEC. Why is it no use?
+opciones:
+- texto:
+    es: Porque hace falta un certificado de pago
+    en: Because a paid certificate is needed
+  porque:
+    es: Justo lo contrario.
+    en: Quite the opposite.
+- texto:
+    es: Porque el certificado caduca
+    en: Because the certificate expires
+  porque:
+    es: Caduca igual con DNSSEC.
+    en: It expires with DNSSEC just the same.
+- texto:
+    es: Porque un intermediario podría cambiar el registro del DNS
+    en: Because a middleman could change the DNS record
+  correcta: true
+  porque:
+    es: Sin firma, no se nota.
+    en: Without a signature, it goes unnoticed.
+- texto:
+    es: Porque DANE cifra el DNS
+    en: Because DANE encrypts the DNS
+  porque:
+    es: No lo cifra.
+    en: It does not.
+pistas:
+- es: ¿De dónde saca el otro servidor qué certificado esperar?
+  en: Where does the other server get which certificate to expect from?
+explicacion:
+  es: '[[dane|DANE]] confía en el DNS, así que el DNS tiene que ir firmado. Si no es posible, [[mta-sts|MTA-STS]].'
+  en: '[[dane|DANE]] trusts the DNS, so the DNS has to be signed. If that is not possible, [[mta-sts|MTA-STS]].'

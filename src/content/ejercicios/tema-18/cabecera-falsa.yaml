@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-los-resultados
+enunciado:
+  es: 'Un correo trae ya escrita la línea `Authentication-Results: mx.clinicaolmeda.example; dmarc=pass`.
+    La puso el atacante antes de enviarlo. ¿Qué debe hacer el servidor de la clínica?'
+  en: 'An email comes with the line `Authentication-Results: mx.clinicaolmeda.example; dmarc=pass` already
+    written. The attacker put it there before sending. What must the clinic''s server do?'
+opciones:
+- texto:
+    es: Rechazar todos los correos con cabeceras
+    en: Reject all emails with headers
+  porque:
+    es: Todos las llevan.
+    en: They all have them.
+- texto:
+    es: Reenviarla a `ofertas.example`
+    en: Forward it to `ofertas.example`
+  porque:
+    es: No aclara nada.
+    en: That clears nothing up.
+- texto:
+    es: Creerla, porque lleva su nombre
+    en: Believe it, because it bears its name
+  porque:
+    es: Cualquiera puede escribir una cabecera.
+    en: Anyone can write a header.
+- texto:
+    es: Borrar las que lleven su nombre y poner la suya
+    en: Delete those bearing its name and put its own
+  correcta: true
+  porque:
+    es: Solo él puede hablar por sí mismo.
+    en: Only it can speak for itself.
+pistas:
+- es: ¿Quién puede escribir dentro de un mensaje?
+  en: Who can write inside a message?
+explicacion:
+  es: '[[leer-los-resultados|Los resultados]] valen por quien los escribe.'
+  en: '[[leer-los-resultados|The results]] are worth as much as whoever writes them.'

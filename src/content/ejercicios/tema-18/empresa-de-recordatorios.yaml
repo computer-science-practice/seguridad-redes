@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- alineacion
+- dkim
+enunciado:
+  es: La empresa de recordatorios envía con sobre `rebotes.envios.example`, firma con `d=envios.example`
+    y pone de remitente `citas@clinicaolmeda.example`. SPF y DKIM pasan. DMARC falla. ¿Qué se cambia?
+  en: The reminders company sends with the envelope `rebotes.envios.example`, signs with `d=envios.example`
+    and sets the sender to `citas@clinicaolmeda.example`. SPF and DKIM pass. DMARC fails. What is changed?
+opciones:
+- texto:
+    es: Añadir su IP al SPF de la clínica
+    en: Adding its IP to the clinic's SPF
+  porque:
+    es: El sobre sigue siendo de otro dominio.
+    en: The envelope is still another domain's.
+- texto:
+    es: Poner `p=reject`
+    en: Setting `p=reject`
+  porque:
+    es: Se rechazarían los recordatorios.
+    en: The reminders would be rejected.
+- texto:
+    es: Que firme con `d=clinicaolmeda.example` y una clave publicada por la clínica
+    en: It signs with `d=clinicaolmeda.example` and a key published by the clinic
+  correcta: true
+  porque:
+    es: Entonces DKIM coincide con el De.
+    en: Then DKIM matches the From.
+- texto:
+    es: 'Nada: con SPF y DKIM basta'
+    en: 'Nothing: SPF and DKIM are enough'
+  porque:
+    es: Pasan para otro dominio.
+    en: They pass for another domain.
+pistas:
+- es: ¿Qué dominio se compara con el del campo De?
+  en: Which domain is compared with the From field's?
+explicacion:
+  es: Es lo típico que sale en los informes. La clínica publica un selector para esa empresa, y así hay
+    [[alineacion|alineación]].
+  en: It is the typical thing that turns up in the reports. The clinic publishes a selector for that company,
+    and so there is [[alineacion|alignment]].

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-un-registro-spf
+- politica-dmarc
+enunciado:
+  es: La clínica compra `clinicaolmeda-citas.example` solo para que no lo use otro. No enviará correo
+    nunca. ¿Qué publica?
+  en: The clinic buys `clinicaolmeda-citas.example` only so that nobody else uses it. It will never send
+    email. What does it publish?
+opciones:
+- texto:
+    es: 'Nada: si no envía, no hace falta'
+    en: 'Nothing: if it does not send, there is no need'
+  porque:
+    es: Otro podría enviar con ese nombre.
+    en: Someone else could send with that name.
+- texto:
+    es: '`v=spf1 -all` y DMARC con `p=reject`'
+    en: '`v=spf1 -all` and DMARC with `p=reject`'
+  correcta: true
+  porque:
+    es: Nadie está autorizado, y se dice qué hacer.
+    en: Nobody is authorised, and it says what to do.
+- texto:
+    es: Solo una clave DKIM
+    en: Only a DKIM key
+  porque:
+    es: No hay nada que firmar.
+    en: There is nothing to sign.
+- texto:
+    es: '`v=spf1 +all` y DMARC con `p=none`'
+    en: '`v=spf1 +all` and DMARC with `p=none`'
+  porque:
+    es: Es abrirlo a todos.
+    en: That is opening it to everyone.
+pistas:
+- es: ¿Cuántas direcciones pueden enviar?
+  en: How many addresses may send?
+explicacion:
+  es: 'Aquí no hace falta ir por pasos: no hay envíos legítimos que perder. Es el [[leer-un-registro-spf|registro]]
+    más corto.'
+  en: 'Here there is no need to go in steps: there is no legitimate sending to lose. It is the shortest
+    [[leer-un-registro-spf|record]].'

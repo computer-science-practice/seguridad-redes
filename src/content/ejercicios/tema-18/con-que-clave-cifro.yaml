@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- correo-de-extremo-a-extremo
+enunciado:
+  es: Pilar quiere mandar a Sonia un correo que solo ella pueda leer. ¿Con qué clave se protege?
+  en: Pilar wants to send Sonia an email that only Sonia can read. With which key is it protected?
+opciones:
+- texto:
+    es: Con la pública de Sonia
+    en: With Sonia's public one
+  correcta: true
+  porque:
+    es: Solo su privada lo abre.
+    en: Only her private one opens it.
+- texto:
+    es: Con la privada de Sonia
+    en: With Sonia's private one
+  porque:
+    es: Pilar no la tiene, ni debe.
+    en: Pilar does not have it, nor should she.
+- texto:
+    es: Con la pública de Pilar
+    en: With Pilar's public one
+  porque:
+    es: Solo lo abriría Pilar.
+    en: Only Pilar would open it.
+- texto:
+    es: Con la privada de Pilar
+    en: With Pilar's private one
+  porque:
+    es: Esa es para firmar.
+    en: That one is for signing.
+pistas:
+- es: ¿Qué clave tiene solo Sonia?
+  en: Which key does only Sonia have?
+explicacion:
+  es: Y Pilar [[correo-de-extremo-a-extremo|firma]] con la suya privada, para que Sonia sepa que es ella.
+  en: And Pilar [[correo-de-extremo-a-extremo|signs]] with her own private one, so that Sonia knows it
+    is her.

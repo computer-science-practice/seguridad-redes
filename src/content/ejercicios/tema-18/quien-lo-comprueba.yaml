@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- correo-sin-autenticar
+enunciado:
+  es: ¿Por qué alguien puede mandar un correo con la dirección de la directora sin saber su contraseña?
+  en: Why can someone send an email with the director's address without knowing her password?
+opciones:
+- texto:
+    es: Porque el correo va cifrado
+    en: Because email is encrypted
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Porque su buzón está abierto
+    en: Because her mailbox is open
+  porque:
+    es: No ha entrado en él.
+    en: They have not got into it.
+- texto:
+    es: Porque las contraseñas de correo son cortas
+    en: Because email passwords are short
+  porque:
+    es: No hace falta ninguna.
+    en: None is needed.
+- texto:
+    es: Porque el protocolo acepta el remitente que se le diga
+    en: Because the protocol accepts whatever sender it is told
+  correcta: true
+  porque:
+    es: No lo comprueba.
+    en: It does not check it.
+pistas:
+- es: Piensa en el remite de una carta.
+  en: Think of the sender's name on a letter.
+explicacion:
+  es: '[[correo-sin-autenticar|SMTP]] es de una época en la que todos se conocían.'
+  en: '[[correo-sin-autenticar|SMTP]] is from a time when everyone knew each other.'

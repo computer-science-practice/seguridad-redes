@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dkim
+- limites-de-spf
+enunciado:
+  es: Un paciente reenvía automáticamente su correo a otro buzón. ¿Qué comprobación del mensaje de la
+    clínica sigue pasando en el segundo?
+  en: A patient automatically forwards their email to another mailbox. Which check on the clinic's message
+    still passes at the second one?
+opciones:
+- texto:
+    es: SPF, siempre
+    en: SPF, always
+  porque:
+    es: Ahora entrega otra IP.
+    en: Another IP is now delivering.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: La firma sigue siendo buena.
+    en: The signature is still good.
+- texto:
+    es: DKIM, si nadie ha cambiado el mensaje
+    en: DKIM, if nobody has changed the message
+  correcta: true
+  porque:
+    es: La firma va dentro.
+    en: The signature goes inside.
+- texto:
+    es: Las dos
+    en: Both
+  porque:
+    es: SPF compara la IP que entrega.
+    en: SPF compares the IP that delivers.
+pistas:
+- es: '¿Qué cambia con el reenvío: el contenido o quién lo entrega?'
+  en: 'What changes on forwarding: the content or who delivers it?'
+explicacion:
+  es: Por eso se ponen los dos. [[dkim|DKIM]] cubre lo que a [[limites-de-spf|SPF]] se le escapa.
+  en: That is why both are set up. [[dkim|DKIM]] covers what escapes [[limites-de-spf|SPF]].

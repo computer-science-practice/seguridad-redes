@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- filtro-de-correo
+- lo-que-no-para-dmarc
+enunciado:
+  es: 'Llega un correo: nombre "Directora Olmeda", dirección `dir.olmeda@correogratis.example`, DMARC
+    pasa, sin adjuntos: "¿estás libre? necesito un favor". ¿Qué medida ayuda más a Marcos?'
+  en: 'An email arrives: name "Director Olmeda", address `dir.olmeda@correogratis.example`, DMARC passes,
+    no attachments: "are you free? I need a favour". Which measure helps Marcos most?'
+opciones:
+- texto:
+    es: Que el filtro marque que viene de fuera con el nombre de alguien de la clínica
+    en: The filter marking that it comes from outside with the name of someone at the clinic
+  correcta: true
+  porque:
+    es: Es la única señal rara.
+    en: It is the only odd signal.
+- texto:
+    es: Bloquear los correos sin adjuntos
+    en: Blocking emails without attachments
+  porque:
+    es: Bloquearía casi todo.
+    en: That would block almost everything.
+- texto:
+    es: Subir DMARC a `reject`
+    en: Raising DMARC to `reject`
+  porque:
+    es: El dominio no es de la clínica.
+    en: The domain is not the clinic's.
+- texto:
+    es: Un antivirus mejor
+    en: A better antivirus
+  porque:
+    es: No hay fichero.
+    en: There is no file.
+pistas:
+- es: '¿Qué no encaja: la firma, el fichero o el nombre?'
+  en: 'What does not fit: the signature, the file or the name?'
+explicacion:
+  es: El [[filtro-de-correo|filtro]] junta señales que por separado parecen normales.
+  en: The [[filtro-de-correo|filter]] gathers signals that look normal on their own.

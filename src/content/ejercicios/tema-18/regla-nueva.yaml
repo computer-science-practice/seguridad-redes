@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- buzones-protegidos
+enunciado:
+  es: En el buzón de Marcos aparece una regla que reenvía a una dirección de fuera todo lo que contenga
+    "factura". Él no la ha puesto. ¿Qué significa?
+  en: A rule appears in Marcos's mailbox forwarding everything containing "invoice" to an outside address.
+    He did not set it. What does it mean?
+opciones:
+- texto:
+    es: Que el filtro de correo funciona
+    en: That the email filter works
+  porque:
+    es: No crea reglas en los buzones.
+    en: It does not create rules in mailboxes.
+- texto:
+    es: Que alguien ha entrado en su cuenta
+    en: That someone has got into his account
+  correcta: true
+  porque:
+    es: Y prepara un fraude con facturas.
+    en: And is preparing an invoice fraud.
+- texto:
+    es: Que DMARC está en cuarentena
+    en: That DMARC is on quarantine
+  porque:
+    es: No toca los buzones.
+    en: It does not touch mailboxes.
+- texto:
+    es: Que el buzón está lleno
+    en: That the mailbox is full
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+pistas:
+- es: ¿Quién puede crear una regla?
+  en: Who can create a rule?
+explicacion:
+  es: 'Cambiar la contraseña no basta: hay que [[buzones-protegidos|borrar la regla]] y cerrar las sesiones.'
+  en: 'Changing the password is not enough: the [[buzones-protegidos|rule has to be deleted]] and the
+    sessions closed.'

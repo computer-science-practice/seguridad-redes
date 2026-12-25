@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-ser-un-repetidor
+enunciado:
+  es: Alguien de fuera se conecta al servidor de la clínica, sin entrar con ninguna cuenta, y pide enviar
+    un correo a `tienda.example`. ¿Qué debe hacer el servidor?
+  en: Someone from outside connects to the clinic's server, without logging in to any account, and asks
+    to send an email to `tienda.example`. What must the server do?
+opciones:
+- texto:
+    es: Guardarlo en el buzón de Marcos
+    en: Save it in Marcos's mailbox
+  porque:
+    es: No es para él.
+    en: It is not for him.
+- texto:
+    es: Enviarlo si pasa SPF
+    en: Send it if it passes SPF
+  porque:
+    es: SPF no da permiso para usar tu servidor.
+    en: SPF gives no permission to use your server.
+- texto:
+    es: Enviarlo, para ser un buen vecino
+    en: Send it, to be a good neighbour
+  porque:
+    es: En horas mandaría correo basura.
+    en: Within hours it would be sending spam.
+- texto:
+    es: Rechazarlo
+    en: Reject it
+  correcta: true
+  porque:
+    es: No es para la clínica ni de alguien suyo.
+    en: It is not for the clinic nor from one of its people.
+pistas:
+- es: ¿Es para tu dominio? ¿Es de tu gente?
+  en: Is it for your domain? Is it from your people?
+explicacion:
+  es: Un [[no-ser-un-repetidor|repetidor abierto]] acaba en las listas negras, y entonces tampoco llegan
+    tus correos.
+  en: An [[no-ser-un-repetidor|open relay]] ends up on the blacklists, and then your emails do not arrive
+    either.

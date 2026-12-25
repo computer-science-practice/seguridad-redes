@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lo-que-no-para-dmarc
+enunciado:
+  es: La clínica tiene DMARC con `p=reject`. Llega un correo de `clinica-olmeda.example` pidiendo un pago.
+    ¿Lo para DMARC?
+  en: The clinic has DMARC with `p=reject`. An email arrives from `clinica-olmeda.example` asking for
+    a payment. Does DMARC stop it?
+opciones:
+- texto:
+    es: 'No: DMARC solo mira los adjuntos'
+    en: 'No: DMARC only looks at attachments'
+  porque:
+    es: Mira dominios.
+    en: It looks at domains.
+- texto:
+    es: 'Sí: se parece demasiado'
+    en: 'Yes: it is too similar'
+  porque:
+    es: DMARC no compara parecidos.
+    en: DMARC does not compare likenesses.
+- texto:
+    es: 'No: es otro dominio, con sus propios registros'
+    en: 'No: it is another domain, with its own records'
+  correcta: true
+  porque:
+    es: Puede pasar todas las comprobaciones.
+    en: It can pass all the checks.
+- texto:
+    es: 'Sí: `p=reject` rechaza todo lo de fuera'
+    en: 'Yes: `p=reject` rejects everything from outside'
+  porque:
+    es: Solo lo que finge ser tu dominio.
+    en: Only what pretends to be your domain.
+pistas:
+- es: ¿Qué dominio protege el registro de la clínica?
+  en: Which domain does the clinic's record protect?
+explicacion:
+  es: Contra eso ayudan [[filtro-de-correo|el filtro]] y mirar con calma. DMARC tiene [[lo-que-no-para-dmarc|sus
+    límites]].
+  en: Against that, [[filtro-de-correo|the filter]] and looking calmly help. DMARC has [[lo-que-no-para-dmarc|its
+    limits]].

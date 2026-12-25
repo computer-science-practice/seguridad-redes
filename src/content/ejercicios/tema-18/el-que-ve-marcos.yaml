@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dos-remitentes
+enunciado:
+  es: ¿Qué remitente ve Marcos en su programa de correo?
+  en: Which sender does Marcos see in his email program?
+opciones:
+- texto:
+    es: El del campo De
+    en: The From field one
+  correcta: true
+  porque:
+    es: Va dentro del mensaje.
+    en: It goes inside the message.
+- texto:
+    es: El del sobre
+    en: The envelope one
+  porque:
+    es: Solo lo usan los servidores.
+    en: Only servers use it.
+- texto:
+    es: El selector de DKIM
+    en: The DKIM selector
+  porque:
+    es: Es el nombre de una clave.
+    en: That is the name of a key.
+- texto:
+    es: La dirección IP del servidor
+    en: The server's IP address
+  porque:
+    es: Está en las cabeceras, pero no se enseña.
+    en: It is in the headers, but is not shown.
+pistas:
+- es: Uno es para los servidores y otro para las personas.
+  en: One is for servers and the other for people.
+explicacion:
+  es: Por eso DMARC mira [[dos-remitentes|el campo De]].
+  en: That is why DMARC looks at [[dos-remitentes|the From field]].

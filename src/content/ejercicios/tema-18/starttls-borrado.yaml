@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- tls-entre-servidores
+- mta-sts
+enunciado:
+  es: Un intermediario borra el aviso de STARTTLS entre dos servidores de correo. Sin MTA-STS ni DANE,
+    ¿qué hace normalmente el que envía?
+  en: A middleman deletes the STARTTLS notice between two mail servers. Without MTA-STS or DANE, what
+    does the sender normally do?
+opciones:
+- texto:
+    es: Entregar el correo sin cifrar
+    en: Deliver the email unencrypted
+  correcta: true
+  porque:
+    es: Cree que el otro no sabe TLS.
+    en: It believes the other does not know TLS.
+- texto:
+    es: Usar el puerto 443
+    en: Use port 443
+  porque:
+    es: Entre servidores va por el 25.
+    en: Between servers it goes over 25.
+- texto:
+    es: Avisar a la persona y parar
+    en: Warn the person and stop
+  porque:
+    es: No hay nadie mirando.
+    en: Nobody is watching.
+- texto:
+    es: Pasar a S/MIME
+    en: Switch to S/MIME
+  porque:
+    es: Eso se hace en el ordenador, antes.
+    en: That is done on the computer, beforehand.
+pistas:
+- es: '¿Qué se prefiere: que llegue o que vaya cifrado?'
+  en: 'What is preferred: that it arrives or that it is encrypted?'
+explicacion:
+  es: '[[mta-sts|MTA-STS]] cambia esa preferencia: sin TLS bueno, no se entrega. Sin él, el cifrado [[tls-entre-servidores|es
+    voluntario]].'
+  en: '[[mta-sts|MTA-STS]] changes that preference: without good TLS, it is not delivered. Without it,
+    encryption [[tls-entre-servidores|is voluntary]].'

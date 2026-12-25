@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- politica-dmarc
+- limites-de-dkim
+enunciado:
+  es: Una médica escribe a una lista de correo que añade un pie y lo reparte desde su servidor, con el
+    De original. El dominio de la clínica tiene `p=reject`. ¿Qué pasa?
+  en: A doctor writes to a mailing list that adds a footer and sends it out from its server, with the
+    original From. The clinic's domain has `p=reject`. What happens?
+opciones:
+- texto:
+    es: Fallan SPF y DKIM, y a algunos suscriptores no les llega
+    en: SPF and DKIM fail, and some subscribers do not get it
+  correcta: true
+  porque:
+    es: Cambia la IP y cambia el contenido.
+    en: The IP changes and the content changes.
+- texto:
+    es: La lista pasa a ser un repetidor abierto
+    en: The list becomes an open relay
+  porque:
+    es: 'No: reparte solo a sus suscriptores.'
+    en: 'No: it only sends to its subscribers.'
+- texto:
+    es: Solo falla SPF, así que DMARC pasa
+    en: Only SPF fails, so DMARC passes
+  porque:
+    es: El pie rompe también la firma.
+    en: The footer breaks the signature too.
+- texto:
+    es: Llega a todos, porque la lista es honrada
+    en: It reaches everyone, because the list is honest
+  porque:
+    es: Las comprobaciones no saben eso.
+    en: The checks do not know that.
+pistas:
+- es: Mira qué cambia y qué comprobación depende de ello.
+  en: Look at what changes and which check depends on it.
+explicacion:
+  es: Muchas listas cambian el De para evitarlo. Por eso la norma aconseja [[politica-dmarc|no rechazar]]
+    solo por DMARC.
+  en: Many lists change the From to avoid it. That is why the standard advises [[politica-dmarc|not rejecting]]
+    because of DMARC alone.

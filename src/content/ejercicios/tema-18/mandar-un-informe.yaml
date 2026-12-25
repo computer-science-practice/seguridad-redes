@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- por-que-casi-nadie-cifra
+- correo-de-extremo-a-extremo
+enunciado:
+  es: La clínica tiene que enviar resultados a dos mil pacientes que no saben qué es una clave pública.
+    ¿Qué solución es realista?
+  en: The clinic has to send results to two thousand patients who do not know what a public key is. Which
+    solution is realistic?
+opciones:
+- texto:
+    es: S/MIME obligatorio para todos
+    en: Compulsory S/MIME for everyone
+  porque:
+    es: Habría que dar y explicar dos mil certificados.
+    en: Two thousand certificates would have to be given out and explained.
+- texto:
+    es: Un fichero con contraseña y la contraseña en el mismo correo
+    en: A file with a password and the password in the same email
+  porque:
+    es: Quien lea uno lee la otra.
+    en: Whoever reads one reads the other.
+- texto:
+    es: Un aviso por correo sin datos, y el resultado en un portal con entrada segura
+    en: A notice by email without data, and the result on a portal with secure login
+  correcta: true
+  porque:
+    es: El dato no viaja por correo.
+    en: The data does not travel by email.
+- texto:
+    es: El resultado en el correo, porque hay TLS
+    en: The result in the email, because there is TLS
+  porque:
+    es: Los proveedores lo verían, y no siempre hay TLS.
+    en: Providers would see it, and there is not always TLS.
+pistas:
+- es: ¿Qué sabe hacer ya cada paciente?
+  en: What does each patient already know how to do?
+explicacion:
+  es: La seguridad que nadie usa no protege. A veces la mejor respuesta es [[por-que-casi-nadie-cifra|no
+    usar el correo]] para eso.
+  en: Security nobody uses does not protect. Sometimes the best answer is [[por-que-casi-nadie-cifra|not
+    using email]] for it.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-un-registro-spf
+enunciado:
+  es: ¿Cuál de estos registros SPF es un error grave?
+  en: Which of these SPF records is a serious mistake?
+opciones:
+- texto:
+    es: '`v=spf1 -all`'
+    en: '`v=spf1 -all`'
+  porque:
+    es: Es correcto si el dominio no envía correo.
+    en: It is correct if the domain does not send email.
+- texto:
+    es: '`v=spf1 mx -all`'
+    en: '`v=spf1 mx -all`'
+  porque:
+    es: Autoriza a los servidores que reciben su correo.
+    en: It authorises the servers that receive its email.
+- texto:
+    es: '`v=spf1 ip4:203.0.113.10 +all`'
+    en: '`v=spf1 ip4:203.0.113.10 +all`'
+  correcta: true
+  porque:
+    es: Autoriza a todo Internet.
+    en: It authorises the whole Internet.
+- texto:
+    es: '`v=spf1 ip4:203.0.113.10 ~all`'
+    en: '`v=spf1 ip4:203.0.113.10 ~all`'
+  porque:
+    es: Marca el resto como sospechoso.
+    en: It marks the rest as suspicious.
+pistas:
+- es: Mira el signo que va delante de `all`.
+  en: Look at the sign in front of `all`.
+explicacion:
+  es: Con `+all`, [[leer-un-registro-spf|SPF]] dice que sí a cualquiera.
+  en: With `+all`, [[leer-un-registro-spf|SPF]] says yes to anyone.

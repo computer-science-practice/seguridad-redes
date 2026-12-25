@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-una-firma-dkim
+enunciado:
+  es: Un mensaje lleva `d=clinicaolmeda.example; s=2026b`. ¿Qué nombre se consulta en el DNS para comprobar
+    la firma?
+  en: A message carries `d=clinicaolmeda.example; s=2026b`. Which name is looked up in the DNS to check
+    the signature?
+opciones:
+- texto:
+    es: '`2026b.clinicaolmeda.example`'
+    en: '`2026b.clinicaolmeda.example`'
+  porque:
+    es: Falta `_domainkey`.
+    en: '`_domainkey` is missing.'
+- texto:
+    es: '`_dmarc.clinicaolmeda.example`'
+    en: '`_dmarc.clinicaolmeda.example`'
+  porque:
+    es: Ahí está la política DMARC.
+    en: That is where the DMARC policy is.
+- texto:
+    es: '`2026b._domainkey.clinicaolmeda.example`'
+    en: '`2026b._domainkey.clinicaolmeda.example`'
+  correcta: true
+  porque:
+    es: Selector, `_domainkey` y dominio.
+    en: Selector, `_domainkey` and domain.
+- texto:
+    es: '`clinicaolmeda.example`'
+    en: '`clinicaolmeda.example`'
+  porque:
+    es: Ahí está SPF.
+    en: That is where SPF is.
+pistas:
+- es: El selector va delante.
+  en: The selector goes in front.
+explicacion:
+  es: Con otro [[leer-una-firma-dkim|selector]] se publica la clave nueva antes de usarla.
+  en: With another [[leer-una-firma-dkim|selector]] the new key is published before being used.
