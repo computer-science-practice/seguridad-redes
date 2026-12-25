@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- detectar-una-denegacion
+- ataque-a-la-aplicacion
+enunciado:
+  es: La línea va al 10 %, el procesador de la base de datos, al 100 %. Una sola página, la búsqueda sin
+    filtros, recibe el 95 % de las peticiones, desde 300 direcciones. ¿Qué conviene hacer primero?
+  en: The line is at 10%, the database's processor, at 100%. A single page, the search with no filters,
+    receives 95% of the requests, from 300 addresses. What is it best to do first?
+opciones:
+- texto:
+    es: Pedir al proveedor un agujero negro para la web
+    en: Asking the provider for a black hole for the website
+  porque:
+    es: Dejaría la web sin servicio.
+    en: It would leave the website without service.
+- texto:
+    es: Activar las cookies SYN en el servidor web
+    en: Turning on SYN cookies on the web server
+  porque:
+    es: Las conexiones se completan bien.
+    en: The connections are completed properly.
+- texto:
+    es: Contratar una línea a Internet más rápida
+    en: Getting a faster Internet line
+  porque:
+    es: La línea está casi vacía.
+    en: The line is almost empty.
+- texto:
+    es: Limitar esa búsqueda por cliente y exigir un filtro
+    en: Limiting that search per client and requiring a filter
+  correcta: true
+  porque:
+    es: Va directo al recurso agotado.
+    en: It goes straight to the exhausted resource.
+pistas:
+- es: ¿Qué se agota y quién lo agota?
+  en: What is being exhausted and what is exhausting it?
+explicacion:
+  es: 'Es un [[ataque-a-la-aplicacion|ataque a la aplicación]]: se abarata la petición cara y se limita
+    quién la hace.'
+  en: 'It is an [[ataque-a-la-aplicacion|attack on the application]]: the expensive request is made cheaper
+    and who makes it is limited.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuantos-syn-bastan
+enunciado:
+  es: Un servidor guarda 6000 conexiones a medias durante 60 segundos. Se cambia a 9000 conexiones y 15
+    segundos. ¿Por cuánto se multiplican los SYN por segundo que necesita el atacante?
+  en: A server keeps 6000 half-open connections for 60 seconds. It is changed to 9000 connections and
+    15 seconds. By how much are the SYNs per second the attacker needs multiplied?
+opciones:
+- texto:
+    es: Por 600
+    en: By 600
+  porque:
+    es: Son los SYN por segundo de después, no las veces.
+    en: Those are the SYNs per second afterwards, not the number of times.
+- texto:
+    es: Por 4
+    en: By 4
+  porque:
+    es: Falta contar que la lista también es más larga.
+    en: You have not counted that the list is longer too.
+- texto:
+    es: Por 1,5
+    en: By 1,5
+  porque:
+    es: Falta contar que se guardan menos tiempo.
+    en: You have not counted that they are kept for less time.
+- texto:
+    es: Por 6
+    en: By 6
+  correcta: true
+  porque:
+    es: De 100 a 600 por segundo.
+    en: From 100 to 600 per second.
+pistas:
+- es: Calcula los SYN por segundo antes y después.
+  en: Work out the SYNs per second before and after.
+explicacion:
+  es: '6000 / 60 = 100 y 9000 / 15 = 600: seis veces más. Ayuda, pero 600 [[cuantos-syn-bastan|SYN por
+    segundo]] siguen siendo muy pocos para una botnet.'
+  en: '6000 / 60 = 100 and 9000 / 15 = 600: six times more. It helps, but 600 [[cuantos-syn-bastan|SYNs
+    per second]] are still very few for a botnet.'

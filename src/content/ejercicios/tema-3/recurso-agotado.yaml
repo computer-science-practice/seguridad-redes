@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- agotar-un-recurso
+enunciado:
+  es: Una web tiene la línea casi vacía y el procesador al 100 %, por miles de búsquedas. ¿Qué recurso
+    se ha agotado?
+  en: A website has its line almost empty and its processor at 100%, because of thousands of searches.
+    Which resource has been exhausted?
+opciones:
+- texto:
+    es: Las direcciones IP
+    en: The IP addresses
+  porque:
+    es: No tienen que ver.
+    en: They have nothing to do with it.
+- texto:
+    es: El espacio en el disco
+    en: The disk space
+  porque:
+    es: Buscar no lo llena.
+    en: Searching does not fill it.
+- texto:
+    es: La conexión a Internet
+    en: The Internet connection
+  porque:
+    es: Está casi vacía.
+    en: It is almost empty.
+- texto:
+    es: El procesador
+    en: The processor
+  correcta: true
+  porque:
+    es: Es lo que está al máximo.
+    en: It is the one at its maximum.
+pistas:
+- es: Con agotar uno basta.
+  en: Exhausting one is enough.
+explicacion:
+  es: Mirar [[agotar-un-recurso|qué recurso se agota]] dice qué ataque es y dónde pararlo.
+  en: Looking at [[agotar-un-recurso|which resource is exhausted]] tells you which attack it is and where
+    to stop it.

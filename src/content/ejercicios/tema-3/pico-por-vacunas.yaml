@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- avalancha-legitima
+enunciado:
+  es: La clínica anuncia vacunas gratis en la radio y la web se cae por exceso de visitas. ¿Qué ha pasado?
+  en: The clinic announces free vaccines on the radio and the website goes down from too many visits.
+    What has happened?
+opciones:
+- texto:
+    es: Una avalancha legítima
+    en: A legitimate rush
+  correcta: true
+  porque:
+    es: Son pacientes de verdad, y se sabe el motivo.
+    en: They are real patients, and the reason is known.
+- texto:
+    es: Un ataque de reflexión
+    en: A reflection attack
+  porque:
+    es: Nadie ha falsificado direcciones.
+    en: Nobody has forged addresses.
+- texto:
+    es: Un robo de datos
+    en: A data theft
+  porque:
+    es: No falta ningún dato.
+    en: No data is missing.
+- texto:
+    es: Un ataque de una botnet
+    en: An attack by a botnet
+  porque:
+    es: Son personas que quieren cita.
+    en: They are people who want an appointment.
+pistas:
+- es: ¿Hay un motivo para tanta gente?
+  en: Is there a reason for so many people?
+explicacion:
+  es: Una [[avalancha-legitima|avalancha legítima]] también tira el servicio, pero no hay un atacante.
+  en: A [[avalancha-legitima|legitimate rush]] also brings the service down, but there is no attacker.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-ser-parte-del-ataque
+enunciado:
+  es: ¿Qué medida de la clínica protege sobre todo a otros, y no a ella?
+  en: Which of the clinic's measures protects mainly others, and not the clinic itself?
+opciones:
+- texto:
+    es: Hacer copias de seguridad cada noche
+    en: Making backups every night
+  porque:
+    es: Protege sus propios datos.
+    en: It protects its own data.
+- texto:
+    es: Que su DNS no conteste a desconocidos
+    en: Its DNS server not answering strangers
+  correcta: true
+  porque:
+    es: Así no se usa para atacar a nadie.
+    en: That way it is not used to attack anyone.
+- texto:
+    es: Limitar las búsquedas por cliente en su web
+    en: Limiting searches per client on its website
+  porque:
+    es: Protege su propio procesador.
+    en: It protects its own processor.
+- texto:
+    es: Contratar un centro de limpieza
+    en: Hiring a scrubbing centre
+  porque:
+    es: Protege su propia línea.
+    en: It protects its own line.
+pistas:
+- es: ¿Con cuál no notaría ninguna diferencia?
+  en: With which one would it notice no difference?
+explicacion:
+  es: Es [[no-ser-parte-del-ataque|no ser parte del ataque]]. Si todas las redes lo hicieran, la reflexión
+    casi desaparecería.
+  en: It is [[no-ser-parte-del-ataque|not being part of the attack]]. If every network did it, reflection
+    would almost disappear.

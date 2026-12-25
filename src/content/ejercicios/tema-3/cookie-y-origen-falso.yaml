@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cookies-syn
+- suplantacion-ip
+enunciado:
+  es: Con cookies SYN activadas, un atacante manda un SYN con origen falso y, a ciegas, el ACK del tercer
+    paso. ¿Por qué no se crea la conexión?
+  en: With SYN cookies turned on, an attacker sends a SYN with a false source and, blindly, the ACK of
+    the third step. Why is the connection not created?
+opciones:
+- texto:
+    es: Porque el servidor tiene apuntado que esa dirección es falsa
+    en: Because the server has noted down that the address is false
+  porque:
+    es: No apunta nada, ni sabe que es falsa.
+    en: It notes nothing down, nor does it know it is false.
+- texto:
+    es: Porque las cookies SYN no dejan abrir ninguna conexión nueva
+    en: Because SYN cookies do not let any new connection open
+  porque:
+    es: Las de verdad se abren con normalidad.
+    en: Real ones open as normal.
+- texto:
+    es: Porque el ACK tiene que llevar un número que el atacante no ha visto
+    en: Because the ACK has to carry a number the attacker has not seen
+  correcta: true
+  porque:
+    es: El SYN-ACK fue a la dirección falsa.
+    en: The SYN-ACK went to the false address.
+- texto:
+    es: Porque el ACK de un atacante lleva siempre una marca especial
+    en: Because an attacker's ACK always carries a special mark
+  porque:
+    es: No hay ninguna marca así.
+    en: There is no such mark.
+pistas:
+- es: ¿Qué comprueba el servidor en el tercer paso?
+  en: What does the server check in the third step?
+explicacion:
+  es: Vuelve a calcular la [[cookies-syn|cookie]] y la compara con el ACK. Acertar 32 bits a ciegas es
+    casi imposible.
+  en: It works out the [[cookies-syn|cookie]] again and compares it with the ACK. Getting 32 bits right
+    blindly is almost impossible.

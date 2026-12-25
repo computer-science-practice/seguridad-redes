@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- denegacion-de-servicio
+enunciado:
+  es: ¿Qué propiedad rompe un ataque de denegación de servicio?
+  en: Which property does a denial-of-service attack break?
+opciones:
+- texto:
+    es: La confidencialidad
+    en: Confidentiality
+  porque:
+    es: Nadie lee nada que no deba.
+    en: Nobody reads anything they should not.
+- texto:
+    es: La disponibilidad
+    en: Availability
+  correcta: true
+  porque:
+    es: El servicio no está cuando hace falta.
+    en: The service is not there when it is needed.
+- texto:
+    es: La integridad
+    en: Integrity
+  porque:
+    es: Los datos no cambian.
+    en: The data does not change.
+- texto:
+    es: La autenticidad
+    en: Authenticity
+  porque:
+    es: No busca hacerse pasar por el servicio.
+    en: It is not trying to pass itself off as the service.
+pistas:
+- es: El servidor tiene todos sus datos, pero nadie llega a ellos.
+  en: The server has all its data, but nobody can reach it.
+explicacion:
+  es: 'La [[denegacion-de-servicio|denegación de servicio]] no roba ni cambia nada: deja sin servicio.'
+  en: '[[denegacion-de-servicio|Denial of service]] does not steal or change anything: it leaves you without
+    the service.'

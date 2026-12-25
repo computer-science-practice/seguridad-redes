@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conexiones-lentas
+enunciado:
+  es: Un servidor atiende como mucho a 200 clientes a la vez. Un atacante abre 200 conexiones y manda
+    unos bytes cada diez segundos, sin acabar nunca. ¿Qué ataque es?
+  en: A server handles at most 200 clients at once. An attacker opens 200 connections and sends a few
+    bytes every ten seconds, never finishing. Which attack is it?
+opciones:
+- texto:
+    es: Amplificación
+    en: Amplification
+  porque:
+    es: No hay terceros que respondan por él.
+    en: There are no third parties answering for them.
+- texto:
+    es: Conexiones lentas
+    en: Slow connections
+  correcta: true
+  porque:
+    es: Ocupan todos los sitios sin apenas tráfico.
+    en: They take up all the places with hardly any traffic.
+- texto:
+    es: Ping de la muerte
+    en: Ping of death
+  porque:
+    es: Ese usa un paquete mal construido.
+    en: That one uses a badly built packet.
+- texto:
+    es: Inundación SYN
+    en: SYN flood
+  porque:
+    es: Aquí las conexiones sí se abren del todo.
+    en: Here the connections are fully opened.
+pistas:
+- es: La línea está casi vacía.
+  en: The line is almost empty.
+explicacion:
+  es: 'Se evita con un tiempo máximo para recibir la petición: [[conexiones-lentas|conexiones lentas]].'
+  en: 'It is prevented with a maximum time to receive the request: [[conexiones-lentas|slow connections]].'

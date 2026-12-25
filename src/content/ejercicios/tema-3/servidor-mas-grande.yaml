@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- parar-antes-de-la-linea
+enunciado:
+  es: Un ataque de 40 Gbit/s llena la línea de 1 Gbit/s de la clínica. ¿Qué ayuda?
+  en: A 40 Gbit/s attack fills the clinic's 1 Gbit/s line. What helps?
+opciones:
+- texto:
+    es: Tirar los paquetes malos en el router de la clínica
+    en: Dropping the bad packets at the clinic's router
+  porque:
+    es: Cuando llegan ahí, ya han llenado la línea.
+    en: When they get there, they have already filled the line.
+- texto:
+    es: Poner un servidor web con el doble de procesadores
+    en: Installing a web server with twice the processors
+  porque:
+    es: El problema es la línea, no el servidor.
+    en: The problem is the line, not the server.
+- texto:
+    es: Activar las cookies SYN en el servidor web
+    en: Turning on SYN cookies on the web server
+  porque:
+    es: Protegen la lista de conexiones, no la línea.
+    en: They protect the list of connections, not the line.
+- texto:
+    es: Que un centro de limpieza filtre el tráfico antes de que llegue
+    en: A scrubbing centre filtering the traffic before it arrives
+  correcta: true
+  porque:
+    es: Tiene línea de sobra para recibirlo.
+    en: It has more than enough line to receive it.
+pistas:
+- es: ¿Dónde está el atasco?
+  en: Where is the jam?
+explicacion:
+  es: Si se llena la línea, hay que [[parar-antes-de-la-linea|parar antes]], donde sí cabe.
+  en: If the line fills up, it has to be [[parar-antes-de-la-linea|stopped earlier]], where it does fit.

@@ -1,0 +1,60 @@
+tipo: test
+dificultad: media
+conceptos:
+- reflexion
+- amplificacion
+enunciado:
+  es: La clínica, 203.0.113.10, no ha hecho ninguna pregunta de DNS y recibe miles de paquetes como estos.
+    ¿Qué ataque es?
+  en: The clinic, 203.0.113.10, has not asked any DNS question and receives thousands of packets like
+    these. Which attack is it?
+figura:
+  codigo:
+    es: '09:00:01  192.0.2.53:53    > 203.0.113.10:41022  UDP 3012 bytes
+
+      09:00:01  192.0.2.117:53   > 203.0.113.10:41022  UDP 2988 bytes
+
+      09:00:01  198.51.100.4:53  > 203.0.113.10:41022  UDP 3040 bytes
+
+      09:00:01  198.51.100.80:53 > 203.0.113.10:41022  UDP 3012 bytes
+
+      '
+    en: '09:00:01  192.0.2.53:53    > 203.0.113.10:41022  UDP 3012 bytes
+
+      09:00:01  192.0.2.117:53   > 203.0.113.10:41022  UDP 2988 bytes
+
+      09:00:01  198.51.100.4:53  > 203.0.113.10:41022  UDP 3040 bytes
+
+      09:00:01  198.51.100.80:53 > 203.0.113.10:41022  UDP 3012 bytes'
+opciones:
+- texto:
+    es: Envenenamiento de la caché de DNS
+    en: DNS cache poisoning
+  porque:
+    es: No busca que se guarde nada, sino llenar la línea.
+    en: It is not trying to get anything kept, but to fill the line.
+- texto:
+    es: Conexiones lentas
+    en: Slow connections
+  porque:
+    es: UDP no abre conexiones.
+    en: UDP does not open connections.
+- texto:
+    es: Inundación SYN
+    en: SYN flood
+  porque:
+    es: 'Es UDP: no hay SYN.'
+    en: 'It is UDP: there are no SYNs.'
+- texto:
+    es: Reflexión con servidores DNS
+    en: Reflection with DNS servers
+  correcta: true
+  porque:
+    es: Son respuestas (puerto de origen 53) que nadie pidió.
+    en: They are answers (source port 53) nobody asked for.
+pistas:
+- es: El puerto de origen es el 53. ¿Quién ha preguntado?
+  en: The source port is 53. Who asked?
+explicacion:
+  es: 'Alguien preguntó con la dirección de la clínica: es [[reflexion|reflexión]].'
+  en: 'Someone asked with the clinic''s address: it is [[reflexion|reflection]].'

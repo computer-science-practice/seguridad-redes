@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- avalancha-legitima
+- detectar-una-denegacion
+enunciado:
+  es: ¿Qué dato apunta más a un ataque que a una avalancha legítima?
+  en: Which fact points more to an attack than to a legitimate rush?
+opciones:
+- texto:
+    es: Las visitas han subido después de salir en las noticias
+    en: Visits have gone up after appearing in the news
+  porque:
+    es: Hay un motivo conocido.
+    en: There is a known reason.
+- texto:
+    es: La web va más lenta para todo el mundo
+    en: The website is slower for everyone
+  porque:
+    es: Pasa en los dos casos.
+    en: It happens in both cases.
+- texto:
+    es: Los visitantes entran en la portada y siguen a otras páginas
+    en: Visitors come in through the home page and go on to others
+  porque:
+    es: Es lo que hacen las personas.
+    en: That is what people do.
+- texto:
+    es: Todos los clientes piden la misma página cada 2 segundos exactos
+    en: All the clients ask for the same page every 2 seconds exactly
+  correcta: true
+  porque:
+    es: Así se comporta un programa, no una persona.
+    en: That is how a program behaves, not a person.
+pistas:
+- es: ¿Qué no haría una persona?
+  en: What would a person not do?
+explicacion:
+  es: Una [[avalancha-legitima|avalancha]] tiene un motivo y un comportamiento variado.
+  en: A [[avalancha-legitima|rush]] has a reason and varied behaviour.

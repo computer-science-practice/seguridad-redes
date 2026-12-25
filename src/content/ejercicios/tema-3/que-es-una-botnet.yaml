@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- botnet
+enunciado:
+  es: ¿Qué es una botnet?
+  en: What is a botnet?
+opciones:
+- texto:
+    es: Una red de servidores que reparte una web
+    en: A network of servers that spreads a website
+  porque:
+    es: Eso es una red de distribución.
+    en: That is a distribution network.
+- texto:
+    es: Equipos infectados que obedecen a un atacante
+    en: Infected computers that obey an attacker
+  correcta: true
+  porque:
+    es: Sus dueños no lo saben.
+    en: Their owners do not know.
+- texto:
+    es: Un programa que detecta y frena los ataques
+    en: A program that detects and stops attacks
+  porque:
+    es: Es quien ataca.
+    en: It is the one attacking.
+- texto:
+    es: Voluntarios que prueban la seguridad de otros
+    en: Volunteers who test other people's security
+  porque:
+    es: Los dueños no han dado permiso.
+    en: The owners have not given permission.
+pistas:
+- es: '*Bot* viene de robot.'
+  en: '*Bot* comes from robot.'
+explicacion:
+  es: En una [[botnet|botnet]] hay ordenadores, y también cámaras y routers sin actualizar.
+  en: In a [[botnet|botnet]] there are computers, and also cameras and routers that have not been updated.

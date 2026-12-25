@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- agujero-negro
+enunciado:
+  es: El proveedor tira todo el tráfico hacia la dirección de la web atacada. ¿Qué consigue?
+  en: The provider drops all the traffic to the address of the attacked website. What does that achieve?
+opciones:
+- texto:
+    es: Que la web vuelva a funcionar con normalidad
+    en: The website working normally again
+  porque:
+    es: Tampoco llegan los usuarios.
+    en: The users do not get through either.
+- texto:
+    es: Que solo se pierda el tráfico del atacante
+    en: Only the attacker's traffic being lost
+  porque:
+    es: Se pierde todo, el bueno también.
+    en: Everything is lost, the good traffic too.
+- texto:
+    es: Salvar el resto de la red, pero no la web
+    en: Saving the rest of the network, but not the website
+  correcta: true
+  porque:
+    es: La web sigue sin funcionar.
+    en: The website still does not work.
+- texto:
+    es: Que el atacante pierda su botnet
+    en: The attacker losing their botnet
+  porque:
+    es: La botnet sigue igual.
+    en: The botnet stays the same.
+pistas:
+- es: Se tira todo.
+  en: Everything is dropped.
+explicacion:
+  es: 'El [[agujero-negro|agujero negro]] es el último recurso: el atacante consigue lo que quería, pero
+    solo en esa dirección.'
+  en: 'The [[agujero-negro|black hole]] is the last resort: the attacker gets what they wanted, but only
+    at that address.'

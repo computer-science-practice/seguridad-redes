@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- limitar-el-ritmo
+enunciado:
+  es: Un cubo de fichas tiene un tope de 8 y recibe 1 por segundo. Un cliente gasta las 8, espera 20 segundos
+    y manda 12 peticiones de golpe. ¿Cuántas de esas 12 se aceptan?
+  en: A token bucket has a limit of 8 and receives 1 per second. A client spends all 8, waits 20 seconds
+    and sends 12 requests at once. How many of those 12 are accepted?
+opciones:
+- texto:
+    es: '8'
+    en: '8'
+  correcta: true
+  porque:
+    es: El cubo no guarda más que su tope.
+    en: The bucket does not hold more than its limit.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Eso es lo que entra cada segundo.
+    en: That is what goes in each second.
+- texto:
+    es: '12'
+    en: '12'
+  porque:
+    es: Han caído 20 fichas, pero no caben.
+    en: 20 tokens have fallen, but they do not fit.
+- texto:
+    es: '20'
+    en: '20'
+  porque:
+    es: Solo ha hecho 12 peticiones.
+    en: They have only made 12 requests.
+pistas:
+- es: ¿Cabe todo lo que cae en 20 segundos?
+  en: Does everything that falls in 20 seconds fit?
+explicacion:
+  es: 'El tope manda: esperar mucho no da derecho a un acelerón mayor. Así funciona el [[limitar-el-ritmo|cubo
+    de fichas]].'
+  en: 'The limit rules: waiting a long time does not entitle you to a bigger burst. That is how the [[limitar-el-ritmo|token
+    bucket]] works.'

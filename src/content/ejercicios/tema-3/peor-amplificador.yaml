@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-sirve-de-amplificador
+enunciado:
+  es: ¿Cuál de estos servicios sirve de amplificador?
+  en: Which of these services can be used as an amplifier?
+opciones:
+- texto:
+    es: Una web con HTTPS sobre TCP
+    en: A website with HTTPS over TCP
+  porque:
+    es: Con TCP, el origen falso no completa la conexión.
+    en: With TCP, the false source does not complete the connection.
+- texto:
+    es: Un DNS que solo contesta a su propia red
+    en: A DNS server that only answers its own network
+  porque:
+    es: No responde a la pregunta del atacante.
+    en: It does not answer the attacker's question.
+- texto:
+    es: Un servicio UDP que contesta con menos de lo que recibe
+    en: A UDP service that answers with less than it receives
+  porque:
+    es: En vez de amplificar, reduce.
+    en: Instead of amplifying, it reduces.
+- texto:
+    es: Un DNS que contesta por UDP a cualquiera
+    en: A DNS server that answers anyone over UDP
+  correcta: true
+  porque:
+    es: Cumple las tres condiciones.
+    en: It meets all three conditions.
+pistas:
+- es: UDP, respuesta más larga y abierto a todos.
+  en: UDP, longer answer and open to everyone.
+explicacion:
+  es: Basta con que falle una de las tres para que [[que-sirve-de-amplificador|no sirva]].
+  en: It is enough for one of the three to fail for it to be [[que-sirve-de-amplificador|no use]].

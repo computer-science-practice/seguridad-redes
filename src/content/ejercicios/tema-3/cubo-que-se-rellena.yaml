@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- limitar-el-ritmo
+enunciado:
+  es: Un cubo de fichas tiene un tope de 10 y recibe 2 por segundo. Está lleno. Un cliente manda 14 peticiones
+    en el segundo 0 y otras 10 en el segundo 3. ¿Cuántas se aceptan en total?
+  en: A token bucket has a limit of 10 and receives 2 per second. It is full. A client sends 14 requests
+    at second 0 and another 10 at second 3. How many are accepted in all?
+respuestas:
+  es:
+  - '16'
+  en:
+  - '16'
+pistas:
+- es: ¿Cuántas fichas quedan después del primer golpe?
+  en: How many tokens are left after the first burst?
+- es: En tres segundos caen seis.
+  en: Six fall in three seconds.
+explicacion:
+  es: 'Primero pasan 10 y el cubo queda vacío. En 3 segundos caen 6 fichas, y pasan 6. Total: 16. Eso
+    es [[limitar-el-ritmo|limitar el ritmo]].'
+  en: 'First 10 get through and the bucket is left empty. In 3 seconds 6 tokens fall, and 6 get through.
+    Total: 16. That is [[limitar-el-ritmo|rate limiting]].'

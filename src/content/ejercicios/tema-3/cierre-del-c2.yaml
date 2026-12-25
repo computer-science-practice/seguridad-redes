@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mando-y-control
+- botnet
+enunciado:
+  es: Una botnet deja de usar un servidor de mando y control fijo y sus equipos se pasan las órdenes unos
+    a otros. ¿Qué gana el atacante?
+  en: A botnet stops using a fixed command and control server and its computers pass the orders on to
+    one another. What does the attacker gain?
+opciones:
+- texto:
+    es: Que los dueños dan permiso para usarlos
+    en: That the owners give permission to use them
+  porque:
+    es: Siguen sin saber nada.
+    en: They still know nothing.
+- texto:
+    es: Que no hay un único punto que cerrar
+    en: That there is no single point to shut down
+  correcta: true
+  porque:
+    es: Habría que limpiar miles de equipos.
+    en: Thousands of computers would have to be cleaned.
+- texto:
+    es: Que las órdenes llegan antes a todos
+    en: That the orders reach everyone sooner
+  porque:
+    es: 'Suele ser al revés: tardan más en correr la voz.'
+    en: 'It is usually the other way round: word takes longer to spread.'
+- texto:
+    es: Que los equipos infectados mandan más datos
+    en: That the infected computers send more data
+  porque:
+    es: Depende de su conexión, no de quién manda.
+    en: That depends on their connection, not on who gives the orders.
+pistas:
+- es: ¿Qué pasaba al cerrar el servidor?
+  en: What happened when the server was shut down?
+explicacion:
+  es: El [[mando-y-control|mando y control]] central es rápido, pero es un punto débil.
+  en: Central [[mando-y-control|command and control]] is fast, but it is a weak point.

@@ -1,0 +1,58 @@
+tipo: test
+dificultad: media
+conceptos:
+- detectar-una-denegacion
+- inundacion-syn
+enunciado:
+  es: El panel del servidor web enseña esto. ¿Qué ataque sufre?
+  en: The web server's dashboard shows this. Which attack is it suffering?
+figura:
+  codigo:
+    es: 'Conexiones abiertas:         35
+
+      Conexiones a medias:       8192   (max. 8192)
+
+      Procesador:                  6 %
+
+      Uso de la linea:             4 %
+
+      '
+    en: 'Open connections:            35
+
+      Half-open connections:     8192   (max. 8192)
+
+      Processor:                    6%
+
+      Line usage:                   4%'
+opciones:
+- texto:
+    es: Inundación SYN
+    en: SYN flood
+  correcta: true
+  porque:
+    es: La lista de conexiones a medias está llena, y lo demás, tranquilo.
+    en: The list of half-open connections is full, and everything else is quiet.
+- texto:
+    es: Búsquedas caras
+    en: Expensive searches
+  porque:
+    es: El procesador estaría al máximo.
+    en: The processor would be at its maximum.
+- texto:
+    es: Reflexión
+    en: Reflection
+  porque:
+    es: La línea estaría llena.
+    en: The line would be full.
+- texto:
+    es: Conexiones lentas
+    en: Slow connections
+  porque:
+    es: Habría muchas conexiones abiertas.
+    en: There would be many open connections.
+pistas:
+- es: ¿Qué número está en su máximo?
+  en: Which number is at its maximum?
+explicacion:
+  es: 'Se mira [[detectar-una-denegacion|qué recurso está agotado]]: aquí, los huecos de la [[inundacion-syn|lista]].'
+  en: 'You look at [[detectar-una-denegacion|which resource is exhausted]]: here, the slots in the [[inundacion-syn|list]].'

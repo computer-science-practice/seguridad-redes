@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mando-y-control
+enunciado:
+  es: La policía cierra el servidor desde el que una botnet recibía órdenes. ¿Qué les pasa a los equipos
+    infectados?
+  en: The police shut down the server from which a botnet received orders. What happens to the infected
+    computers?
+opciones:
+- texto:
+    es: Atacan sin parar por su cuenta
+    en: They attack non-stop on their own
+  porque:
+    es: Suelen esperar a que se lo digan.
+    en: They usually wait to be told.
+- texto:
+    es: Siguen infectados, pero sin órdenes
+    en: They are still infected, but without orders
+  correcta: true
+  porque:
+    es: El programa sigue ahí.
+    en: The program is still there.
+- texto:
+    es: Quedan limpios en ese momento
+    en: They are clean from that moment
+  porque:
+    es: Nadie ha borrado el programa.
+    en: Nobody has removed the program.
+- texto:
+    es: Se apagan todos a la vez
+    en: They all switch off at once
+  porque:
+    es: Siguen funcionando con normalidad.
+    en: They keep working as normal.
+pistas:
+- es: '¿Qué se ha cerrado: el programa o quien manda?'
+  en: 'What has been shut down: the program or whoever gives the orders?'
+explicacion:
+  es: Sin [[mando-y-control|mando y control]], la botnet no actúa, pero hay que limpiar los equipos.
+  en: Without [[mando-y-control|command and control]], the botnet does not act, but the computers have
+    to be cleaned.

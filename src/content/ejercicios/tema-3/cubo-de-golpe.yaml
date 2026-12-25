@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- limitar-el-ritmo
+enunciado:
+  es: Un cubo de fichas tiene un tope de 10 y recibe 2 por segundo. Está lleno, y un cliente manda 14
+    peticiones de golpe. ¿Cuántas se aceptan?
+  en: A token bucket has a limit of 10 and receives 2 per second. It is full, and a client sends 14 requests
+    at once. How many are accepted?
+respuestas:
+  es:
+  - '10'
+  en:
+  - '10'
+pistas:
+- es: Cada petición gasta una ficha.
+  en: Each request spends one token.
+explicacion:
+  es: 'Hay 10 fichas: pasan 10 y se rechazan 4. El [[limitar-el-ritmo|cubo]] permite ese acelerón, no
+    más.'
+  en: 'There are 10 tokens: 10 get through and 4 are rejected. The [[limitar-el-ritmo|bucket]] allows
+    that burst, no more.'

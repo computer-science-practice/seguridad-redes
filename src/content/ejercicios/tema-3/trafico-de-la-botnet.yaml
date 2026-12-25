@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- botnet
+- denegacion-distribuida
+enunciado:
+  es: Una botnet tiene 30 000 cámaras, y cada una manda 2 Mbit/s. ¿Cuánto tráfico llega a la víctima?
+  en: A botnet has 30 000 cameras, and each sends 2 Mbit/s. How much traffic reaches the victim?
+opciones:
+- texto:
+    es: 600 Gbit/s
+    en: 600 Gbit/s
+  porque:
+    es: 'Sobra un cero: 1 Gbit/s son 1000 Mbit/s.'
+    en: 'There is one zero too many: 1 Gbit/s is 1000 Mbit/s.'
+- texto:
+    es: 15 Gbit/s
+    en: 15 Gbit/s
+  porque:
+    es: Has dividido entre 2 en vez de multiplicar.
+    en: You have divided by 2 instead of multiplying.
+- texto:
+    es: 6 Gbit/s
+    en: 6 Gbit/s
+  porque:
+    es: Has perdido un cero al pasar a Gbit/s.
+    en: You have lost a zero when converting to Gbit/s.
+- texto:
+    es: 60 Gbit/s
+    en: 60 Gbit/s
+  correcta: true
+  porque:
+    es: 30 000 × 2 = 60 000 Mbit/s.
+    en: 30 000 × 2 = 60 000 Mbit/s.
+pistas:
+- es: 1 Gbit/s son 1000 Mbit/s.
+  en: 1 Gbit/s is 1000 Mbit/s.
+explicacion:
+  es: Cada cámara manda muy poco; [[botnet|juntas]], sesenta veces la línea de la clínica, que es de 1
+    Gbit/s.
+  en: Each camera sends very little; [[botnet|together]], sixty times the clinic's line, which is 1 Gbit/s.

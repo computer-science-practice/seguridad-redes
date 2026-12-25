@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- limitar-el-ritmo
+- denegacion-distribuida
+enunciado:
+  es: La web permite 5 peticiones por segundo a cada dirección y aguanta 20 000 por segundo en total.
+    Una botnet de 10 000 equipos manda 4 por segundo cada uno. ¿Qué pasa?
+  en: The website allows 5 requests per second to each address and withstands 20 000 per second in all.
+    A botnet of 10 000 computers sends 4 per second each. What happens?
+opciones:
+- texto:
+    es: 'Se cae: el límite rechaza a los usuarios buenos'
+    en: 'It goes down: the limit rejects the good users'
+  porque:
+    es: El límite no es lo que falla.
+    en: The limit is not what fails.
+- texto:
+    es: 'Aguanta: ninguno pasa de 5 por segundo'
+    en: 'It holds: none goes over 5 per second'
+  porque:
+    es: El total es el doble de lo que aguanta.
+    en: The total is twice what it withstands.
+- texto:
+    es: 'Aguanta: a cada uno se le rechaza una petición'
+    en: 'It holds: one request from each is rejected'
+  porque:
+    es: 'No se rechaza ninguna: 4 es menos que 5.'
+    en: 'None is rejected: 4 is less than 5.'
+- texto:
+    es: 'Se cae: llegan 40 000 y nadie pasa de su límite'
+    en: 'It goes down: 40 000 arrive and nobody goes over their limit'
+  correcta: true
+  porque:
+    es: 10 000 × 4 = 40 000.
+    en: 10 000 × 4 = 40 000.
+pistas:
+- es: Multiplica antes de mirar el límite de cada uno.
+  en: Multiply before looking at each one's limit.
+explicacion:
+  es: 'Limitar por dirección no basta contra un ataque [[denegacion-distribuida|distribuido]] grande:
+    hacen falta más capacidad o filtros [[parar-antes-de-la-linea|antes]].'
+  en: 'Limiting per address is not enough against a large [[denegacion-distribuida|distributed]] attack:
+    more capacity or [[parar-antes-de-la-linea|earlier]] filters are needed.'

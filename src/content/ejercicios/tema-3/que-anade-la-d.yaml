@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- denegacion-distribuida
+enunciado:
+  es: ¿Qué tiene un DDoS que no tiene un DoS sencillo?
+  en: What does a DDoS have that a simple DoS does not?
+opciones:
+- texto:
+    es: Sale de muchos equipos a la vez
+    en: It comes from many computers at once
+  correcta: true
+  porque:
+    es: Por eso no basta con bloquear uno.
+    en: That is why blocking one is not enough.
+- texto:
+    es: Va cifrado de extremo a extremo
+    en: It is encrypted end to end
+  porque:
+    es: No tiene que ver con cifrar.
+    en: It has nothing to do with encrypting.
+- texto:
+    es: Además roba los datos del servidor
+    en: It also steals the server's data
+  porque:
+    es: Ninguno de los dos roba.
+    en: Neither of them steals.
+- texto:
+    es: Solo funciona contra servidores DNS
+    en: It only works against DNS servers
+  porque:
+    es: Sirve contra cualquier servicio.
+    en: It works against any service.
+pistas:
+- es: La primera D es de *distributed*.
+  en: The first D stands for *distributed*.
+explicacion:
+  es: '[[denegacion-distribuida|Distribuido]]: miles de orígenes repartidos por el mundo.'
+  en: '[[denegacion-distribuida|Distributed]]: thousands of sources spread around the world.'

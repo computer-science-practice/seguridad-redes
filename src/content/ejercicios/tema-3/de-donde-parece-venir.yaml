@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reflexion
+- filtrado-de-origen
+enunciado:
+  es: En un ataque de reflexión, la clínica bloquea las direcciones de las que le llega el tráfico. ¿A
+    quién está bloqueando?
+  en: In a reflection attack, the clinic blocks the addresses the traffic comes from. Who is it blocking?
+opciones:
+- texto:
+    es: A sus propios pacientes, con su dirección robada
+    en: Its own patients, with their address stolen
+  porque:
+    es: La dirección robada es la de la clínica.
+    en: The stolen address is the clinic's.
+- texto:
+    es: A la botnet, que manda el tráfico directamente
+    en: The botnet, which sends the traffic directly
+  porque:
+    es: En la reflexión no llega nada directo del atacante.
+    en: In reflection nothing comes directly from the attacker.
+- texto:
+    es: Al atacante, que usa muchas direcciones a la vez
+    en: The attacker, who uses many addresses at once
+  porque:
+    es: Su dirección no se ve.
+    en: Their address is not seen.
+- texto:
+    es: A servidores inocentes, que contestaban a una pregunta falsa
+    en: Innocent servers that were answering a false question
+  correcta: true
+  porque:
+    es: El atacante no aparece en ningún paquete.
+    en: The attacker does not appear in any packet.
+pistas:
+- es: ¿Quién ha mandado de verdad esos paquetes?
+  en: Who really sent those packets?
+explicacion:
+  es: Contra la [[reflexion|reflexión]], lo que va a la raíz es que las redes de origen hagan [[filtrado-de-origen|filtrado
+    de origen]].
+  en: Against [[reflexion|reflection]], what gets to the root is source networks doing [[filtrado-de-origen|source
+    filtering]].

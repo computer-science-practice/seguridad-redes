@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- paquetes-malformados
+enunciado:
+  es: ¿Contra cuál de estos ataques basta con instalar un parche?
+  en: For which of these attacks is installing a patch enough?
+opciones:
+- texto:
+    es: Una botnet que llena la línea con tráfico
+    en: A botnet that fills the line with traffic
+  porque:
+    es: No hay ningún fallo que arreglar.
+    en: There is no bug to fix.
+- texto:
+    es: Respuestas DNS que nadie había pedido
+    en: DNS answers nobody had asked for
+  porque:
+    es: Llenan la línea antes de llegar al programa.
+    en: They fill the line before reaching the program.
+- texto:
+    es: Un paquete mal construido que cuelga el sistema
+    en: A badly built packet that hangs the system
+  correcta: true
+  porque:
+    es: Es un fallo del programa.
+    en: It is a bug in the program.
+- texto:
+    es: Miles de búsquedas válidas por segundo
+    en: Thousands of valid searches per second
+  porque:
+    es: El programa hace lo que debe.
+    en: The program does what it should.
+pistas:
+- es: ¿En cuál se equivoca el programa?
+  en: In which one does the program make a mistake?
+explicacion:
+  es: Los [[paquetes-malformados|paquetes malformados]] aprovechan un error; los demás, que los recursos
+    tienen un límite.
+  en: '[[paquetes-malformados|Malformed packets]] take advantage of a bug; the others, of resources having
+    a limit.'

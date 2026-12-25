@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- amplificacion
+enunciado:
+  es: Una pregunta de 50 bytes provoca una respuesta de 2000 bytes. ¿Cuál es el factor de amplificación?
+  en: A 50-byte question causes a 2000-byte answer. What is the amplification factor?
+opciones:
+- texto:
+    es: '2050'
+    en: '2050'
+  porque:
+    es: Has sumado los dos tamaños.
+    en: You have added the two sizes.
+- texto:
+    es: '40'
+    en: '40'
+  correcta: true
+  porque:
+    es: 2000 / 50 = 40.
+    en: 2000 / 50 = 40.
+- texto:
+    es: '20'
+    en: '20'
+  porque:
+    es: 'Es la mitad: 2000 / 100.'
+    en: 'It is half: 2000 / 100.'
+- texto:
+    es: '1950'
+    en: '1950'
+  porque:
+    es: 'Has restado: el factor es una división.'
+    en: 'You have subtracted: the factor is a division.'
+pistas:
+- es: ¿Cuántas veces cabe la pregunta en la respuesta?
+  en: How many times does the question fit in the answer?
+explicacion:
+  es: Por cada byte que manda el atacante, a la víctima le llegan 40. Eso es la [[amplificacion|amplificación]].
+  en: For each byte the attacker sends, 40 reach the victim. That is [[amplificacion|amplification]].

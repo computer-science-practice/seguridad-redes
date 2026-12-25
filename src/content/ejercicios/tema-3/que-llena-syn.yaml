@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inundacion-syn
+enunciado:
+  es: ¿Qué se agota en una inundación SYN?
+  en: What is exhausted in a SYN flood?
+opciones:
+- texto:
+    es: El disco del servidor, con los datos recibidos
+    en: The server's disk, with the data received
+  porque:
+    es: No llega a enviarse ningún dato.
+    en: No data gets sent at all.
+- texto:
+    es: La lista de conexiones a medias del servidor
+    en: The server's list of half-open connections
+  correcta: true
+  porque:
+    es: Cada SYN sin terminar ocupa un hueco.
+    en: Each unfinished SYN takes up a slot.
+- texto:
+    es: La lista de contraseñas de los usuarios
+    en: The list of users' passwords
+  porque:
+    es: Nadie intenta entrar.
+    en: Nobody is trying to get in.
+- texto:
+    es: La batería de los equipos de los clientes
+    en: The battery of the clients' devices
+  porque:
+    es: Los clientes ni se enteran.
+    en: The clients do not even notice.
+pistas:
+- es: ¿Qué apunta el servidor al recibir un SYN?
+  en: What does the server note down when it receives a SYN?
+explicacion:
+  es: La [[inundacion-syn|inundación SYN]] deja miles de conexiones esperando un tercer paso que no llega.
+  en: The [[inundacion-syn|SYN flood]] leaves thousands of connections waiting for a third step that never
+    comes.

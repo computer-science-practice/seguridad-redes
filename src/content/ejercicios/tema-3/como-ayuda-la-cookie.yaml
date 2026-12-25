@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cookies-syn
+enunciado:
+  es: ¿Por qué las cookies SYN aguantan una inundación SYN?
+  en: Why do SYN cookies withstand a SYN flood?
+opciones:
+- texto:
+    es: Porque el servidor bloquea las direcciones que atacan
+    en: Because the server blocks the attacking addresses
+  porque:
+    es: 'Las direcciones son falsas: no serviría.'
+    en: 'The addresses are false: it would be no use.'
+- texto:
+    es: Porque el servidor no guarda nada hasta el tercer paso
+    en: Because the server keeps nothing until the third step
+  correcta: true
+  porque:
+    es: No hay lista que llenar.
+    en: There is no list to fill.
+- texto:
+    es: Porque el servidor borra las conexiones más antiguas
+    en: Because the server deletes the oldest connections
+  porque:
+    es: Eso también echaría a clientes lentos.
+    en: That would throw out slow clients too.
+- texto:
+    es: Porque el servidor guarda la lista en el navegador
+    en: Because the server keeps the list in the browser
+  porque:
+    es: No tienen que ver con las cookies web.
+    en: They have nothing to do with web cookies.
+pistas:
+- es: ¿Dónde está la información que hacía falta apuntar?
+  en: Where is the information that needed to be noted down?
+explicacion:
+  es: 'Va dentro del número de secuencia, calculada con un secreto: es la [[cookies-syn|cookie SYN]].'
+  en: 'It is inside the sequence number, worked out with a secret: it is the [[cookies-syn|SYN cookie]].'

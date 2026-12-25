@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- amplificacion
+- reflexion
+enunciado:
+  es: Un atacante usa servidores con un factor de amplificación de 30 para llenar la línea de 600 Mbit/s
+    de una empresa. ¿Cuánto tráfico tiene que mandar él?
+  en: An attacker uses servers with an amplification factor of 30 to fill a company's 600 Mbit/s line.
+    How much traffic do they have to send?
+opciones:
+- texto:
+    es: 20 Mbit/s
+    en: 20 Mbit/s
+  correcta: true
+  porque:
+    es: 600 / 30 = 20.
+    en: 600 / 30 = 20.
+- texto:
+    es: 30 Mbit/s
+    en: 30 Mbit/s
+  porque:
+    es: Es el factor, no el tráfico.
+    en: That is the factor, not the traffic.
+- texto:
+    es: 600 Mbit/s
+    en: 600 Mbit/s
+  porque:
+    es: Sería sin amplificación.
+    en: That would be without amplification.
+- texto:
+    es: 18 000 Mbit/s
+    en: 18 000 Mbit/s
+  porque:
+    es: 'Has multiplicado: el factor lo pone la respuesta, a favor del atacante.'
+    en: 'You have multiplied: the factor comes from the answer, in the attacker''s favour.'
+pistas:
+- es: Lo que manda él, por 30, tiene que dar 600.
+  en: What they send, times 30, has to give 600.
+explicacion:
+  es: Con 20 Mbit/s, menos que muchas conexiones de casa, llena una línea de 600. Por eso importa la [[amplificacion|amplificación]].
+  en: With 20 Mbit/s, less than many home connections, they fill a 600 line. That is why [[amplificacion|amplification]]
+    matters.

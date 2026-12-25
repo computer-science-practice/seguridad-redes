@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantos-syn-bastan
+- inundacion-syn
+enunciado:
+  es: Un servidor puede apuntar 4500 conexiones a medias y guarda cada una 45 segundos. ¿Cuántos SYN falsos
+    por segundo bastan para tener la lista siempre llena?
+  en: A server can note down 4500 half-open connections and keeps each for 45 seconds. How many false
+    SYNs per second are enough to keep the list always full?
+opciones:
+- texto:
+    es: '100'
+    en: '100'
+  correcta: true
+  porque:
+    es: Son los huecos que se liberan cada segundo.
+    en: That is how many slots are freed each second.
+- texto:
+    es: '45'
+    en: '45'
+  porque:
+    es: Son los segundos, no los SYN.
+    en: Those are the seconds, not the SYNs.
+- texto:
+    es: 202 500
+    en: 202 500
+  porque:
+    es: Has multiplicado en vez de dividir.
+    en: You have multiplied instead of dividing.
+- texto:
+    es: '4500'
+    en: '4500'
+  porque:
+    es: Con esos se llena en un segundo, pero después bastan muchos menos.
+    en: Those fill it in one second, but after that far fewer are enough.
+pistas:
+- es: ¿Cuántos huecos quedan libres cada segundo?
+  en: How many slots become free each second?
+explicacion:
+  es: '4500 / 45 = 100 [[cuantos-syn-bastan|SYN por segundo]]. Son paquetes de unas decenas de bytes:
+    casi nada de tráfico.'
+  en: '4500 / 45 = 100 [[cuantos-syn-bastan|SYNs per second]]. They are packets of a few dozen bytes:
+    hardly any traffic.'
